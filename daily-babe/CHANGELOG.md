@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.15.0 - 2026-11-28
+
+- Add caption editing to the existing per-photo editor.
+- Save caption changes together with crop focus, zoom, and rotation through the existing Save and Save & Close actions.
+- Include caption edits in saved/unsaved state tracking and close-without-saving protection.
+
 ## 2.14.1 - 2026-11-27
 
 - Fix a JavaScript initialization error that prevented the Missing filter, selected-photo preview, and daily photo save handler from being attached.
