@@ -188,7 +188,8 @@ if ($authenticated) {
 <dialog id="photoDialog"><div class="photo-view"><button type="button" class="icon-button close-dialog" aria-label="Close">×</button><img id="fullPhoto" alt=""><div id="photoDetails"></div>
     <?php if ($canWrite): ?>
     <section class="focus-editor" aria-labelledby="focusEditorTitle">
-        <div><p class="eyebrow">GALLERY CROP</p><h3 id="focusEditorTitle">Adjust picture focus</h3><p>Move the focal point, zoom in, or rotate the picture in 90° steps. Gallery tiles, shared views, collages, and GIFs update while the original photo remains unchanged.</p></div>
+        <div><p class="eyebrow">PHOTO DETAILS</p><h3 id="focusEditorTitle">Edit caption &amp; picture</h3><p>Update the caption or adjust how the picture appears in gallery tiles, shared views, collages, and GIFs. The original photo remains unchanged.</p></div>
+        <label class="photo-caption-control" for="photoCaption">Caption <span>(optional)</span><textarea id="photoCaption" maxlength="300" placeholder="First smile, sleepy stretch, favorite outfit…"></textarea><small>Shown beneath this photo in the gallery.</small></label>
         <div class="focus-preview rotatable-frame"><div class="photo-zoom-layer"><img id="focusPreview" alt="Gallery crop preview"></div></div>
         <div class="focus-controls">
             <label>Horizontal focus<input id="focusX" type="range" min="0" max="100" step="1" value="50"></label>
