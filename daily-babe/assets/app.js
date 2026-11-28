@@ -23,12 +23,13 @@ return}items.forEach(record=>{const day=dayNumber(record.photoDate),presentation
 gallery.append(el)})}
 let focusEditorDirty=false;
 function updateFocusPreview(){const preview=$('#focusPreview');if(!preview)return;const record={focusX:$('#focusX').value,focusY:$('#focusY').value,zoom:$('#photoZoom').value,rotation:preview.dataset.rotation||0};applyPhotoPresentation(preview,record);$('#zoomLabel').textContent=`${photoZoom(record)}%`;$('#rotationLabel').textContent=rotationText(photoRotation(record))}
-function focusEditorValues(){const preview=$('#focusPreview');return{focusX:String($('#focusX')?.value||50),focusY:String($('#focusY')?.value||50),zoom:String($('#photoZoom')?.value||100),rotation:String(photoRotation({rotation:preview?.dataset.rotation||0}))}}
-function focusEditorKey(values=focusEditorValues()){return [values.focusX,values.focusY,values.zoom,values.rotation].join('|')}
-function setFocusEditorDirty(dirty){focusEditorDirty=dirty;const button=$('#saveFocusButton');if(button&&!button.disabled)button.textContent=dirty?'Save crop, zoom & rotation':'Saved'}
+function focusEditorValues(){const preview=$('#focusPreview');return{focusX:String($('#focusX')?.value||50),focusY:String($('#focusY')?.value||50),zoom:String($('#photoZoom')?.value||100),rotation:String(photoRotation({rotation:preview?.dataset.rotation||0})),note:$('#photoCaption')?.value||''}}
+function focusEditorKey(values=focusEditorValues()){return [values.focusX,values.focusY,values.zoom,values.rotation,values.note].join('|')}
+function setFocusEditorDirty(dirty){focusEditorDirty=dirty;const button=$('#saveFocusButton');if(button&&!button.disabled)button.textContent=dirty?'Save changes':'Saved'}
 function updateFocusEditor(){updateFocusPreview();setFocusEditorDirty(true)}
-function requestPhotoDialogClose(){if(focusEditorDirty&&!window.confirm('Close without saving your crop, zoom, and rotation changes?'))return false;$('#photoDialog').close();return true}
-function openPhoto(record){const source=`image.php?id=${encodeURIComponent(record.id)}`;const fullPhoto=$('#fullPhoto'),rotation=photoRotation(record);fullPhoto.src=source;fullPhoto.alt=`Photo from ${dateLabel(record.photoDate)}`;fullPhoto.style.transform=`rotate(${rotation}deg)`;$('#deletePhotoButton').dataset.id=record.id;const focus=photoFocus(record),preview=$('#focusPreview');if(preview){preview.src=source;preview.dataset.id=record.id;preview.dataset.rotation=rotation;$('#focusX').value=focus.x;$('#focusY').value=focus.y;$('#photoZoom').value=photoZoom(record);updateFocusPreview();setFocusEditorDirty(false)}const day=dayNumber(record.photoDate);$('#photoDetails').textContent=`${day?`Day ${day} · `:''}${dateLabel(record.photoDate)}${record.note?` — ${record.note}`:''}`;$('#photoDialog').showModal()}
+function photoDetailsText(record){const day=dayNumber(record.photoDate);return `${day?`Day ${day} · `:''}${dateLabel(record.photoDate)}${record.note?` — ${record.note}`:''}`}
+function requestPhotoDialogClose(){if(focusEditorDirty&&!window.confirm('Close without saving your caption or picture adjustments?'))return false;$('#photoDialog').close();return true}
+function openPhoto(record){const source=`image.php?id=${encodeURIComponent(record.id)}`;const fullPhoto=$('#fullPhoto'),rotation=photoRotation(record);fullPhoto.src=source;fullPhoto.alt=`Photo from ${dateLabel(record.photoDate)}`;fullPhoto.style.transform=`rotate(${rotation}deg)`;$('#deletePhotoButton').dataset.id=record.id;const focus=photoFocus(record),preview=$('#focusPreview');if(preview){preview.src=source;preview.dataset.id=record.id;preview.dataset.rotation=rotation;$('#focusX').value=focus.x;$('#focusY').value=focus.y;$('#photoZoom').value=photoZoom(record);$('#photoCaption').value=record.note||'';updateFocusPreview();setFocusEditorDirty(false)}$('#photoDetails').textContent=photoDetailsText(record);$('#photoDialog').showModal()}
 async function load(){const data=await api('list');state.records=data.records;state.settings=data.settings;state.account=data.account;applyTheme(data.settings);render();updatePublicSharing(data.settings)}
 function publicGalleryUrl(slug){if(!slug)return'';const url=new URL('public.php',window.location.href);url.searchParams.set('baby',slug);return url.toString()}
 function updatePublicSharing(settings){const form=$('#settingsForm');if(!form)return;const mode=settings.visibility||'private',slug=settings.publicSlug||'',choice=form.querySelector(`input[name="visibility"][value="${mode}"]`),panel=$('#publicLinkPanel'),input=$('#publicLink'),copy=$('#copyPublicLink'),open=$('#openPublicLink'),help=$('#publicLinkHelp');if(choice)choice.checked=true;panel.hidden=mode==='private';const active=mode!=='private'&&mode===state.settings.visibility&&Boolean(slug);input.value=active?publicGalleryUrl(slug):'Save settings to activate this link';copy.disabled=!active;open.disabled=!active;if(help)help.textContent=mode==='unlisted'?'The opaque link does not contain the baby’s name or birth date. Visitors must enter both to open it.':'The public link uses the baby’s first name and birthday: firstname-MMDDYYYY. It opens without a prompt.'}
@@ -124,7 +125,7 @@ location.reload()}
 
     const focusX=$('#focusX'),focusY=$('#focusY'),photoZoomControl=$('#photoZoom'),focusPreview=$('#focusPreview');
     if(focusX&&focusY&&photoZoomControl&&focusPreview){
-        focusX.addEventListener('input',updateFocusEditor);focusY.addEventListener('input',updateFocusEditor);photoZoomControl.addEventListener('input',updateFocusEditor);
+        focusX.addEventListener('input',updateFocusEditor);focusY.addEventListener('input',updateFocusEditor);photoZoomControl.addEventListener('input',updateFocusEditor);$('#photoCaption').addEventListener('input',()=>setFocusEditorDirty(true));
         $('#centerFocusButton').addEventListener('click',()=>{focusX.value=50;focusY.value=50;updateFocusEditor()});
         const rotate=change=>{focusPreview.dataset.rotation=(photoRotation({rotation:focusPreview.dataset.rotation})+change+360)%360;updateFocusEditor()};
         $('#rotateCounterclockwiseButton').addEventListener('click',()=>rotate(-90));
@@ -134,16 +135,17 @@ location.reload()}
             if(closeAfter&&!focusEditorDirty){requestPhotoDialogClose();return}
             const values=focusEditorValues(),savedKey=focusEditorKey(values),activeButton=closeAfter?saveAndCloseButton:saveButton;
             saveButton.disabled=true;saveAndCloseButton.disabled=true;activeButton.textContent='Saving…';
-            const body=new FormData();body.set('id',id);body.set('focusX',values.focusX);body.set('focusY',values.focusY);body.set('zoom',values.zoom);body.set('rotation',values.rotation);
+            const body=new FormData();body.set('id',id);body.set('focusX',values.focusX);body.set('focusY',values.focusY);body.set('zoom',values.zoom);body.set('rotation',values.rotation);body.set('note',values.note);
             try{
                 const updated=await api('update_photo_focus',{method:'POST',headers:{'X-CSRF-Token':window.BABY_TRACKER.csrf},body}),index=state.records.findIndex(record=>record.id===id);
                 if(index!==-1)state.records[index]=updated;
                 $('#fullPhoto').style.transform=`rotate(${photoRotation(updated)}deg)`;
+                $('#photoDetails').textContent=photoDetailsText(updated);
                 focusEditorDirty=focusEditorKey()!==savedKey;
-                render();toast('Picture crop, zoom, and rotation saved.');
+                render();toast('Photo changes saved.');
                 if(closeAfter&&!focusEditorDirty)$('#photoDialog').close();
             }catch(error){focusEditorDirty=true;toast(error.message)}
-            finally{saveButton.disabled=false;saveAndCloseButton.disabled=false;saveButton.textContent=focusEditorDirty?'Save crop, zoom & rotation':'Saved';saveAndCloseButton.textContent='Save & Close'}
+            finally{saveButton.disabled=false;saveAndCloseButton.disabled=false;saveButton.textContent=focusEditorDirty?'Save changes':'Saved';saveAndCloseButton.textContent='Save & Close'}
         };
         $('#saveFocusButton').addEventListener('click',()=>saveFocus(false));
         $('#saveFocusAndCloseButton').addEventListener('click',()=>saveFocus(true));
