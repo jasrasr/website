@@ -1,7 +1,18 @@
 {
   "project": "AI Model Timeline",
-  "latest": "1.0.0",
+  "latest": "1.1.0",
   "releases": [
+    {
+      "version": "1.1.0",
+      "created": "2026-11-29",
+      "reason": "Add three first-party documented OpenAI models omitted from the initial baseline.",
+      "changes": "Added GPT-6 Cyber (restricted), GPT-Image-2.6 Sunburst, GPT-Image-2.6 Flare. Corrected 122 to 125.",
+      "models": 125,
+      "graphic": "archive/v1.1.0/ai-model-timeline-v1.1.0-2026-11-29.svg",
+      "dataset": "archive/v1.1.0/models-v1.1.0-2026-11-29.json",
+      "png_export_filename": "ai-model-timeline-v1.1.0-2026-11-29.png",
+      "png_committed": false
+    },
     {
       "version": "1.0.0",
       "created": "2026-11-23",
@@ -15,6 +26,6 @@
       "graphic_git_blob_sha": "c7d69fd9f7833544ba0dec57f4037c2d57e5e4f3"
     }
   ],
-  "project_version": "1.0.4",
-  "latest_graphic_version": "1.0.0"
+  "project_version": "1.1.0",
+  "latest_graphic_version": "1.1.0"
 }
