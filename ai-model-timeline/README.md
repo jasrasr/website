@@ -102,3 +102,7 @@ The canonical inventory now contains **125** named model records. The three newl
 ## Graphic v1.2.0 — 2026-11-29
 
 Reconciled unmerged PR #204 into current main without importing its conflicting archive: **127 distinct models**. Added GPT-5.5 Cyber (May 7, 2026 initial limited preview) and GPT-5.6 Cyber (August 10, 2026 announcement). GPT-6 Cyber was already included; GPT-Image-2.6 Sunburst and Flare remain present. All previous graphics and snapshots are retained; new graphic and dataset archived in `archive/v1.2.0/`.
+
+## Historical model expansion v2.0.0 (2026-11-29)
+
+The timeline now includes **194** named records following a more inclusive policy: separately released model sizes and named specializations (mini, nano, coding, vision, image, audio, embedding, reasoning, open weight) are included, while aliases, entitlement tiers and duplicate API checkpoints are excluded. This release backfilled **67** documented historical records. Each record includes a source URL and explicit date precision; see `CHANGELOG.md` for the full record-by-record evidence list. This remains an evolving inventory, not an exhaustive independently verified count. Previous versions and their original graphics are immutable.
