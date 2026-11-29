@@ -1,5 +1,19 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [1.2.0] — 2026-11-29 (graphic release)
+
+**Why:** Reconcile the two models unique to unmerged PR #204 without merging that branch's conflicting v1.1.0 archive.
+
+**Added:** GPT-5.5 Cyber (limited preview May 7, 2026; PR #204 incorrectly used June 22) and GPT-5.6 Cyber (August 10, 2026); both restricted. GPT-6 Cyber already exists in v1.1.0 and is not duplicated.
+
+**Official evidence:** https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber/ and https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/
+
+**Graphic:** `archive/v1.2.0/ai-model-timeline-v1.2.0-2026-11-29.svg`
+
+**Data snapshot:** `archive/v1.2.0/models-v1.2.0-2026-11-29.json`
+
+**Count:** 127 model entries. Historic v1.0.0 (122) and v1.1.0 (125) retained unchanged.
+
 ## [1.1.0] — 2026-11-29 (graphic release)
 
 **Why:** Restore three documented models omitted from the original 122-record inventory.
