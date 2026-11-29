@@ -12,10 +12,16 @@
   const foods = [
     apple, banana, carrot,
     { name: 'Peas', emoji: '🫛', color: 'green' },
-    { name: 'Blueberries', emoji: '🫐', color: 'blue' },
+    { name: 'Blueberries', icon: 'blueberries.svg', color: 'blue' },
   ];
   const peas = foods[3];
   const blueberries = foods[4];
+  const orderLengthsByPet = [
+    [1, 1, 2], // Puppy: two simple choices and one two-food order.
+    [1, 2, 2], // Kitten: one simple choice and two two-food orders.
+    [1, 2, 3], // Bunny: introduce a three-food order.
+    [2, 3, 3], // Panda: all orders have multiple foods.
+  ];
   const orderPool = [
     { id: 'red', prompt: 'Something red, please!', audio: 'audio/order-red.mp3', items: [apple], colorClue: 'red' },
     { id: 'green', prompt: 'Green peas, please!', audio: 'audio/order-green-peas.mp3', items: [peas], colorClue: 'green' },
@@ -98,6 +104,7 @@
   let volume;
   let lastCue = 0;
   let voiceAudio;
+  let advanceTimer = null;
 
   function randomIndex(max) {
     if (window.crypto?.getRandomValues) {
@@ -111,13 +118,17 @@
 
   function chooseOrders() {
     let chosen;
+    const lengths = orderLengthsByPet[pets.indexOf(selectedPet)];
     for (let attempt = 0; attempt < 5; attempt += 1) {
       const shuffled = orderPool.slice();
       for (let index = shuffled.length - 1; index > 0; index -= 1) {
         const swapIndex = randomIndex(index + 1);
         [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
       }
-      chosen = shuffled.slice(0, 3);
+      chosen = lengths.map(length => {
+        const index = shuffled.findIndex(order => order.items.length === length);
+        return shuffled.splice(index, 1)[0];
+      });
       const ids = chosen.map(order => order.id).sort();
       if (ids.join('|') !== lastOrderIds.slice().sort().join('|')) break;
     }
@@ -209,6 +220,20 @@
     return unlockedPetCount() > unlockedBefore ? pets[unlockedBefore] : null;
   }
 
+  function showCongratulations(unlockedPet) {
+    const heading = document.createElement('strong');
+    heading.textContent = 'Congratulations! 🎉';
+    const achievement = document.createElement('span');
+    achievement.textContent = 'You earned an achievement! ⭐';
+    feedback.replaceChildren(heading, achievement);
+    if (unlockedPet) {
+      const petNotice = document.createElement('span');
+      petNotice.textContent = `You unlocked ${unlockedPet.name}! ${unlockedPet.emoji}`;
+      feedback.append(petNotice);
+    }
+    feedback.classList.add('celebration');
+  }
+
   async function playSound(cue) {
     if (!soundEnabled || !AudioContext) return;
     const request = ++lastCue;
@@ -254,6 +279,18 @@
     startRound();
   }
 
+  function showFoodIcon(food, container) {
+    if (food.icon) {
+      const image = document.createElement('img');
+      image.className = 'food-icon';
+      image.src = food.icon;
+      image.alt = '';
+      container.append(image);
+    } else {
+      container.textContent = food.emoji;
+    }
+  }
+
   function feed(food, button) {
     if (button.disabled) return;
     if (mode === 'orders') {
@@ -273,7 +310,7 @@
   function addBite(food) {
     const bite = document.createElement('span');
     bite.className = 'bowl-food';
-    bite.textContent = food.emoji;
+    showFoodIcon(food, bite);
     bowl.append(bite);
     pet.classList.remove('happy');
     void pet.offsetWidth;
@@ -301,14 +338,19 @@
     const finished = orderIndex === activeOrders.length - 1;
     const unlockedPet = finished ? finishRound() : null;
     playSound(finished ? 'finish' : 'order');
-    feedback.textContent = unlockedPet
-      ? `You unlocked ${unlockedPet.name}! 🎉`
-      : finished ? 'You earned an achievement! ⭐' : 'Order complete! ⭐';
+    if (finished) showCongratulations(unlockedPet);
+    else feedback.textContent = 'Order complete! ⭐';
     nextIcon.textContent = finished ? '↻' : '▶';
     nextLabel.textContent = finished ? 'Play again' : 'Next order';
     nextOrder.hidden = false;
     nextOrder.focus();
     foodTray.querySelectorAll('button').forEach((button) => { button.disabled = true; });
+    if (!finished) {
+      advanceTimer = window.setTimeout(() => {
+        advanceTimer = null;
+        nextOrder.click();
+      }, 3000);
+    }
   }
 
   function renderOrder() {
@@ -318,7 +360,7 @@
     clues.replaceChildren(...order.items.map((food, index) => {
       const clue = document.createElement('span');
       clue.className = 'order-card';
-      clue.textContent = food.emoji;
+      showFoodIcon(food, clue);
       if (order.colorClue) clue.classList.add('red-clue');
       clue.classList.toggle('served', index < fed);
       clue.classList.toggle('current', index === fed);
@@ -339,7 +381,12 @@
   }
 
   function showRound() {
+    if (advanceTimer !== null) {
+      window.clearTimeout(advanceTimer);
+      advanceTimer = null;
+    }
     resetFood();
+    feedback.classList.remove('celebration');
     feedback.textContent = '';
     nextOrder.hidden = true;
     const takingOrders = mode === 'orders';
@@ -368,7 +415,12 @@
     button.className = `food-choice ${item.color}`;
     button.type = 'button';
     button.setAttribute('aria-label', `${item.color} ${item.name}`);
-    button.innerHTML = `<span aria-hidden="true">${item.emoji}</span><small>${item.name}</small>`;
+    const icon = document.createElement('span');
+    icon.setAttribute('aria-hidden', 'true');
+    showFoodIcon(item, icon);
+    const label = document.createElement('small');
+    label.textContent = item.name;
+    button.append(icon, label);
     button.addEventListener('click', () => feed(item, button)); foodTray.append(button);
   });
   newGame.addEventListener('click', () => {

@@ -348,6 +348,8 @@ try {
         $focusY = $_POST['focusY'] ?? null;
         $zoom = $_POST['zoom'] ?? null;
         $rotation = (int) ($_POST['rotation'] ?? 0);
+        $noteSupplied = array_key_exists('note', $_POST);
+        $note = $noteSupplied ? trim(substr((string) $_POST['note'], 0, 300)) : null;
         if (preg_match('/^[a-f0-9]{24}$/D', $id) !== 1) {
             json_response(false, 'Photo not found.', null, [['code' => 'NOT_FOUND']], 404);
         }
@@ -371,6 +373,9 @@ try {
             $records[$key]['focusY'] = (int) round((float) $focusY);
             $records[$key]['zoom'] = $zoom === null ? normalized_photo_zoom($record) : (int) round((float) $zoom);
             $records[$key]['rotation'] = $rotation;
+            if ($noteSupplied) {
+                $records[$key]['note'] = $note;
+            }
             $updatedRecord = $records[$key];
             break;
         }
@@ -380,8 +385,8 @@ try {
         $entries['records'] = array_values($records);
         $entries['updatedAt'] = gmdate('c');
         baby_json_write('data/entries.json', $entries);
-        audit_event('photo.presentation_updated', ['id' => $id, 'focusX' => $updatedRecord['focusX'], 'focusY' => $updatedRecord['focusY'], 'zoom' => $updatedRecord['zoom'], 'rotation' => $updatedRecord['rotation']]);
-        json_response(true, 'Picture crop, zoom, and rotation saved.', $updatedRecord);
+        audit_event('photo.presentation_updated', ['id' => $id, 'focusX' => $updatedRecord['focusX'], 'focusY' => $updatedRecord['focusY'], 'zoom' => $updatedRecord['zoom'], 'rotation' => $updatedRecord['rotation'], 'captionUpdated' => $noteSupplied]);
+        json_response(true, 'Photo changes saved.', $updatedRecord);
     }
 
     if ($action === 'delete_photo') {
