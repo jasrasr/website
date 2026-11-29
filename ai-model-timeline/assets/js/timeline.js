@@ -8,7 +8,7 @@ const tableEl=table.closest('table');
 const collator=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});
 let sort={key:'release_date',direction:'asc'};
 const hiddenPlatforms=new Set();
-const filteredModels=()=>ms.filter(m=>!hiddenPlatforms.has(m.platform));
+const filteredModels=()=>ms.filter(m=>!hiddenPlatforms.has(m.platform)&&!collapsedYears.has(Number(m.release_date.slice(0,4))));
 const validSourceUrl=url=>typeof url==='string'&&/^https:\/\//i.test(url);
 const sourceDescription=m=>m.source_scope==='model_announcement'?'Release announcement':m.source_scope==='official_model_repository'?'Model repository':'Provider documentation';
 const sortedRows=()=>filteredModels().sort((a,b)=>{
@@ -19,7 +19,12 @@ const sortedRows=()=>filteredModels().sort((a,b)=>{
  return (sort.direction==='asc'?1:-1)*primary||tie;
 });
 const drawRows=()=>{
- table.innerHTML=sortedRows().map(m=>'<tr><td>'+safe(m.release_date)+'</td><td>'+safe(m.platform)+'</td><td>'+(validSourceUrl(m.source_url)?'<a class="model-source-link" target="_blank" rel="noopener noreferrer" href="'+safe(m.source_url)+'" title="Open '+safe(sourceDescription(m))+'">'+safe(m.model)+' <span aria-hidden="true">↗</span></a>':safe(m.model))+'</td><td>'+safe(m.status)+'</td><td>'+safe(m.access)+'</td><td>'+(validSourceUrl(m.source_url)?'<a target="_blank" rel="noopener noreferrer" href="'+safe(m.source_url)+'" title="'+safe(m.source_url)+'">'+safe(sourceDescription(m))+'</a>':'Source unavailable')+'</td></tr>').join('');
+ const rows=sortedRows();
+ table.innerHTML=rows.length?rows.map(m=>{
+  const source=validSourceUrl(m.source_url)?'<a class="model-source-link" target="_blank" rel="noopener noreferrer" href="'+safe(m.source_url)+'" title="Open '+safe(sourceDescription(m))+'">'+safe(m.model)+' <span aria-hidden="true">↗</span></a>':safe(m.model);
+  const access=m.access==='restricted'||m.access==='mixed'?'<span class="access-label" title="Access: '+safe(m.access)+'">'+safe(m.access)+'</span>':'';
+  return '<tr><td>'+safe(m.release_date)+'</td><td>'+safe(m.platform)+'</td><td>'+source+access+'</td></tr>';
+ }).join(''):'<tr><td colspan="3" class="empty">No models match the selected years and platforms.</td></tr>';
  tableEl.querySelectorAll('thead th').forEach(th=>{
   const btn=th.querySelector('.sort-header'),active=btn?.dataset.sort===sort.key;
   th.setAttribute('aria-sort',active?(sort.direction==='asc'?'ascending':'descending'):'none');
@@ -46,8 +51,8 @@ const measureLabel=labelMetrics ? label=>labelMetrics.measureText(label).width :
 const drawTimeline=()=>{
  const allCollapsed=collapsedYears.size>0 && collapsedYears.size===yearControls.childElementCount;
  const visible=filteredModels();
- const allPlatformsHidden=visible.length===0;
- const noGraphic=allCollapsed||allPlatformsHidden;
+ const allPlatformsHidden=hiddenPlatforms.size===platforms.length;
+ const noGraphic=allCollapsed||allPlatformsHidden||visible.length===0;
  timeline.innerHTML=noGraphic
   ? '<p class="empty">'+(allPlatformsHidden?'All platforms are hidden. Select a platform to show its models.':'All years are collapsed. Select a year to expand it.')+'</p>'
   : renderTimelineSvg(ms,graphicMeta,collapsedYears,measureLabel,hiddenPlatforms,true);
@@ -84,7 +89,7 @@ for(const label of timeline.querySelectorAll('.yr')){
   if(!expanded)collapsedYears.add(year);
   button.setAttribute('aria-expanded',String(expanded));
   button.textContent=(expanded?'Hide ':'Show ')+year;
-  drawTimeline();
+  drawRows();drawTimeline();
  });
  yearControls.append(button);
 }
@@ -97,13 +102,37 @@ for(const [format,button] of currentDownloads)button.onclick=()=>{
  downloadGraphic(()=>source,base,format,button,()=>Boolean(timeline.querySelector('svg')));
 };
 }catch(err){document.querySelector('#timeline').textContent='Unable to load release data: '+err.message;}})();
-fetch('archive/manifest.json',{cache:'no-store'}).then(r=>r.json()).then(data=>{
-const history=document.querySelector('#history');if(!history)return;
-const safeText=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-history.innerHTML=(data.releases||[]).map(r=>'<article class="history-item"><strong>Graphic v'+safeText(r.version)+'</strong> · '+safeText(r.created)+' · '+safeText(r.models)+' models<p>'+safeText(r.reason)+'</p><div class="history-actions"><button type="button" class="archive-download" data-version="'+safeText(r.version)+'" data-format="svg">Download SVG</button><button type="button" class="archive-download" data-version="'+safeText(r.version)+'" data-format="png">Download PNG</button><a href="'+encodeURI(r.dataset)+'">JSON snapshot</a></div></article>').join('');
-history.addEventListener('click',event=>{const button=event.target.closest('.archive-download');if(!button)return;const release=(data.releases||[]).find(r=>r.version===button.dataset.version);if(release)downloadGraphic(()=>getArchiveSvg(release),'ai-model-timeline-v'+release.version+'-'+release.created,button.dataset.format,button);});
-}).catch(()=>{});
-
+fetch('archive/manifest.json',{cache:'no-store'}).then(response=>{
+ if(!response.ok)throw Error('Archive list unavailable');
+ return response.json();
+}).then(data=>{
+ const select=document.querySelector('#historyVersion'),format=document.querySelector('#historyFormat');
+ const button=document.querySelector('#historyDownload'),details=document.querySelector('#historyDetails');
+ const releases=(data.releases||[]).filter(r=>/^\\d+\\.\\d+\\.\\d+$/.test(r.version)&&r.graphic&&r.dataset);
+ if(!releases.length){details.textContent='No archived versions available.';return;}
+ for(const release of releases){
+  const option=document.createElement('option');
+  option.value=release.version;
+  option.textContent='v'+release.version+' · '+release.created+' · '+release.models+' models';
+  select.append(option);
+ }
+ const chosen=()=>releases.find(r=>r.version===select.value);
+ const showDetails=()=>{const release=chosen();details.textContent=release?release.reason:'';};
+ select.addEventListener('change',showDetails);
+ showDetails();
+ button.disabled=false;
+ button.addEventListener('click',()=>{
+  const release=chosen();if(!release)return;
+  const choice=format.value;
+  if(choice==='json'){
+   downloadFile(release.dataset,'models-v'+release.version+'-'+release.created+'.json','application/json',button);
+  }else{
+   downloadGraphic(()=>getArchiveSvg(release),'ai-model-timeline-v'+release.version+'-'+release.created,choice,button);
+  }
+ });
+}).catch(error=>{
+ document.querySelector('#historyDetails').textContent='Unable to load historical versions: '+error.message;
+});
 /**
  * Download the immutable SVG bytes from archive/; PNG is converted from
  * those archived SVG bytes only. Neither operation writes to the repository.
@@ -114,6 +143,18 @@ const getArchiveSvg=async release=>{
  if(!response.ok)throw Error('Archived graphic could not be loaded');
  return response.text();
 };
+async function downloadFile(file,name,mime,button){
+ if(!/^archive\\/v\\d+\\.\\d+\\.\\d+\\/models-v\\d+\\.\\d+\\.\\d+-\\d{4}-\\d{2}-\\d{2}\\.json$/.test(file)){
+  alert('Invalid archive file');return;
+ }
+ const prior=button.textContent;button.disabled=true;button.setAttribute('aria-busy','true');button.textContent='Preparing JSON…';
+ try{
+  const response=await fetch(file,{cache:'no-store'});
+  if(!response.ok)throw Error('Archived snapshot unavailable');
+  dl(new Blob([await response.text()],{type:mime}),name);
+ }catch(error){alert('Download failed: '+error.message);}
+ finally{button.textContent=prior;button.disabled=false;button.removeAttribute('aria-busy');}
+}
 async function downloadGraphic(loadSource,base,format,button,isAvailable=()=>true){
  const prior=button.textContent;
  button.disabled=true;
