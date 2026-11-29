@@ -94,3 +94,7 @@ node scripts/test-source-check.cjs                       # offline tests
 First successful check for a URL is `baseline`. After saving the state, subsequent checks report `unchanged` or `changed`. Error results preserve the last successful fingerprint, and the process exits nonzero if any sources fail. A page change is **not proof** of a new model; a person or AI must inspect the actual first-party model announcement and deduplicate against `models.json`.
 
 No crawler schedule or auto-publishing is added. Existing Monday model checks can reuse the registry; the checker never writes to `models.json`, `archive/`, or the historical graphic. URL availability may change, so failed or redirected sources require inspection before being trusted. Do not commit an external report containing unexpected data without reviewing it.
+
+## Graphic v1.1.0 — 2026-11-29
+
+The canonical inventory now contains **125** named model records. The three newly included OpenAI entries are GPT-6 Cyber, GPT-Image-2.6 Sunburst, and GPT-Image-2.6 Flare, with links to the official announcement/API changelog. Archived v1.0.0 (122 records) remains available for historical comparison. Project and graphic version both advance to 1.1.0; new SVG and data snapshot archived at `archive/v1.1.0/`.
