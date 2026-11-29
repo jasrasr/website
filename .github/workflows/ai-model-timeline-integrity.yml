@@ -19,6 +19,8 @@ jobs:
       - run: node ai-model-timeline/scripts/validate.cjs
       - run: node ai-model-timeline/scripts/test-change-detection.cjs
       - run: node ai-model-timeline/scripts/test-source-check.cjs
+      - run: node ai-model-timeline/scripts/test-platform-filters.cjs
+      - run: node --check ai-model-timeline/assets/js/timeline.js
       - name: Prevent edits or deletion of previously published graphic archives
         if: github.event_name == 'pull_request'
         shell: bash
