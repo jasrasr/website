@@ -1,7 +1,7 @@
-const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created:'2026-11-23'}, collapsedYears=new Set(), measureLabel){
+const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created:'2026-11-23'}, collapsedYears=new Set(), measureLabel, hiddenPlatforms=new Set(), linkModels=false){
   const palette={"OpenAI":"#12c889","Anthropic":"#ff9852","Google DeepMind":"#4e9cff","xAI":"#bc63ff","Meta":"#42bcff","Mistral":"#ffba47","DeepSeek":"#6795ff","Microsoft AI / MAI":"#bd78f8","Moonshot AI / Kimi":"#42dfdb"};
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
-  const labs=Object.keys(palette);
+  const labs=Object.keys(palette).filter(platform=>!hiddenPlatforms.has(platform));
   const lastYear=Math.max(2026,...models.map(m=>Number(m.release_date.slice(0,4))));
   const ys=Array.from({length:lastYear-2023+1},(_,i)=>2023+i).filter(year=>!collapsedYears.has(year));
   const qKeys=ys.flatMap(y=>[1,2,3,4].map(q=>`${y}-Q${q}`));
@@ -38,7 +38,9 @@ const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created
   labs.forEach((lab,i)=>{const y=top+i*rowH, c=palette[lab];line.push(`<text x="14" y="${y+27}" class="lab">${esc(lab)}</text><line x1="205" y1="${y+40}" x2="${W-34}" y2="${y+40}" stroke="${c}" opacity=".6" stroke-width="2"/>`);
     for(const q of qKeys){
       groups[lab][q].forEach((m,j)=>{const slot=slots[q]?.[j],x=starts[q]+(slot?.offset??11+j*163),pillW=slot?.width??148,py=y+13; const dash=m.access==="restricted"||m.access==="mixed"?'stroke-dasharray="5 3"':'';
-        line.push(`<rect x="${x}" y="${py}" rx="9" width="${pillW}" height="39" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="1.7" ${dash}/><text x="${x+pillW/2}" y="${py+24}" text-anchor="middle" class="model">${esc(m.model)}</text><text x="${x+pillW/2}" y="${py+68}" text-anchor="middle" class="date">${esc(m.release_date)}</text>`);
+        const pill=`<rect x="${x}" y="${py}" rx="9" width="${pillW}" height="39" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="1.7" ${dash}/><text x="${x+pillW/2}" y="${py+24}" text-anchor="middle" class="model">${esc(m.model)}</text><text x="${x+pillW/2}" y="${py+68}" text-anchor="middle" class="date">${esc(m.release_date)}</text>`;
+        const url=String(m.source_url||'');
+        line.push(linkModels&&/^https:\/\//i.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Source for ${esc(m.model)}" class="model-link">${pill}</a>`:pill);
       });
     }
   });

@@ -106,3 +106,11 @@ Reconciled unmerged PR #204 into current main without importing its conflicting 
 ## Historical model expansion v2.0.0 (2026-11-29)
 
 The timeline now includes **194** named records following a more inclusive policy: separately released model sizes and named specializations (mini, nano, coding, vision, image, audio, embedding, reasoning, open weight) are included, while aliases, entitlement tiers and duplicate API checkpoints are excluded. This release backfilled **67** documented historical records. Each record includes a source URL and explicit date precision; see `CHANGELOG.md` for the full record-by-record evidence list. This remains an evolving inventory, not an exhaustive independently verified count. Previous versions and their original graphics are immutable.
+
+## Source links and platform visibility — project v2.0.1
+
+Every model name in the release table is now a link to that row's stored `source_url`, with descriptive labels for model announcements, official model repositories, and broader provider catalogs. The live SVG adds links on each model capsule without changing the immutable historical SVG archives. Links are `https` URLs opened in a new tab.
+
+The new platform Show/Hide controls independently include or exclude any of the nine providers in **both the table and live timeline**. Year Show/Hide controls continue to collapse years in the current graphic. The number above the graphic reports visible model rows out of 194 total; current SVG/PNG downloads reflect the visibility choices. Archived downloads remain the original unmodified graphics. The table's header sorting still works on the visible records.
+
+Source links are **not automatically verified to be model-specific**: when a record only cites a provider's general catalog or changelog, the interface labels it `Provider documentation` rather than promising that the page independently proves the model release. Improving these links to direct release announcements remains a separate source-audit task.

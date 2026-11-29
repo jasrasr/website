@@ -1,5 +1,13 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.0.1] — 2026-11-29 (UI-only; graphic archive unchanged)
+
+- Linked model names in the release table to their existing `source_url` references and distinguished announcements, official model repositories, and broader provider documentation.
+- Made model capsules in the **current interactive graphic** clickable to open the cited source URL in a new tab. Immutable archived graphics remain unchanged.
+- Added per-platform Show/Hide controls that filter the **live graphic and release table together**; existing year filters and header sorting remain available.
+- Updated visible count to show currently displayed models out of the 194 canonical records; filtered current SVG/PNG exports reflect the selected platforms/years.
+- Advanced project v2.0.1 without generating or renaming graphic v2.0.0.
+
 ## [2.0.0] — 2026-11-29 (historical coverage expansion; graphic release)
 
 **Why:** Broaden the timeline beyond selected flagship models to separately released small, coding, reasoning, vision, audio, embedding, and open-weight variants.

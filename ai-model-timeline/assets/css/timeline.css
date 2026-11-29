@@ -15,3 +15,15 @@ th[aria-sort="ascending"] .sort-header,th[aria-sort="descending"] .sort-header{c
 
 .timeline-years{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .timeline-years button{padding:6px 10px}
+
+/* Platform visibility toggles share the year-control language and remain mobile-friendly. */
+.timeline-platforms{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.timeline-platforms button{padding:6px 10px}
+.timeline-platforms button[aria-pressed="false"]{background:#121920;border-style:dashed;color:#acb9c9}
+.timeline-platforms button[aria-pressed="true"]{background:#25374a;border-color:#8bbcf1}
+.timeline-platforms button:focus-visible,.timeline-years button:focus-visible{outline:2px solid #9bd3ff;outline-offset:2px}
+.model-source-link{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.model-source-link:hover,.model-source-link:focus-visible{color:#b9e0ff;text-decoration-style:solid}
+#timeline svg .model-link{cursor:pointer}
+#timeline svg .model-link:hover rect,#timeline svg .model-link:focus rect{stroke-width:3;fill-opacity:.36}
+#timeline svg .model-link:focus{outline:none}
