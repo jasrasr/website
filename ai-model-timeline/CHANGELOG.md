@@ -2,6 +2,13 @@
 
 Every new graphic must receive a unique project version, creation date, immutable archive path, and explanation.
 
+## [1.0.4] — 2026-11-29 (project-only; graphic unchanged)
+- Added permanent first-party model-release reference registry (`data/sources.json`) for nine tracked providers, plus secondary discovery indexes.
+- Added `data/source-checks.json` for persistent verified fetch metadata; initially empty rather than claiming checks occurred.
+- Added a read-only website checker with SHA-256 content fingerprints, HTTP cache validators, per-source status, and optional `--write` / `--report` flags.
+- Added offline checker tests to existing GitHub Actions integrity workflow.
+- **No new model entries or graphic changes.** Graphic remains v1.0.0 (2026-11-23).
+
 ## [1.0.3] - 2026-11-23 (project-only; graphic unchanged)
 - Added on-demand download buttons for the last archived graphic in SVG and PNG formats.
 - Added per-version SVG/PNG download buttons to the historical graphics section.

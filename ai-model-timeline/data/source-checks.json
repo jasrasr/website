@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "description": "Last successful source fetches and hashes. Initially empty; run node scripts/check-sources.cjs --write to update after a real network check.",
+  "checks": {}
+}
