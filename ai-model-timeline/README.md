@@ -114,3 +114,11 @@ Every model name in the release table is now a link to that row's stored `source
 The new platform Show/Hide controls independently include or exclude any of the nine providers in **both the table and live timeline**. Year Show/Hide controls continue to collapse years in the current graphic. The number above the graphic reports visible model rows out of 194 total; current SVG/PNG downloads reflect the visibility choices. Archived downloads remain the original unmodified graphics. The table's header sorting still works on the visible records.
 
 Source links are **not automatically verified to be model-specific**: when a record only cites a provider's general catalog or changelog, the interface labels it `Provider documentation` rather than promising that the page independently proves the model release. Improving these links to direct release announcements remains a separate source-audit task.
+
+## Unified filters and compact historical downloads — v2.0.2
+
+The **Hide/Show year** and **Hide/Show platform** controls both filter the interactive SVG *and* the sortable release table. The displayed count reflects the intersection of enabled years and platforms, and current SVG/PNG downloads contain only the selected subset. Historical graphics and their snapshots remain immutable, unaffected by live filters.
+
+The table is now three columns (date, provider, linked model). All records currently share `status: released`, so the Status column was removed; Access remains in the underlying data, with `restricted` and `mixed` visible as labels beside the relevant model names. Both values remain stored for future data analysis.
+
+In **Historical graphics**, choose a version and a file format (SVG, PNG, JSON), then use the single Download button. PNG conversion happens in the browser from the selected archived SVG; JSON downloads retrieve the original snapshot. Previously published archives are not rewritten. This is a project-only update, so no new versioned graphic was created.
