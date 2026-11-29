@@ -1,5 +1,5 @@
 {
-  "project_version": "1.0.4",
+  "project_version": "1.1.0",
   "updated": "2026-11-29",
   "status": "initial-canonical-dataset",
   "source_policy": "The source_url is a primary provider announcement for directly sourced records, otherwise a provider catalog. Month precision retained when exact day not confirmed. Catalog-linked entries merit further model-specific checking.",
@@ -1347,10 +1347,46 @@
       "source_url": "https://www.moonshot.ai/",
       "date_precision": "day",
       "source_scope": "provider_catalog"
+    },
+    {
+      "id": "m123",
+      "platform": "OpenAI",
+      "model": "GPT-6 Cyber",
+      "release_date": "2026-11-05",
+      "status": "released",
+      "access": "restricted",
+      "source_url": "https://openai.com/index/introducing-gpt-6-cyber/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "notes": "Cyber-specialized GPT-6 model; restricted Daybreak Red access."
+    },
+    {
+      "id": "m124",
+      "platform": "OpenAI",
+      "model": "GPT-Image-2.6 Sunburst",
+      "release_date": "2026-11-04",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://developers.openai.com/api/docs/changelog",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "notes": "Distinct image-generation model released November 4, 2026."
+    },
+    {
+      "id": "m125",
+      "platform": "OpenAI",
+      "model": "GPT-Image-2.6 Flare",
+      "release_date": "2026-11-04",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://developers.openai.com/api/docs/changelog",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "notes": "Distinct image-generation model released November 4, 2026."
     }
   ],
   "quality_note": "Initial canonical dataset: sourced model inventory, not independent primary-page verification of every exact historical date. Do not silently elevate month precision to day precision.",
-  "graphic_version": "1.0.0",
-  "graphic_created": "2026-11-23",
-  "models_updated": "2026-11-23"
+  "graphic_version": "1.1.0",
+  "graphic_created": "2026-11-29",
+  "models_updated": "2026-11-29"
 }
