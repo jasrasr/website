@@ -2315,3 +2315,4 @@ ae03d940cd2af60a23ba8e54ba469fa6c142a3af,2026-11-28T16:19:42-05:00,commit,Add ed
 eb7e1ffd3a0eb2070283ac0d82dc881526fc9cc1,2026-11-29T16:14:16-05:00,merge,Merge pull request #203 from jasrasr/fix/blog-search-history-and-links,6,82,53,0,blog
 2c44bc8766c990f1caa2dec59e408c5f24416166,2026-11-29T16:20:11-05:00,commit,Reconcile PR #204 Cyber models: 127-model AI timeline v1.2.0 (#209),6,1475,5,0,ai-model-timeline
 61b607a4578e02652997d7025de4a92a756cbbff,2026-11-29T16:25:41-05:00,commit,Backfill 67 documented historical AI models — 194-model timeline v2.0.0 (#210),6,3149,5,0,ai-model-timeline
+1a6c59527a7a3ada76c8f2b7a29da62768a95b1e,2026-11-29T16:28:14-05:00,commit,Link model release sources and filter timeline/table by platform (#211),10,106,16,0,.github | ai-model-timeline
