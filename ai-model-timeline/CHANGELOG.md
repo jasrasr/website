@@ -1,5 +1,14 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.0.2] — 2026-11-29 (UI-only; graphic archive unchanged)
+
+- Unified year and platform visibility: each filter now changes both the current SVG graphic and release table, their visible model count, and current graphic exports.
+- Simplified the mobile release table to three sortable columns: release date, platform, and linked model name.
+- Removed the redundant Status column (all 194 records are released) and the wide Access column; important restricted/mixed access is retained as a label beside affected models.
+- Replaced four historical graphic cards and individual links with one version dropdown, one format dropdown (SVG, PNG, JSON), and one Download button. Archived files remain unchanged and are retrieved on demand.
+- Improved small-screen table and archive selector styling; historical version descriptions update when selected.
+- Project v2.0.2 only; archived graphic v2.0.0 and the 194 model records are preserved.
+
 ## [2.0.1] — 2026-11-29 (UI-only; graphic archive unchanged)
 
 - Linked model names in the release table to their existing `source_url` references and distinguished announcements, official model repositories, and broader provider documentation.
