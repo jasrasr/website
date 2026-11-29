@@ -36,8 +36,8 @@ function validateRegistry(registry){
 function normalize(text,contentType){
  // Site markup changes may cause false positives; this is a discovery signal only.
  if(/html/i.test(contentType)){
-  text=text.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ')
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ')
+  text=text.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi,' ')
     .replace(/<[^>]+>/g,' ')
     .replace(/&(?:nbsp|amp|quot|lt|gt);/gi,' ');
  }

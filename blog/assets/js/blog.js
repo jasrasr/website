@@ -154,16 +154,18 @@
       return;
     }
 
-    listEl.innerHTML = items.map((x) => {
-      const q = escHtml(x.query);
-      return `<li><a href="#" data-q="${q}">${q}</a></li>`;
-    }).join("");
-
-    Array.from(listEl.querySelectorAll("a[data-q]")).forEach((a) => {
-      a.addEventListener("click", (e) => {
+    listEl.replaceChildren();
+    items.forEach((item) => {
+      const listItem = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = "#";
+      link.textContent = item.query;
+      link.addEventListener("click", (e) => {
         e.preventDefault();
-        onClickQuery(a.getAttribute("data-q") || "");
+        onClickQuery(item.query);
       });
+      listItem.appendChild(link);
+      listEl.appendChild(listItem);
     });
   }
 
