@@ -2304,3 +2304,4 @@ c9d112ebbbe21b98bcc74bc68ac71a4d735f61f8,2026-11-27T15:26:21-05:00,commit,Add ad
 7803fc2eea3135e109e20916afc9c32ce3e2fe51,2026-11-27T20:18:32-05:00,commit,Update .gitignore for runtime directories and document .placeholder usage,6,12,11,0,(root) | 1-Framework | warranty-tracker
 ae03d940cd2af60a23ba8e54ba469fa6c142a3af,2026-11-28T16:19:42-05:00,commit,Add editable captions to Baby Daily photos (#206),7,30,14,0,daily-babe
 0f982fa56f44f9e77a3b18435d23b89393e57057,2026-11-29T16:09:03-05:00,commit,Add permanent AI model source registry and reusable change checker (#207),9,381,3,0,.github | ai-model-timeline
+6474954df09970602f3c80b4845809e2f629085a,2026-11-29T16:12:33-05:00,commit,Correct AI model timeline to 125 with three verified OpenAI releases (#208),7,1467,8,0,ai-model-timeline
