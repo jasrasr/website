@@ -3,10 +3,11 @@
 A simple touch-friendly feeding game for young children. Choose a pet, then tap each food to fill the bowl. It is a standalone static page with no account, saved data, or build step.
 
 - **Free Feed** lets children give the pet any five foods from the tray.
-- **Pet Orders** randomly chooses three unique challenges from a pool of 18. The pool practices colors, counting, and patterns, and the same trio is not repeated back-to-back. A wrong tap leaves progress intact.
+- **Pet Orders** chooses three unique challenges from a pool of 18. Puppy gets orders of 1, 1, and 2 foods; Kitten gets 1, 2, and 2; Bunny gets 1, 2, and 3; Panda gets 2, 3, and 3. The pool practices colors, counting, and patterns, and the same trio is not repeated back-to-back. A wrong tap leaves progress intact.
 
 Both modes use short sound cues after a food tap. Use the **Sound** button to mute or unmute them.
 Pet Orders also speaks each new order aloud. Tap **Hear again** to replay it.
+After a successful order, the next order starts automatically in three seconds. **Next order** can be tapped sooner; **Play again** appears immediately after the final order and waits for a tap.
 
 ## Custom voice recordings
 
@@ -38,5 +39,6 @@ The 18-order pool produces 816 unique three-order combinations and 4,896 sequenc
 Completed rounds appear under **This session** and survive reloads in the same browser tab. The game offers an optional link to User Management sign in. Session history stays in the browser tab and does not sync to an account.
 
 Finishing all three Pet Orders earns one achievement. A session starts with Puppy; Kitten unlocks at 5 achievements, Bunny at 10, and Panda at 15.
+At the end of a Pet Orders round, a congratulations card announces the achievement and also names any newly unlocked pet.
 
 Open `index.html` locally or serve the website directory with the local host launcher.

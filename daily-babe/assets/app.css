@@ -131,6 +131,8 @@ dialog::backdrop { background: rgba(20,29,37,.53); backdrop-filter: blur(4px); }
 .focus-editor { display: grid; gap: .9rem; margin: 0 0 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); }
 .focus-editor h3 { margin: .2rem 0 .3rem; font-size: 1.08rem; }
 .focus-editor p { margin: 0; color: var(--muted); font-size: .83rem; line-height: 1.45; }
+.photo-caption-control textarea { min-height: 78px; }
+.photo-caption-control small { font-size: .76rem; line-height: 1.35; }
 .focus-preview { width: min(220px, 62vw); aspect-ratio: 4 / 5; justify-self: center; border: 1px solid var(--line); border-radius: 12px; background: #e6e6e2; }
 .focus-preview img { max-height: none; border-radius: 0; object-fit: cover; }
 .focus-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }

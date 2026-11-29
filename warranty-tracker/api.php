@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../1-Framework/bootstrap.php';
 require_once __DIR__ . '/lib/WarrantyStore.php';
-require_once __DIR__ . '/lib/Auth.php';
 
 header('Content-Type: application/json; charset=utf-8');
 $requestId = bin2hex(random_bytes(6));
-$store = new WarrantyStore(__DIR__ . '/storage/warranties.json');
-$auth = new Auth(__DIR__ . '/storage/users.json', __DIR__ . '/storage/invites.json');
+$runtimePath = __DIR__ . '/storage/runtime/warranties.json';
+$store = new WarrantyStore($runtimePath);
+$auth = \Jasr\Framework\SharedIdentity::connect();
 
 function respond(bool $success, string $message, mixed $data = null, array $errors = [], int $status = 200): never
 {
@@ -20,13 +20,12 @@ function respond(bool $success, string $message, mixed $data = null, array $erro
 }
 
 try {
-    $user = $auth->user();
-    if ($user === null) respond(false, 'Sign in is required.', null, [['code' => 'AUTH_REQUIRED', 'message' => 'Sign in is required.']], 401);
+    $user = $auth->requireProject('warranty-tracker', 'viewer', true);
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
     if ($method === 'GET') {
         respond(true, 'Warranties loaded.', $store->visibleFor((string) $user['id']));
     }
-    $auth->verifyCsrf($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null);
+    if (!$auth->validCsrf($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null)) respond(false, 'Security token is invalid.', null, [['code' => 'CSRF_INVALID', 'message' => 'Security token is invalid.']], 403);
     $input = json_decode((string) file_get_contents('php://input'), true, 512, JSON_THROW_ON_ERROR);
     if (!is_array($input)) {
         respond(false, 'Invalid request.', null, [['code' => 'INVALID_BODY', 'message' => 'A JSON object is required.']], 400);
@@ -40,17 +39,26 @@ try {
     if ($method !== 'POST') respond(false, 'Method not allowed.', null, [], 405);
 
     $errors = [];
-    foreach (['product', 'purchaseDate', 'warrantyEndDate'] as $field) {
+    foreach (['product', 'purchaseDate'] as $field) {
         if (trim((string) ($input[$field] ?? '')) === '') $errors[] = ['code' => 'VALIDATION_FAILED', 'field' => $field, 'message' => "$field is required."];
     }
-    foreach (['purchaseDate', 'warrantyEndDate'] as $field) {
+    foreach (['purchaseDate'] as $field) {
         if (isset($input[$field]) && !preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $input[$field])) $errors[] = ['code' => 'VALIDATION_FAILED', 'field' => $field, 'message' => 'Use YYYY-MM-DD.'];
     }
-    if (($input['warrantyEndDate'] ?? '') < ($input['purchaseDate'] ?? '')) $errors[] = ['code' => 'VALIDATION_FAILED', 'field' => 'warrantyEndDate', 'message' => 'Warranty end date cannot precede purchase date.'];
-    foreach (['itemCost', 'warrantyCost'] as $field) {
+    $months = (int) ($input['warrantyDurationMonths'] ?? 0);
+    if ($months < 1) $months = (int) ($input['customWarrantyMonths'] ?? 0);
+    if ($months < 1 || $months > 1200) $errors[] = ['code' => 'VALIDATION_FAILED', 'field' => 'warrantyDurationMonths', 'message' => 'Enter a warranty term of 1 to 1200 months.'];
+    if (!$errors) {
+        $input['warrantyDurationMonths'] = $months;
+        $input['warrantyEndDate'] = (new DateTimeImmutable($input['purchaseDate']))->modify("+{$months} months")->format('Y-m-d');
+    }
+    foreach (['retailPrice', 'paidPrice', 'warrantyCost'] as $field) {
         if (isset($input[$field]) && $input[$field] !== '' && (!is_numeric($input[$field]) || (float) $input[$field] < 0)) {
             $errors[] = ['code' => 'VALIDATION_FAILED', 'field' => $field, 'message' => "$field must be zero or greater."];
         }
+    }
+    foreach (['productPhoto', 'receiptPhoto'] as $field) {
+        if (($input[$field] ?? '') !== '' && (!is_string($input[$field]) || strlen($input[$field]) > 4194304 || !preg_match('#^data:image/(jpeg|png|gif|webp);base64,[A-Za-z0-9+/=]+$#', $input[$field]))) $errors[] = ['code' => 'VALIDATION_FAILED', 'field' => $field, 'message' => 'Upload a valid image smaller than 3 MB.'];
     }
     if ($errors) respond(false, 'Please correct the highlighted fields.', null, $errors, 422);
     respond(true, 'Warranty saved.', $store->save($input, (string) $user['id']));
