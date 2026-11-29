@@ -27,3 +27,26 @@ th[aria-sort="ascending"] .sort-header,th[aria-sort="descending"] .sort-header{c
 #timeline svg .model-link{cursor:pointer}
 #timeline svg .model-link:hover rect,#timeline svg .model-link:focus rect{stroke-width:3;fill-opacity:.36}
 #timeline svg .model-link:focus{outline:none}
+
+/* Compact archive picker replaces one card per historical graphic. */
+.history-picker{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.history-picker label{font-size:.88rem;color:#c1cfdf}
+.history-picker select{background:#1b2430;color:#f4f6f8;border:1px solid #51647b;border-radius:8px;padding:9px 10px;max-width:100%;min-height:42px}
+.history-picker select:focus-visible,.history-picker button:focus-visible{outline:2px solid #81c6ff;outline-offset:2px}
+.history-picker button:disabled{opacity:.6;cursor:progress}
+#historyDetails{font-size:.88rem;line-height:1.45}
+.table-wrap{max-width:100%;width:100%}
+.table-wrap table{width:100%;table-layout:auto}
+.table-wrap th,.table-wrap td{padding:9px 8px;vertical-align:top}
+.table-wrap th:first-child,.table-wrap td:first-child{white-space:nowrap}
+.table-wrap .model-source-link{overflow-wrap:anywhere}
+.access-label{display:inline-block;margin:4px 0 0 6px;padding:2px 6px;border-radius:5px;border:1px solid #8a6d3b;color:#f3d8a4;font-size:.72rem;white-space:nowrap}
+@media(max-width:640px){
+ main{padding:14px}
+ .table-wrap th,.table-wrap td{font-size:.82rem;padding:8px 5px}
+ .sort-header{font-size:.81rem;gap:3px}
+ .table-wrap th:nth-child(2),.table-wrap td:nth-child(2){overflow-wrap:anywhere}
+ .history-picker select:first-of-type{flex:1 1 100%}
+ .history-picker label:first-child{flex:0 0 auto}
+ .access-label{display:block;width:max-content;margin:4px 0 0}
+}
