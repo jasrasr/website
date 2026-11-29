@@ -108,7 +108,7 @@ fetch('archive/manifest.json',{cache:'no-store'}).then(response=>{
 }).then(data=>{
  const select=document.querySelector('#historyVersion'),format=document.querySelector('#historyFormat');
  const button=document.querySelector('#historyDownload'),details=document.querySelector('#historyDetails');
- const releases=(data.releases||[]).filter(r=>/^\\d+\\.\\d+\\.\\d+$/.test(r.version)&&r.graphic&&r.dataset);
+  const releases=(data.releases||[]).filter(r=>/^\d+\.\d+\.\d+$/.test(r.version)&&r.graphic&&r.dataset);
  if(!releases.length){details.textContent='No archived versions available.';return;}
  for(const release of releases){
   const option=document.createElement('option');
@@ -144,7 +144,7 @@ const getArchiveSvg=async release=>{
  return response.text();
 };
 async function downloadFile(file,name,mime,button){
- if(!/^archive\\/v\\d+\\.\\d+\\.\\d+\\/models-v\\d+\\.\\d+\\.\\d+-\\d{4}-\\d{2}-\\d{2}\\.json$/.test(file)){
+ if(!/^archive\/v\d+\.\d+\.\d+\/models-v\d+\.\d+\.\d+-\d{4}-\d{2}-\d{2}\.json$/.test(file)){
   alert('Invalid archive file');return;
  }
  const prior=button.textContent;button.disabled=true;button.setAttribute('aria-busy','true');button.textContent='Preparing JSON…';
