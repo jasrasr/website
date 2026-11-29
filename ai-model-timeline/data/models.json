@@ -1,5 +1,5 @@
 {
-  "project_version": "1.1.0",
+  "project_version": "1.2.0",
   "updated": "2026-11-29",
   "status": "initial-canonical-dataset",
   "source_policy": "The source_url is a primary provider announcement for directly sourced records, otherwise a provider catalog. Month precision retained when exact day not confirmed. Catalog-linked entries merit further model-specific checking.",
@@ -1383,10 +1383,34 @@
       "date_precision": "day",
       "source_scope": "model_announcement",
       "notes": "Distinct image-generation model released November 4, 2026."
+    },
+    {
+      "id": "m126",
+      "platform": "OpenAI",
+      "model": "GPT-5.5 Cyber",
+      "release_date": "2026-05-07",
+      "status": "released",
+      "access": "restricted",
+      "source_url": "https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "notes": "Limited preview May 7, 2026; June 22 expanded access is not the original model release."
+    },
+    {
+      "id": "m127",
+      "platform": "OpenAI",
+      "model": "GPT-5.6 Cyber",
+      "release_date": "2026-08-10",
+      "status": "released",
+      "access": "restricted",
+      "source_url": "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "notes": "Official announcement August 10, 2026; restricted Daybreak access. The earlier API listing is a separate availability milestone."
     }
   ],
   "quality_note": "Initial canonical dataset: sourced model inventory, not independent primary-page verification of every exact historical date. Do not silently elevate month precision to day precision.",
-  "graphic_version": "1.1.0",
+  "graphic_version": "1.2.0",
   "graphic_created": "2026-11-29",
   "models_updated": "2026-11-29"
 }
