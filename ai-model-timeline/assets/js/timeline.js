@@ -7,7 +7,11 @@ const table=document.querySelector('#modelRows');
 const tableEl=table.closest('table');
 const collator=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});
 let sort={key:'release_date',direction:'asc'};
-const sortedRows=()=>[...ms].sort((a,b)=>{
+const hiddenPlatforms=new Set();
+const filteredModels=()=>ms.filter(m=>!hiddenPlatforms.has(m.platform));
+const validSourceUrl=url=>typeof url==='string'&&/^https:\/\//i.test(url);
+const sourceDescription=m=>m.source_scope==='model_announcement'?'Release announcement':m.source_scope==='official_model_repository'?'Model repository':'Provider documentation';
+const sortedRows=()=>filteredModels().sort((a,b)=>{
  const av=String(a[sort.key]??''),bv=String(b[sort.key]??'');
  // ISO-style YYYY-MM and YYYY-MM-DD sort in proper chronological order.
  const primary=sort.key==='release_date'?av.localeCompare(bv):collator.compare(av,bv);
@@ -15,7 +19,7 @@ const sortedRows=()=>[...ms].sort((a,b)=>{
  return (sort.direction==='asc'?1:-1)*primary||tie;
 });
 const drawRows=()=>{
- table.innerHTML=sortedRows().map(m=>'<tr><td>'+safe(m.release_date)+'</td><td>'+safe(m.platform)+'</td><td>'+safe(m.model)+'</td><td>'+safe(m.status)+'</td><td>'+safe(m.access)+'</td><td><a target="_blank" rel="noopener noreferrer" href="'+safe(m.source_url)+'">Source</a></td></tr>').join('');
+ table.innerHTML=sortedRows().map(m=>'<tr><td>'+safe(m.release_date)+'</td><td>'+safe(m.platform)+'</td><td>'+(validSourceUrl(m.source_url)?'<a class="model-source-link" target="_blank" rel="noopener noreferrer" href="'+safe(m.source_url)+'" title="Open '+safe(sourceDescription(m))+'">'+safe(m.model)+' <span aria-hidden="true">↗</span></a>':safe(m.model))+'</td><td>'+safe(m.status)+'</td><td>'+safe(m.access)+'</td><td>'+(validSourceUrl(m.source_url)?'<a target="_blank" rel="noopener noreferrer" href="'+safe(m.source_url)+'" title="'+safe(m.source_url)+'">'+safe(sourceDescription(m))+'</a>':'Source unavailable')+'</td></tr>').join('');
  tableEl.querySelectorAll('thead th').forEach(th=>{
   const btn=th.querySelector('.sort-header'),active=btn?.dataset.sort===sort.key;
   th.setAttribute('aria-sort',active?(sort.direction==='asc'?'ascending':'descending'):'none');
@@ -32,6 +36,7 @@ const graphicVersion=d.graphic_version||d.project_version;
 const graphicDate=d.graphic_created||d.updated;
 const timeline=document.querySelector('#timeline');
 const yearControls=document.querySelector('#timelineYears');
+const platformControls=document.querySelector('#timelinePlatforms');
 const currentDownloads=[['svg',document.querySelector('#svgBtn')],['png',document.querySelector('#pngBtn')]];
 const collapsedYears=new Set();
 const graphicMeta={version:graphicVersion,created:graphicDate};
@@ -40,11 +45,32 @@ if(labelMetrics)labelMetrics.font='bold 12.5px Arial, Helvetica, sans-serif';
 const measureLabel=labelMetrics ? label=>labelMetrics.measureText(label).width : undefined;
 const drawTimeline=()=>{
  const allCollapsed=collapsedYears.size>0 && collapsedYears.size===yearControls.childElementCount;
- timeline.innerHTML=allCollapsed
-  ? '<p class="empty">All years are collapsed. Select a year to expand it.</p>'
-  : renderTimelineSvg(ms,graphicMeta,collapsedYears,measureLabel);
- for(const [,button] of currentDownloads)button.disabled=allCollapsed||button.hasAttribute('aria-busy');
+ const visible=filteredModels();
+ const allPlatformsHidden=visible.length===0;
+ const noGraphic=allCollapsed||allPlatformsHidden;
+ timeline.innerHTML=noGraphic
+  ? '<p class="empty">'+(allPlatformsHidden?'All platforms are hidden. Select a platform to show its models.':'All years are collapsed. Select a year to expand it.')+'</p>'
+  : renderTimelineSvg(ms,graphicMeta,collapsedYears,measureLabel,hiddenPlatforms,true);
+ document.querySelector('#count').textContent=visible.length+' of '+ms.length+' named model milestones shown';
+ for(const [,button] of currentDownloads)button.disabled=noGraphic||button.hasAttribute('aria-busy');
 };
+const platforms=[...new Set(ms.map(m=>m.platform))].sort((a,b)=>collator.compare(a,b));
+for(const platform of platforms){
+ const button=document.createElement('button');
+ button.type='button';
+ button.textContent='Hide '+platform;
+ button.setAttribute('aria-pressed','true');
+ button.setAttribute('aria-controls','timeline modelRows');
+ button.addEventListener('click',()=>{
+  if(hiddenPlatforms.has(platform))hiddenPlatforms.delete(platform);
+  else hiddenPlatforms.add(platform);
+  const visible=!hiddenPlatforms.has(platform);
+  button.setAttribute('aria-pressed',String(visible));
+  button.textContent=(visible?'Hide ':'Show ')+platform;
+  drawRows();drawTimeline();
+ });
+ platformControls.append(button);
+}
 drawTimeline();
 for(const label of timeline.querySelectorAll('.yr')){
  const year=Number(label.textContent);
@@ -62,7 +88,7 @@ for(const label of timeline.querySelectorAll('.yr')){
  });
  yearControls.append(button);
 }
-document.querySelector('#count').textContent=ms.length+' named model milestones';
+
 for(const [format,button] of currentDownloads)button.onclick=()=>{
  const svg=timeline.querySelector('svg');
  if(!svg)return;
