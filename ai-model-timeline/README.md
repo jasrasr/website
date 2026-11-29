@@ -98,3 +98,7 @@ No crawler schedule or auto-publishing is added. Existing Monday model checks ca
 ## Graphic v1.1.0 — 2026-11-29
 
 The canonical inventory now contains **125** named model records. The three newly included OpenAI entries are GPT-6 Cyber, GPT-Image-2.6 Sunburst, and GPT-Image-2.6 Flare, with links to the official announcement/API changelog. Archived v1.0.0 (122 records) remains available for historical comparison. Project and graphic version both advance to 1.1.0; new SVG and data snapshot archived at `archive/v1.1.0/`.
+
+## Graphic v1.2.0 — 2026-11-29
+
+Reconciled unmerged PR #204 into current main without importing its conflicting archive: **127 distinct models**. Added GPT-5.5 Cyber (May 7, 2026 initial limited preview) and GPT-5.6 Cyber (August 10, 2026 announcement). GPT-6 Cyber was already included; GPT-Image-2.6 Sunburst and Flare remain present. All previous graphics and snapshots are retained; new graphic and dataset archived in `archive/v1.2.0/`.
