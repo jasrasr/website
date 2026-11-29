@@ -1,5 +1,91 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.0.0] — 2026-11-29 (historical coverage expansion; graphic release)
+
+**Why:** Broaden the timeline beyond selected flagship models to separately released small, coding, reasoning, vision, audio, embedding, and open-weight variants.
+
+**Added:** 67 unique records, from 127 to **194**.
+
+**By provider:** OpenAI: 12; Anthropic: 5; Google DeepMind: 7; xAI: 5; Meta: 13; Mistral: 16; DeepSeek: 4; Microsoft AI / MAI: 2; Moonshot AI / Kimi: 3.
+
+**All added models and first-party evidence:**
+
+- OpenAI — **GPT-4 Turbo** (2023-11-06; general): https://openai.com/index/new-models-and-developer-products-announced-at-devday/
+- OpenAI — **GPT-4o mini** (2024-07-18; small): https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/
+- OpenAI — **o1-mini** (2024-09-12; reasoning): https://help.openai.com/en/articles/9624314-model-release-notes
+- OpenAI — **o3-mini** (2025-01-31; reasoning): https://openai.com/index/openai-o3-mini/
+- OpenAI — **GPT-4.1 mini** (2025-04-14; small): https://openai.com/index/gpt-4-1/
+- OpenAI — **GPT-4.1 nano** (2025-04-14; small): https://openai.com/index/gpt-4-1/
+- OpenAI — **o4-mini** (2025-04-16; reasoning): https://openai.com/index/introducing-o3-and-o4-mini/
+- OpenAI — **GPT-Image-1** (2025-04; image): https://developers.openai.com/api/docs/changelog
+- OpenAI — **o3-pro** (2025-06-10; reasoning): https://openai.com/index/introducing-o3-and-o4-mini/
+- OpenAI — **GPT-5 mini** (2025-08-07; small): https://openai.com/index/introducing-gpt-5-for-developers/
+- OpenAI — **GPT-5 nano** (2025-08-07; small): https://openai.com/index/introducing-gpt-5-for-developers/
+- OpenAI — **GPT-5 pro** (2025-08-07; reasoning): https://openai.com/index/introducing-gpt-5/
+- Anthropic — **Claude 2** (2023-07-11; general): https://www.anthropic.com/news/claude-2
+- Anthropic — **Claude 2.1** (2023-11-21; general): https://www.anthropic.com/news/claude-2-1
+- Anthropic — **Claude 3 Sonnet** (2024-03-04; general): https://www.anthropic.com/news/claude-3-family
+- Anthropic — **Claude 3 Haiku** (2024-03; small): https://www.anthropic.com/news/claude-3-family
+- Anthropic — **Claude 3.5 Haiku** (2024-10-22; small): https://www.anthropic.com/news/3-5-models-and-computer-use
+- Google DeepMind — **Gemini 1.0 Pro** (2023-12-06; general): https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/
+- Google DeepMind — **Gemini 1.0 Nano** (2023-12-06; small): https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/
+- Google DeepMind — **Gemini 2.0 Flash** (2024-12-11; small): https://blog.google/innovation-and-ai/models-and-research/google-deepmind/google-gemini-ai-update-december-2024/
+- Google DeepMind — **Gemini 2.0 Pro Experimental** (2025-02-05; general): https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-updates-february-2025/
+- Google DeepMind — **Gemini 2.0 Flash-Lite** (2025-02-05; small): https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-updates-february-2025/
+- Google DeepMind — **Gemini 2.5 Flash** (2025-04-17; small): https://blog.google/products-and-platforms/products/gemini/gemini-2-5-flash-preview/
+- Google DeepMind — **Gemini 2.5 Flash-Lite** (2025-06-17; small): https://blog.google/products-and-platforms/products/gemini/gemini-2-5-model-family-expands/
+- xAI — **Grok-1** (2023-11-03; general): https://x.ai/news/grok
+- xAI — **Grok-1.5** (2024-03; general): https://x.ai/news/grok-1.5
+- xAI — **Grok-1.5V** (2024-04-12; vision): https://x.ai/news/grok-1.5v
+- xAI — **Grok-2 mini** (2024-08-13; small): https://x.ai/news/grok-2
+- xAI — **Grok-3 mini** (2025-02-19; reasoning): https://x.ai/news/grok-3
+- Meta — **Llama 2 7B** (2023-07-18; open_weight): https://ai.meta.com/blog/llama-2/
+- Meta — **Llama 2 13B** (2023-07-18; open_weight): https://ai.meta.com/blog/llama-2/
+- Meta — **Llama 2 70B** (2023-07-18; open_weight): https://ai.meta.com/blog/llama-2/
+- Meta — **Llama 3 8B** (2024-04-18; open_weight): https://ai.meta.com/blog/meta-llama-3
+- Meta — **Llama 3 70B** (2024-04-18; open_weight): https://ai.meta.com/blog/meta-llama-3
+- Meta — **Llama 3.1 8B** (2024-07-23; open_weight): https://ai.meta.com/blog/meta-llama-3-1
+- Meta — **Llama 3.1 70B** (2024-07-23; open_weight): https://ai.meta.com/blog/meta-llama-3-1
+- Meta — **Llama 3.2 1B** (2024-09-25; small): https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
+- Meta — **Llama 3.2 3B** (2024-09-25; small): https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
+- Meta — **Llama 3.2 11B Vision** (2024-09-25; vision): https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
+- Meta — **Llama 3.2 90B Vision** (2024-09-25; vision): https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/
+- Meta — **Llama 4 Scout** (2025-04-05; vision): https://ai.meta.com/blog/llama-4-multimodal-intelligence/
+- Meta — **Llama 4 Maverick** (2025-04-05; vision): https://ai.meta.com/blog/llama-4-multimodal-intelligence/
+- Mistral — **Mixtral 8x22B** (2024-04-17; open_weight): https://mistral.ai/news/mixtral-8x22b/
+- Mistral — **Codestral 22B** (2024-05-29; coding): https://mistral.ai/news/
+- Mistral — **Mathstral 7B** (2024-07-16; reasoning): https://mistral.ai/news/
+- Mistral — **Codestral Mamba** (2024-07-16; coding): https://mistral.ai/news/
+- Mistral — **Pixtral 12B** (2024-09-17; vision): https://docs.mistral.ai/resources/release-notes
+- Mistral — **Mistral Small 24.09** (2024-09-17; small): https://docs.mistral.ai/resources/release-notes
+- Mistral — **Ministral 3B** (2024-10-16; small): https://mistral.ai/news/
+- Mistral — **Ministral 8B** (2024-10-16; small): https://mistral.ai/news/
+- Mistral — **Pixtral Large** (2024-11-18; vision): https://docs.mistral.ai/resources/release-note/2024-11-18-mistral-large-2-1-and-pixtral-large-release
+- Mistral — **Mistral Large 2.1** (2024-11-18; general): https://docs.mistral.ai/resources/release-note/2024-11-18-mistral-large-2-1-and-pixtral-large-release
+- Mistral — **Codestral 25.01** (2025-01-13; coding): https://mistral.ai/news/
+- Mistral — **Mistral Saba** (2025-02-17; general): https://mistral.ai/news/
+- Mistral — **Devstral Small 1.0** (2025-05-21; coding): https://docs.mistral.ai/resources/release-note/2025-05-21-devstral-small-release
+- Mistral — **Codestral Embed** (2025-05-28; embedding): https://mistral.ai/news/
+- Mistral — **Voxtral** (2025-07-15; audio): https://mistral.ai/news/
+- Mistral — **Codestral 25.08** (2025-08-01; coding): https://mistral.ai/news/
+- DeepSeek — **DeepSeek-Coder-V2** (2024-06-14; coding): https://api-docs.deepseek.com/updates/
+- DeepSeek — **DeepSeek V2.5** (2024-09-05; general): https://api-docs.deepseek.com/news/news0905/
+- DeepSeek — **DeepSeek R1-Zero** (2025-01; reasoning): https://api-docs.deepseek.com/updates/
+- DeepSeek — **DeepSeek V3.2-Speciale** (2025-12-01; reasoning): https://api-docs.deepseek.com/news/news251201/
+- Microsoft AI / MAI — **MAI-1-preview** (2025-08-28; general): https://microsoft.ai/news/two-new-in-house-models/
+- Microsoft AI / MAI — **MAI Voice 1** (2025-08-28; audio): https://microsoft.ai/news/two-new-in-house-models/
+- Moonshot AI / Kimi — **Kimi-VL-A3B-Instruct** (2025-04; vision): https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct
+- Moonshot AI / Kimi — **Kimi-Audio-7B** (2025-05; audio): https://huggingface.co/moonshotai/Kimi-Audio-7B
+- Moonshot AI / Kimi — **Kimi-Dev-72B** (2025-06; coding): https://huggingface.co/moonshotai/Kimi-Dev-72B
+
+**Graphic:** `archive/v2.0.0/ai-model-timeline-v2.0.0-2026-11-29.svg`
+
+**Snapshot:** `archive/v2.0.0/models-v2.0.0-2026-11-29.json`
+
+**Historical graphics:** Existing v1.0.0, v1.1.0, v1.2.0 archives preserved unchanged.
+
+**Limitations:** This is an expanded *documented inventory*, not a claim of exhaustive coverage. Broad provider news pages or catalogs do not individually prove every date; these entries should be upgraded to model-specific first-party URLs when possible. Preview announcements are distinct from later public availability, and month precision is retained where exact dates were not verified.
+
 ## [1.2.0] — 2026-11-29 (graphic release)
 
 **Why:** Reconcile the two models unique to unmerged PR #204 without merging that branch's conflicting v1.1.0 archive.

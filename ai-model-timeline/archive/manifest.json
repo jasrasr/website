@@ -1,7 +1,18 @@
 {
   "project": "AI Model Timeline",
-  "latest": "1.2.0",
+  "latest": "2.0.0",
   "releases": [
+    {
+      "version": "2.0.0",
+      "created": "2026-11-29",
+      "reason": "Broad documented historical model backfill across all nine tracked AI model providers.",
+      "changes": "Added 67 named model variants across text, reasoning, coding, image, audio, vision, embeddings and open-weight sizes, verified from provider sources; retained historical archives and existing rows.",
+      "models": 194,
+      "graphic": "archive/v2.0.0/ai-model-timeline-v2.0.0-2026-11-29.svg",
+      "dataset": "archive/v2.0.0/models-v2.0.0-2026-11-29.json",
+      "png_export_filename": "ai-model-timeline-v2.0.0-2026-11-29.png",
+      "png_committed": false
+    },
     {
       "version": "1.2.0",
       "created": "2026-11-29",
@@ -37,6 +48,6 @@
       "graphic_git_blob_sha": "c7d69fd9f7833544ba0dec57f4037c2d57e5e4f3"
     }
   ],
-  "project_version": "1.2.0",
-  "latest_graphic_version": "1.2.0"
+  "project_version": "2.0.0",
+  "latest_graphic_version": "2.0.0"
 }
