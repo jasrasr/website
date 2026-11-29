@@ -1,5 +1,19 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [1.1.0] — 2026-11-29 (graphic release)
+
+**Why:** Restore three documented models omitted from the original 122-record inventory.
+
+**Added:** GPT-6 Cyber (Nov 5, restricted); GPT-Image-2.6 Sunburst and GPT-Image-2.6 Flare (Nov 4).
+
+**Verified sources:** https://openai.com/index/introducing-gpt-6-cyber/ and https://developers.openai.com/api/docs/changelog
+
+**Graphic:** `archive/v1.1.0/ai-model-timeline-v1.1.0-2026-11-29.svg`
+
+**Data snapshot:** `archive/v1.1.0/models-v1.1.0-2026-11-29.json`
+
+**Count:** 125 models; previous v1.0.0 (122 models) preserved unchanged.
+
 Every new graphic must receive a unique project version, creation date, immutable archive path, and explanation.
 
 ## [1.0.4] — 2026-11-29 (project-only; graphic unchanged)
