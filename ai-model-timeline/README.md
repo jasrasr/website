@@ -74,3 +74,23 @@ Archived exports use the **graphic's** version and creation date. The project ca
 ## Download current and archived graphics
 
 The top Download current SVG and Download current PNG buttons export the compact timeline with the selected years. The filename includes the project version and update date. Historical graphics cards download their original archived SVG or convert that SVG to PNG in the browser. Historical filenames retain the graphic version and original creation date.
+
+## Permanent monitoring source registry
+
+- `data/sources.json`: source IDs, provider, first-party or discovery tier, category, priority, URL, and enabled flag.
+- `data/source-checks.json`: last successful check times, content SHA-256 hashes and HTTP cache headers. Initially empty; no check is claimed before an actual successful fetch.
+- `scripts/check-sources.cjs`: opt-in read-only source fetcher, with optional local state persistence.
+- `scripts/test-source-check.cjs`: offline tests; run automatically in GitHub Actions.
+
+From the project directory:
+
+```sh
+node scripts/check-sources.cjs --limit 5                 # sample official sources, print results only
+node scripts/check-sources.cjs --write                   # check all official sources and save last checked state
+node scripts/check-sources.cjs --write --include-secondary --report source-report.json
+node scripts/test-source-check.cjs                       # offline tests
+```
+
+First successful check for a URL is `baseline`. After saving the state, subsequent checks report `unchanged` or `changed`. Error results preserve the last successful fingerprint, and the process exits nonzero if any sources fail. A page change is **not proof** of a new model; a person or AI must inspect the actual first-party model announcement and deduplicate against `models.json`.
+
+No crawler schedule or auto-publishing is added. Existing Monday model checks can reuse the registry; the checker never writes to `models.json`, `archive/`, or the historical graphic. URL availability may change, so failed or redirected sources require inspection before being trusted. Do not commit an external report containing unexpected data without reviewing it.
