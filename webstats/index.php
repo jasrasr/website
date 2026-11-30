@@ -45,6 +45,7 @@ try {
     $site = is_string($_GET['site'] ?? null) ? $_GET['site'] : '';
     if ($site !== '' && !in_array($site, $sites, true)) throw new InvalidArgumentException('Choose a configured site.');
     $counts = ['pageview' => 0, 'click' => 0];
+    $knownDeviceEvents = 0;
     $sessions = $pages = $clicks = $referrers = $bySite = $daily = $recent = [];
     $recentLimit = filter_var($_GET['activity_limit'] ?? 30, FILTER_VALIDATE_INT, ['options' => ['min_range' => 30, 'max_range' => PHP_INT_MAX - 30]]) ?: 30;
     $recentCutoff = time() - 48 * 3600;
@@ -52,6 +53,7 @@ try {
     for ($day = $start; $day < $end; $day = $day->modify('+1 day')) $daily[$day->format('Y-m-d')] = ['pageview' => 0, 'click' => 0];
     foreach (events_between($start->getTimestamp(), $end->getTimestamp(), $site) as $event) {
         $counts[$event['kind']]++;
+        if (!empty($event['device'])) $knownDeviceEvents++;
         $sessions[$event['session']] = true;
         $day = (new DateTimeImmutable('@' . $event['occurred']))->setTimezone($tz)->format('Y-m-d');
         $daily[$day][$event['kind']]++;
@@ -136,7 +138,7 @@ function activity_label(array $event): string {
 <label>From<input type="date" name="start" value="<?= e($start->format('Y-m-d')) ?>" required></label>
 <label>Through<input type="date" name="end" value="<?= e($last->format('Y-m-d')) ?>" max="<?= e($today->format('Y-m-d')) ?>" required></label><button>Update view</button></form>
 <p class="muted">Dates use <?= e($cfg['timezone']) ?>. Today's totals are still growing. Refresh to load new activity.</p>
-<div class="metrics"><section class="panel"><p class="eyebrow">PAGE VIEWS</p><strong><?= number_format($counts['pageview']) ?></strong><p class="muted">Pages loaded</p></section><section class="panel"><p class="eyebrow">CLICKS</p><strong><?= number_format($counts['click']) ?></strong><p class="muted">Links, buttons &amp; named events</p></section><section class="panel"><p class="eyebrow">TAB SESSIONS / DAY</p><strong><?= number_format(count($sessions)) ?></strong><p class="muted">Approximate; not unique people</p></section></div>
+<div class="metrics"><section class="panel"><p class="eyebrow">PAGE VIEWS</p><strong><?= number_format($counts['pageview']) ?></strong><p class="muted">Pages loaded</p></section><section class="panel"><p class="eyebrow">CLICKS</p><strong><?= number_format($counts['click']) ?></strong><p class="muted">Links, buttons &amp; named events</p></section><section class="panel"><p class="eyebrow">TAB SESSIONS / DAY</p><strong><?= number_format(count($sessions)) ?></strong><p class="muted">Approximate; not unique people</p></section><section class="panel"><p class="eyebrow">KNOWN “ME” EVENTS</p><strong><?= number_format($knownDeviceEvents) ?></strong><p class="muted">Events from enrolled browser</p></section></div>
 <?php if (!array_sum($counts)): ?><section class="panel empty"><h2>Ready for your first visitor.</h2><p>Add the tracker to a page, visit it, then refresh this dashboard. No sample traffic is included in these totals.</p></section><?php endif; ?>
 <section class="panel"><div class="section-heading"><h2>Daily traffic</h2><span class="muted">Page views / clicks</span></div><div class="daily">
 <?php foreach ($daily as $day => $values): ?><div class="day"><time><?= e($day) ?></time><meter min="0" max="<?= $peak ?>" value="<?= $values['pageview'] ?>" aria-label="<?= e($day) ?> page views"><?= $values['pageview'] ?></meter><span><?= number_format($values['pageview']) ?> / <?= number_format($values['click']) ?></span></div><?php endforeach; ?></div></section>
@@ -176,7 +178,7 @@ function activity_label(array $event): string {
 <?php if ($row['count'] > count($row['clicks'])): ?><p class="muted">Showing the latest <?= count($row['clicks']) ?> clicks.</p><?php endif; ?>
 <ul><?php foreach (array_reverse($row['clicks']) as $click): ?><li><?= e(activity_time($click['occurred'], $tz)) ?> · <?= e(activity_label($click)) ?></li><?php endforeach; ?></ul></details>
 <?php else: ?><?= e(activity_label($event)) ?><?php endif; ?>
-</td><td><?= e($eventIp ?? '—') ?><?php if ($isViewerIp($eventIp)): ?> - <strong class="activity-me">ME</strong><?php endif; ?></td></tr>
+</td><td><?= e($eventIp ?? '—') ?><?php if ($isViewerIp($eventIp)): ?> - <strong class="activity-me">ME</strong><?php endif; ?><?php if (!empty($event['device'])): ?> - <strong class="activity-me">KNOWN DEVICE</strong><?php endif; ?></td></tr>
 <?php endforeach; ?>
 <?php if (!$recent): ?><tr><td colspan="4">No activity in the last 48 hours for these filters.</td></tr><?php endif; ?></tbody></table></div>
 <?php if ($hasMoreActivity): ?><p><a href="?<?= e(http_build_query(array_replace($activityQuery, ['activity_limit' => $recentLimit + 30]))) ?>#recent-activity">Show more</a></p><?php endif; ?></section>

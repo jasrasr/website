@@ -27,6 +27,7 @@ try {
     $peer = $_SERVER['REMOTE_ADDR'] ?? '';
     if (!allowance('collect:' . $peer, config()['events_per_ip_per_minute'], 60)) fail(429, 'Rate limited.');
     if (filter_var($peer, FILTER_VALIDATE_IP) !== false) $event['ip'] = $peer;
+    if (($device = known_device_marker()) !== null) $event['device'] = $device;
     save_event($event);
     Response::json(200, 'Event accepted.', ['recorded' => true]);
 } catch (OverflowException $exception) {

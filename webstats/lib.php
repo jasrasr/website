@@ -81,6 +81,25 @@ function credential_version(array $cfg): string {
     return hash('sha256', $cfg['username'] . ':' . $cfg['password_hash']);
 }
 
+function known_device_cookie_name(): string { return 'webstats_known_device'; }
+
+function known_device_marker(): ?string {
+    $value = $_COOKIE[known_device_cookie_name()] ?? '';
+    if (!is_string($value) || !preg_match('/^[a-f0-9]{64}$/D', $value)) return null;
+    return hash_hmac('sha256', $value, config()['secret']);
+}
+
+function issue_known_device_cookie(): void {
+    $value = bin2hex(random_bytes(32));
+    setcookie(known_device_cookie_name(), $value, [
+        'expires' => time() + 31536000,
+        'path' => '/',
+        'secure' => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'),
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+}
+
 function change_initial_password(array $cfg, string $password, string $confirmation): void {
     if (!$cfg['must_change_password']) throw new InvalidArgumentException('Initial password has already been changed.');
     if ($password !== $confirmation) throw new InvalidArgumentException('Passwords do not match.');

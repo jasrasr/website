@@ -11,6 +11,7 @@ Your own multi-site page-view and click dashboard. Source lives in `jasrasr/webs
 - Eastern calendar-day reports with DST-aware date boundaries and zero-filled missing days.
 - Daily JSON files: no database server or third-party analytics account.
 - Approximate **tab sessions per day**, not unique people. Session storage is local to a site/browser tab; identity resets by reporting day. No cross-domain identity stitching. Storage-blocked visits count as per-page sessions.
+- A private `identify.php` page can mark the current Webstats browser with the administrator password. Matching collector requests receive a one-year, HttpOnly cookie and are shown as **KNOWN DEVICE**; this identifies the browser profile, not a physical computer, and only works when the browser sends the Webstats cookie.
 
 ## Framework integration
 
