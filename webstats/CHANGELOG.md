@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — 2026-11-30
+
+- Added password-protected `identify.php` enrollment for marking the current browser as a known device.
+- Collector stores only an HMAC marker for the device cookie; the dashboard labels matching events as **KNOWN DEVICE**.
+- Live deployment context: Webstats is hosted at `jasr.me` on Hostinger. Complete setup there before using `identify.php`.
+
 ## 1.1.0 — 2026-09-21
 
 - Default to protected webstats/data runtime storage inside the checkout, ignored by Git.
