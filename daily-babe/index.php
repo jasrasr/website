@@ -125,8 +125,9 @@ if ($authenticated) {
                 <label>Second reminder<input type="time" name="reminderTimes[]" value="<?= htmlspecialchars($reminderTimes[1]) ?>"></label>
                 <label>Final reminder<input type="time" name="reminderTimes[]" value="<?= htmlspecialchars($reminderTimes[2]) ?>"></label>
                 <label>Recipient email addresses<input type="email" name="reminderEmails" multiple value="<?= htmlspecialchars((string) ($settings['reminderEmails'] ?? '')) ?>" placeholder="name@example.com"><small>Separate multiple addresses with commas.</small></label>
-                <label class="reminder-toggle"><input type="checkbox" name="reminderSmsEnabled" value="1" <?= !empty($settings['reminderSmsEnabled']) ? 'checked' : '' ?>><span><strong>Also send a text message</strong><small>Requires Twilio credentials in the server configuration.</small></span></label>
+                <label class="reminder-toggle"><input type="checkbox" name="reminderSmsEnabled" value="1" <?= !empty($settings['reminderSmsEnabled']) ? 'checked' : '' ?>><span><strong>Also send a text message</strong><small>Optional. Up to three automated reminders per day. Message and data rates may apply.</small></span></label>
                 <label>Text recipient phone number<input type="tel" name="reminderSmsNumber" inputmode="tel" autocomplete="tel" value="<?= htmlspecialchars((string) ($settings['reminderSmsNumber'] ?? '')) ?>" placeholder="+12165550123"><small>Use international E.164 format, including the + and country code.</small></label>
+                <p class="reminder-consent-note">By enabling text reminders and saving this phone number, you confirm you have permission to receive Daily Babe missing-photo texts at this number. Consent is optional and not a condition of using the gallery. Reply STOP to stop messages or HELP for assistance. See our <a href="sms-terms.php" target="_blank" rel="noopener">SMS Terms</a> and <a href="sms-privacy.php" target="_blank" rel="noopener">Privacy Policy</a>.</p>
             </div>
             <div class="reminder-diagnostics">
                 <div class="reminder-actions">

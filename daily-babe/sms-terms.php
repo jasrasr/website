@@ -1,0 +1,10 @@
+<?php
+declare(strict_types=1);
+header('Content-Type: text/html; charset=UTF-8');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: no-referrer');
+?>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SMS Terms · Daily Babe</title><style>body{max-width:760px;margin:3rem auto;padding:0 1.2rem;font:16px/1.65 system-ui,sans-serif;color:#263044}h1,h2{line-height:1.2}a{color:#315f55}.note{padding:1rem;background:#f3f5ef;border-radius:10px}</style></head><body>
+<p><a href="index.php">Daily Babe</a></p><h1>SMS Terms and Conditions</h1><p>Effective date: November 29, 2026</p><h2>Program</h2><p>Daily Babe Missing Photo Reminders sends automated texts to the phone number entered by an authorized gallery manager who enables text reminders and saves settings. Messages say a daily baby photo is missing and may include a link to the gallery sign-in page.</p>
+<h2>Frequency and cost</h2><p>Up to three reminders may be sent per day at the times configured for the gallery. No reminder is sent for a day after its photo is added. Message and data rates may apply; frequency varies with schedule and photo status.</p><h2>Consent and cancellation</h2><p>Consent is optional and is not a condition of using the service. The person entering a phone number must have permission to receive messages at that number. To stop, reply STOP to any reminder, or disable text reminders/remove the number in gallery Settings. For help, reply HELP or contact <a href="mailto:jason+twilio@icwnow.com">jason+twilio@icwnow.com</a>.</p>
+<h2>Delivery and contact</h2><p>Wireless carriers are not responsible for delayed or undelivered messages. Delivery depends on the carrier, network, and Twilio. US toll-free messaging is subject to Twilio verification and approval. Questions: <a href="mailto:jason+twilio@icwnow.com">jason+twilio@icwnow.com</a>.</p><p>See the <a href="sms-privacy.php">Privacy Policy</a>.</p></body></html>
