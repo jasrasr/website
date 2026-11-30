@@ -123,7 +123,7 @@ h1, h2, h3 { margin-top: 0; }
     border-color: var(--success-border);
 }
 
-.update-notice {
+.update-notice:not([hidden]) {
     display: flex;
     justify-content: space-between;
     align-items: center;
