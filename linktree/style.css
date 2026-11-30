@@ -52,6 +52,7 @@ h1 { margin: 0; font-size: clamp(2.6rem, 8vw, 4rem); line-height: 1; letter-spac
 .domain-links a { overflow: hidden; padding: .48rem .4rem; border-radius: .55rem; color: var(--muted); font-size: .72rem; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; transition: color .2s ease, background .2s ease; }
 .domain-links a:hover { color: var(--accent); background: rgba(185, 255, 25, .08); }
 .footer p { margin: 0; }
+.footer .revision { margin-top: .45rem; color: rgba(170, 179, 194, .7); font-size: .68rem; }
 .footer p span { color: var(--accent); }
 
 @media (max-width: 480px) {

@@ -1,4 +1,6 @@
 <?php
+$revision = '1.0.0';
+$modified = '2026-11-30';
 $links = [
     ['label' => 'Portfolio', 'description' => 'Projects and code on GitHub', 'url' => 'https://github.com/jasrasr'],
     ['label' => 'Latest writing', 'description' => 'Notes on technology and systems', 'url' => 'https://jasonlamb.me'],
@@ -61,6 +63,7 @@ $links = [
                 <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">IN</a>
             </div>
             <p>Built with intention <span aria-hidden="true">·</span> <span id="year"></span></p>
+            <p class="revision">Rev <?= htmlspecialchars($revision, ENT_QUOTES, 'UTF-8') ?> <span aria-hidden="true">·</span> Modified <?= htmlspecialchars($modified, ENT_QUOTES, 'UTF-8') ?></p>
         </footer>
     </main>
     <script src="script.js"></script>
