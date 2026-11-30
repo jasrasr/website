@@ -1,7 +1,7 @@
 <?php
 $links = [
-    ['label' => 'Portfolio', 'description' => 'Selected work and experiments', 'url' => '#portfolio'],
-    ['label' => 'Latest writing', 'description' => 'Notes on technology and systems', 'url' => '#writing'],
+    ['label' => 'Portfolio', 'description' => 'Projects and code on GitHub', 'url' => 'https://github.com/jasrasr'],
+    ['label' => 'Latest writing', 'description' => 'Notes on technology and systems', 'url' => 'https://jasonlamb.me'],
     ['label' => 'Contact', 'description' => 'Start a conversation', 'url' => 'https://jasonlamb.me/contact'],
 ];
 ?>
@@ -46,6 +46,14 @@ $links = [
                 <a href="https://instagram.com/jasrasr" target="_blank" rel="noreferrer" aria-label="Instagram">IG</a>
                 <a href="https://jasonlamb.me" target="_blank" rel="noreferrer" aria-label="JasonLamb.me">WEB</a>
                 <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">IN</a>
+            </div>
+            <div class="domain-links" aria-label="Jason Lamb domains">
+                <a href="https://jasonlamb.me" target="_blank" rel="noreferrer">jasonlamb.me</a>
+                <a href="https://jasr.me" target="_blank" rel="noreferrer">jasr.me</a>
+                <a href="https://jasonlamb.co" target="_blank" rel="noreferrer">jasonlamb.co</a>
+                <a href="https://jasrasr.com" target="_blank" rel="noreferrer">jasrasr.com</a>
+                <a href="https://icwnow.com" target="_blank" rel="noreferrer">icwnow.com</a>
+                <a href="https://icwnow.net" target="_blank" rel="noreferrer">icwnow.net</a>
             </div>
             <p>Built with intention <span aria-hidden="true">·</span> <span id="year"></span></p>
         </footer>
