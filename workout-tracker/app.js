@@ -402,6 +402,11 @@ function refreshAttendance(){
   ['attendanceLongestWeekStreak',stats.weekdayStreak.longest]
  ];
  streaks.forEach(([id,value])=>{$('#'+id).textContent=value+' day'+(value===1?'':'s');});
+ const costs=stats.costs;
+ $('#attendanceCostOverall').textContent='$'+costs.overallPerVisit.toFixed(2);
+ $('#attendanceCostOverallCount').textContent='$'+costs.overallCost.toFixed(2)+' / '+costs.overallVisits+' visit'+(costs.overallVisits===1?'':'s');
+ $('#attendanceCostMonth').textContent='$'+costs.monthPerVisit.toFixed(2);
+ $('#attendanceCostMonthCount').textContent='$'+costs.monthCost.toFixed(2)+' / '+costs.monthVisits+' visit'+(costs.monthVisits===1?'':'s');
  const strip=$('#attendanceStrip');
  strip.replaceChildren(...stats.lastSeven.map(item=>{
   const el=document.createElement('div');el.className='attendance-day';

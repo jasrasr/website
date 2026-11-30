@@ -407,6 +407,18 @@ if (isset($_GET['api'])) {
    <div class="attendance-count" id="attendance7Count">—</div>
    <div class="attendance-card-caption">Calendar days</div>
   </article>
+  <article class="attendance-card attendance-overall">
+   <div class="attendance-card-label">Overall cost per visit</div>
+   <strong id="attendanceCostOverall" class="attendance-percent" aria-live="polite">—</strong>
+   <div class="attendance-count" id="attendanceCostOverallCount">—</div>
+   <div class="attendance-card-caption">$0.35 registration + monthly fees</div>
+  </article>
+  <article class="attendance-card attendance-overall">
+   <div class="attendance-card-label">This month’s cost per visit</div>
+   <strong id="attendanceCostMonth" class="attendance-percent" aria-live="polite">—</strong>
+   <div class="attendance-count" id="attendanceCostMonthCount">—</div>
+   <div class="attendance-card-caption">Monthly fee divided by visits this month</div>
+  </article>
   <article class="attendance-card">
    <div class="attendance-card-label">Last 7 days</div>
    <strong id="attendanceWeek7Percentage" class="attendance-percent" aria-live="polite">—</strong>

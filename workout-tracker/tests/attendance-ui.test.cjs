@@ -26,6 +26,7 @@ const allIds=[
  'attendanceOverallCount','attendanceOverallWeekPercentage','attendanceOverallWeekCount',
  'attendanceCurrentStreak','attendanceLongestStreak','attendanceCurrentWeekStreak',
  'attendanceLongestWeekStreak','attendanceStrip'
+ ,'attendanceCostOverall','attendanceCostOverallCount','attendanceCostMonth','attendanceCostMonthCount'
 ];
 function element(){
  const classes=new Set();
@@ -70,6 +71,10 @@ assert.equal(value('attendanceWeek7Percentage'),'60.0%');
 assert.equal(value('attendanceWeek7Count'),'3 of 5 weekdays');
 assert.equal(value('attendanceOverallPercentage'),'42.9%');
 assert.equal(value('attendanceOverallWeekPercentage'),'60.0%');
+assert.equal(value('attendanceCostOverall'),'$0.23');
+assert.equal(value('attendanceCostOverallCount'),'$0.70 / 3 visits');
+assert.equal(value('attendanceCostMonth'),'$0.12');
+assert.equal(value('attendanceCostMonthCount'),'$0.35 / 3 visits');
 assert.equal(value('attendanceCurrentStreak'),'1 day');
 assert.equal(value('attendanceLongestStreak'),'2 days');
 assert.equal(value('attendanceCurrentWeekStreak'),'1 day');
