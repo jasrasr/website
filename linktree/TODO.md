@@ -2,11 +2,12 @@
 File Name     : TODO.md
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Planned implementation work for the link landing page.
-Revision      : 1.0.0
+Revision      : 1.1.0
 Created Date  : 2026-10-20
-Modified Date : 2026-10-20
+Modified Date : 2026-11-30
 Changelog     :
   Rev 1.0.0 - Transcribed the existing README plan into an actionable backlog.
+  Rev 1.1.0 - Completed the initial landing page, link destinations, domain list, and footer metadata.
 -->
 # Linktree TODO
 
@@ -14,4 +15,5 @@ Changelog     :
 
 - [x] Build the landing page entry point, styles, scripts, and any needed assets listed in `README.md`.
 - [x] Define the link content source in `index.php`, with responsive and accessibility-conscious styling.
-- [ ] Replace placeholder destinations and social profiles with the final production URLs before publishing.
+- [x] Replace placeholder destinations and social profiles with the current production URLs.
+- [ ] Confirm any future profile-specific URL changes and deploy the page to its final hosting environment.
