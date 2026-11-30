@@ -2317,3 +2317,5 @@ eb7e1ffd3a0eb2070283ac0d82dc881526fc9cc1,2026-11-29T16:14:16-05:00,merge,Merge p
 61b607a4578e02652997d7025de4a92a756cbbff,2026-11-29T16:25:41-05:00,commit,Backfill 67 documented historical AI models — 194-model timeline v2.0.0 (#210),6,3149,5,0,ai-model-timeline
 1a6c59527a7a3ada76c8f2b7a29da62768a95b1e,2026-11-29T16:28:14-05:00,commit,Link model release sources and filter timeline/table by platform (#211),10,106,16,0,.github | ai-model-timeline
 8c572845f32d3b91ef51bee8a02217c5f360ecc6,2026-11-29T16:40:04-05:00,commit,Unify year and platform filters and simplify mobile timeline downloads (#212),8,114,22,0,ai-model-timeline
+596cff46a3567075bd4ac08f99211f9378c524f8,2026-11-29T23:11:44-05:00,commit,Build Linktree landing page,4,123,2,0,linktree
+746eec8ca536cbb5e4eb635f7d6f424b4da49212,2026-11-29T23:11:46-05:00,commit,updated several files 2026-11-29 23:11,5,30,1,0,daily-babe
