@@ -54,6 +54,7 @@ $links = [
                 <a href="https://jasrasr.com" target="_blank" rel="noreferrer">jasrasr.com</a>
                 <a href="https://icwnow.com" target="_blank" rel="noreferrer">icwnow.com</a>
                 <a href="https://icwnow.net" target="_blank" rel="noreferrer">icwnow.net</a>
+                <a href="https://justjason.fyi" target="_blank" rel="noreferrer">justjason.fyi</a>
             </div>
             <p>Built with intention <span aria-hidden="true">·</span> <span id="year"></span></p>
         </footer>
