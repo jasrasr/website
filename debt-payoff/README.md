@@ -41,3 +41,20 @@ Baseline PHP app for private, per-user loan tracking and payoff planning.
 
 ## Revisioning Rule
 - Initial baseline starts at `1.0.0`
+## Shared sign-in
+
+Debt Payoff can use the sibling User Management app. Before switching, back up the live Debt Payoff data directory and confirm that the host denies direct HTTP access to it. Deploy Debt Payoff alongside User Management and its framework, and register project ID `debt-payoff` at its deployed path in User Management. Grant `member` access or higher to each intended user.
+
+On the host, create `debt-payoff/data/identity.json` with a verified one-to-one map from permanent User Management account IDs to existing Debt Payoff usernames. Keep this file out of Git and create it only when the mappings are ready.
+
+```json
+{
+  "links": {
+    "CENTRAL_ACCOUNT_ID": "existing-debt-payoff-username"
+  }
+}
+```
+
+The config file activates shared sign-in. Verify each linked user can open their existing plan and retains the intended sharing permissions. Test logout and revoked project access. Shared mode requires an existing local account and plan for each link. Local registration and account administration are disabled in this mode. Account and project access are managed in User Management.
+
+To roll back, remove the config file from its live path and retain a private backup. Local login resumes against the same saved plans.

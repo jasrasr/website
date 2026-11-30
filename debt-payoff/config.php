@@ -9,14 +9,6 @@ declare(strict_types=1);
 
 date_default_timezone_set('America/New_York');
 
-if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_start([
-        'cookie_httponly' => true,
-        'cookie_samesite' => 'Lax',
-        'use_strict_mode' => true,
-    ]);
-}
-
 const APP_NAME = 'Debt Payoff Planner';
 const APP_REVISION = '1.0.5';
 const APP_UPDATED = '2026-07-25';
@@ -471,7 +463,7 @@ function getSharePermission(string $ownerUsername, string $viewerUsername): ?str
     $ownerUsername = cleanUsername($ownerUsername);
     $viewerUsername = cleanUsername($viewerUsername);
 
-    if ($ownerUsername === '' || $viewerUsername === '') {
+    if ($ownerUsername === '' || $viewerUsername === '' || findAccount($ownerUsername) === null) {
         return null;
     }
     if ($ownerUsername === $viewerUsername) {
@@ -638,6 +630,9 @@ function removeSharedAccessReferences(string $deletedUsername): void
 
 function currentUser(): ?array
 {
+    if (debtPayoffIdentityConfig() !== null) {
+        return debtPayoffSharedAccount();
+    }
     $username = $_SESSION['debt_payoff_user'] ?? null;
     if (!is_string($username) || $username === '') {
         return null;
@@ -862,7 +857,7 @@ function saveLoan(string $username, array $payload): void
     replaceUserDataWithAudit(
         $username,
         $data,
-        cleanUsername((string)($_SESSION['debt_payoff_user'] ?? $username)),
+        (currentUser()['username'] ?? $username),
         $updated ? 'loan_update' : 'loan_add',
         $updated ? 'Updated loan details.' : 'Added a new loan.',
         ['loan_name' => $loanName]
@@ -886,7 +881,7 @@ function deleteLoan(string $username, string $loanId): void
     replaceUserDataWithAudit(
         $username,
         $data,
-        cleanUsername((string)($_SESSION['debt_payoff_user'] ?? $username)),
+        (currentUser()['username'] ?? $username),
         'loan_delete',
         'Deleted a loan.',
         ['loan_id' => $loanId, 'loan_name' => $loanName]
@@ -900,7 +895,7 @@ function updateStrategyBudget(string $username, float $budget): void
     replaceUserDataWithAudit(
         $username,
         $data,
-        cleanUsername((string)($_SESSION['debt_payoff_user'] ?? $username)),
+        (currentUser()['username'] ?? $username),
         'strategy_budget_update',
         'Updated the strategy extra budget.',
         ['strategy_extra_budget' => $data['profile']['strategy_extra_budget']]
@@ -1147,6 +1142,7 @@ function simulateStrategy(array $loans, float $extraBudget, string $method): arr
             ];
         }
 
+        $activeLoans = array_values(array_filter($activeLoans, fn(array $loan) => $loan['balance'] > 0.009));
         while ($availableExtra > 0.009 && !empty($activeLoans)) {
             usort($activeLoans, function (array $a, array $b) use ($method): int {
                 if ($method === 'avalanche') {
@@ -1174,9 +1170,9 @@ function simulateStrategy(array $loans, float $extraBudget, string $method): arr
             if ($activeLoans[0]['balance'] > 0.009) {
                 break;
             }
+            unset($activeLoans[0]);
         }
 
-        $activeLoans = array_values(array_filter($activeLoans, fn(array $loan) => $loan['balance'] > 0.009));
         $timeline[] = [
             'period' => $monthLabel,
             'target' => $payments[0]['name'] ?? 'None',
@@ -1417,4 +1413,15 @@ function humanBytes(int $bytes): string
     return number_format($value, 2) . ' TB';
 }
 
-bootstrapApp();
+require_once __DIR__ . '/identity.php';
+
+if (debtPayoffIdentityConfig() === null) {
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        session_start([
+            'cookie_httponly' => true,
+            'cookie_samesite' => 'Lax',
+            'use_strict_mode' => true,
+        ]);
+    }
+    bootstrapApp();
+}

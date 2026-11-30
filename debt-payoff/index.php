@@ -11,8 +11,31 @@ require_once __DIR__ . '/config.php';
 
 $flash = '';
 $error = '';
+$sharedIdentity = debtPayoffIdentityConfig() !== null;
 
-if (isset($_GET['logout'])) {
+if ($sharedIdentity) {
+    $account = requireLogin();
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $auth = debtPayoffSharedAuth();
+        if (!$auth->validCsrf($_POST['csrf'] ?? null)) {
+            http_response_code(403);
+            exit('Reload the page and try again.');
+        }
+        $action = $_POST['action'] ?? '';
+        if ($action === 'logout') {
+            $auth->logout();
+            header('Location: ' . $auth->portal(), true, 303);
+            exit;
+        }
+        if (in_array($action, ['login', 'register'], true)) {
+            http_response_code(403);
+            exit('Manage your account in User Management.');
+        }
+    }
+    ensureDailyLoginBackup($account['username']);
+}
+
+if (!$sharedIdentity && isset($_GET['logout'])) {
     logoutUser();
     header('Location: index.php');
     exit;
@@ -160,6 +183,7 @@ if ($currentAccount === null):
 
     <section class="two-column">
         <form method="post" class="card">
+            <?= debtPayoffCsrfField() ?>
             <h2>Login</h2>
             <input type="hidden" name="action" value="login">
             <label>Username
@@ -174,6 +198,7 @@ if ($currentAccount === null):
         </form>
 
         <form method="post" class="card">
+            <?= debtPayoffCsrfField() ?>
             <h2>Register</h2>
             <input type="hidden" name="action" value="register">
             <label>Username
@@ -233,7 +258,14 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
             <a href="readme.php">Readme</a>
             <a href="changelog.php">Changelog</a>
             <a href="todo.php">Todo</a>
+            <?php if ($sharedIdentity): ?>
+            <form method="post" class="inline-form">
+                <?= debtPayoffCsrfField() ?>
+                <button type="submit" name="action" value="logout">Logout</button>
+            </form>
+            <?php else: ?>
             <a href="index.php?logout=1" class="nav-button">Logout</a>
+            <?php endif; ?>
         </nav>
         <div class="top-meta">
             <span><strong>Rev:</strong> <?= h($projectRevision) ?></span>
@@ -288,6 +320,7 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
         <div class="card">
             <h2>Share This Data</h2>
             <form method="post" class="loan-form-grid">
+                <?= debtPayoffCsrfField() ?>
                 <input type="hidden" name="action" value="grant_share">
                 <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
                 <label>Username
@@ -319,6 +352,7 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
                             <td><?= h(formatTimestamp((string)($share['granted_at'] ?? ''))) ?></td>
                             <td>
                                 <form method="post" class="inline-form">
+                                    <?= debtPayoffCsrfField() ?>
                                     <input type="hidden" name="action" value="revoke_share">
                                     <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
                                     <input type="hidden" name="shared_username" value="<?= h((string)$share['username']) ?>">
@@ -355,6 +389,7 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
 
     <section class="two-column">
         <form method="post" class="card">
+            <?= debtPayoffCsrfField() ?>
             <h2>Strategy Budget</h2>
             <input type="hidden" name="action" value="save_strategy">
             <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
@@ -385,6 +420,7 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
         <div class="card">
             <h2>Backups</h2>
             <form method="post" class="actions">
+                <?= debtPayoffCsrfField() ?>
                 <input type="hidden" name="action" value="create_backup">
                 <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
                 <button type="submit">Create Backup Now</button>
@@ -409,6 +445,7 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
                             <td><?= h((string)($backup['actor_username'] ?? '')) ?></td>
                             <td>
                                 <form method="post" class="inline-form">
+                                    <?= debtPayoffCsrfField() ?>
                                     <input type="hidden" name="action" value="restore_backup">
                                     <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
                                     <input type="hidden" name="backup_filename" value="<?= h((string)($backup['filename'] ?? '')) ?>">
@@ -449,6 +486,7 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
                             <td><?= h((string)($entry['summary'] ?? '')) ?></td>
                             <td>
                                 <form method="post" class="inline-form">
+                                    <?= debtPayoffCsrfField() ?>
                                     <input type="hidden" name="action" value="revert_audit">
                                     <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
                                     <input type="hidden" name="audit_entry_id" value="<?= h((string)($entry['id'] ?? '')) ?>">
@@ -495,6 +533,7 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
     <section class="card">
         <h2>Add Loan</h2>
         <form method="post" class="loan-form-grid">
+            <?= debtPayoffCsrfField() ?>
             <input type="hidden" name="action" value="save_loan">
             <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
             <label>Loan name
@@ -601,6 +640,7 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
         <?php endif; ?>
 
         <form method="post" class="loan-form-grid">
+            <?= debtPayoffCsrfField() ?>
             <input type="hidden" name="action" value="save_loan">
             <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
             <input type="hidden" name="loan_id" value="<?= h((string)$loan['id']) ?>">
@@ -654,6 +694,7 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
 
         <?php if ($canEditCurrentDataset): ?>
         <form method="post" class="inline-form">
+            <?= debtPayoffCsrfField() ?>
             <input type="hidden" name="action" value="delete_loan">
             <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
             <input type="hidden" name="loan_id" value="<?= h((string)$loan['id']) ?>">

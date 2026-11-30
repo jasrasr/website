@@ -34,7 +34,11 @@ $changelog = changelogHtml();
             <a href="changelog.php">Changelog</a>
             <a href="todo.php">Todo</a>
             <?php if ($currentAccount !== null): ?>
+            <?php if (debtPayoffIdentityConfig() !== null): ?>
+            <a href="<?= h(debtPayoffSharedAuth()->portal()) ?>">User Management</a>
+            <?php else: ?>
             <a href="index.php?logout=1" class="nav-button">Logout</a>
+            <?php endif; ?>
             <?php endif; ?>
         </nav>
         <div class="top-meta">
