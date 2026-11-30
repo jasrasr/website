@@ -3,7 +3,7 @@ $links = [
     ['label' => 'Portfolio', 'description' => 'Selected work and experiments', 'url' => '#portfolio'],
     ['label' => 'Latest writing', 'description' => 'Notes on technology and systems', 'url' => '#writing'],
     ['label' => 'LinkedIn', 'description' => 'Connect professionally', 'url' => 'https://www.linkedin.com/'],
-    ['label' => 'Contact', 'description' => 'Start a conversation', 'url' => 'mailto:hello@example.com'],
+    ['label' => 'Contact', 'description' => 'Start a conversation', 'url' => 'https://jasonlamb.me/contact'],
 ];
 ?>
 <!doctype html>
