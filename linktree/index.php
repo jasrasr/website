@@ -2,7 +2,6 @@
 $links = [
     ['label' => 'Portfolio', 'description' => 'Selected work and experiments', 'url' => '#portfolio'],
     ['label' => 'Latest writing', 'description' => 'Notes on technology and systems', 'url' => '#writing'],
-    ['label' => 'LinkedIn', 'description' => 'Connect professionally', 'url' => 'https://www.linkedin.com/'],
     ['label' => 'Contact', 'description' => 'Start a conversation', 'url' => 'https://jasonlamb.me/contact'],
 ];
 ?>
@@ -46,6 +45,7 @@ $links = [
                 <a href="https://twitter.com/jasrasr" target="_blank" rel="noreferrer" aria-label="X / Twitter">X</a>
                 <a href="https://instagram.com/jasrasr" target="_blank" rel="noreferrer" aria-label="Instagram">IG</a>
                 <a href="https://jasonlamb.me" target="_blank" rel="noreferrer" aria-label="JasonLamb.me">WEB</a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">IN</a>
             </div>
             <p>Built with intention <span aria-hidden="true">·</span> <span id="year"></span></p>
         </footer>
