@@ -25,6 +25,19 @@ $links = [
             <p class="intro">Industrial technology, thoughtful systems, useful links.</p>
         </section>
 
+        <section class="domains" aria-labelledby="domains-title">
+            <h2 id="domains-title" class="domain-title">My Domains</h2>
+            <div class="domain-links">
+                <a href="https://jasonlamb.me" target="_blank" rel="noreferrer">jasonlamb.me</a>
+                <a href="https://jasr.me" target="_blank" rel="noreferrer">jasr.me</a>
+                <a href="https://jasonlamb.co" target="_blank" rel="noreferrer">jasonlamb.co</a>
+                <a href="https://jasrasr.com" target="_blank" rel="noreferrer">jasrasr.com</a>
+                <a href="https://icwnow.com" target="_blank" rel="noreferrer">icwnow.com</a>
+                <a href="https://icwnow.net" target="_blank" rel="noreferrer">icwnow.net</a>
+                <a href="https://justjason.fyi" target="_blank" rel="noreferrer">justjason.fyi</a>
+            </div>
+        </section>
+
         <nav class="link-list" aria-label="Primary links">
             <?php foreach ($links as $link): ?>
                 <a class="link-card" href="<?= htmlspecialchars($link['url'], ENT_QUOTES, 'UTF-8') ?>" <?= str_starts_with($link['url'], 'http') ? 'target="_blank" rel="noreferrer"' : '' ?>>
@@ -38,16 +51,6 @@ $links = [
         </nav>
 
         <footer class="footer">
-            <h2 class="domain-title">My Domains</h2>
-            <div class="domain-links" aria-label="Jason Lamb domains">
-                <a href="https://jasonlamb.me" target="_blank" rel="noreferrer">jasonlamb.me</a>
-                <a href="https://jasr.me" target="_blank" rel="noreferrer">jasr.me</a>
-                <a href="https://jasonlamb.co" target="_blank" rel="noreferrer">jasonlamb.co</a>
-                <a href="https://jasrasr.com" target="_blank" rel="noreferrer">jasrasr.com</a>
-                <a href="https://icwnow.com" target="_blank" rel="noreferrer">icwnow.com</a>
-                <a href="https://icwnow.net" target="_blank" rel="noreferrer">icwnow.net</a>
-                <a href="https://justjason.fyi" target="_blank" rel="noreferrer">justjason.fyi</a>
-            </div>
             <div class="social-links" aria-label="Social links">
                 <a href="https://github.com/jasrasr" target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
                 <a href="https://facebook.com/jasrasr" target="_blank" rel="noreferrer" aria-label="Facebook">FB</a>

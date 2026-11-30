@@ -28,6 +28,7 @@ body {
 }
 h1 { margin: 0; font-size: clamp(2.6rem, 8vw, 4rem); line-height: 1; letter-spacing: -.07em; }
 .intro { max-width: 31rem; margin: 1.2rem auto 2.8rem; color: var(--text); font-size: clamp(1rem, 2.8vw, 1.2rem); line-height: 1.5; }
+.domains { margin: 0 auto 2rem; text-align: center; }
 .link-list { display: grid; gap: .85rem; }
 .link-card {
     display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; min-height: 5.25rem;
