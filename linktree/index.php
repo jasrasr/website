@@ -1,0 +1,53 @@
+<?php
+$links = [
+    ['label' => 'Portfolio', 'description' => 'Selected work and experiments', 'url' => '#portfolio'],
+    ['label' => 'Latest writing', 'description' => 'Notes on technology and systems', 'url' => '#writing'],
+    ['label' => 'LinkedIn', 'description' => 'Connect professionally', 'url' => 'https://www.linkedin.com/'],
+    ['label' => 'Contact', 'description' => 'Start a conversation', 'url' => 'mailto:hello@example.com'],
+];
+?>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Jason Lamb — industrial technology, thoughtful systems, useful links.">
+    <title>Jason Lamb — Links</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="profile" aria-labelledby="profile-name">
+            <div class="avatar" aria-hidden="true">JL</div>
+            <h1 id="profile-name">Jason Lamb</h1>
+            <p class="intro">Industrial technology, thoughtful systems, useful links.</p>
+        </section>
+
+        <nav class="link-list" aria-label="Primary links">
+            <?php foreach ($links as $link): ?>
+                <a class="link-card" href="<?= htmlspecialchars($link['url'], ENT_QUOTES, 'UTF-8') ?>" <?= str_starts_with($link['url'], 'http') ? 'target="_blank" rel="noreferrer"' : '' ?>>
+                    <span>
+                        <strong><?= htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8') ?></strong>
+                        <small><?= htmlspecialchars($link['description'], ENT_QUOTES, 'UTF-8') ?></small>
+                    </span>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+            <?php endforeach; ?>
+        </nav>
+
+        <footer class="footer">
+            <div class="social-links" aria-label="Social links">
+                <a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
+                <a href="https://x.com/" target="_blank" rel="noreferrer" aria-label="X">X</a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">IG</a>
+                <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube">YT</a>
+            </div>
+            <p>Built with intention <span aria-hidden="true">·</span> <span id="year"></span></p>
+        </footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

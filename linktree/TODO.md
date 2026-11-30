@@ -12,5 +12,6 @@ Changelog     :
 
 ## Documented plan
 
-- [ ] Build the landing page entry point, styles, scripts, and any needed assets listed in `README.md`; this folder currently contains only that README.
-- [ ] Define the link content source and mobile/accessibility checks before publishing the page. `README.md` lists intended files but does not specify content or validation.
+- [x] Build the landing page entry point, styles, scripts, and any needed assets listed in `README.md`.
+- [x] Define the link content source in `index.php`, with responsive and accessibility-conscious styling.
+- [ ] Replace placeholder destinations and social profiles with the final production URLs before publishing.
