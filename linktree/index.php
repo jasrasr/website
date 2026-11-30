@@ -38,15 +38,7 @@ $links = [
         </nav>
 
         <footer class="footer">
-            <div class="social-links" aria-label="Social links">
-                <a href="https://github.com/jasrasr" target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
-                <a href="https://facebook.com/jasrasr" target="_blank" rel="noreferrer" aria-label="Facebook">FB</a>
-                <a href="https://youtube.com/jasrasr" target="_blank" rel="noreferrer" aria-label="YouTube">YT</a>
-                <a href="https://twitter.com/jasrasr" target="_blank" rel="noreferrer" aria-label="X / Twitter">X</a>
-                <a href="https://instagram.com/jasrasr" target="_blank" rel="noreferrer" aria-label="Instagram">IG</a>
-                <a href="https://jasonlamb.me" target="_blank" rel="noreferrer" aria-label="JasonLamb.me">WEB</a>
-                <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">IN</a>
-            </div>
+            <h2 class="domain-title">My Domains</h2>
             <div class="domain-links" aria-label="Jason Lamb domains">
                 <a href="https://jasonlamb.me" target="_blank" rel="noreferrer">jasonlamb.me</a>
                 <a href="https://jasr.me" target="_blank" rel="noreferrer">jasr.me</a>
@@ -55,6 +47,15 @@ $links = [
                 <a href="https://icwnow.com" target="_blank" rel="noreferrer">icwnow.com</a>
                 <a href="https://icwnow.net" target="_blank" rel="noreferrer">icwnow.net</a>
                 <a href="https://justjason.fyi" target="_blank" rel="noreferrer">justjason.fyi</a>
+            </div>
+            <div class="social-links" aria-label="Social links">
+                <a href="https://github.com/jasrasr" target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
+                <a href="https://facebook.com/jasrasr" target="_blank" rel="noreferrer" aria-label="Facebook">FB</a>
+                <a href="https://youtube.com/jasrasr" target="_blank" rel="noreferrer" aria-label="YouTube">YT</a>
+                <a href="https://twitter.com/jasrasr" target="_blank" rel="noreferrer" aria-label="X / Twitter">X</a>
+                <a href="https://instagram.com/jasrasr" target="_blank" rel="noreferrer" aria-label="Instagram">IG</a>
+                <a href="https://jasonlamb.me" target="_blank" rel="noreferrer" aria-label="JasonLamb.me">WEB</a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">IN</a>
             </div>
             <p>Built with intention <span aria-hidden="true">·</span> <span id="year"></span></p>
         </footer>
