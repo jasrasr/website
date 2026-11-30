@@ -40,10 +40,12 @@ $links = [
 
         <footer class="footer">
             <div class="social-links" aria-label="Social links">
-                <a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
-                <a href="https://x.com/" target="_blank" rel="noreferrer" aria-label="X">X</a>
-                <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">IG</a>
-                <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube">YT</a>
+                <a href="https://github.com/jasrasr" target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
+                <a href="https://facebook.com/jasrasr" target="_blank" rel="noreferrer" aria-label="Facebook">FB</a>
+                <a href="https://youtube.com/jasrasr" target="_blank" rel="noreferrer" aria-label="YouTube">YT</a>
+                <a href="https://twitter.com/jasrasr" target="_blank" rel="noreferrer" aria-label="X / Twitter">X</a>
+                <a href="https://instagram.com/jasrasr" target="_blank" rel="noreferrer" aria-label="Instagram">IG</a>
+                <a href="https://jasonlamb.me" target="_blank" rel="noreferrer" aria-label="JasonLamb.me">WEB</a>
             </div>
             <p>Built with intention <span aria-hidden="true">·</span> <span id="year"></span></p>
         </footer>
