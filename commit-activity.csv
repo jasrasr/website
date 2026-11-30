@@ -2324,3 +2324,4 @@ e4698dd43032e21ad6b8bcee16a800c56502d47b,2026-11-29T23:33:47-05:00,commit,Point 
 65f31603612a1f595540d22bdb456e6adb7dc544,2026-11-29T23:35:55-05:00,commit,Move LinkedIn to social footer,1,1,1,0,linktree
 2cfc314d1866729b465f5f504c37ef4c29c952b0,2026-11-30T06:35:48-05:00,commit,Add cost summary calculations and display in attendance tracker,4,43,3,0,workout-tracker
 ba302072987fde8a18269aaeecee887b94c2aae7,2026-11-30T06:43:09-05:00,commit,Update portfolio and domain links,2,13,2,0,linktree
+ae551e82b826ddcac3ec6ea085b9e5da630ae866,2026-11-30T06:43:30-05:00,commit,Add justjason domain link,1,1,0,0,linktree
