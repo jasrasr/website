@@ -9,15 +9,19 @@ const coverage = mask.getContext("2d", { willReadFrequently: true });
 const message = document.querySelector(".message");
 const messageTitle = message.querySelector("h2");
 const messageBody = message.querySelector("p");
+// Each message has a title, body, and optional link for the title.
 const messages = [
   ["Follow the white rabbit.", "Stay curious. There’s more beneath the surface."],
   ["Signal found.", "One small clue can change the whole picture."],
   ["You found the glitch.", "Sometimes the unexpected route is the right one."],
-  ["Exit unlocked.", "The next move is yours."],
+  ["Exit unlocked.", "Explore more projects.", "../projects/"],
   ["Look closer.", "The ordinary is full of hidden doors."],
   ["Message decoded.", "Question the pattern. Then make your own."],
 ];
 let currentMessage = -1;
+const titleLink = document.createElement("a");
+const overallRevealThreshold = 62;
+const textRevealThreshold = 0.8;
 const progress = document.querySelector("progress");
 const percentLabel = document.querySelector("#percent");
 const resetButton = document.querySelector("#reset");
@@ -72,8 +76,10 @@ function reset() {
   const hasPrevious = currentMessage >= 0;
   const choice = Math.floor(Math.random() * (messages.length - Number(hasPrevious)));
   currentMessage = hasPrevious && choice >= currentMessage ? choice + 1 : choice;
-  const [title, body] = messages[currentMessage];
-  messageTitle.textContent = title;
+  const [title, body, url] = messages[currentMessage];
+  titleLink.removeAttribute("href");
+  titleLink.textContent = title;
+  messageTitle.replaceChildren(url ? titleLink : title);
   messageBody.textContent = body;
   message.setAttribute("aria-hidden", "true");
   canvas.hidden = false;
@@ -88,22 +94,47 @@ function reveal() {
   previousPoint = null;
   canvas.hidden = true;
   message.removeAttribute("aria-hidden");
-  if (document.activeElement === revealButton) resetButton.focus();
+  const url = messages[currentMessage][2];
+  if (url) titleLink.href = url;
+  if (document.activeElement === revealButton) {
+    (url ? titleLink : resetButton).focus();
+  }
   revealButton.disabled = true;
   setProgress(100);
   announcement.textContent = message.innerText;
 }
 
-function updateProgress() {
-  progressFrame = 0;
-  const pixels = coverage.getImageData(0, 0, mask.width, mask.height).data;
+function clearedFraction(x, y, width, height) {
+  const pixels = coverage.getImageData(x, y, width, height).data;
   let cleared = 0;
   for (let index = 3; index < pixels.length; index += 4) {
     cleared += pixels[index] / 255;
   }
-  const percent = Math.floor(cleared * 100 / (mask.width * mask.height));
-  if (percent >= 62) reveal();
-  else setProgress(percent);
+  return cleared / (width * height);
+}
+
+function textCleared(element, bounds) {
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  const text = range.getBoundingClientRect();
+  const x = Math.max(0, Math.floor((text.left - bounds.left) * mask.width / bounds.width));
+  const y = Math.max(0, Math.floor((text.top - bounds.top) * mask.height / bounds.height));
+  const right = Math.min(mask.width, Math.ceil((text.right - bounds.left) * mask.width / bounds.width));
+  const bottom = Math.min(mask.height, Math.ceil((text.bottom - bounds.top) * mask.height / bounds.height));
+  return clearedFraction(x, y, right - x, bottom - y) >= textRevealThreshold;
+}
+
+function updateProgress() {
+  progressFrame = 0;
+  const percent = Math.floor(clearedFraction(0, 0, mask.width, mask.height) * 100);
+  if (percent >= overallRevealThreshold) {
+    const bounds = canvas.getBoundingClientRect();
+    if (textCleared(messageTitle, bounds) && textCleared(messageBody, bounds)) {
+      reveal();
+      return;
+    }
+  }
+  setProgress(percent);
 }
 
 function brush(target, from, to, radius) {

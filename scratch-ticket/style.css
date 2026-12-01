@@ -60,6 +60,14 @@ h1 {
   color: var(--green);
   font-size: clamp(1.55rem, 4vw, 3.5rem);
 }
+.message a[href] {
+  color: inherit;
+  text-underline-offset: .16em;
+}
+.message a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
 .message p { margin: 12px 0 0; line-height: 1.5; }
 canvas {
   position: absolute;
