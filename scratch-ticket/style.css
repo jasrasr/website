@@ -1,0 +1,118 @@
+﻿:root {
+  color-scheme: dark;
+  --background: #031109;
+  --green: #38ed54;
+  --text: #f3f7f2;
+  font-family: Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  color: var(--text);
+  background: var(--background);
+}
+main {
+  position: relative;
+  width: min(64vw, 960px);
+  margin: auto;
+  padding: clamp(42px, 9.5vh, 120px) 0 48px;
+  text-align: center;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2.3rem, 5.3vw, 5rem);
+  line-height: 1.12;
+}
+.intro {
+  margin: 12px 0 clamp(28px, 5.5vh, 64px);
+  font-size: clamp(1rem, 1.85vw, 1.85rem);
+  line-height: 1.4;
+}
+.code-rain {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.code-rain span {
+  position: absolute;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: .7rem;
+  letter-spacing: .16em;
+  color: #279c3a;
+  mask-image: repeating-linear-gradient(transparent, #000 12%, transparent 26%);
+}
+.ticket {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 220px;
+  aspect-ratio: 960 / 442;
+  border: 2px solid var(--green);
+  background: #061c10;
+}
+.message { padding: 20px; }
+.message h2 {
+  margin: 0;
+  color: var(--green);
+  font-size: clamp(1.55rem, 4vw, 3.5rem);
+}
+.message p { margin: 12px 0 0; line-height: 1.5; }
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 30px);
+  margin-top: clamp(16px, 3.4vh, 36px);
+}
+#percent { white-space: nowrap; font-size: clamp(.78rem, 1.5vw, 1.35rem); }
+progress {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: clamp(9px, 1.5vw, 20px);
+  border: 1px solid var(--green);
+  background: transparent;
+}
+progress::-webkit-progress-bar { background: transparent; }
+progress::-webkit-progress-value { background: var(--green); }
+progress::-moz-progress-bar { background: var(--green); }
+button {
+  min-height: 44px;
+  padding: 8px clamp(10px, 1.8vw, 26px);
+  border: 1px solid var(--green);
+  background: var(--background);
+  color: inherit;
+  font: inherit;
+  font-size: clamp(.85rem, 1.4vw, 1.25rem);
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #12351c; }
+button:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+button:disabled { opacity: .7; cursor: default; }
+#reveal {
+  margin-top: clamp(22px, 4.8vh, 52px);
+  padding: 10px clamp(22px, 3vw, 48px);
+  font-size: clamp(1rem, 1.85vw, 1.8rem);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 720px) {
+  main { width: calc(100% - 32px); }
+  .code-rain { opacity: .35; }
+}

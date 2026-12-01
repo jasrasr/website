@@ -1,0 +1,9 @@
+{
+  "name": "Scratch Ticket",
+  "category": "games",
+  "description": "Scratch through a Matrix-style grid to uncover a hidden message.",
+  "order": 51,
+  "navigation": {
+    "order": 51
+  }
+}
