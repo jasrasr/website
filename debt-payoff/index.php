@@ -1,7 +1,7 @@
 <?php
 /*
     Debt Payoff Planner
-    Revision: 1.0.5
+    Revision: 1.1.0
     Description: Main dashboard with login, registration, shared viewer/editor debt access, reversible audit history, daily backup and recovery controls, per-loan amortization tables, top-nav access to the rendered readme, and a once-per-update notice.
 */
 
@@ -10,6 +10,8 @@ declare(strict_types=1);
 require_once __DIR__ . '/config.php';
 
 $flash = '';
+$csvPreview = null;
+$csvToken = '';
 $error = '';
 $sharedIdentity = debtPayoffIdentityConfig() !== null;
 
@@ -63,12 +65,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $username = (string)$account['username'];
         $targetDatasetOwner = resolveDatasetOwner($username, (string)($_POST['dataset_owner'] ?? $_GET['dataset'] ?? $username));
 
-        if ($action === 'save_loan') {
+        if (in_array($action, ['csv_preview','csv_commit','csv_export'], true)) {
+            try {
+                if (!canAccessDataset($username, $targetDatasetOwner) || $targetDatasetOwner !== (string)($_POST['dataset_owner'] ?? '')) throw new InvalidArgumentException('Dataset access denied.');
+                if (!$sharedIdentity && (!is_string($_POST['csv_csrf']??null) || empty($_SESSION['dp_csv_csrf']) || !hash_equals($_SESSION['dp_csv_csrf'],$_POST['csv_csrf']))) throw new InvalidArgumentException('Reload the page and retry.');
+                if ($action === 'csv_export') {
+                    header('Content-Type: text/csv; charset=UTF-8'); header('Content-Disposition: attachment; filename="debt-export.csv"'); header('Cache-Control: no-store');
+                    dpCsvExport(readUserData($targetDatasetOwner)['loans']); exit;
+                }
+                if (!canEditDataset($username,$targetDatasetOwner)) throw new InvalidArgumentException('Edit access required.');
+                $before=readUserData($targetDatasetOwner);
+                $digest=hash('sha256',serialize($before));
+                if ($action === 'csv_preview') {
+                    unset($_SESSION['dp_csv_preview']);
+                    $file=$_FILES['csv_file']??[];
+                    if (($file['error']??-1)!==UPLOAD_ERR_OK || ($file['size']??0)>1048576 || !is_uploaded_file($file['tmp_name'])) throw new InvalidArgumentException('Select a CSV under 1 MB.');
+                    $rows=dpCsvParse(file_get_contents($file['tmp_name']));
+                    [, $csvPreview]=dpImport($before,$rows);
+                    $csvToken=bin2hex(random_bytes(24));
+                    $_SESSION['dp_csv_preview']=['token'=>$csvToken,'owner'=>$targetDatasetOwner,'actor'=>$username,'digest'=>$digest,'expires'=>time()+600,'rows'=>$rows];
+                } else {
+                    $pending=$_SESSION['dp_csv_preview']??[];
+                    unset($_SESSION['dp_csv_preview']);
+                    if (!is_string($_POST['preview_token']??null) || empty($pending['token']) || !hash_equals($pending['token'],$_POST['preview_token']) || ($pending['owner']??null)!==$targetDatasetOwner || ($pending['actor']??null)!==$username || ($pending['digest']??null)!==$digest || ($pending['expires']??0)<time()) throw new InvalidArgumentException('Preview expired or dataset changed; upload again.');
+                    [$after,$changes]=dpImport($before,$pending['rows']);
+                    if ($after!==$before) {
+                        createBackupSnapshot($targetDatasetOwner,$username,'csv-import-'.bin2hex(random_bytes(4)),'Before CSV import');
+                        replaceUserDataWithAudit($targetDatasetOwner,$after,$username,'csv_import','Imported CSV accounts.', ['count'=>count($changes)]);
+                    }
+                    $flash='CSV import complete.';
+                }
+            } catch (InvalidArgumentException|JsonException $ex) { $error=$ex->getMessage(); }
+        } elseif ($action === 'save_loan') {
             if (!canEditDataset($username, $targetDatasetOwner)) {
                 $error = 'You do not have edit access to that dataset.';
             } else {
-                saveLoan($targetDatasetOwner, $_POST);
-                $flash = 'Loan saved.';
+                try { saveLoan($targetDatasetOwner, $_POST); $flash = 'Loan saved.'; } catch (InvalidArgumentException|JsonException $ex) { $error=$ex->getMessage(); }
             }
         } elseif ($action === 'delete_loan') {
             if (!canEditDataset($username, $targetDatasetOwner)) {
@@ -301,6 +333,38 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
     </section>
     <?php endif; ?>
 
+    <section class="card">
+        <h2>CSV Import / Export</h2>
+        <?php $_SESSION['dp_csv_csrf'] ??= bin2hex(random_bytes(32)); ?>
+        <form method="post">
+            <?= debtPayoffCsrfField() ?>
+            <input type="hidden" name="csv_csrf" value="<?= h($_SESSION['dp_csv_csrf']) ?>">
+            <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
+            <button name="action" value="csv_export">Download CSV</button>
+        </form>
+        <?php if ($canEditCurrentDataset): ?>
+        <form method="post" enctype="multipart/form-data">
+            <?= debtPayoffCsrfField() ?>
+            <input type="hidden" name="csv_csrf" value="<?= h($_SESSION['dp_csv_csrf']) ?>">
+            <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
+            <label>CSV file (max 1 MB)<input type="file" name="csv_file" accept=".csv,text/csv" required></label>
+            <button name="action" value="csv_preview">Preview CSV</button>
+        </form>
+        <?php if ($csvPreview !== null): ?>
+        <h3>Import preview — no changes saved</h3>
+        <p class="small">Review each account match and balance. Confirm only if correct. Unknown plan APRs are modeled as zero; fixed fees are included in financing costs.</p>
+        <table><thead><tr><th>Account</th><th>Action</th><th>Balance</th><th>Plans</th></tr></thead><tbody>
+        <?php foreach ($csvPreview as $change): ?><tr><td><?= h($change['name']) ?></td><td><?= h($change['action']) ?></td><td><?= h(currency($change['balance'])) ?></td><td><?= h($change['plans']) ?></td></tr><?php endforeach ?>
+        </tbody></table>
+        <form method="post">
+            <?= debtPayoffCsrfField() ?>
+            <input type="hidden" name="csv_csrf" value="<?= h($_SESSION['dp_csv_csrf']) ?>">
+            <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
+            <input type="hidden" name="preview_token" value="<?= h($csvToken) ?>">
+            <button name="action" value="csv_commit">Confirm import and create backup</button>
+        </form>
+        <?php endif; endif; ?>
+    </section>
     <section class="two-column">
         <form method="get" class="card">
             <h2>Dataset Access</h2>
@@ -644,6 +708,16 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
             <input type="hidden" name="action" value="save_loan">
             <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
             <input type="hidden" name="loan_id" value="<?= h((string)$loan['id']) ?>">
+            <?php if (!empty($loan['flex_plans'])): ?>
+            <div class="full-width">
+              <h3>Installment plans (included in account balance)</h3>
+              <table><thead><tr><th>Plan</th><th>Status</th><th>Principal</th><th>Payment</th><th>APR</th><th>Fee</th></tr></thead><tbody>
+              <?php foreach ($loan['flex_plans'] as $p): ?><tr><td><?= h($p['plan_number']) ?></td><td><?= h($p['status']) ?></td><td><?= h(currency($p['remaining_principal'])) ?></td><td><?= h(currency($p['monthly_payment'])) ?></td><td><?= $p['interest_rate_percent']===null?'Unknown':h(pct($p['interest_rate_percent'])) ?></td><td><?= h(currency($p['monthly_fee'])) ?></td></tr><?php endforeach ?>
+              </tbody></table>
+              <p class="small">Projection assumes unknown APR is 0%, monthly fees recur while principal remains, and no early payoff penalty. Pending plans excluded until activated. Actual lender allocation may differ.</p>
+              <details><summary>Edit plan details (JSON)</summary><label>Plan records <textarea name="flex_plans_json" rows="12"><?= h(json_encode($loan['flex_plans'], JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)) ?></textarea></label></details>
+            </div>
+            <?php endif; ?>
             <label>Loan name
                 <input type="text" name="name" value="<?= h((string)$loan['name']) ?>" required>
             </label>
