@@ -171,6 +171,7 @@ final class Directory
                 $id = $input['id'] ?? '';
                 if (!isset($r['users'][$id])) throw new \InvalidArgumentException('User not found.');
                 $user = &$r['users'][$id];
+                $before = $user;
                 switch ($action) {
                     case 'save-user':
                         $user['active'] = isset($input['active']);
@@ -196,7 +197,8 @@ final class Directory
                         break;
                     default: throw new \InvalidArgumentException('Unknown action.');
                 }
-                ++$user['version']; // Revoke all sessions after account/security changes.
+                // Keep existing sessions on no-op saves; real security changes still revoke them.
+                if ($user !== $before) ++$user['version'];
             }
             return $r;
         });
