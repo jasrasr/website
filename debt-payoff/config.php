@@ -1,7 +1,7 @@
 <?php
 /*
     Debt Payoff Planner
-    Revision: 1.0.5
+    Revision: 1.1.0
     Description: Shared configuration, authentication, private per-user storage, shared viewer/editor access, per-user audit logs, daily backups with recovery, revision-aware update notices, payoff calculations, strategy simulations, changelog rendering, and admin helpers.
 */
 
@@ -10,8 +10,8 @@ declare(strict_types=1);
 date_default_timezone_set('America/New_York');
 
 const APP_NAME = 'Debt Payoff Planner';
-const APP_REVISION = '1.0.5';
-const APP_UPDATED = '2026-07-25';
+const APP_REVISION = '1.1.0';
+const APP_UPDATED = '2026-12-01';
 const DATA_DIR = __DIR__ . '/data';
 const USER_DATA_DIR = DATA_DIR . '/users';
 const BACKUP_DATA_DIR = DATA_DIR . '/backups';
@@ -834,6 +834,11 @@ function normalizeLoanPayload(array $payload, ?array $existing = null): array
     $loan['annual_extra_month'] = min(12, max(1, (int)($payload['annual_extra_month'] ?? 1)));
     $loan['lump_sum'] = max(0, numericField($payload, 'lump_sum'));
     $loan['notes'] = trim((string)($payload['notes'] ?? ''));
+    if (isset($payload['flex_plans_json'])) {
+        $loan['flex_plans'] = dpPlans(json_decode((string)$payload['flex_plans_json'], true, 32, JSON_THROW_ON_ERROR), $loan['current_balance'], $loan['monthly_payment']);
+    } elseif (isset($loan['flex_plans'])) {
+        $loan['flex_plans'] = dpPlans($loan['flex_plans'], $loan['current_balance'], $loan['monthly_payment']);
+    }
     return $loan;
 }
 
@@ -960,6 +965,7 @@ function payoffDateLabel(?string $isoDate): string
 
 function amortizeLoan(array $loan, bool $useExtras): array
 {
+    if (!empty($loan['flex_plans'])) return dpAmortizeComposite($loan, $useExtras);
     $balance = round((float)($loan['current_balance'] ?? 0), 2);
     $apr = max(0, (float)($loan['apr'] ?? 0));
     $monthlyPayment = max(0, (float)($loan['monthly_payment'] ?? 0));
@@ -992,7 +998,7 @@ function amortizeLoan(array $loan, bool $useExtras): array
     while ($balance > 0.009 && $step < 1200) {
         $periodDate = $startDate->modify('+' . $step . ' month');
         $startingBalance = $balance;
-        $interest = round($startingBalance * $monthlyRate, 2);
+        $interest = round($startingBalance * $monthlyRate + (float)($loan['monthly_fee'] ?? 0), 2);
         $extraPayment = $extraMonthly;
 
         if ($step === 0 && $lumpSum > 0) {
@@ -1002,7 +1008,7 @@ function amortizeLoan(array $loan, bool $useExtras): array
             $extraPayment += $annualExtra;
         }
 
-        if (($monthlyPayment + $extraPayment) <= $interest && $monthlyRate > 0) {
+        if (($monthlyPayment + $extraPayment) <= $interest && ($monthlyRate > 0 || !empty($loan['monthly_fee']))) {
             $negativeAmortization = true;
             $rows[] = [
                 'payment_number' => $step + 1,
@@ -1081,6 +1087,7 @@ function simulateStrategy(array $loans, float $extraBudget, string $method): arr
     $months = 0;
     $startDate = new DateTimeImmutable('first day of this month');
 
+    $loans = array_merge([], ...array_map('dpSegments', $loans));
     foreach ($loans as $loan) {
         $balance = round((float)($loan['current_balance'] ?? 0), 2);
         if ($balance <= 0) {
@@ -1092,6 +1099,7 @@ function simulateStrategy(array $loans, float $extraBudget, string $method): arr
             'balance' => $balance,
             'apr' => max(0, (float)($loan['apr'] ?? 0)),
             'min_payment' => max(0, (float)($loan['monthly_payment'] ?? 0)),
+            'monthly_fee' => (float)($loan['monthly_fee'] ?? 0),
         ];
     }
 
@@ -1126,7 +1134,7 @@ function simulateStrategy(array $loans, float $extraBudget, string $method): arr
         $payments = [];
 
         foreach ($activeLoans as $index => $loan) {
-            $interest = round($loan['balance'] * ($loan['apr'] / 100 / 12), 2);
+            $interest = round($loan['balance'] * ($loan['apr'] / 100 / 12) + $loan['monthly_fee'], 2);
             $activeLoans[$index]['balance'] = round($loan['balance'] + $interest, 2);
             $interestTotal += $interest;
 
@@ -1214,7 +1222,7 @@ function overallMetrics(array $loans, ?array $loanSummaries = null): array
         $totalDebt += $balance;
         $totalOriginalBalance += (float)($loan['original_balance'] ?? 0);
         $totalMinimums += (float)($loan['monthly_payment'] ?? 0);
-        $weightedAprNumerator += $balance * (float)($loan['apr'] ?? 0);
+        foreach (dpSegments($loan) as $segment) $weightedAprNumerator += $segment['current_balance'] * (float)$segment['apr'];
 
         $loanId = (string)($loan['id'] ?? '');
         $summary = ($loanSummaries !== null && isset($loanSummaries[$loanId]) && is_array($loanSummaries[$loanId]))
@@ -1415,6 +1423,7 @@ function humanBytes(int $bytes): string
     return number_format($value, 2) . ' TB';
 }
 
+require_once __DIR__ . '/import.php';
 require_once __DIR__ . '/identity.php';
 
 if (debtPayoffIdentityConfig() === null) {
