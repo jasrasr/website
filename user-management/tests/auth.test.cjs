@@ -76,6 +76,9 @@ test('central setup, shared sessions, project permissions, revocation and persis
   assert.equal((await admin.post({action:'create-user',username:'READER',name:'Duplicate',password:temporary})).status,400);
   const readerId=userId('reader'), adminId=userId('admin');
   assert.equal((await admin.post({action:'grant',id:readerId,project:'alpha',role:'viewer'})).status,303);
+  const adminVersion=state().users[adminId].version;
+  assert.equal((await admin.post({action:'save-user',id:adminId,active:'on',account_role:'super_admin',all_projects:'on',directory_admin:'on'})).status,303);
+  assert.equal(state().users[adminId].version,adminVersion);
   assert.equal((await admin.post({action:'save-user',id:adminId})).status,400); // Last admin cannot be disabled/demoted.
   assert.equal(state().users[adminId].active,true);
   const reader=new Browser(), second=new Browser();
@@ -90,6 +93,12 @@ test('central setup, shared sessions, project permissions, revocation and persis
   assert.equal((await second.request('/alpha/?json=1')).status,401);
   assert.equal((await reader.login('reader',temporary)).status,401);
   assert.equal((await reader.login('reader',permanent)).status,303);
+  const readerVersion=state().users[readerId].version;
+  assert.equal((await admin.post({action:'save-user',id:readerId,active:'on',account_role:'user'})).status,303);
+  assert.equal((await admin.post({action:'grant',id:readerId,project:'alpha',role:'viewer'})).status,303);
+  assert.equal((await admin.post({action:'grant',id:readerId,project:'beta',role:'remove'})).status,303);
+  assert.equal(state().users[readerId].version,readerVersion);
+  assert.equal((await reader.request('/alpha/?json=1')).status,200);
   let page=await reader.request();assert.match(page.html,/&lt;script&gt;/);assert.doesNotMatch(page.html,/<script>/);
   let allowed=await reader.request('/alpha/?json=1');assert.equal(allowed.status,200);assert.doesNotMatch(allowed.html,/"hash"/);
   assert.equal((await reader.request('/alpha/?json=1&role=member')).status,403);
@@ -125,4 +134,3 @@ test('central setup, shared sessions, project permissions, revocation and persis
   assert.equal((await new Browser().login('throttle',temporary)).status,401);
   assert.doesNotMatch(logs,/Fatal error|Warning:|Uncaught/);
 });
-

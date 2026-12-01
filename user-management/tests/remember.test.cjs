@@ -70,6 +70,7 @@ class Browser{
  }
 }
 const password='example-password-for-tests-2026';
+function state(){return JSON.parse(fs.readFileSync(path.join(data,'directory.json'),'utf8')).records;}
 test('default idle session, opt-in remembered login, and global logout',async()=>{
  let ready=false;
  for(let i=0;i<100;i++){
@@ -115,6 +116,14 @@ test('default idle session, opt-in remembered login, and global logout',async()=
  assert.ok(remaining>6 && remaining<8,'remember expiry is bounded at seven days');
  const visited=await browser.request();
  assert.match(visited.text,/Signed in as/);
+ const member=Object.values(state().users).find(user=>user.username==='member');
+ const version=member.version;
+ assert.equal((await browser.post('save-user',{
+  id:member.id,active:'on',account_role:'super_admin',all_projects:'on',directory_admin:'on'
+ })).status,303);
+ assert.equal(Object.values(state().users).find(user=>user.username==='member').version,version);
+ assert.match((await browser.request()).text,/Signed in as/,
+  'no-op self-save keeps the current authenticated session');
  const refreshed=visited.cookies.find(x=>/;\s*expires=/i.test(x));
  if(refreshed){
   const expiry=refreshed.match(/expires=([^;]+)/i);
@@ -151,4 +160,3 @@ test('default idle session, opt-in remembered login, and global logout',async()=
   'the original remember token cannot restore a session after logout');
  console.log('Passed: short fallback, default-on durable seven-day login, host cleanup recovery, absolute expiry and shared sign-out.');
 });
-
