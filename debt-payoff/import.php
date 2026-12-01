@@ -18,7 +18,12 @@ function dpPlans(mixed $plans, float $balance, float $payment): array {
         if (!is_string($number) || !preg_match('/^[A-Za-z0-9_-]{1,40}$/D',$number) || isset($seen[$number])) throw new InvalidArgumentException('Missing or duplicate plan number.');
         $seen[$number]=true;
         if (!in_array($p['status'] ?? '', ['active','pending','paid_off'],true) || ($p['included_in_parent_balance'] ?? null)!==true) throw new InvalidArgumentException('Plans must be included in parent balance and have a valid status.');
-        foreach (['original_principal','remaining_principal','monthly_payment','monthly_fee'] as $key) $p[$key]=dpAmount($p[$key]??null,$key);
+        foreach (['original_principal','monthly_payment','monthly_fee'] as $key) $p[$key]=dpAmount($p[$key]??null,$key);
+        $remaining = $p['remaining_principal'] ?? null;
+        if (($p['status'] ?? '') === 'pending' && $remaining === null) {
+            $remaining = 0;
+        }
+        $p['remaining_principal'] = dpAmount($remaining, 'remaining_principal');
         $p['interest_rate_percent']=dpAmount($p['interest_rate_percent']??null,'plan APR',true);
         if ($p['interest_rate_percent']!==null && $p['interest_rate_percent']>100) throw new InvalidArgumentException('Plan APR exceeds 100%.');
         if ($p['remaining_principal']>$p['original_principal'] || ($p['status']==='paid_off' && $p['remaining_principal']>0)) throw new InvalidArgumentException('Invalid remaining principal.');
@@ -30,12 +35,14 @@ function dpPlans(mixed $plans, float $balance, float $payment): array {
 }
 function dpCsvParse(string $raw): array {
     if (strlen($raw)>1048576 || str_contains($raw,"\0") || !preg_match('//u',$raw)) throw new InvalidArgumentException('CSV must be UTF-8 and under 1 MB.');
-    $f=fopen('php://temp','w+'); fwrite($f,preg_replace('/^\xEF\xBB\xBF/','',$raw)); rewind($f);
+    $f=fopen('php://temp','w+'); $raw=preg_replace('/^\xEF\xBB\xBF/','',$raw); rewind($f);
+    $delimiter = str_contains(strtok($raw, "\r\n") ?: '', "\t") ? "\t" : ',';
+    fwrite($f,$raw); rewind($f);
     try {
-        $header=fgetcsv($f,0,',','"','');
+        $header=fgetcsv($f,0,$delimiter,'"','');
         if (!$header || count(array_unique($header))!==count($header) || array_diff(['account_name','creditor','account_type','last_four','balance','apr_percent','monthly_payment'],$header)) throw new InvalidArgumentException('Missing or duplicate CSV headers.');
         $rows=[];
-        while (($values=fgetcsv($f,0,',','"',''))!==false) {
+        while (($values=fgetcsv($f,0,$delimiter,'"',''))!==false) {
             if ($values===[null]) continue;
             if (count($rows)>=200 || count($values)!==count($header)) throw new InvalidArgumentException('Invalid row width or too many rows.');
             $row=array_combine($header,$values);
@@ -54,7 +61,10 @@ function dpCsvParse(string $raw): array {
             if ($row['apr_percent']>100) throw new InvalidArgumentException('APR exceeds 100%.');
             foreach (['credit_limit','original_balance'] as $key) dpAmount($row[$key]??null,$key,true);
             foreach (['balance_date','origination_date','payment_due_date','maturity_date'] as $key) {
-                $v=$row[$key]??''; if ($v!=='' && (!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$v) || !checkdate((int)substr($v,5,2),(int)substr($v,8,2),(int)substr($v,0,4)))) throw new InvalidArgumentException('Invalid '.$key);
+                $v=trim((string)($row[$key]??''));
+                if (preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/D',$v,$m)) $v=sprintf('%04d-%02d-%02d',(int)$m[3],(int)$m[1],(int)$m[2]);
+                if ($v!=='' && (!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$v) || !checkdate((int)substr($v,5,2),(int)substr($v,8,2),(int)substr($v,0,4)))) throw new InvalidArgumentException('Invalid '.$key);
+                $row[$key]=$v;
             }
             $row['plans']=dpPlans(empty($row['flex_plans_json'])?[]:json_decode($row['flex_plans_json'],true,32,JSON_THROW_ON_ERROR),$row['balance'],$row['monthly_payment']);
             $rows[]=$row;

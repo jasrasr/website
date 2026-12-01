@@ -354,3 +354,28 @@ th {
         padding: 12px;
     }
 }
+.budget-chart {
+    display: grid;
+    gap: .55rem;
+    margin-top: 1rem;
+}
+
+.budget-chart-row {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(8rem, 1fr) 4rem;
+    align-items: center;
+    gap: .65rem;
+    font-size: .9rem;
+}
+
+.budget-chart-label { text-align: right; }
+.budget-chart-track { height: .8rem; background: #e8edf0; border-radius: 999px; overflow: hidden; }
+.budget-chart-bar { display: block; height: 100%; background: #168a8a; border-radius: inherit; }
+.compact-tools { max-width: 42rem; }
+.compact-actions { align-items: end; gap: .75rem; }
+.compact-actions form { display: flex; align-items: end; gap: .5rem; flex-wrap: wrap; }
+.compact-actions button { width: auto; }
+
+@media (max-width: 600px) {
+    .budget-chart-row { grid-template-columns: 4.5rem minmax(5rem, 1fr) 3.5rem; gap: .4rem; }
+}

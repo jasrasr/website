@@ -268,6 +268,7 @@ $metrics = overallMetrics($loans, $loanSummaries);
 $strategyBudget = (float)($userData['profile']['strategy_extra_budget'] ?? 0);
 $snowball = simulateStrategy($loans, $strategyBudget, 'snowball');
 $avalanche = simulateStrategy($loans, $strategyBudget, 'avalanche');
+$budgetAnalysis = strategyBudgetAnalysis($loans, $strategyBudget, 'avalanche');
 $backupSnapshots = $isOwnDataset ? array_slice(readBackupSnapshots($datasetOwner), 0, 20) : [];
 $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 20) : [];
 ?>
@@ -333,7 +334,7 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
     </section>
     <?php endif; ?>
 
-    <section class="card">
+    <section class="card compact-tools" hidden>
         <h2>CSV Import / Export</h2>
         <?php $_SESSION['dp_csv_csrf'] ??= bin2hex(random_bytes(32)); ?>
         <form method="post">
@@ -364,7 +365,6 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
             <button name="action" value="csv_commit">Confirm import and create backup</button>
         </form>
         <?php endif; endif; ?>
-    </section>
     <section class="two-column">
         <form method="get" class="card">
             <h2>Dataset Access</h2>
@@ -380,64 +380,6 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
             </div>
         </form>
 
-        <?php if ($isOwnDataset): ?>
-        <div class="card">
-            <h2>Share This Data</h2>
-            <form method="post" class="loan-form-grid">
-                <?= debtPayoffCsrfField() ?>
-                <input type="hidden" name="action" value="grant_share">
-                <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
-                <label>Username
-                    <input type="text" name="shared_username" required>
-                </label>
-                <label>Access
-                    <select name="share_permission"><?= renderPermissionOptions('viewer') ?></select>
-                </label>
-                <div class="actions full-width">
-                    <button type="submit">Grant Access</button>
-                </div>
-            </form>
-            <?php if (!empty($userData['sharing'])): ?>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>User</th>
-                            <th>Access</th>
-                            <th>Granted</th>
-                            <th>Revoke</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    <?php foreach ($userData['sharing'] as $share): ?>
-                        <tr>
-                            <td><?= h((string)$share['username']) ?></td>
-                            <td><?= h(ucfirst((string)$share['permission'])) ?></td>
-                            <td><?= h(formatTimestamp((string)($share['granted_at'] ?? ''))) ?></td>
-                            <td>
-                                <form method="post" class="inline-form">
-                                    <?= debtPayoffCsrfField() ?>
-                                    <input type="hidden" name="action" value="revoke_share">
-                                    <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
-                                    <input type="hidden" name="shared_username" value="<?= h((string)$share['username']) ?>">
-                                    <button type="submit" class="danger">Revoke</button>
-                                </form>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                    </tbody>
-                </table>
-            </div>
-            <?php else: ?>
-            <p class="small">No shared users yet.</p>
-            <?php endif; ?>
-        </div>
-        <?php else: ?>
-        <div class="card">
-            <h2>Shared Access</h2>
-            <p class="small">This dataset belongs to <strong><?= h($datasetOwner) ?></strong>. Only the owner can add or remove sharing entries.</p>
-        </div>
-        <?php endif; ?>
     </section>
 
     <section class="stats-grid">
@@ -465,6 +407,22 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
             </div>
             <p class="small">This compares the debt snowball method against the highest-APR avalanche method using the same extra monthly payoff budget.</p>
         </form>
+
+        <div class="card">
+            <h2>Budget sensitivity</h2>
+            <p class="small">Estimated months until debt-free as monthly extra strategy budget changes. This uses avalanche order: highest APR first.</p>
+            <?php $maxMonths = max(1, ...array_column($budgetAnalysis['points'], 'months')); ?>
+            <div class="budget-chart" role="img" aria-label="Debt-free timeline by monthly extra budget">
+                <?php foreach ($budgetAnalysis['points'] as $point): ?>
+                <div class="budget-chart-row">
+                    <span class="budget-chart-label"><?= h(currency($point['budget'])) ?></span>
+                    <span class="budget-chart-track"><span class="budget-chart-bar" style="width: <?= h((string)round(($point['months'] / $maxMonths) * 100, 1)) ?>%"></span></span>
+                    <strong><?= h((string)$point['months']) ?> mo</strong>
+                </div>
+                <?php endforeach; ?>
+            </div>
+            <p class="small">At the saved budget of <?= h(currency($strategyBudget)) ?>, projected debt-free date: <?= h(payoffDateLabel($budgetAnalysis['current']['payoff_date'])) ?>.</p>
+        </div>
 
         <div class="card">
             <h2>What This Baseline Covers</h2>
@@ -593,6 +551,23 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
         </div>
     </section>
 
+    <section class="card">
+        <h2>Recommended monthly allocation</h2>
+        <p class="small">Pay each other debt at its bare minimum and direct the remaining strategy budget to the current avalanche target.</p>
+        <?php if (!empty($budgetAnalysis['allocation'])): ?>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Debt</th><th>Recommended payment</th></tr></thead>
+                <tbody>
+                <?php foreach ($budgetAnalysis['allocation'] as $payment): ?>
+                    <tr><td><?= h((string)$payment['name']) ?></td><td><?= h(currency((float)$payment['payment'])) ?></td></tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+        <?php else: ?><p class="small">No outstanding debts require allocation.</p><?php endif; ?>
+    </section>
+
     <?php if ($canEditCurrentDataset): ?>
     <section class="card">
         <h2>Add Loan</h2>
@@ -656,9 +631,18 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
     </section>
     <?php endif; ?>
 
+    <?php if (!empty($loans)): ?>
+    <section class="card debt-links">
+        <h2>Debt sections</h2>
+        <nav aria-label="Debt sections">
+            <?php foreach ($loans as $loan): ?><a href="#loan-<?= h((string)$loan['id']) ?>"><?= h((string)$loan['name']) ?></a><?php endforeach; ?>
+        </nav>
+    </section>
+    <?php endif; ?>
+
     <?php foreach ($loans as $loan): ?>
     <?php $summary = $loanSummaries[(string)($loan['id'] ?? '')] ?? summarizeLoan($loan); ?>
-    <section class="card loan-card">
+    <section class="card loan-card" id="loan-<?= h((string)$loan['id']) ?>">
         <div class="loan-card-header">
             <div>
                 <h2><?= h((string)$loan['name']) ?></h2>
@@ -776,7 +760,7 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
         </form>
         <?php endif; ?>
 
-        <details class="schedule-block" open>
+        <details class="schedule-block">
             <summary>Adjusted amortization table</summary>
             <div class="table-wrap">
                 <table class="schedule-table">
@@ -845,6 +829,90 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
         </details>
     </section>
     <?php endforeach; ?>
+
+    <?php if ($isOwnDataset): ?>
+    <section class="card">
+        <h2>Share This Data</h2>
+        <form method="post" class="loan-form-grid">
+            <?= debtPayoffCsrfField() ?>
+            <input type="hidden" name="action" value="grant_share">
+            <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
+            <label>Username
+                <input type="text" name="shared_username" required>
+            </label>
+            <label>Access
+                <select name="share_permission"><?= renderPermissionOptions('viewer') ?></select>
+            </label>
+            <div class="actions full-width">
+                <button type="submit">Grant Access</button>
+            </div>
+        </form>
+        <?php if (!empty($userData['sharing'])): ?>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>User</th><th>Access</th><th>Granted</th><th>Revoke</th></tr></thead>
+                <tbody>
+                <?php foreach ($userData['sharing'] as $share): ?>
+                    <tr>
+                        <td><?= h((string)$share['username']) ?></td>
+                        <td><?= h(ucfirst((string)$share['permission'])) ?></td>
+                        <td><?= h(formatTimestamp((string)($share['granted_at'] ?? ''))) ?></td>
+                        <td><form method="post" class="inline-form">
+                            <?= debtPayoffCsrfField() ?>
+                            <input type="hidden" name="action" value="revoke_share">
+                            <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
+                            <input type="hidden" name="shared_username" value="<?= h((string)$share['username']) ?>">
+                            <button type="submit" class="danger">Revoke</button>
+                        </form></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+        <?php else: ?><p class="small">No shared users yet.</p><?php endif; ?>
+    </section>
+    <?php else: ?>
+    <section class="card">
+        <h2>Shared Access</h2>
+        <p class="small">This dataset belongs to <strong><?= h($datasetOwner) ?></strong>. Only the owner can add or remove sharing entries.</p>
+    </section>
+    <?php endif; ?>
+
+    <section class="card compact-tools">
+        <h2>CSV Import / Export</h2>
+        <?php $_SESSION['dp_csv_csrf'] ??= bin2hex(random_bytes(32)); ?>
+        <div class="actions compact-actions">
+            <form method="post">
+                <?= debtPayoffCsrfField() ?>
+                <input type="hidden" name="csv_csrf" value="<?= h($_SESSION['dp_csv_csrf']) ?>">
+                <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
+                <button name="action" value="csv_export">Download CSV</button>
+            </form>
+            <?php if ($canEditCurrentDataset): ?>
+            <form method="post" enctype="multipart/form-data">
+                <?= debtPayoffCsrfField() ?>
+                <input type="hidden" name="csv_csrf" value="<?= h($_SESSION['dp_csv_csrf']) ?>">
+                <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
+                <label>CSV file <input type="file" name="csv_file" accept=".csv,text/csv" required></label>
+                <button name="action" value="csv_preview">Preview CSV</button>
+            </form>
+            <?php endif; ?>
+        </div>
+        <?php if ($csvPreview !== null): ?>
+        <h3>Import preview — no changes saved</h3>
+        <p class="small">Review each account match and balance. Confirm only if correct. Unknown plan APRs are modeled as zero; fixed fees are included in financing costs.</p>
+        <div class="table-wrap"><table><thead><tr><th>Account</th><th>Action</th><th>Balance</th><th>Plans</th></tr></thead><tbody>
+        <?php foreach ($csvPreview as $change): ?><tr><td><?= h($change['name']) ?></td><td><?= h($change['action']) ?></td><td><?= h(currency($change['balance'])) ?></td><td><?= h($change['plans']) ?></td></tr><?php endforeach ?>
+        </tbody></table></div>
+        <form method="post">
+            <?= debtPayoffCsrfField() ?>
+            <input type="hidden" name="csv_csrf" value="<?= h($_SESSION['dp_csv_csrf']) ?>">
+            <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
+            <input type="hidden" name="preview_token" value="<?= h($csvToken) ?>">
+            <button name="action" value="csv_commit">Confirm import and create backup</button>
+        </form>
+        <?php endif; ?>
+    </section>
 </main>
 </body>
 </html>

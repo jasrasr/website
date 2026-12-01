@@ -1211,6 +1211,33 @@ function simulateStrategy(array $loans, float $extraBudget, string $method): arr
     ];
 }
 
+function strategyBudgetAnalysis(array $loans, float $currentBudget, string $method = 'avalanche'): array
+{
+    $currentBudget = max(0, round($currentBudget, 2));
+    $budgets = array_values(array_unique(array_filter([
+        0.0, 100.0, 250.0, 500.0, 750.0, 1000.0, $currentBudget,
+    ], static fn(float $budget): bool => $budget >= 0)));
+    sort($budgets, SORT_NUMERIC);
+    $points = [];
+    foreach ($budgets as $budget) {
+        $simulation = simulateStrategy($loans, $budget, $method);
+        $points[] = [
+            'budget' => $budget,
+            'months' => $simulation['months'],
+            'interest' => $simulation['interest_total'],
+            'payoff_date' => $simulation['payoff_date'],
+        ];
+    }
+
+    $current = simulateStrategy($loans, $currentBudget, $method);
+    return [
+        'method' => $method,
+        'points' => $points,
+        'current' => $current,
+        'allocation' => $current['timeline'][0]['payments'] ?? [],
+    ];
+}
+
 function overallMetrics(array $loans, ?array $loanSummaries = null): array
 {
     $totalDebt = 0.0;

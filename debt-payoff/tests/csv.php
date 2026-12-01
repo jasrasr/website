@@ -18,6 +18,13 @@ check(count($segments)===2,'Pending excluded');
 check(array_sum(array_column($segments,'current_balance'))===1000.0,'No duplicate balance');
 check(array_sum(array_column($segments,'monthly_payment'))===100.0,'No duplicate payment');
 check($segments[1]['monthly_fee']===5.0,'Fee kept');
+
+$pending=['plan_number'=>'P1','status'=>'pending','original_principal'=>'100','remaining_principal'=>null,'monthly_payment'=>'35','monthly_fee'=>'1','included_in_parent_balance'=>true];
+$tsv="account_name\tcreditor\taccount_type\tlast_four\tbalance\tbalance_date\tapr_percent\tmonthly_payment\tflex_plans_json\n";
+$tsv.="Pending Card\tExample Bank\tcredit_card\t9999\t1000\t11/30/2026\t20\t100\t".json_encode([$pending])."\n";
+$parsedTsv=dpCsvParse($tsv);
+check($parsedTsv[0]['balance_date']==='2026-11-30','US dates normalize');
+check($parsedTsv[0]['plans'][0]['remaining_principal']===0.0,'Pending null principal normalizes');
 [$again,$preview]=dpImport($data,$rows);
 check($again===$data,'Idempotent import');
 rejected(fn()=>dpImport($data,[$rows[0],$rows[0]]));
