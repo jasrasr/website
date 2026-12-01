@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 
 const canvas = document.querySelector("canvas");
 const context = canvas.getContext("2d");
@@ -7,6 +7,17 @@ mask.width = 96;
 mask.height = 44;
 const coverage = mask.getContext("2d", { willReadFrequently: true });
 const message = document.querySelector(".message");
+const messageTitle = message.querySelector("h2");
+const messageBody = message.querySelector("p");
+const messages = [
+  ["Follow the white rabbit.", "Stay curious. There’s more beneath the surface."],
+  ["Signal found.", "One small clue can change the whole picture."],
+  ["You found the glitch.", "Sometimes the unexpected route is the right one."],
+  ["Exit unlocked.", "The next move is yours."],
+  ["Look closer.", "The ordinary is full of hidden doors."],
+  ["Message decoded.", "Question the pattern. Then make your own."],
+];
+let currentMessage = -1;
 const progress = document.querySelector("progress");
 const percentLabel = document.querySelector("#percent");
 const resetButton = document.querySelector("#reset");
@@ -57,6 +68,13 @@ function reset() {
   previousPoint = null;
   coverage.clearRect(0, 0, mask.width, mask.height);
   paintCover();
+  // Draw from the other messages so a reset always changes the ticket.
+  const hasPrevious = currentMessage >= 0;
+  const choice = Math.floor(Math.random() * (messages.length - Number(hasPrevious)));
+  currentMessage = hasPrevious && choice >= currentMessage ? choice + 1 : choice;
+  const [title, body] = messages[currentMessage];
+  messageTitle.textContent = title;
+  messageBody.textContent = body;
   message.setAttribute("aria-hidden", "true");
   canvas.hidden = false;
   revealButton.disabled = false;
@@ -144,7 +162,7 @@ for (let column = 0; column < 14; column++) {
   const stream = document.createElement("span");
   stream.style[column < 7 ? "left" : "right"] = (0.8 + (column % 7) * 1.32) + "%";
   stream.style.top = (-column * 17) + "px";
-  stream.style.opacity = 0.19 + (column % 4) * 0.09;
+  stream.style.opacity = 0.27 + (column % 4) * 0.10;
   stream.textContent = Array.from({ length: 120 }, (_, row) =>
     glyphs[(column * 19 + row * 13 + row * column) % glyphs.length]).join("");
   rain.append(stream);

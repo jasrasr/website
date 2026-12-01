@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   color-scheme: dark;
   --background: #031109;
   --green: #38ed54;
@@ -101,9 +101,21 @@ button:hover:not(:disabled) { background: #12351c; }
 button:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
 button:disabled { opacity: .7; cursor: default; }
 #reveal {
-  margin-top: clamp(22px, 4.8vh, 52px);
-  padding: 10px clamp(22px, 3vw, 48px);
-  font-size: clamp(1rem, 1.85vw, 1.8rem);
+  position: absolute;
+  inset: auto auto 8px 0;
+  min-height: 24px;
+  padding: 2px 6px;
+  font-size: .7rem;
+}
+#reveal:not(:focus) {
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 .sr-only {
   position: absolute;
@@ -114,5 +126,5 @@ button:disabled { opacity: .7; cursor: default; }
 }
 @media (max-width: 720px) {
   main { width: calc(100% - 32px); }
-  .code-rain { opacity: .35; }
+  .code-rain { opacity: .48; }
 }
