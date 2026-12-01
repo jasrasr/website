@@ -25,4 +25,55 @@ rejected(fn()=>dpPlans([$p,$p],1000,200));
 rejected(fn()=>dpPlans([$p],100,100));
 rejected(fn()=>dpPlans([$p],1000,10));
 $old=$rows; $old[0]['balance_date']='2025-12-31'; rejected(fn()=>dpImport($data,$old));
-echo "CSV tests passed\n";
+$blank = $rows[0]; $blank['balance_date'] = '';
+rejected(fn()=>dpImport($data, [$blank]));
+unset($blank['balance_date']);
+rejected(fn()=>dpImport($data, [$blank]));
+$otherIdentity = $rows[0]; $otherIdentity['last_four'] = '5678';
+rejected(fn()=>dpImport($data, [$rows[0], $otherIdentity]));
+[$sameName] = dpImport(['loans'=>[]], [$rows[0], $otherIdentity]);
+check(count($sameName['loans']) === 2, 'Distinct new identities with the same name stay separate');
+
+foreach (['Student Loan'=>'Student Loans', 'Home Equity'=>'Home Equity', 'Medical Debt'=>'Medical', 'Other'=>'Other'] as $type => $category) {
+    $current = $data['loans'][0];
+    $current['type'] = $type;
+    $current['category'] = $category;
+    $current['original_balance'] = 1345.67;
+    $current['name'] = '- Example';
+    $current['notes'] = "'- Keep this apostrophe";
+    $current['import_meta']['creditor'] = '=Example';
+    $current['import_meta']['original_balance'] = 1234;
+    ob_start();
+    dpCsvExport([$current]);
+    $export = ob_get_clean();
+    check(str_contains($export, "'- Example") && str_contains($export, "'=Example"), 'Spreadsheet formulas escaped');
+    $decoded = dpCsvParse($export);
+    check($decoded[0]['creditor'] === '=Example', 'Formula escaping round-trips');
+    [$roundTrip] = dpImport(['loans'=>[$current]], $decoded);
+    check(count($roundTrip['loans']) === 1, 'Escaped name still matches');
+    $restored = $roundTrip['loans'][0];
+    foreach (['name', 'notes', 'type', 'category', 'original_balance'] as $field) {
+        check($current[$field] === $restored[$field], 'Round trip retains '.$field);
+    }
+}
+
+$composite = $data['loans'][0];
+$composite['apr'] = 0;
+$composite['current_balance'] = 1000;
+$composite['monthly_payment'] = 100;
+$composite['extra_monthly'] = 100;
+$composite['flex_plans'] = [array_replace($p, [
+    'original_principal'=>1000, 'remaining_principal'=>1000, 'monthly_payment'=>100, 'monthly_fee'=>0
+])];
+check(dpAmortizeComposite($composite, false)['months'] === 10, 'Plan baseline pays its minimum');
+check(dpAmortizeComposite($composite, true)['months'] === 5, 'Monthly extras reach a plan-only balance');
+$composite['extra_monthly'] = 0;
+$composite['annual_extra'] = 250;
+$composite['annual_extra_month'] = (int)date('n');
+$composite['lump_sum'] = 250;
+$composite['current_balance'] = 1050;
+$composite['monthly_payment'] = 200;
+$projection = dpAmortizeComposite($composite, true);
+check($projection['rows'][0]['payment'] === 700.0, 'Unused minimum, annual extra and lump sum reach outstanding segments');
+check($projection['rows'][0]['extra'] === 500.0 && $projection['months'] === 3, 'Payoff carries the parent capacity forward');
+echo "CSV and installment tests passed\n";

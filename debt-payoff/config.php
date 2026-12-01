@@ -1087,6 +1087,12 @@ function simulateStrategy(array $loans, float $extraBudget, string $method): arr
     $months = 0;
     $startDate = new DateTimeImmutable('first day of this month');
 
+    $baseCapacity = max(0, $extraBudget);
+    foreach ($loans as $loan) {
+        if (round((float)($loan['current_balance'] ?? 0), 2) > 0) {
+            $baseCapacity += max(0, (float)($loan['monthly_payment'] ?? 0));
+        }
+    }
     $loans = array_merge([], ...array_map('dpSegments', $loans));
     foreach ($loans as $loan) {
         $balance = round((float)($loan['current_balance'] ?? 0), 2);
@@ -1114,7 +1120,6 @@ function simulateStrategy(array $loans, float $extraBudget, string $method): arr
         ];
     }
 
-    $baseCapacity = array_sum(array_map(fn(array $loan) => $loan['min_payment'], $activeLoans)) + max(0, $extraBudget);
     $negativeAmortization = false;
 
     while (!empty($activeLoans) && $months < 1200) {
@@ -1146,6 +1151,7 @@ function simulateStrategy(array $loans, float $extraBudget, string $method): arr
         foreach ($activeLoans as $index => $loan) {
             $payment = min($activeLoans[$index]['balance'], $loan['min_payment']);
             $activeLoans[$index]['balance'] = round($activeLoans[$index]['balance'] - $payment, 2);
+            $availableExtra += $loan['min_payment'] - $payment;
             $payments[] = [
                 'name' => $loan['name'],
                 'payment' => $payment,

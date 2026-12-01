@@ -39,7 +39,15 @@ function dpCsvParse(string $raw): array {
             if ($values===[null]) continue;
             if (count($rows)>=200 || count($values)!==count($header)) throw new InvalidArgumentException('Invalid row width or too many rows.');
             $row=array_combine($header,$values);
+            $encoded = ($row['dp_text_encoding'] ?? '') === 'apostrophe-v1';
             $row=array_intersect_key($row,array_flip(dpCsvFields()));
+            if ($encoded) {
+                foreach ($row as $field => $value) {
+                    if (str_starts_with($value, "'") && dpCsvNeedsEscape(substr($value, 1))) {
+                        $row[$field] = substr($value, 1);
+                    }
+                }
+            }
             foreach (['account_name','creditor','account_type'] as $key) if (trim($row[$key])==='' || strlen($row[$key])>200) throw new InvalidArgumentException('Invalid '.$key);
             if (!preg_match('/^(?:[0-9]{4})?$/D',$row['last_four'])) throw new InvalidArgumentException('Invalid last four digits.');
             foreach (['balance','apr_percent','monthly_payment'] as $key) $row[$key]=dpAmount($row[$key],$key);
@@ -59,19 +67,38 @@ function dpIdentity(array $row): string {
     return strtolower(trim((string)($row['creditor']??''))).'|'.strtolower(trim((string)($row['account_type']??''))).'|'.(($row['last_four']??'')!==''?$row['last_four']:strtolower(trim((string)($row['account_name']??''))));
 }
 function dpImport(array $data, array $rows): array {
-    $seen=[]; $changes=[];
+    $seen=[]; $destinations=[]; $changes=[];
+    $existing = $data['loans'];
     foreach ($rows as $row) {
         $key=dpIdentity($row); if (isset($seen[$key])) throw new InvalidArgumentException('Duplicate account in CSV.'); $seen[$key]=true;
-        $matches=[];
-        foreach ($data['loans'] as $i=>$loan) {
+        $matches=[]; $nameMatches=[];
+        foreach ($existing as $i=>$loan) {
             $meta=$loan['import_meta']??[];
-            if (($meta && dpIdentity($meta)===$key) || strcasecmp(trim($loan['name']),trim($row['account_name']))===0) $matches[]=$i;
+            if ($meta && dpIdentity($meta)===$key) $matches[]=$i;
+            if (strcasecmp(trim($loan['name']),trim($row['account_name']))===0) $nameMatches[]=$i;
         }
+        $matches = $matches ?: $nameMatches;
         if (count($matches)>1) throw new InvalidArgumentException('Ambiguous account match: '.$row['account_name']);
-        $i=$matches[0]??null; $old=$i===null?null:$data['loans'][$i];
-        if ($old && !empty($old['import_meta']['balance_date']) && !empty($row['balance_date']) && $row['balance_date']<$old['import_meta']['balance_date']) throw new InvalidArgumentException('Older balance would overwrite newer account: '.$row['account_name']);
-        $type=match($row['account_type']) {'credit_card'=>'Credit Card','auto_loan'=>'Auto Loan','mortgage'=>'Mortgage','personal_loan'=>'Personal Loan',default=>'Loan'};
-        $category=match($type) {'Credit Card'=>'Credit Cards','Auto Loan'=>'Auto Loans','Mortgage'=>'Mortgage','Personal Loan'=>'Personal Loans',default=>'Other'};
+        $i=$matches[0]??null; $old=$i===null?null:$existing[$i];
+        if ($i !== null) {
+            if (isset($destinations[$i])) throw new InvalidArgumentException('Multiple CSV rows target the same account: '.$row['account_name']);
+            $destinations[$i] = true;
+        }
+        $oldDate = $old['import_meta']['balance_date'] ?? '';
+        if ($oldDate !== '' && ($row['balance_date'] ?? '') < $oldDate) {
+            throw new InvalidArgumentException('An older or undated balance would overwrite a dated account: '.$row['account_name']);
+        }
+        [$type, $category] = match (strtolower(trim($row['account_type']))) {
+            'credit_card' => ['Credit Card', 'Credit Cards'],
+            'auto_loan' => ['Auto Loan', 'Auto Loans'],
+            'mortgage' => ['Mortgage', 'Mortgage'],
+            'personal_loan' => ['Personal Loan', 'Personal Loans'],
+            'student_loan' => ['Student Loan', 'Student Loans'],
+            'home_equity' => ['Home Equity', 'Home Equity'],
+            'medical_debt' => ['Medical Debt', 'Medical'],
+            default => ['Other', 'Other'],
+        };
+        if (($old['type'] ?? null) === $type) $category = $old['category'];
         $loan=$old??defaultLoan($row['account_name'],$type,$category,0,0,0,'',0);
         $loan['name']=$row['account_name']; $loan['type']=$type; $loan['category']=$category;
         $loan['current_balance']=$row['balance']; $loan['apr']=$row['apr_percent']; $loan['monthly_payment']=$row['monthly_payment'];
@@ -92,14 +119,23 @@ function dpImport(array $data, array $rows): array {
     }
     return [$data,$changes];
 }
+function dpCsvNeedsEscape(string $value): bool
+{
+    return preg_match("/^'|^[\s]*[=+@-]|^[\t\r\n]/", $value) === 1;
+}
+
 function dpCsvExport(array $loans): void {
-    $f=fopen('php://output','w'); fputcsv($f,dpCsvFields(),',','"','');
+    $f=fopen('php://output','w'); $fields = dpCsvFields();
+    fputcsv($f, [...$fields, 'dp_text_encoding'], ',', '"', '');
     foreach ($loans as $loan) {
         $r=$loan['import_meta']??[];
-        $r=array_replace($r,['account_name'=>$loan['name'],'creditor'=>$r['creditor']??$loan['name'],'account_type'=>$r['account_type']??str_replace(' ','_',strtolower($loan['type'])),'last_four'=>$r['last_four']??'','balance'=>$loan['current_balance'],'apr_percent'=>$loan['apr'],'monthly_payment'=>$loan['monthly_payment'],'origination_date'=>$loan['original_date'],'original_balance'=>$r['original_balance']??$loan['original_balance'],'notes'=>$loan['notes'],'flex_plans_json'=>json_encode($loan['flex_plans']??[],JSON_THROW_ON_ERROR)]);
+        $r=array_replace($r,['account_name'=>$loan['name'],'creditor'=>$r['creditor']??$loan['name'],'account_type'=>str_replace(' ','_',strtolower($loan['type'])),'last_four'=>$r['last_four']??'','balance'=>$loan['current_balance'],'apr_percent'=>$loan['apr'],'monthly_payment'=>$loan['monthly_payment'],'origination_date'=>$loan['original_date'],'original_balance'=>$loan['original_balance'],'notes'=>$loan['notes'],'flex_plans_json'=>json_encode($loan['flex_plans']??[],JSON_THROW_ON_ERROR)]);
         // Spreadsheet formula injection protection for human-entered text.
-        $values=array_map(function($key) use($r) { $v=(string)($r[$key]??''); return preg_match('/^[\s]*[=+@-]|^[\t\r\n]/',$v)?"'".$v:$v; },dpCsvFields());
-        fputcsv($f,$values,',','"','');
+        $values = array_map(function (string $key) use ($r): string {
+            $value = (string)($r[$key] ?? '');
+            return dpCsvNeedsEscape($value) ? "'" . $value : $value;
+        }, $fields);
+        fputcsv($f, [...$values, 'apostrophe-v1'], ',', '"', '');
     } fclose($f);
 }
 function dpSegments(array $loan): array {
@@ -117,15 +153,87 @@ function dpSegments(array $loan): array {
     $base['current_balance']=max(0,round($base['current_balance'],2)); $base['monthly_payment']=max(0,round($base['monthly_payment'],2));
     array_unshift($segments,$base); return $segments;
 }
-function dpAmortizeComposite(array $loan,bool $extras): array {
-    $parts=array_map(fn($p)=>amortizeLoan($p,$extras),dpSegments($loan));
-    $rows=[]; $out=$parts[0]; 
-    foreach (['interest_total','principal_total','extra_total','remaining_balance'] as $key) $out[$key]=round(array_sum(array_column($parts,$key)),2);
-    $out['months']=max(array_column($parts,'months')); $out['negative_amortization']=in_array(true,array_column($parts,'negative_amortization'),true);
-    $dates=array_filter(array_column($parts,'payoff_date')); $out['payoff_date']=$out['remaining_balance']>0 || !$dates?null:max($dates);
-    foreach ($parts as $part) foreach ($part['rows'] as $i=>$row) {
-        if (!isset($rows[$i])) $rows[$i]=$row;
-        else foreach (['starting_balance','payment','principal','interest','extra','ending_balance'] as $k) $rows[$i][$k]=round($rows[$i][$k]+$row[$k],2);
+function dpAmortizeComposite(array $loan, bool $useExtras): array
+{
+    $segments = dpSegments($loan);
+    if (count($segments) === 1) {
+        return amortizeLoan($segments[0], $useExtras);
     }
-    ksort($rows); $out['rows']=array_values($rows); return $out;
+
+    $rows = [];
+    $interestTotal = $principalTotal = $extraTotal = 0.0;
+    $remaining = round((float)$loan['current_balance'], 2);
+    $monthlyPayment = max(0, (float)$loan['monthly_payment']);
+    $start = new DateTimeImmutable('first day of this month');
+    $negativeAmortization = false;
+
+    for ($step = 0; $remaining > 0.009 && $step < 1200; $step++) {
+        $period = $start->modify('+' . $step . ' month');
+        $startingBalance = $remaining;
+        $interest = $minimumPaid = 0.0;
+        foreach ($segments as &$segment) {
+            $balance = $segment['current_balance'];
+            if ($balance <= 0.009) continue;
+            $charge = round($balance * $segment['apr'] / 1200 + ($segment['monthly_fee'] ?? 0), 2);
+            $due = round($balance + $charge, 2);
+            $minimum = min($due, $segment['monthly_payment']);
+            $segment['current_balance'] = round($due - $minimum, 2);
+            $interest += $charge;
+            $minimumPaid += $minimum;
+        }
+        unset($segment);
+
+        $unusedMinimum = max(0, round($monthlyPayment - $minimumPaid, 2));
+        $extraBudget = 0.0;
+        if ($useExtras) {
+            $extraBudget = max(0, (float)($loan['extra_monthly'] ?? 0));
+            if ($step === 0) $extraBudget += max(0, (float)($loan['lump_sum'] ?? 0));
+            $annualMonth = min(12, max(1, (int)($loan['annual_extra_month'] ?? 1)));
+            if ((int)$period->format('n') === $annualMonth) {
+                $extraBudget += max(0, (float)($loan['annual_extra'] ?? 0));
+            }
+        }
+
+        $payment = $minimumPaid;
+        $extraPaid = 0.0;
+        // Pay the base balance first, then use any remainder on plans in stored order.
+        foreach ($segments as &$segment) {
+            $fromMinimum = min($segment['current_balance'], $unusedMinimum);
+            $unusedMinimum = round($unusedMinimum - $fromMinimum, 2);
+            $fromExtra = min(round($segment['current_balance'] - $fromMinimum, 2), $extraBudget);
+            $extraBudget = round($extraBudget - $fromExtra, 2);
+            $segment['current_balance'] = round($segment['current_balance'] - $fromMinimum - $fromExtra, 2);
+            $payment += $fromMinimum + $fromExtra;
+            $extraPaid += $fromExtra;
+        }
+        unset($segment);
+
+        $remaining = round(array_sum(array_column($segments, 'current_balance')), 2);
+        $principal = max(0, round($payment - $interest, 2));
+        $interestTotal += $interest;
+        $principalTotal += $principal;
+        $extraTotal += $extraPaid;
+        $negativeAmortization = $negativeAmortization || $remaining > $startingBalance;
+        $rows[] = [
+            'payment_number' => $step + 1,
+            'period' => $period->format('Y-m'),
+            'starting_balance' => $startingBalance,
+            'payment' => round($payment, 2),
+            'principal' => $principal,
+            'interest' => round($interest, 2),
+            'extra' => round($extraPaid, 2),
+            'ending_balance' => $remaining,
+        ];
+    }
+
+    return [
+        'rows' => $rows,
+        'interest_total' => round($interestTotal, 2),
+        'principal_total' => round($principalTotal, 2),
+        'extra_total' => round($extraTotal, 2),
+        'months' => count($rows),
+        'payoff_date' => $remaining <= 0.009 && $rows ? $rows[array_key_last($rows)]['period'] . '-01' : null,
+        'negative_amortization' => $negativeAmortization,
+        'remaining_balance' => $remaining,
+    ];
 }
