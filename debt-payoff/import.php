@@ -209,7 +209,7 @@ function dpAmortizeComposite(array $loan, bool $useExtras): array
         unset($segment);
 
         $remaining = round(array_sum(array_column($segments, 'current_balance')), 2);
-        $principal = max(0, round($payment - $interest, 2));
+        $principal = round($payment - $interest, 2);
         $interestTotal += $interest;
         $principalTotal += $principal;
         $extraTotal += $extraPaid;
