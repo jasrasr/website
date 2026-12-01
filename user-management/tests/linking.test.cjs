@@ -3,13 +3,16 @@ const {test,after}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {spawn,execFileSync}=require('node:child_process');
-const root=path.resolve(__dirname,'../..'),temp=fs.mkdtempSync(path.join(os.tmpdir(),'jasr-linking-'));
+const root=path.resolve(__dirname,'../..'),temp=fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()),'jasr-linking-'));
 for(const name of ['1-Framework','user-management','finances'])fs.cpSync(path.join(root,name),path.join(temp,name),{recursive:true});
 for(const name of ['user-management','finances']){
   const dir=path.join(temp,name,'data');
   for(const file of fs.readdirSync(dir))if(file!=='.htaccess')fs.rmSync(path.join(dir,file),{recursive:true,force:true});
 }
 fs.writeFileSync(path.join(temp,'user-management/config.local.php'),"<?php return ['secure_cookie'=>false];");
+fs.cpSync(path.join(root,'debt-payoff'),path.join(temp,'debt-payoff'),{
+  recursive:true,filter:source=>source!==path.join(root,'debt-payoff','data')
+});
 const adminPassword='test-admin-secret-2026',userPassword='test-member-secret-2026';
 execFileSync('php',[path.join(temp,'user-management/setup.php'),'admin','Administrator'],{input:adminPassword+'\n'});
 const configPath=path.join(temp,'finances/config.private.php');
@@ -34,7 +37,7 @@ const base='http://127.0.0.1:18770',portal='/user-management/',linkPage=portal+'
 class Browser{
  cookie='';csrf='';nonce='';cookies=new Map();
  async request(url=portal,values=null,json=false){
-  const headers={Cookie:this.cookie};const options={headers,redirect:'manual'};
+  const headers={Cookie:this.cookie};const options={signal:AbortSignal.timeout(5000),headers,redirect:'manual'};
   if(values){options.method='POST';headers['Content-Type']=json?'application/json':'application/x-www-form-urlencoded';
     if(json){headers['X-CSRF-Token']=this.csrf;options.body=JSON.stringify(values);}
     else options.body=new URLSearchParams({csrf:this.csrf,...values});}
@@ -199,4 +202,45 @@ test('adapter permissions cap global roles, reject stale permissions, and commit
  check($d->read()['users'][$target]['projects']['test'] === 'viewer');
  `);
  execFileSync('php',['-d','display_errors=0',script],{stdio:['ignore','pipe','pipe']});
+});
+
+test('Debt Payoff tile launches the administrator-linked plan through shared sign-in',async()=>{
+ const page='/debt-payoff/';
+ const admin=new Browser();
+ assert.equal((await admin.login('admin',adminPassword)).status,303);
+ assert.equal((await admin.adminPost({action:'save-project',project:'debt-payoff',name:'Debt Payoff',path:page})).status,303);
+ const portalPage=await admin.request();
+ assert.match(portalPage.html,/href="\/debt-payoff\/\?shared=1"/);
+ const launch=page+'?shared=1';
+ const missing=await admin.request(launch);
+ assert.equal(missing.status,403);
+ assert.match(missing.html,/link your existing Debt Payoff plan/);
+ const legacy=new Browser();
+ const registered=await legacy.request(page,{action:'register',username:'old-owner',password:'local-demo-only'});
+ assert.equal(registered.status,302,logs);
+ const plan=path.join(temp,'debt-payoff/data/users/old-owner.json');
+ const original=fs.readFileSync(plan,'utf8');
+ const linking=portal+'links.php?project=debt-payoff';
+ const listing=await admin.request(linking);
+ assert.equal(listing.status,200);
+ assert.match(listing.html,/The sample account cannot be linked/);
+ const preview=await admin.request(linking,{action:'preview',project:'debt-payoff',legacy_id:'old-owner',target_id:id('admin')});
+ assert.equal(preview.status,200,preview.html);
+ assert.match(preview.html,/Confirm this mapping/);
+ const applied=await admin.request(linking,{action:'apply',project:'debt-payoff',nonce:admin.nonce,confirm:'yes'});
+ assert.equal(applied.status,303,applied.html);
+ assert.equal(applied.headers.get('location'),linking);
+ assert.equal(fs.readFileSync(plan,'utf8'),original);
+ assert.equal((await legacy.request(page)).status,303);
+ assert.equal((await admin.login('admin',adminPassword)).status,303);
+ const opened=await admin.request(launch);
+ assert.equal(opened.status,200,opened.html);
+ assert.match(opened.html,/old-owner \(My Data\)/);
+ assert.doesNotMatch(opened.html,/<h2>Login<\/h2>/);
+ const invalid=await admin.request(page,{action:'save_strategy',csrf:'bad'});
+ assert.equal(invalid.status,403);
+ assert.equal((await admin.request(page,{action:'save_strategy',strategy_extra_budget:'125'})).status,200);
+ assert.equal(JSON.parse(fs.readFileSync(plan,'utf8')).profile.strategy_extra_budget,125);
+ assert.equal((await admin.request(page,{action:'logout'})).status,303);
+ assert.equal((await admin.request(launch)).status,303);
 });

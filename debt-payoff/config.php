@@ -73,9 +73,11 @@ function readJsonFile(string $path, array $fallback = []): array
 function writeJsonFile(string $path, array $data): void
 {
     ensureAppFolders();
-    $tmpPath = $path . '.tmp';
-    file_put_contents($tmpPath, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), LOCK_EX);
-    rename($tmpPath, $path);
+    debtPayoffStorageLock(DATA_DIR, function () use ($path, $data): void {
+        $tmpPath = $path . '.tmp';
+        file_put_contents($tmpPath, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), LOCK_EX);
+        rename($tmpPath, $path);
+    });
 }
 
 function cleanUsername(string $username): string

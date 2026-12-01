@@ -58,6 +58,9 @@ final class AccountLinks
         foreach ([Permissions::maximum($target), $existing, $target['projects'][$this->adapter->project()] ?? null] as $cap) {
             if ($cap !== null && isset(Permissions::RANKS[$cap]) && Permissions::RANKS[$cap] < Permissions::RANKS[$effective]) $effective = $cap;
         }
+        if (!in_array($effective, $this->adapter->supportedRoles(), true)) {
+            throw new \InvalidArgumentException('The central account lacks a supported role for this project.');
+        }
         return ['sourceRole' => $sourceRole, 'reviewedRole' => $reviewedRole, 'existingRole' => $existing,
             'effectiveRole' => $effective, 'project' => $this->adapter->project(), 'legacyId' => $legacyId, 'targetId' => $targetId,
             'targetUsername' => $target['username'], 'targetName' => $target['name'],

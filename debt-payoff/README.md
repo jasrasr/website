@@ -43,7 +43,11 @@ Baseline PHP app for private, per-user loan tracking and payoff planning.
 - Initial baseline starts at `1.0.0`
 ## Shared sign-in
 
-Debt Payoff can use the sibling User Management app. Before switching, back up the live Debt Payoff data directory and confirm that the host denies direct HTTP access to it. Deploy Debt Payoff alongside User Management and its framework, and register project ID `debt-payoff` at its deployed path in User Management. Grant `member` access or higher to each intended user.
+Register project ID `debt-payoff` with its actual URL in User Management. Under **Link existing project accounts**, choose **Link a Debt Payoff account**, preview the existing plan and central account, and confirm ownership. The first approved portal link switches Debt Payoff to shared sign-in. Link all intended users during the cutover so everyone can open their existing plans. A site administrator should back up the live data directory and verify that the host denies direct HTTP access to it before applying links. Users whose links were just approved need to sign back into User Management, then click the Debt Payoff tile.
+
+### Existing installations with a private mapping file
+
+An existing private mapping file takes precedence. Keep its verified links in place if you already use it. For manual activation, register project ID `debt-payoff` at its deployed path in User Management and grant `member` access or higher to each intended user.
 
 On the host, create `debt-payoff/data/identity.json` with a verified one-to-one map from permanent User Management account IDs to existing Debt Payoff usernames. Keep this file out of Git and create it only when the mappings are ready.
 
@@ -57,4 +61,4 @@ On the host, create `debt-payoff/data/identity.json` with a verified one-to-one 
 
 The config file activates shared sign-in. Verify each linked user can open their existing plan and retains the intended sharing permissions. Test logout and revoked project access. Shared mode requires an existing local account and plan for each link. Local registration and account administration are disabled in this mode. Account and project access are managed in User Management.
 
-To roll back, remove the config file from its live path and retain a private backup. Local login resumes against the same saved plans.
+To roll back a private-file activation, remove the config file from its live path and retain a private backup. Portal approval records live in the central directory. For a portal cutover rollback, use the previous Debt Payoff code during maintenance and retain the central records and private backups. Both methods keep the same saved plans.
