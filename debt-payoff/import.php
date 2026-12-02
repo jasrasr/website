@@ -216,7 +216,7 @@ function dpAmortizeComposite(array $loan, bool $useExtras): array
         $interestTotal += $interest;
         $principalTotal += $principal;
         $extraTotal += $extraPaid;
-        $negativeAmortization = $negativeAmortization || $remaining > $startingBalance;
+        $negativeAmortization = $negativeAmortization || $remaining >= $startingBalance;
         $rows[] = [
             'payment_number' => $step + 1,
             'period' => $period->format('Y-m'),
