@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01 — 1.1.0
+- Added CSV preview, import, export, account matching, history and pre-import snapshots.
+- Added nested installment plans with separate APR and monthly fee modeling; pending and paid plans excluded from active segments.
+- Installment projections are estimates; unknown APRs modeled as zero and fees treated as financing costs.
+
 ## 2026-07-25
 - Revision 1.0.5 added a once-per-update notice that appears after a new page version is loaded.
 - The notice includes a dismiss option and a direct link to the changelog.

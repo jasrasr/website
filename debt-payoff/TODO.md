@@ -16,7 +16,7 @@ The items below are proposed enhancements. The current app already has snapshot 
 - Add recurring extra-payment calendars instead of a single annual blue moon payment.
 - Add adjustable interest-rate schedules for teaser APRs, HELOC resets, and ARM mortgage changes.
 - Add escrow, taxes, insurance, and dynamic minimum-payment formulas for credit cards and mortgages.
-- Add import and export for CSV, JSON, and spreadsheet formats.
+- Add standalone JSON and spreadsheet formats; CSV supported in 1.1.0.
 
 ## User Experience
 - Add payoff charts, balance history, and printable payoff reports.
@@ -33,4 +33,4 @@ The items below are proposed enhancements. The current app already has snapshot 
 ## Code-informed follow-up
 
 - Add regression checks for rate-schedule and recurring-payment calculations before changing the amortization model.
-- Define how imported loans and changed interest schedules interact with the existing audit and snapshot restore flows.
+- Extend CSV regression coverage, structured plan editing, lender-specific payment allocation and fee cancellation, and concurrency-safe dataset mutations.
