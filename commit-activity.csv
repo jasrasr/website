@@ -2346,6 +2346,21 @@ fa2e2c2fec8fc331ea8156f00c3cee0fb92c2474,2026-12-01T06:19:53-05:00,commit,Requir
 796bd64f98551926d641c42390e48c8c5e3ac2ec,2026-12-01T07:37:27-05:00,merge,Merge branch 'main' into fix-identity-noop-session-revocation,1,1,0,0,linktree
 6ef6fa2a3be8579678811cd46879d05017c85ea0,2026-12-01T11:39:12-05:00,merge,Merge pull request #213 from jasrasr/fix-identity-noop-session-revocation,4,24,5,0,user-management
 fcfd7b6930a1f7583ecbc42f8cf7dbb7db0cf2f7,2026-12-01T11:44:51-05:00,commit,Open linked Debt Payoff plans from User Management,10,207,20,0,debt-payoff | user-management
+f1528cefd47775beaeb3c40987c79dab12305375,2026-12-01T11:50:55-05:00,commit,"Add bounded CSV parsing, account upsert, export and installment segmentation",1,131,0,0,debt-payoff
+18b473a84fa2557a5c00269641c34d403f0e5753,2026-12-01T11:51:09-05:00,commit,Integrate installment segments into amortization and strategy estimates,1,16,7,0,debt-payoff
+76c1f6d8244f900942e2aee1709799e92a9bc9dc,2026-12-01T11:52:06-05:00,commit,"Add authenticated CSV preview, commit, export and installment editor",1,78,4,0,debt-payoff
+047035e11e1f32ed63e5ff77b4fef357910f4b13,2026-12-01T11:52:20-05:00,commit,Document Debt Payoff 1.1.0 VERSION.txt,1,1,1,0,debt-payoff
+f4a29f9707a7f02a2745119c4324c790bff076e8,2026-12-01T11:52:22-05:00,commit,Document Debt Payoff 1.1.0 CHANGELOG.md,1,5,0,0,debt-payoff
+a5b690af2dffd399838af2272f5e4047929b4d18,2026-12-01T11:52:25-05:00,commit,Document Debt Payoff 1.1.0 README.md,1,3,0,0,debt-payoff
+27310a8ffd1a74012ab4d4043e04761e20fe17d7,2026-12-01T11:52:27-05:00,commit,Document Debt Payoff 1.1.0 TODO.md,1,2,2,0,debt-payoff
+1c296c07cf07bb826d0e747d235766c5b53cee45,2026-12-01T11:52:44-05:00,commit,Add fictional CSV and installment regression tests,1,28,0,0,debt-payoff
+9ca0c532b0feb50f4309c73ad3cdc71be76517f5,2026-12-01T12:22:53-05:00,commit,Address CSV import and installment payoff review findings,4,190,25,0,debt-payoff
+58d57bf85760b8ac27bcee7b441ca77245de08f9,2026-12-01T16:10:15-05:00,commit,Fix principal calculation to remove max function,1,1,1,0,debt-payoff
 49b426900eaec9a02896d3c8a1f73f776385bbe6,2026-12-01T12:19:12-05:00,commit,Add Matrix-style scratch ticket game,4,310,0,0,scratch-ticket
+57ec33a4def10a297f86b2d5430108cabece55ee,2026-12-01T16:10:58-05:00,merge,Merge branch 'main' into debt-payoff-v1-1-import-plans,4,310,0,0,scratch-ticket
 515f2b33f4b00e62c9eed2a5cadb496e32fabbbd,2026-12-01T16:11:31-05:00,commit,Rotate scratch ticket messages on reset,2,37,7,0,scratch-ticket
 d1d1ef24c5301cf1e7292510d2934eea0e357f6b,2026-12-01T16:26:09-05:00,commit,Require scratch coverage over message and support linked titles,2,49,10,0,scratch-ticket
+6cdd675a77cad64b97e1177bea4002fb0c3237fa,2026-12-01T22:03:34-05:00,merge,Merge branch 'main' into debt-payoff-v1-1-import-plans,2,83,14,0,scratch-ticket
+daa15cda7bee53ad196232ae117d8c02a2dfe571,2026-12-01T22:03:48-05:00,commit,Add condition to revert loan to old state if unchanged,1,3,0,0,debt-payoff
+356cef4832d95f814ec0e5f1755396d6890fcc8e,2026-12-01T22:04:02-05:00,commit,Fix negative amortization condition check,1,1,1,0,debt-payoff
+db3e63189419e7b838041cb92dba2381783676d3,2026-12-01T22:04:45-05:00,merge,Merge pull request #214 from jasrasr/debt-payoff-v1-1-import-plans,8,433,15,0,debt-payoff
