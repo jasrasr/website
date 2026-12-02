@@ -109,6 +109,9 @@ function dpImport(array $data, array $rows): array {
         $loan['import_meta']=array_replace($old['import_meta']??[],$meta);
         $loan['flex_plans']=isset($row['flex_plans_json']) && $row['flex_plans_json']!==''?$row['plans']:($old['flex_plans']??[]);
         $loan['flex_plans']=dpPlans($loan['flex_plans'],$loan['current_balance'],$loan['monthly_payment']);
+        if ($old !== null && json_encode($old, JSON_THROW_ON_ERROR) === json_encode($loan, JSON_THROW_ON_ERROR)) {
+            $loan = $old;
+        }
         if ($old && $old!==$loan) {
             $snapshot=['balance'=>$old['current_balance'],'date'=>$old['import_meta']['balance_date']??null,'apr'=>$old['apr'],'monthly_payment'=>$old['monthly_payment'],'flex_plans'=>$old['flex_plans']??[]];
             $history=$loan['balance_history']??[]; if (!in_array($snapshot,$history,true)) $history[]=$snapshot;
