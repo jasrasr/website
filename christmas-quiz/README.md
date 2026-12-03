@@ -1,0 +1,35 @@
+<!--
+File Name: README.md
+Author: Jason Lamb (with help from ChatGPT)
+Description: Christmas quiz usage and validation.
+Revision: 1.0.0
+Created Date: 2026-12-03
+Modified Date: 2026-12-03
+Changelog: 1.0.0 - Initial release.
+-->
+# Christmas Trivia
+
+Host-operated middle-school quiz with 40 questions (20 Biblical, 10 Secular, 10 Advanced Biblical). Intended deployment: https://jasr.me/github/christmas-quiz/ after approval and sync.
+
+## Usage
+
+Serve this directory via HTTP, e.g. from the repo root run `php -S localhost:8080` and open `http://localhost:8080/christmas-quiz/`. No PHP backend, account, secrets or database required. Select categories, timer (5–300 seconds), limit, and randomization. Start game; answers appear with the timer. Time expiration does not reveal the answer. Use Reveal Answer, then Next. Keyboard shortcuts: arrows for previous/next, R reveal, space pause (when not focused on a control).
+
+Open TV display in a second window of the same browser/profile and origin, move it onto the TV via extended desktop, and use browser fullscreen (F11 where supported). The host controls the game. This is not remote multi-device synchronization. Use one host window at a time.
+
+Manage questions supports add/edit/duplicate/delete/disable, search and JSON import/export. Browser localStorage persists edits on that browser only; export a backup before clearing site data or switching devices. Default source questions are unchanged by local edits. The TV view hides controls and answer highlighting until reveal; this is not a secure anti-cheating system. No shared server-side edits or login in this initial version.
+
+## Manual validation (not yet executed)
+
+- Verify all 40 default questions and category counts.
+- Start with 5 seconds, wait until Time, verify no reveal, then reveal and check correct answer and reference.
+- Pause/resume/reset, previous/next/finish, and randomize answers; verify correct choice follows shuffled answer.
+- Open TV window, check sync, no controls, legibility at 1080p and 720p, and full-screen behavior.
+- Edit, duplicate, disable, delete, add; reload and verify persistence. Export then import; reject malformed or duplicate-ID files.
+- Test blocked storage, missing defaults and empty category selection.
+- Confirm generated project index before merging and check deployed URL after sync.
+
+## Changelog
+
+### 1.0.0 — 2026-12-03
+- Initial host dashboard, local question management, synchronized same-browser display and seed bank.
