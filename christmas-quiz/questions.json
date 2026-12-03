@@ -3,10 +3,11 @@
     "File Name": "questions.json",
     "Author": "Jason Lamb (with help from ChatGPT)",
     "Description": "Editable default Christmas question bank",
-    "Revision": "1.1.0",
+    "Revision": "1.2.0",
     "Created Date": "2026-12-03",
     "Modified Date": "2026-12-03",
     "Changelog": [
+      "Rev 1.2.0 - Add ten expert secular Christmas questions.",
       "Rev 1.1.0 - Add ten expert biblical Christmas questions.",
       "Rev 1.0.0 - Initial release."
     ]
@@ -710,6 +711,146 @@
       ],
       "correct": 1,
       "explanation": "Matthew 2:15; Hosea 11:1",
+      "enabled": true
+    },
+    {
+      "id": 51,
+      "category": "Expert Secular",
+      "question": "Which department store originally commissioned Rudolph the Red-Nosed Reindeer?",
+      "answers": [
+        "Macy's",
+        "Montgomery Ward",
+        "Sears",
+        "Santa's Outlet Mall"
+      ],
+      "correct": 1,
+      "explanation": "Rudolph was created for a 1939 promotion. Source: https://www.si.edu/stories/where-did-rudolph-get-his-shiny-nose",
+      "enabled": true
+    },
+    {
+      "id": 52,
+      "category": "Expert Secular",
+      "question": "In what year was the first commercial Christmas card produced in Britain?",
+      "answers": [
+        "1823",
+        "1863",
+        "1843",
+        "1903"
+      ],
+      "correct": 2,
+      "explanation": "Source: https://www.vam.ac.uk/articles/the-first-christmas-card/",
+      "enabled": true
+    },
+    {
+      "id": 53,
+      "category": "Expert Secular",
+      "question": "What was the original published title of Jingle Bells?",
+      "answers": [
+        "Winter Sleigh Ride",
+        "Christmas Bells",
+        "The Snowy Road",
+        "The One Horse Open Sleigh"
+      ],
+      "correct": 3,
+      "explanation": "Published in 1857. Source: https://blogs.loc.gov/music/2010/12/jingle-bells/",
+      "enabled": true
+    },
+    {
+      "id": 54,
+      "category": "Expert Secular",
+      "question": "Which space mission featured astronauts playing Jingle Bells in 1965?",
+      "answers": [
+        "Gemini 6",
+        "Apollo 11",
+        "Mercury 7",
+        "Santa One"
+      ],
+      "correct": 0,
+      "explanation": "Source: https://www.nasa.gov/history/space-station-20th-music-on-iss/",
+      "enabled": true
+    },
+    {
+      "id": 55,
+      "category": "Expert Secular",
+      "question": "Which country has a Christmas tradition of ordering Kentucky Fried Chicken?",
+      "answers": [
+        "Norway",
+        "Japan",
+        "Italy",
+        "Kentucky (not a country)"
+      ],
+      "correct": 1,
+      "explanation": "A 1974 advertising campaign helped popularize it. Source: https://www.kpbs.org/news/international/2023/12/14/these-are-some-christmas-traditions-around-the-world-from-fistfights-to-kfc",
+      "enabled": true
+    },
+    {
+      "id": 56,
+      "category": "Expert Secular",
+      "question": "How many Yule Lads appear in Icelandic Christmas folklore?",
+      "answers": [
+        "7",
+        "12",
+        "13",
+        "A whole classroom"
+      ],
+      "correct": 2,
+      "explanation": "Source: https://apnews.com/article/af37867c2911d7368a9b8c835d6be138",
+      "enabled": true
+    },
+    {
+      "id": 57,
+      "category": "Expert Secular",
+      "question": "In which 1942 movie was the song White Christmas featured?",
+      "answers": [
+        "It's a Wonderful Life",
+        "White Christmas",
+        "Miracle on 34th Street",
+        "Holiday Inn"
+      ],
+      "correct": 3,
+      "explanation": "Source: https://www.history.com/articles/the-origins-of-6-classic-christmas-songs",
+      "enabled": true
+    },
+    {
+      "id": 58,
+      "category": "Expert Secular",
+      "question": "In what year did Christmas become a U.S. federal holiday?",
+      "answers": [
+        "1870",
+        "1776",
+        "1900",
+        "1492"
+      ],
+      "correct": 0,
+      "explanation": "Source: https://www.history.com/articles/history-of-christmas",
+      "enabled": true
+    },
+    {
+      "id": 59,
+      "category": "Expert Secular",
+      "question": "Who wrote the original Rudolph story in 1939?",
+      "answers": [
+        "Dr. Seuss",
+        "Robert L. May",
+        "Charles Dickens",
+        "Walt Disney"
+      ],
+      "correct": 1,
+      "explanation": "Source: https://www.si.edu/object/nmah_1200958",
+      "enabled": true
+    },
+    {
+      "id": 60,
+      "category": "Expert Secular",
+      "question": "Who commissioned the first commercial Christmas card in Britain?",
+      "answers": [
+        "Charles Dickens",
+        "Queen Victoria",
+        "Henry Cole",
+        "The Hallmark CEO"
+      ],
+      "correct": 2,
+      "explanation": "Source: https://www.vam.ac.uk/articles/the-first-christmas-card/",
       "enabled": true
     }
   ]
