@@ -2,10 +2,10 @@
 File Name: README.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: Christmas quiz usage and validation.
-Revision: 1.6.0
+Revision: 1.7.0
 Created Date: 2026-12-03
 Modified Date: 2026-12-03
-Changelog: 1.6.0 - Manual question selection and factual comedy trivia. 1.5.0 - Comedy riddles. 1.4.0 - Independent category and difficulty. 1.3.0 - Expert secular round. 1.2.0 - Expert round. 1.1.0 - Public server-backed editor. 1.0.0 - Initial release.
+Changelog: 1.7.0 - Separate Jeopardy mode. 1.6.0 - Manual question selection and factual comedy trivia. 1.5.0 - Comedy riddles. 1.4.0 - Independent category and difficulty. 1.3.0 - Expert secular round. 1.2.0 - Expert round. 1.1.0 - Public server-backed editor. 1.0.0 - Initial release.
 -->
 # Christmas Trivia
 
@@ -19,11 +19,17 @@ Open TV display in a second window of the same browser/profile and origin, move 
 
 Open admin.php or Manage questions to add, edit question text and all four answers, set the correct answer, category and difficulty, duplicate, delete, disable, search, and import/export JSON. Saves write the full shared bank atomically through the framework JsonStore to storage/questions.json (records envelope), created on the first successful save. The tracked questions.json provides defaults until then. Existing browser-only edits are not automatically migrated; export/import any existing changes before upgrading. All browsers read the shared bank on load; reload to see other edits. Stale writes are rejected; reload before retrying. The runtime file and lock are ignored by Git; preserve them during deployment. Verify storage/.htaccess denies HTTP access on Hostinger. **No authentication: anyone who can reach the app/API can change or delete every question.** This is suitable only for temporary trusted use; export backups and restrict access before public use. TV synchronization remains same-browser only. The quiz is not a secure anti-cheating system.
 
+## Jeopardy-style mode
+
+Open `jeopardy.html` from the classic navigation. The separate host page uses the same bank API, and provides a suggested 5-column × 4-row board (100/200/300/400 points), with 12 Christian and 8 secular clues. All 20 slots and five column names are editable before starting, with duplicate or missing question IDs rejected. The suggested ordering is editorial, not a strict difficulty mapping; expert questions are not selected by default. Choose a tile, use the 30-second timer and manual reveal, then return to the board to mark the tile complete. The TV view follows via a separate localStorage key, same browser/profile/origin only. Scores are tracked outside the app using physical answer cards; no registration. The board is not saved as a reusable configuration and a host reload loses the active host state. No daily doubles or final wager in this version.
+
 ## Category and difficulty
 
 Each record has separate `category` (Christian or Secular) and `difficulty` (Easy, Medium, Hard or Expert) fields. Default counts: Christian 8 easy, 12 medium, 10 hard, 10 expert; Secular 15 easy (including ten humorous factual questions), 4 medium, 1 hard, 10 expert. Difficulty ratings are editorial estimates and can be changed in admin. Legacy runtime records and imported backups without difficulty are mapped by original category: Biblical/Secular → Medium, Advanced Biblical → Hard, Expert Biblical/Secular → Expert. Existing records are normalized on read and persisted on next successful save; IDs, content and answers remain unchanged. Previously customized banks are not replaced by new defaults.
 
 ## Manual validation (not yet executed)
+
+- Jeopardy: check suggested board and all 20 unique slots; edit title and question selection; reject duplicate or missing slots; start, choose arbitrary tile, pause/resume/reset, wait for expiry without reveal, reveal, return, verify used tile disabled and TV stays synchronized. Complete all tiles and verify completion. Confirm classic mode remains independent.
 
 - Test individual selections, visible select/clear, category/difficulty filtering, the default limit of 20 and time estimate; verify only selected eligible IDs appear in play. Verify the ten new humorous questions each have one factual answer.
 - Verify all 70 default questions and category/difficulty counts; default selection excludes 20 expert questions. Test Christian-only, Secular-only, mixed categories and individual difficulty selections. Import a legacy backup and verify migration, then edit and reload a difficulty.
@@ -35,6 +41,9 @@ Each record has separate `category` (Christian or Secular) and `difficulty` (Eas
 - Confirm generated project index before merging and check deployed URL after sync.
 
 ## Changelog
+
+### 1.7.0 — 2026-12-03
+- Add separate Jeopardy-style gameplay and TV board with manually configurable columns and questions, using the shared bank.
 
 ### 1.6.0 — 2026-12-03
 - Replace ten seed riddles with factual Christmas trivia featuring funny distractors; retain the original Elf food-groups question. Remove the game-level comedy toggle, retain the optional humorous-trivia editor label, and add manual selection plus a 20-question default limit and estimated duration. Existing runtime banks are not overwritten; if a previous preview saved the riddles, export a backup and edit or import updated defaults explicitly.
