@@ -2,10 +2,10 @@
 File Name: README.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: Christmas quiz usage and validation.
-Revision: 1.0.0
+Revision: 1.1.0
 Created Date: 2026-12-03
 Modified Date: 2026-12-03
-Changelog: 1.0.0 - Initial release.
+Changelog: 1.1.0 - Public server-backed editor. 1.0.0 - Initial release.
 -->
 # Christmas Trivia
 
@@ -13,11 +13,11 @@ Host-operated middle-school quiz with 40 questions (20 Biblical, 10 Secular, 10 
 
 ## Usage
 
-Serve this directory via HTTP, e.g. from the repo root run `php -S localhost:8080` and open `http://localhost:8080/christmas-quiz/`. No PHP backend, account, secrets or database required. Select categories, timer (5–300 seconds), limit, and randomization. Start game; answers appear with the timer. Time expiration does not reveal the answer. Use Reveal Answer, then Next. Keyboard shortcuts: arrows for previous/next, R reveal, space pause (when not focused on a control).
+Serve this directory via HTTP, e.g. from the repo root run `php -S localhost:8080` and open `http://localhost:8080/christmas-quiz/`. Requires PHP 8.1+ and writable storage/; no account, secrets or database required. Select categories, timer (5–300 seconds), limit, and randomization. Start game; answers appear with the timer. Time expiration does not reveal the answer. Use Reveal Answer, then Next. Keyboard shortcuts: arrows for previous/next, R reveal, space pause (when not focused on a control).
 
 Open TV display in a second window of the same browser/profile and origin, move it onto the TV via extended desktop, and use browser fullscreen (F11 where supported). The host controls the game. This is not remote multi-device synchronization. Use one host window at a time.
 
-Manage questions supports add/edit/duplicate/delete/disable, search and JSON import/export. Browser localStorage persists edits on that browser only; export a backup before clearing site data or switching devices. Default source questions are unchanged by local edits. The TV view hides controls and answer highlighting until reveal; this is not a secure anti-cheating system. No shared server-side edits or login in this initial version.
+Open admin.php or Manage questions to add, edit question text and all four answers, set the correct answer, duplicate, delete, disable, search, and import/export JSON. Saves write the full shared bank atomically through the framework JsonStore to storage/questions.json (records envelope), created on the first successful save. The tracked questions.json provides defaults until then. Existing browser-only edits are not automatically migrated; export/import any existing changes before upgrading. All browsers read the shared bank on load; reload to see other edits. Stale writes are rejected; reload before retrying. The runtime file and lock are ignored by Git; preserve them during deployment. Verify storage/.htaccess denies HTTP access on Hostinger. **No authentication: anyone who can reach the app/API can change or delete every question.** This is suitable only for temporary trusted use; export backups and restrict access before public use. TV synchronization remains same-browser only. The quiz is not a secure anti-cheating system.
 
 ## Manual validation (not yet executed)
 
@@ -26,10 +26,13 @@ Manage questions supports add/edit/duplicate/delete/disable, search and JSON imp
 - Pause/resume/reset, previous/next/finish, and randomize answers; verify correct choice follows shuffled answer.
 - Open TV window, check sync, no controls, legibility at 1080p and 720p, and full-screen behavior.
 - Edit, duplicate, disable, delete, add; reload and verify persistence. Export then import; reject malformed or duplicate-ID files.
-- Test blocked storage, missing defaults and empty category selection.
+- Test unwritable storage, missing defaults and empty category selection. Verify edits survive browser changes, two editors cannot silently overwrite each other, invalid API payloads fail, and direct HTTP access to storage is denied.
 - Confirm generated project index before merging and check deployed URL after sync.
 
 ## Changelog
+
+### 1.1.0 — 2026-12-03
+- Public admin entry and shared JSON persistence with validation, atomic writes and stale-edit detection.
 
 ### 1.0.0 — 2026-12-03
 - Initial host dashboard, local question management, synchronized same-browser display and seed bank.
