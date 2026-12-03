@@ -3,10 +3,11 @@
     "File Name": "questions.json",
     "Author": "Jason Lamb (with help from ChatGPT)",
     "Description": "Editable default Christmas question bank",
-    "Revision": "1.2.0",
+    "Revision": "1.3.0",
     "Created Date": "2026-12-03",
     "Modified Date": "2026-12-03",
     "Changelog": [
+      "Rev 1.3.0 - Separate category and difficulty and classify defaults.",
       "Rev 1.2.0 - Add ten expert secular Christmas questions.",
       "Rev 1.1.0 - Add ten expert biblical Christmas questions.",
       "Rev 1.0.0 - Initial release."
@@ -15,7 +16,7 @@
   "questions": [
     {
       "id": 1,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "What does Christmas celebrate?",
       "answers": [
         "The birth of Jesus",
@@ -25,11 +26,12 @@
       ],
       "correct": 0,
       "explanation": "Luke 2:1–20",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Easy"
     },
     {
       "id": 2,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "In what town was Jesus born?",
       "answers": [
         "Jerusalem",
@@ -39,11 +41,12 @@
       ],
       "correct": 1,
       "explanation": "Luke 2:4–7",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Easy"
     },
     {
       "id": 3,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "Who was Jesus' mother?",
       "answers": [
         "Elizabeth",
@@ -53,11 +56,12 @@
       ],
       "correct": 2,
       "explanation": "Luke 1:30–31",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Easy"
     },
     {
       "id": 4,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "Which angel told Mary she would have a baby?",
       "answers": [
         "Michael",
@@ -67,11 +71,12 @@
       ],
       "correct": 3,
       "explanation": "Luke 1:26–31",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Easy"
     },
     {
       "id": 5,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "What was Jesus laid in after he was born?",
       "answers": [
         "A manger",
@@ -81,11 +86,12 @@
       ],
       "correct": 0,
       "explanation": "Luke 2:7",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Easy"
     },
     {
       "id": 6,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "Who heard about Jesus' birth from an angel while watching their flocks?",
       "answers": [
         "Fishermen",
@@ -95,11 +101,12 @@
       ],
       "correct": 1,
       "explanation": "Luke 2:8–12",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Easy"
     },
     {
       "id": 7,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "What guided the Wise Men toward Jesus?",
       "answers": [
         "A rainbow",
@@ -109,11 +116,12 @@
       ],
       "correct": 2,
       "explanation": "Matthew 2:9–10",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Easy"
     },
     {
       "id": 8,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "What gifts did the Wise Men bring?",
       "answers": [
         "Gold, silver and bronze",
@@ -123,11 +131,12 @@
       ],
       "correct": 3,
       "explanation": "Matthew 2:11",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Easy"
     },
     {
       "id": 9,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "According to the Bible, exactly how many Wise Men visited Jesus?",
       "answers": [
         "Three",
@@ -137,11 +146,12 @@
       ],
       "correct": 2,
       "explanation": "Matthew 2:1–12 lists three gifts, not a head count.",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Medium"
     },
     {
       "id": 10,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "Who was king of Judea when Jesus was born?",
       "answers": [
         "King Herod",
@@ -151,11 +161,12 @@
       ],
       "correct": 0,
       "explanation": "Matthew 2:1",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Medium"
     },
     {
       "id": 11,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "Why did Mary and Joseph travel to Bethlehem?",
       "answers": [
         "To visit relatives for Christmas",
@@ -165,11 +176,12 @@
       ],
       "correct": 1,
       "explanation": "Luke 2:1–5",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Medium"
     },
     {
       "id": 12,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "What does Emmanuel mean?",
       "answers": [
         "King of kings",
@@ -179,11 +191,12 @@
       ],
       "correct": 3,
       "explanation": "Matthew 1:23",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Medium"
     },
     {
       "id": 13,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "Which two books contain accounts of Jesus' birth?",
       "answers": [
         "Genesis and Exodus",
@@ -193,11 +206,12 @@
       ],
       "correct": 2,
       "explanation": "Matthew 1–2; Luke 1–2",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Medium"
     },
     {
       "id": 14,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "What animal does the Bible specifically say Mary rode to Bethlehem?",
       "answers": [
         "A donkey",
@@ -207,11 +221,12 @@
       ],
       "correct": 3,
       "explanation": "Luke 2:4–5 does not identify transportation.",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Medium"
     },
     {
       "id": 15,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "Where did Joseph take Mary and Jesus to escape Herod?",
       "answers": [
         "Egypt",
@@ -221,11 +236,12 @@
       ],
       "correct": 0,
       "explanation": "Matthew 2:13–15",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Medium"
     },
     {
       "id": 16,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "What was Joseph's occupation, traditionally understood from Scripture?",
       "answers": [
         "Fisherman",
@@ -235,11 +251,12 @@
       ],
       "correct": 1,
       "explanation": "Matthew 13:55",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Medium"
     },
     {
       "id": 17,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "Which prophet foretold a ruler from Bethlehem?",
       "answers": [
         "Jonah",
@@ -249,11 +266,12 @@
       ],
       "correct": 2,
       "explanation": "Micah 5:2; Matthew 2:5–6",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Medium"
     },
     {
       "id": 18,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "What exact date does the Bible give for Jesus' birth?",
       "answers": [
         "December 25",
@@ -263,11 +281,12 @@
       ],
       "correct": 3,
       "explanation": "Matthew and Luke give no exact calendar date.",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Medium"
     },
     {
       "id": 19,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "Who recognized Jesus at the temple and said he had seen God's salvation?",
       "answers": [
         "Simeon",
@@ -277,11 +296,12 @@
       ],
       "correct": 0,
       "explanation": "Luke 2:25–32",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Medium"
     },
     {
       "id": 20,
-      "category": "Biblical",
+      "category": "Christian",
       "question": "According to the angel in Luke 2, the good news would bring great joy to whom?",
       "answers": [
         "Only the shepherds",
@@ -291,7 +311,8 @@
       ],
       "correct": 2,
       "explanation": "Luke 2:10",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Medium"
     },
     {
       "id": 21,
@@ -305,7 +326,8 @@
       ],
       "correct": 1,
       "explanation": "",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Easy"
     },
     {
       "id": 22,
@@ -319,7 +341,8 @@
       ],
       "correct": 3,
       "explanation": "",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Easy"
     },
     {
       "id": 23,
@@ -333,7 +356,8 @@
       ],
       "correct": 0,
       "explanation": "",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Easy"
     },
     {
       "id": 24,
@@ -347,7 +371,8 @@
       ],
       "correct": 2,
       "explanation": "",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Easy"
     },
     {
       "id": 25,
@@ -361,7 +386,8 @@
       ],
       "correct": 1,
       "explanation": "",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Medium"
     },
     {
       "id": 26,
@@ -375,7 +401,8 @@
       ],
       "correct": 3,
       "explanation": "",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Medium"
     },
     {
       "id": 27,
@@ -389,7 +416,8 @@
       ],
       "correct": 0,
       "explanation": "",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Easy"
     },
     {
       "id": 28,
@@ -403,7 +431,8 @@
       ],
       "correct": 2,
       "explanation": "",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Medium"
     },
     {
       "id": 29,
@@ -417,7 +446,8 @@
       ],
       "correct": 1,
       "explanation": "",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Medium"
     },
     {
       "id": 30,
@@ -431,11 +461,12 @@
       ],
       "correct": 3,
       "explanation": "Sum of daily cumulative gift totals.",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Hard"
     },
     {
       "id": 31,
-      "category": "Advanced Biblical",
+      "category": "Christian",
       "question": "Which Roman emperor is named in Luke's account?",
       "answers": [
         "Caesar Augustus",
@@ -445,11 +476,12 @@
       ],
       "correct": 0,
       "explanation": "Luke 2:1",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Hard"
     },
     {
       "id": 32,
-      "category": "Advanced Biblical",
+      "category": "Christian",
       "question": "Who was John the Baptist's father?",
       "answers": [
         "Joseph",
@@ -459,11 +491,12 @@
       ],
       "correct": 1,
       "explanation": "Luke 1:13",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Hard"
     },
     {
       "id": 33,
-      "category": "Advanced Biblical",
+      "category": "Christian",
       "question": "Approximately how long did Mary stay with Elizabeth?",
       "answers": [
         "Three days",
@@ -473,11 +506,12 @@
       ],
       "correct": 2,
       "explanation": "Luke 1:56",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Hard"
     },
     {
       "id": 34,
-      "category": "Advanced Biblical",
+      "category": "Christian",
       "question": "Where did the Wise Men find Jesus when they arrived?",
       "answers": [
         "In a temple",
@@ -487,11 +521,12 @@
       ],
       "correct": 3,
       "explanation": "Matthew 2:11",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Hard"
     },
     {
       "id": 35,
-      "category": "Advanced Biblical",
+      "category": "Christian",
       "question": "What is the traditional name for Mary's song of praise?",
       "answers": [
         "The Magnificat",
@@ -501,11 +536,12 @@
       ],
       "correct": 0,
       "explanation": "Luke 1:46–55",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Hard"
     },
     {
       "id": 36,
-      "category": "Advanced Biblical",
+      "category": "Christian",
       "question": "What sign did the angel tell the shepherds to look for?",
       "answers": [
         "A golden crown",
@@ -515,11 +551,12 @@
       ],
       "correct": 1,
       "explanation": "Luke 2:12",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Hard"
     },
     {
       "id": 37,
-      "category": "Advanced Biblical",
+      "category": "Christian",
       "question": "What was the name of the prophetess who saw Jesus at the temple?",
       "answers": [
         "Deborah",
@@ -529,11 +566,12 @@
       ],
       "correct": 2,
       "explanation": "Luke 2:36–38",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Hard"
     },
     {
       "id": 38,
-      "category": "Advanced Biblical",
+      "category": "Christian",
       "question": "What offering did Mary and Joseph bring at the temple?",
       "answers": [
         "A basket of bread",
@@ -543,11 +581,12 @@
       ],
       "correct": 3,
       "explanation": "Luke 2:24",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Hard"
     },
     {
       "id": 39,
-      "category": "Advanced Biblical",
+      "category": "Christian",
       "question": "Which prophet foretold a virgin would conceive and bear a son called Immanuel?",
       "answers": [
         "Isaiah",
@@ -557,11 +596,12 @@
       ],
       "correct": 0,
       "explanation": "Isaiah 7:14; Matthew 1:22–23",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Hard"
     },
     {
       "id": 40,
-      "category": "Advanced Biblical",
+      "category": "Christian",
       "question": "What happened to Zechariah after he questioned Gabriel's announcement?",
       "answers": [
         "He temporarily lost his eyesight",
@@ -571,11 +611,12 @@
       ],
       "correct": 1,
       "explanation": "Luke 1:20, 59–64",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Hard"
     },
     {
       "id": 41,
-      "category": "Expert Biblical",
+      "category": "Christian",
       "question": "To which priestly division did Zechariah belong?",
       "answers": [
         "Abijah",
@@ -585,11 +626,12 @@
       ],
       "correct": 0,
       "explanation": "Luke 1:5",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 42,
-      "category": "Expert Biblical",
+      "category": "Christian",
       "question": "What was the name of the tax census official described as governor of Syria in Luke 2?",
       "answers": [
         "Pontius Pilate",
@@ -599,11 +641,12 @@
       ],
       "correct": 1,
       "explanation": "Luke 2:2",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 43,
-      "category": "Expert Biblical",
+      "category": "Christian",
       "question": "From which tribe of Israel was Anna the prophetess?",
       "answers": [
         "Judah",
@@ -613,11 +656,12 @@
       ],
       "correct": 2,
       "explanation": "Luke 2:36",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 44,
-      "category": "Expert Biblical",
+      "category": "Christian",
       "question": "What was the name of Anna the prophetess's father?",
       "answers": [
         "Eli",
@@ -627,11 +671,12 @@
       ],
       "correct": 3,
       "explanation": "Luke 2:36",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 45,
-      "category": "Expert Biblical",
+      "category": "Christian",
       "question": "According to Matthew, how many generations were there from Abraham to David?",
       "answers": [
         "Fourteen",
@@ -641,11 +686,12 @@
       ],
       "correct": 0,
       "explanation": "Matthew 1:17",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 46,
-      "category": "Expert Biblical",
+      "category": "Christian",
       "question": "In Matthew's genealogy, who was the father of Joseph, Mary's husband?",
       "answers": [
         "Heli",
@@ -655,11 +701,12 @@
       ],
       "correct": 1,
       "explanation": "Matthew 1:16. Luke 3:23 presents a different genealogical formulation.",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 47,
-      "category": "Expert Biblical",
+      "category": "Christian",
       "question": "What age range did Herod target when he ordered the killing of boys in Bethlehem and its vicinity?",
       "answers": [
         "Newborns only",
@@ -669,11 +716,12 @@
       ],
       "correct": 2,
       "explanation": "Matthew 2:16",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 48,
-      "category": "Expert Biblical",
+      "category": "Christian",
       "question": "Who ruled Judea after Herod, causing Joseph to avoid settling there?",
       "answers": [
         "Antipas",
@@ -683,11 +731,12 @@
       ],
       "correct": 3,
       "explanation": "Matthew 2:22",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 49,
-      "category": "Expert Biblical",
+      "category": "Christian",
       "question": "Which prophet's book contains the words about Rachel weeping for her children, quoted in Matthew 2?",
       "answers": [
         "Jeremiah",
@@ -697,11 +746,12 @@
       ],
       "correct": 0,
       "explanation": "Matthew 2:17–18; Jeremiah 31:15",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 50,
-      "category": "Expert Biblical",
+      "category": "Christian",
       "question": "Which Old Testament book contains the line about God calling his son out of Egypt, quoted in Matthew 2?",
       "answers": [
         "Exodus",
@@ -711,11 +761,12 @@
       ],
       "correct": 1,
       "explanation": "Matthew 2:15; Hosea 11:1",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 51,
-      "category": "Expert Secular",
+      "category": "Secular",
       "question": "Which department store originally commissioned Rudolph the Red-Nosed Reindeer?",
       "answers": [
         "Macy's",
@@ -725,11 +776,12 @@
       ],
       "correct": 1,
       "explanation": "Rudolph was created for a 1939 promotion. Source: https://www.si.edu/stories/where-did-rudolph-get-his-shiny-nose",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 52,
-      "category": "Expert Secular",
+      "category": "Secular",
       "question": "In what year was the first commercial Christmas card produced in Britain?",
       "answers": [
         "1823",
@@ -739,11 +791,12 @@
       ],
       "correct": 2,
       "explanation": "Source: https://www.vam.ac.uk/articles/the-first-christmas-card/",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 53,
-      "category": "Expert Secular",
+      "category": "Secular",
       "question": "What was the original published title of Jingle Bells?",
       "answers": [
         "Winter Sleigh Ride",
@@ -753,11 +806,12 @@
       ],
       "correct": 3,
       "explanation": "Published in 1857. Source: https://blogs.loc.gov/music/2010/12/jingle-bells/",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 54,
-      "category": "Expert Secular",
+      "category": "Secular",
       "question": "Which space mission featured astronauts playing Jingle Bells in 1965?",
       "answers": [
         "Gemini 6",
@@ -767,11 +821,12 @@
       ],
       "correct": 0,
       "explanation": "Source: https://www.nasa.gov/history/space-station-20th-music-on-iss/",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 55,
-      "category": "Expert Secular",
+      "category": "Secular",
       "question": "Which country has a Christmas tradition of ordering Kentucky Fried Chicken?",
       "answers": [
         "Norway",
@@ -781,11 +836,12 @@
       ],
       "correct": 1,
       "explanation": "A 1974 advertising campaign helped popularize it. Source: https://www.kpbs.org/news/international/2023/12/14/these-are-some-christmas-traditions-around-the-world-from-fistfights-to-kfc",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 56,
-      "category": "Expert Secular",
+      "category": "Secular",
       "question": "How many Yule Lads appear in Icelandic Christmas folklore?",
       "answers": [
         "7",
@@ -795,11 +851,12 @@
       ],
       "correct": 2,
       "explanation": "Source: https://apnews.com/article/af37867c2911d7368a9b8c835d6be138",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 57,
-      "category": "Expert Secular",
+      "category": "Secular",
       "question": "In which 1942 movie was the song White Christmas featured?",
       "answers": [
         "It's a Wonderful Life",
@@ -809,11 +866,12 @@
       ],
       "correct": 3,
       "explanation": "Source: https://www.history.com/articles/the-origins-of-6-classic-christmas-songs",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 58,
-      "category": "Expert Secular",
+      "category": "Secular",
       "question": "In what year did Christmas become a U.S. federal holiday?",
       "answers": [
         "1870",
@@ -823,11 +881,12 @@
       ],
       "correct": 0,
       "explanation": "Source: https://www.history.com/articles/history-of-christmas",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 59,
-      "category": "Expert Secular",
+      "category": "Secular",
       "question": "Who wrote the original Rudolph story in 1939?",
       "answers": [
         "Dr. Seuss",
@@ -837,11 +896,12 @@
       ],
       "correct": 1,
       "explanation": "Source: https://www.si.edu/object/nmah_1200958",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     },
     {
       "id": 60,
-      "category": "Expert Secular",
+      "category": "Secular",
       "question": "Who commissioned the first commercial Christmas card in Britain?",
       "answers": [
         "Charles Dickens",
@@ -851,7 +911,8 @@
       ],
       "correct": 2,
       "explanation": "Source: https://www.vam.ac.uk/articles/the-first-christmas-card/",
-      "enabled": true
+      "enabled": true,
+      "difficulty": "Expert"
     }
   ]
 }
