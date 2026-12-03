@@ -27,6 +27,14 @@
       "description": "Major enterprise platform and AI agent initiative."
     },
     {
+      "id": "dots-pro",
+      "platform": "OpenAI",
+      "title": "Dots for ChatGPT Pro",
+      "date": "2026-09-29",
+      "url": "https://openai.com/index/introducing-dots/",
+      "description": "Dots began rolling out to ChatGPT Pro and Business Premium users in eligible markets."
+    },
+    {
       "id": "grok-1",
       "platform": "xAI",
       "title": "Grok Bot 1.0",
