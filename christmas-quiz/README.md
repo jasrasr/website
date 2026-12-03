@@ -2,18 +2,18 @@
 File Name: README.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: Christmas quiz usage and validation.
-Revision: 1.5.0
+Revision: 1.6.0
 Created Date: 2026-12-03
 Modified Date: 2026-12-03
-Changelog: 1.5.0 - Comedy riddles. 1.4.0 - Independent category and difficulty. 1.3.0 - Expert secular round. 1.2.0 - Expert round. 1.1.0 - Public server-backed editor. 1.0.0 - Initial release.
+Changelog: 1.6.0 - Manual question selection and factual comedy trivia. 1.5.0 - Comedy riddles. 1.4.0 - Independent category and difficulty. 1.3.0 - Expert secular round. 1.2.0 - Expert round. 1.1.0 - Public server-backed editor. 1.0.0 - Initial release.
 -->
 # Christmas Trivia
 
-Host-operated middle-school quiz with 70 questions (40 Christian, 30 Secular), with independent Easy, Medium, Hard and Expert difficulty levels.. Intended deployment: https://jasr.me/github/christmas-quiz/ after approval and sync.
+Host-operated middle-school quiz with 70 questions (40 Christian, 30 Secular), with independent Easy, Medium, Hard and Expert difficulty levels. Intended deployment: https://jasr.me/github/christmas-quiz/ after approval and sync.
 
 ## Usage
 
-Serve this directory via HTTP, e.g. from the repo root run `php -S localhost:8080` and open `http://localhost:8080/christmas-quiz/`. Requires PHP 8.1+ and writable storage/; no account, secrets or database required. Select categories and difficulty levels independently (Expert is off by default), timer (5–300 seconds), limit, and randomization. Start game; answers appear with the timer. Time expiration does not reveal the answer. Use Reveal Answer, then Next. Keyboard shortcuts: arrows for previous/next, R reveal, space pause (when not focused on a control).
+Serve this directory via HTTP, e.g. from the repo root run `php -S localhost:8080` and open `http://localhost:8080/christmas-quiz/`. Requires PHP 8.1+ and writable storage/; no account, secrets or database required. Select categories and difficulty levels independently (Expert is off by default), then check individual questions or Select visible/Clear visible. The selection starts empty; filtering hides but retains selections, and only currently eligible selected questions play. The default limit is 20 (0 plays all selected), default timer is 30 seconds, and the setup estimates total time using 10 seconds per reveal/transition. Twenty questions at these defaults take about 13 minutes 20 seconds, leaving 1 minute 40 seconds for setup in a 15-minute slot. The estimate is not a hard deadline. Start game; answers appear with the timer. Time expiration does not reveal the answer. Use Reveal Answer, then Next. Keyboard shortcuts: arrows for previous/next, R reveal, space pause (when not focused on a control).
 
 Open TV display in a second window of the same browser/profile and origin, move it onto the TV via extended desktop, and use browser fullscreen (F11 where supported). The host controls the game. This is not remote multi-device synchronization. Use one host window at a time.
 
@@ -21,10 +21,11 @@ Open admin.php or Manage questions to add, edit question text and all four answe
 
 ## Category and difficulty
 
-Each record has separate `category` (Christian or Secular) and `difficulty` (Easy, Medium, Hard or Expert) fields. Default counts: Christian 8 easy, 12 medium, 10 hard, 10 expert; Secular 15 easy (including ten comedy riddles), 4 medium, 1 hard, 10 expert. Difficulty ratings are editorial estimates and can be changed in admin. Legacy runtime records and imported backups without difficulty are mapped by original category: Biblical/Secular → Medium, Advanced Biblical → Hard, Expert Biblical/Secular → Expert. Existing records are normalized on read and persisted on next successful save; IDs, content and answers remain unchanged. Previously customized banks are not replaced by new defaults.
+Each record has separate `category` (Christian or Secular) and `difficulty` (Easy, Medium, Hard or Expert) fields. Default counts: Christian 8 easy, 12 medium, 10 hard, 10 expert; Secular 15 easy (including ten humorous factual questions), 4 medium, 1 hard, 10 expert. Difficulty ratings are editorial estimates and can be changed in admin. Legacy runtime records and imported backups without difficulty are mapped by original category: Biblical/Secular → Medium, Advanced Biblical → Hard, Expert Biblical/Secular → Expert. Existing records are normalized on read and persisted on next successful save; IDs, content and answers remain unchanged. Previously customized banks are not replaced by new defaults.
 
 ## Manual validation (not yet executed)
 
+- Test individual selections, visible select/clear, category/difficulty filtering, the default limit of 20 and time estimate; verify only selected eligible IDs appear in play. Verify the ten new humorous questions each have one factual answer.
 - Verify all 70 default questions and category/difficulty counts; default selection excludes 20 expert questions. Test Christian-only, Secular-only, mixed categories and individual difficulty selections. Import a legacy backup and verify migration, then edit and reload a difficulty.
 - Start with 5 seconds, wait until Time, verify no reveal, then reveal and check correct answer and reference.
 - Pause/resume/reset, previous/next/finish, and randomize answers; verify correct choice follows shuffled answer.
@@ -34,6 +35,9 @@ Each record has separate `category` (Christian or Secular) and `difficulty` (Eas
 - Confirm generated project index before merging and check deployed URL after sync.
 
 ## Changelog
+
+### 1.6.0 — 2026-12-03
+- Replace ten seed riddles with factual Christmas trivia featuring funny distractors; retain the original Elf food-groups question. Remove the game-level comedy toggle, retain the optional humorous-trivia editor label, and add manual selection plus a 20-question default limit and estimated duration. Existing runtime banks are not overwritten; if a previous preview saved the riddles, export a backup and edit or import updated defaults explicitly.
 
 ### 1.5.0 — 2026-12-03
 - Add ten easy secular comedy riddles with an optional Comedy style field, editable in admin, and an Include comedy riddles game toggle (on by default). The answers are intended punchlines rather than objective trivia. Test the toggle and edit/import/export of the style field. Existing saved banks are preserved.
