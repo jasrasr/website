@@ -3,10 +3,11 @@
     "File Name": "questions.json",
     "Author": "Jason Lamb (with help from ChatGPT)",
     "Description": "Editable default Christmas question bank",
-    "Revision": "1.3.0",
+    "Revision": "1.4.0",
     "Created Date": "2026-12-03",
     "Modified Date": "2026-12-03",
     "Changelog": [
+      "Rev 1.4.0 - Add ten clean Christmas comedy riddles.",
       "Rev 1.3.0 - Separate category and difficulty and classify defaults.",
       "Rev 1.2.0 - Add ten expert secular Christmas questions.",
       "Rev 1.1.0 - Add ten expert biblical Christmas questions.",
@@ -913,6 +914,166 @@
       "explanation": "Source: https://www.vam.ac.uk/articles/the-first-christmas-card/",
       "enabled": true,
       "difficulty": "Expert"
+    },
+    {
+      "id": 61,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "What do you call a snowman having a complete meltdown?",
+      "answers": [
+        "A puddle",
+        "A substitute teacher",
+        "A very emotional refrigerator",
+        "A weather influencer"
+      ],
+      "correct": 0,
+      "explanation": "He really needs to chill.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 62,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "What do you call Santa when he stops moving?",
+      "answers": [
+        "A retired Uber driver",
+        "Santa Pause",
+        "The North Pole traffic jam",
+        "A buffering grandpa"
+      ],
+      "correct": 1,
+      "explanation": "Even Santa needs a pause button.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 63,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "What do you call a photograph an elf takes of himself?",
+      "answers": [
+        "A passport photo for tiny people",
+        "A North Pole mugshot",
+        "An elfie",
+        "Evidence that Santa needs an HR department"
+      ],
+      "correct": 2,
+      "explanation": "An elfie: an elf's selfie.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 64,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "What do snowmen eat for breakfast?",
+      "answers": [
+        "Ice cubes with ketchup",
+        "Frozen pizza rolls",
+        "A bowl of cold regrets",
+        "Frosted Flakes"
+      ],
+      "correct": 3,
+      "explanation": "They prefer their cereal frosted.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 65,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "What do you call a reindeer with bad manners?",
+      "answers": [
+        "Rude-olph",
+        "A moose with an attitude",
+        "An unlicensed sleigh driver",
+        "A middle-school cafeteria supervisor"
+      ],
+      "correct": 0,
+      "explanation": "Rude-olph forgot to say please.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 66,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "What is a Christmas tree's favorite martial artist?",
+      "answers": [
+        "Chuck Needles",
+        "Spruce Lee",
+        "Jackie Pine",
+        "The Karate Shrub"
+      ],
+      "correct": 1,
+      "explanation": "Spruce Lee: a pun on Bruce Lee.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 67,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "What do you call a snowman with a six-pack?",
+      "answers": [
+        "A gym membership gone wrong",
+        "An icy bodybuilder",
+        "An abdominal snowman",
+        "A suspiciously buff Olaf"
+      ],
+      "correct": 2,
+      "explanation": "An abdominal snowman, not an abominable one.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 68,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "Why did Santa's computer get cold?",
+      "answers": [
+        "The elves deleted the thermostat",
+        "It downloaded a blizzard",
+        "It ran out of hot chocolate",
+        "It left its Windows open"
+      ],
+      "correct": 3,
+      "explanation": "Classic technical support problem: close Windows.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 69,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "What is an elf's favorite type of music?",
+      "answers": [
+        "Wrap music",
+        "Heavy sleigh metal",
+        "Christmas elevator jazz",
+        "Whatever Santa hasn't banned yet"
+      ],
+      "correct": 0,
+      "explanation": "Wrap music: because elves wrap presents.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 70,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "What do you call Santa when he has no money?",
+      "answers": [
+        "A North Pole budget committee",
+        "Saint Nickel-less",
+        "A retired mall employee",
+        "A broke ho-ho-homeowner"
+      ],
+      "correct": 1,
+      "explanation": "Saint Nickel-less: a pun on Saint Nicholas.",
+      "enabled": true,
+      "style": "Comedy"
     }
   ]
 }
