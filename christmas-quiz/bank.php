@@ -3,10 +3,10 @@
  * File Name: bank.php
  * Author: Jason Lamb (with help from ChatGPT)
  * Description: Public question-bank API; intentionally unauthenticated.
- * Revision: 1.1.0
+ * Revision: 1.2.0
  * Created Date: 2026-12-03
  * Modified Date: 2026-12-03
- * Changelog: 1.1.0 - Accept expert category. 1.0.0 - Shared server persistence.
+ * Changelog: 1.2.0 - Accept expert secular category. 1.1.0 - Accept expert category. 1.0.0 - Shared server persistence.
  */
 declare(strict_types=1);
 use Jasr\Framework\JsonStore;
@@ -23,7 +23,7 @@ function validBank(mixed $rows): bool {
     $ids=[];
     foreach ($rows as $q) {
         if (!is_array($q) || !is_int($q['id']??null) || $q['id']<1 || $q['id']>9007199254740991 || isset($ids[$q['id']]) ||
-            !in_array($q['category']??null,['Biblical','Secular','Advanced Biblical','Expert Biblical'],true) ||
+            !in_array($q['category']??null,['Biblical','Secular','Advanced Biblical','Expert Biblical','Expert Secular'],true) ||
             !is_string($q['question']??null) || trim($q['question'])==='' || strlen($q['question'])>4000 ||
             !is_array($q['answers']??null) || !array_is_list($q['answers']) || count($q['answers'])!==4 ||
             !is_int($q['correct']??null) || $q['correct']<0 || $q['correct']>3 ||
