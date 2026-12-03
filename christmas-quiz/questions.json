@@ -1,0 +1,575 @@
+{
+  "_header": {
+    "File Name": "questions.json",
+    "Author": "Jason Lamb (with help from ChatGPT)",
+    "Description": "Editable default Christmas question bank",
+    "Revision": "1.0.0",
+    "Created Date": "2026-12-03",
+    "Modified Date": "2026-12-03",
+    "Changelog": [
+      "Rev 1.0.0 - Initial release."
+    ]
+  },
+  "questions": [
+    {
+      "id": 1,
+      "category": "Biblical",
+      "question": "What does Christmas celebrate?",
+      "answers": [
+        "The birth of Jesus",
+        "The invention of wrapping paper",
+        "Noah building the ark",
+        "Santa's birthday"
+      ],
+      "correct": 0,
+      "explanation": "Luke 2:1–20",
+      "enabled": true
+    },
+    {
+      "id": 2,
+      "category": "Biblical",
+      "question": "In what town was Jesus born?",
+      "answers": [
+        "Jerusalem",
+        "Bethlehem",
+        "Nazareth",
+        "Cleveland, Ohio"
+      ],
+      "correct": 1,
+      "explanation": "Luke 2:4–7",
+      "enabled": true
+    },
+    {
+      "id": 3,
+      "category": "Biblical",
+      "question": "Who was Jesus' mother?",
+      "answers": [
+        "Elizabeth",
+        "Ruth",
+        "Mary",
+        "Mrs. Claus"
+      ],
+      "correct": 2,
+      "explanation": "Luke 1:30–31",
+      "enabled": true
+    },
+    {
+      "id": 4,
+      "category": "Biblical",
+      "question": "Which angel told Mary she would have a baby?",
+      "answers": [
+        "Michael",
+        "Raphael",
+        "The Tooth Fairy",
+        "Gabriel"
+      ],
+      "correct": 3,
+      "explanation": "Luke 1:26–31",
+      "enabled": true
+    },
+    {
+      "id": 5,
+      "category": "Biblical",
+      "question": "What was Jesus laid in after he was born?",
+      "answers": [
+        "A manger",
+        "A golden crib",
+        "A laundry basket",
+        "An Amazon delivery box"
+      ],
+      "correct": 0,
+      "explanation": "Luke 2:7",
+      "enabled": true
+    },
+    {
+      "id": 6,
+      "category": "Biblical",
+      "question": "Who heard about Jesus' birth from an angel while watching their flocks?",
+      "answers": [
+        "Fishermen",
+        "Shepherds",
+        "Roman soldiers",
+        "The neighborhood watch"
+      ],
+      "correct": 1,
+      "explanation": "Luke 2:8–12",
+      "enabled": true
+    },
+    {
+      "id": 7,
+      "category": "Biblical",
+      "question": "What guided the Wise Men toward Jesus?",
+      "answers": [
+        "A rainbow",
+        "A pillar of smoke",
+        "A star",
+        "Google Maps"
+      ],
+      "correct": 2,
+      "explanation": "Matthew 2:9–10",
+      "enabled": true
+    },
+    {
+      "id": 8,
+      "category": "Biblical",
+      "question": "What gifts did the Wise Men bring?",
+      "answers": [
+        "Gold, silver and bronze",
+        "Socks, pajamas and a gift card",
+        "Bread, fish and honey",
+        "Gold, frankincense and myrrh"
+      ],
+      "correct": 3,
+      "explanation": "Matthew 2:11",
+      "enabled": true
+    },
+    {
+      "id": 9,
+      "category": "Biblical",
+      "question": "According to the Bible, exactly how many Wise Men visited Jesus?",
+      "answers": [
+        "Three",
+        "Twelve",
+        "The Bible doesn't say",
+        "Enough to start a basketball team"
+      ],
+      "correct": 2,
+      "explanation": "Matthew 2:1–12 lists three gifts, not a head count.",
+      "enabled": true
+    },
+    {
+      "id": 10,
+      "category": "Biblical",
+      "question": "Who was king of Judea when Jesus was born?",
+      "answers": [
+        "King Herod",
+        "King David",
+        "King Solomon",
+        "Burger King"
+      ],
+      "correct": 0,
+      "explanation": "Matthew 2:1",
+      "enabled": true
+    },
+    {
+      "id": 11,
+      "category": "Biblical",
+      "question": "Why did Mary and Joseph travel to Bethlehem?",
+      "answers": [
+        "To visit relatives for Christmas",
+        "To register for a census",
+        "To buy a donkey",
+        "Because their flight was canceled"
+      ],
+      "correct": 1,
+      "explanation": "Luke 2:1–5",
+      "enabled": true
+    },
+    {
+      "id": 12,
+      "category": "Biblical",
+      "question": "What does Emmanuel mean?",
+      "answers": [
+        "King of kings",
+        "Prince of Peace",
+        "Merry Christmas",
+        "God with us"
+      ],
+      "correct": 3,
+      "explanation": "Matthew 1:23",
+      "enabled": true
+    },
+    {
+      "id": 13,
+      "category": "Biblical",
+      "question": "Which two books contain accounts of Jesus' birth?",
+      "answers": [
+        "Genesis and Exodus",
+        "Mark and John",
+        "Matthew and Luke",
+        "First and Second Christmas"
+      ],
+      "correct": 2,
+      "explanation": "Matthew 1–2; Luke 1–2",
+      "enabled": true
+    },
+    {
+      "id": 14,
+      "category": "Biblical",
+      "question": "What animal does the Bible specifically say Mary rode to Bethlehem?",
+      "answers": [
+        "A donkey",
+        "A camel",
+        "A reindeer",
+        "The Bible doesn't specify"
+      ],
+      "correct": 3,
+      "explanation": "Luke 2:4–5 does not identify transportation.",
+      "enabled": true
+    },
+    {
+      "id": 15,
+      "category": "Biblical",
+      "question": "Where did Joseph take Mary and Jesus to escape Herod?",
+      "answers": [
+        "Egypt",
+        "Rome",
+        "Greece",
+        "The North Pole"
+      ],
+      "correct": 0,
+      "explanation": "Matthew 2:13–15",
+      "enabled": true
+    },
+    {
+      "id": 16,
+      "category": "Biblical",
+      "question": "What was Joseph's occupation, traditionally understood from Scripture?",
+      "answers": [
+        "Fisherman",
+        "Carpenter",
+        "Tax collector",
+        "Professional gift wrapper"
+      ],
+      "correct": 1,
+      "explanation": "Matthew 13:55",
+      "enabled": true
+    },
+    {
+      "id": 17,
+      "category": "Biblical",
+      "question": "Which prophet foretold a ruler from Bethlehem?",
+      "answers": [
+        "Jonah",
+        "Elijah",
+        "Micah",
+        "Nostradamus"
+      ],
+      "correct": 2,
+      "explanation": "Micah 5:2; Matthew 2:5–6",
+      "enabled": true
+    },
+    {
+      "id": 18,
+      "category": "Biblical",
+      "question": "What exact date does the Bible give for Jesus' birth?",
+      "answers": [
+        "December 25",
+        "January 6",
+        "December 24",
+        "No exact date is given"
+      ],
+      "correct": 3,
+      "explanation": "Matthew and Luke give no exact calendar date.",
+      "enabled": true
+    },
+    {
+      "id": 19,
+      "category": "Biblical",
+      "question": "Who recognized Jesus at the temple and said he had seen God's salvation?",
+      "answers": [
+        "Simeon",
+        "Nicodemus",
+        "Zacchaeus",
+        "Grandpa Moses"
+      ],
+      "correct": 0,
+      "explanation": "Luke 2:25–32",
+      "enabled": true
+    },
+    {
+      "id": 20,
+      "category": "Biblical",
+      "question": "According to the angel in Luke 2, the good news would bring great joy to whom?",
+      "answers": [
+        "Only the shepherds",
+        "Only people in Bethlehem",
+        "All the people",
+        "Everyone who finished shopping early"
+      ],
+      "correct": 2,
+      "explanation": "Luke 2:10",
+      "enabled": true
+    },
+    {
+      "id": 21,
+      "category": "Secular",
+      "question": "What is the name of the Grinch's dog?",
+      "answers": [
+        "Buddy",
+        "Max",
+        "Rudolph",
+        "Sir Barks-a-Lot"
+      ],
+      "correct": 1,
+      "explanation": "",
+      "enabled": true
+    },
+    {
+      "id": 22,
+      "category": "Secular",
+      "question": "In Home Alone, where is Kevin's family flying?",
+      "answers": [
+        "London",
+        "Rome",
+        "Florida",
+        "Paris"
+      ],
+      "correct": 3,
+      "explanation": "",
+      "enabled": true
+    },
+    {
+      "id": 23,
+      "category": "Secular",
+      "question": "What is traditionally placed on top of a Christmas tree?",
+      "answers": [
+        "A star or angel",
+        "A snowball",
+        "A candy cane",
+        "The Wi-Fi router"
+      ],
+      "correct": 0,
+      "explanation": "",
+      "enabled": true
+    },
+    {
+      "id": 24,
+      "category": "Secular",
+      "question": "What is Frosty's nose made of in the original song?",
+      "answers": [
+        "A carrot",
+        "A potato",
+        "A button",
+        "A chicken nugget"
+      ],
+      "correct": 2,
+      "explanation": "",
+      "enabled": true
+    },
+    {
+      "id": 25,
+      "category": "Secular",
+      "question": "Which country is generally credited with popularizing the modern Christmas tree tradition?",
+      "answers": [
+        "France",
+        "Germany",
+        "Canada",
+        "Antarctica"
+      ],
+      "correct": 1,
+      "explanation": "",
+      "enabled": true
+    },
+    {
+      "id": 26,
+      "category": "Secular",
+      "question": "In Elf, what are Buddy's four main food groups?",
+      "answers": [
+        "Meat, vegetables, fruit and dairy",
+        "Pizza, tacos, burgers and fries",
+        "Cookies, milk, ice cream and cake",
+        "Candy, candy canes, candy corns and syrup"
+      ],
+      "correct": 3,
+      "explanation": "",
+      "enabled": true
+    },
+    {
+      "id": 27,
+      "category": "Secular",
+      "question": "How many sizes does the Grinch's heart grow?",
+      "answers": [
+        "Three",
+        "Two",
+        "Five",
+        "Enough to concern his cardiologist"
+      ],
+      "correct": 0,
+      "explanation": "",
+      "enabled": true
+    },
+    {
+      "id": 28,
+      "category": "Secular",
+      "question": "Who is the main character in A Christmas Carol?",
+      "answers": [
+        "Bob Cratchit",
+        "George Bailey",
+        "Ebenezer Scrooge",
+        "Ebenezer McGrumpy"
+      ],
+      "correct": 2,
+      "explanation": "",
+      "enabled": true
+    },
+    {
+      "id": 29,
+      "category": "Secular",
+      "question": "How many reindeer pull Santa's sleigh in the original Night Before Christmas poem?",
+      "answers": [
+        "Nine",
+        "Eight",
+        "Twelve",
+        "None. Santa drives a Tesla."
+      ],
+      "correct": 1,
+      "explanation": "",
+      "enabled": true
+    },
+    {
+      "id": 30,
+      "category": "Secular",
+      "question": "How many gifts are given in The Twelve Days of Christmas, counting repeats?",
+      "answers": [
+        "78",
+        "144",
+        "365",
+        "364"
+      ],
+      "correct": 3,
+      "explanation": "Sum of daily cumulative gift totals.",
+      "enabled": true
+    },
+    {
+      "id": 31,
+      "category": "Advanced Biblical",
+      "question": "Which Roman emperor is named in Luke's account?",
+      "answers": [
+        "Caesar Augustus",
+        "Julius Caesar",
+        "Nero",
+        "Little Caesars"
+      ],
+      "correct": 0,
+      "explanation": "Luke 2:1",
+      "enabled": true
+    },
+    {
+      "id": 32,
+      "category": "Advanced Biblical",
+      "question": "Who was John the Baptist's father?",
+      "answers": [
+        "Joseph",
+        "Zechariah",
+        "Abraham",
+        "John the Baptist Senior"
+      ],
+      "correct": 1,
+      "explanation": "Luke 1:13",
+      "enabled": true
+    },
+    {
+      "id": 33,
+      "category": "Advanced Biblical",
+      "question": "Approximately how long did Mary stay with Elizabeth?",
+      "answers": [
+        "Three days",
+        "Six months",
+        "Three months",
+        "Until the Wi-Fi stopped working"
+      ],
+      "correct": 2,
+      "explanation": "Luke 1:56",
+      "enabled": true
+    },
+    {
+      "id": 34,
+      "category": "Advanced Biblical",
+      "question": "Where did the Wise Men find Jesus when they arrived?",
+      "answers": [
+        "In a temple",
+        "In a field",
+        "In a stable, according to Matthew",
+        "In a house"
+      ],
+      "correct": 3,
+      "explanation": "Matthew 2:11",
+      "enabled": true
+    },
+    {
+      "id": 35,
+      "category": "Advanced Biblical",
+      "question": "What is the traditional name for Mary's song of praise?",
+      "answers": [
+        "The Magnificat",
+        "The Beatitudes",
+        "The Benedictus",
+        "Mary's Christmas Mixtape"
+      ],
+      "correct": 0,
+      "explanation": "Luke 1:46–55",
+      "enabled": true
+    },
+    {
+      "id": 36,
+      "category": "Advanced Biblical",
+      "question": "What sign did the angel tell the shepherds to look for?",
+      "answers": [
+        "A golden crown",
+        "A baby wrapped in cloths and lying in a manger",
+        "A white dove",
+        "A flashing neon sign"
+      ],
+      "correct": 1,
+      "explanation": "Luke 2:12",
+      "enabled": true
+    },
+    {
+      "id": 37,
+      "category": "Advanced Biblical",
+      "question": "What was the name of the prophetess who saw Jesus at the temple?",
+      "answers": [
+        "Deborah",
+        "Miriam",
+        "Anna",
+        "Elizabeth"
+      ],
+      "correct": 2,
+      "explanation": "Luke 2:36–38",
+      "enabled": true
+    },
+    {
+      "id": 38,
+      "category": "Advanced Biblical",
+      "question": "What offering did Mary and Joseph bring at the temple?",
+      "answers": [
+        "A basket of bread",
+        "Gold and frankincense",
+        "Three sheep",
+        "A pair of turtledoves or two young pigeons"
+      ],
+      "correct": 3,
+      "explanation": "Luke 2:24",
+      "enabled": true
+    },
+    {
+      "id": 39,
+      "category": "Advanced Biblical",
+      "question": "Which prophet foretold a virgin would conceive and bear a son called Immanuel?",
+      "answers": [
+        "Isaiah",
+        "Jeremiah",
+        "Ezekiel",
+        "Elijah"
+      ],
+      "correct": 0,
+      "explanation": "Isaiah 7:14; Matthew 1:22–23",
+      "enabled": true
+    },
+    {
+      "id": 40,
+      "category": "Advanced Biblical",
+      "question": "What happened to Zechariah after he questioned Gabriel's announcement?",
+      "answers": [
+        "He temporarily lost his eyesight",
+        "He was unable to speak until John was named",
+        "He was sent to Bethlehem",
+        "Gabriel put him on mute"
+      ],
+      "correct": 1,
+      "explanation": "Luke 1:20, 59–64",
+      "enabled": true
+    }
+  ]
+}
