@@ -2,14 +2,14 @@
 File Name: README.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: Christmas quiz usage and validation.
-Revision: 1.4.0
+Revision: 1.5.0
 Created Date: 2026-12-03
 Modified Date: 2026-12-03
-Changelog: 1.4.0 - Independent category and difficulty. 1.3.0 - Expert secular round. 1.2.0 - Expert round. 1.1.0 - Public server-backed editor. 1.0.0 - Initial release.
+Changelog: 1.5.0 - Comedy riddles. 1.4.0 - Independent category and difficulty. 1.3.0 - Expert secular round. 1.2.0 - Expert round. 1.1.0 - Public server-backed editor. 1.0.0 - Initial release.
 -->
 # Christmas Trivia
 
-Host-operated middle-school quiz with 60 questions (40 Christian, 20 Secular), with independent Easy, Medium, Hard and Expert difficulty levels.. Intended deployment: https://jasr.me/github/christmas-quiz/ after approval and sync.
+Host-operated middle-school quiz with 70 questions (40 Christian, 30 Secular), with independent Easy, Medium, Hard and Expert difficulty levels.. Intended deployment: https://jasr.me/github/christmas-quiz/ after approval and sync.
 
 ## Usage
 
@@ -21,11 +21,11 @@ Open admin.php or Manage questions to add, edit question text and all four answe
 
 ## Category and difficulty
 
-Each record has separate `category` (Christian or Secular) and `difficulty` (Easy, Medium, Hard or Expert) fields. Default counts: Christian 8 easy, 12 medium, 10 hard, 10 expert; Secular 5 easy, 4 medium, 1 hard, 10 expert. Difficulty ratings are editorial estimates and can be changed in admin. Legacy runtime records and imported backups without difficulty are mapped by original category: Biblical/Secular → Medium, Advanced Biblical → Hard, Expert Biblical/Secular → Expert. Existing records are normalized on read and persisted on next successful save; IDs, content and answers remain unchanged. Previously customized banks are not replaced by new defaults.
+Each record has separate `category` (Christian or Secular) and `difficulty` (Easy, Medium, Hard or Expert) fields. Default counts: Christian 8 easy, 12 medium, 10 hard, 10 expert; Secular 15 easy (including ten comedy riddles), 4 medium, 1 hard, 10 expert. Difficulty ratings are editorial estimates and can be changed in admin. Legacy runtime records and imported backups without difficulty are mapped by original category: Biblical/Secular → Medium, Advanced Biblical → Hard, Expert Biblical/Secular → Expert. Existing records are normalized on read and persisted on next successful save; IDs, content and answers remain unchanged. Previously customized banks are not replaced by new defaults.
 
 ## Manual validation (not yet executed)
 
-- Verify all 60 default questions and category/difficulty counts; default selection excludes 20 expert questions. Test Christian-only, Secular-only, mixed categories and individual difficulty selections. Import a legacy backup and verify migration, then edit and reload a difficulty.
+- Verify all 70 default questions and category/difficulty counts; default selection excludes 20 expert questions. Test Christian-only, Secular-only, mixed categories and individual difficulty selections. Import a legacy backup and verify migration, then edit and reload a difficulty.
 - Start with 5 seconds, wait until Time, verify no reveal, then reveal and check correct answer and reference.
 - Pause/resume/reset, previous/next/finish, and randomize answers; verify correct choice follows shuffled answer.
 - Open TV window, check sync, no controls, legibility at 1080p and 720p, and full-screen behavior.
@@ -34,6 +34,9 @@ Each record has separate `category` (Christian or Secular) and `difficulty` (Eas
 - Confirm generated project index before merging and check deployed URL after sync.
 
 ## Changelog
+
+### 1.5.0 — 2026-12-03
+- Add ten easy secular comedy riddles with an optional Comedy style field, editable in admin, and an Include comedy riddles game toggle (on by default). The answers are intended punchlines rather than objective trivia. Test the toggle and edit/import/export of the style field. Existing saved banks are preserved.
 
 ### 1.4.0 — 2026-12-03
 - Separate category and difficulty in the bank, API, editor and game filters; expert questions opt-in; preserve 30-second default and migrate legacy records without replacing saved edits.
