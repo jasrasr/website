@@ -41,6 +41,14 @@
       "date": "2026-11-20",
       "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
       "description": "ChatGPT Space began rolling out to Plus."
+    },
+    {
+      "id": "dots-plus",
+      "platform": "OpenAI",
+      "title": "Dots for ChatGPT Plus",
+      "date": "2026-12-02",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+      "description": "Dots began rolling out to ChatGPT Plus worldwide."
     }
   ]
 }
