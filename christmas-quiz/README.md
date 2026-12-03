@@ -2,14 +2,14 @@
 File Name: README.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: Christmas quiz usage and validation.
-Revision: 1.2.0
+Revision: 1.3.0
 Created Date: 2026-12-03
 Modified Date: 2026-12-03
-Changelog: 1.2.0 - Expert round. 1.1.0 - Public server-backed editor. 1.0.0 - Initial release.
+Changelog: 1.3.0 - Expert secular round. 1.2.0 - Expert round. 1.1.0 - Public server-backed editor. 1.0.0 - Initial release.
 -->
 # Christmas Trivia
 
-Host-operated middle-school quiz with 50 questions (20 Biblical, 10 Secular, 10 Advanced Biblical, 10 Expert Biblical). Intended deployment: https://jasr.me/github/christmas-quiz/ after approval and sync.
+Host-operated middle-school quiz with 60 questions (20 Biblical, 10 Secular, 10 Advanced Biblical, 10 Expert Biblical, 10 Expert Secular). Intended deployment: https://jasr.me/github/christmas-quiz/ after approval and sync.
 
 ## Usage
 
@@ -21,7 +21,7 @@ Open admin.php or Manage questions to add, edit question text and all four answe
 
 ## Manual validation (not yet executed)
 
-- Verify all 50 default questions and category counts.
+- Verify all 60 default questions and category counts.
 - Start with 5 seconds, wait until Time, verify no reveal, then reveal and check correct answer and reference.
 - Pause/resume/reset, previous/next/finish, and randomize answers; verify correct choice follows shuffled answer.
 - Open TV window, check sync, no controls, legibility at 1080p and 720p, and full-screen behavior.
@@ -30,6 +30,9 @@ Open admin.php or Manage questions to add, edit question text and all four answe
 - Confirm generated project index before merging and check deployed URL after sync.
 
 ## Changelog
+
+### 1.3.0 — 2026-12-03
+- Add ten expert secular questions with source references. Preserve existing runtime banks and the 30-second default.
 
 ### 1.2.0 — 2026-12-03
 - Add ten expert questions; retain a uniform default of 30 seconds per question. Existing server banks are preserved, so import the updated defaults or manually add the new questions if already customized.
