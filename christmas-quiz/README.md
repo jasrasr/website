@@ -2,10 +2,10 @@
 File Name: README.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: Christmas quiz usage and validation.
-Revision: 1.7.0
+Revision: 1.8.0
 Created Date: 2026-12-03
 Modified Date: 2026-12-03
-Changelog: 1.7.0 - Separate Jeopardy mode. 1.6.0 - Manual question selection and factual comedy trivia. 1.5.0 - Comedy riddles. 1.4.0 - Independent category and difficulty. 1.3.0 - Expert secular round. 1.2.0 - Expert round. 1.1.0 - Public server-backed editor. 1.0.0 - Initial release.
+Changelog: 1.8.0 - Consolidate Classic and Jeopardy revision histories. 1.7.0 - Separate Jeopardy mode. 1.6.0 - Manual question selection and factual comedy trivia. 1.5.0 - Comedy riddles. 1.4.0 - Independent category and difficulty. 1.3.0 - Expert secular round. 1.2.0 - Expert round. 1.1.0 - Public server-backed editor. 1.0.0 - Initial release.
 -->
 # Christmas Trivia
 
@@ -17,7 +17,7 @@ Serve this directory via HTTP, e.g. from the repo root run `php -S localhost:808
 
 Open TV display in a second window of the same browser/profile and origin, move it onto the TV via extended desktop, and use browser fullscreen (F11 where supported). The host controls the game. This is not remote multi-device synchronization. Use one host window at a time.
 
-Open admin.php or Manage questions to add, edit question text and all four answers, set the correct answer, category and difficulty, duplicate, delete, disable, search, and import/export JSON. Saves write the full shared bank atomically through the framework JsonStore to storage/questions.json (records envelope), created on the first successful save. The tracked questions.json provides defaults until then. Existing browser-only edits are not automatically migrated; export/import any existing changes before upgrading. All browsers read the shared bank on load; reload to see other edits. Stale writes are rejected; reload before retrying. The runtime file and lock are ignored by Git; preserve them during deployment. Verify storage/.htaccess denies HTTP access on Hostinger. **No authentication: anyone who can reach the app/API can change or delete every question.** This is suitable only for temporary trusted use; export backups and restrict access before public use. TV synchronization remains same-browser only. The quiz is not a secure anti-cheating system.
+Open Manage questions (or `index.html?admin=1`) to add, edit question text and all four answers, set the correct answer, category and difficulty, duplicate, delete, disable, search, and import/export JSON. Saves write the full shared bank atomically through the framework JsonStore to storage/questions.json (records envelope), created on the first successful save. The tracked questions.json provides defaults until then. Existing browser-only edits are not automatically migrated; export/import any existing changes before upgrading. All browsers read the shared bank on load; reload to see other edits. Stale writes are rejected; reload before retrying. The runtime file and lock are ignored by Git; preserve them during deployment. Verify storage/.htaccess denies HTTP access on Hostinger. **No authentication: anyone who can reach the app/API can change or delete every question.** This is suitable only for temporary trusted use; export backups and restrict access before public use. TV synchronization remains same-browser only. The quiz is not a secure anti-cheating system.
 
 ## Jeopardy-style mode
 
@@ -47,32 +47,39 @@ Each record has separate `category` (Christian or Secular) and `difficulty` (Eas
 
 ## Changelog
 
-### Jeopardy 1.4.0 — 2026-12-03
-- Default to a 4 × 4 board, adjustable to 1–6 rows and columns. Validate nondecreasing difficulty, use answer-first clues with no choices, and update bonus indexing and timing for variable board sizes.
+All entries below are dated 2026-12-03. Classic and Jeopardy have independent revision numbers; these are preview-branch revisions, not confirmed production releases.
 
-### Jeopardy 1.1.0 — 2026-12-03
-- Add optional Daily Double and Final Jeopardy, separate announcements, manual wagering or tiebreaker rules, and an updated duration estimate.
+### Classic Trivia
 
-### 1.7.0 — 2026-12-03
-- Add separate Jeopardy-style gameplay and TV board with manually configurable columns and questions, using the shared bank.
+| Revision | Changes |
+| --- | --- |
+| 1.8.2 | Standardize the revision and modified-date footer in small, subdued text at the bottom right; hide it on the audience TV display. |
+| 1.8.1 | Add Return to Active Game without losing progress; confirm replacement of an unfinished round; reject edits to deleted questions and clear the editor after imports. PHP-backed loading already avoids the original localStorage initialization issue. |
+| 1.8.0 | Animate new questions and stagger answer choices; highlight correct answers with a gold glow, dim incorrect answers, and fade in explanations. Preserve answering time and respect reduced motion. |
+| 1.7.0 | Add separate Jeopardy-style gameplay and TV board with manually configurable columns and questions, using the shared bank. |
+| 1.6.0 | Replace ten seed riddles with factual Christmas trivia featuring funny distractors; retain the original Elf food-groups question. Remove the game-level comedy toggle, retain the optional humorous-trivia editor label, and add manual selection plus a 20-question default limit and estimated duration. Existing runtime banks are not overwritten; if a previous preview saved the riddles, export a backup and edit or import updated defaults explicitly. |
+| 1.5.0 | Add ten easy secular comedy riddles with an optional Comedy style field, editable in admin, and an Include comedy riddles game toggle (on by default). The answers are intended punchlines rather than objective trivia. Test the toggle and edit/import/export of the style field. Existing saved banks are preserved. |
+| 1.4.0 | Separate category and difficulty in the bank, API, editor and game filters; expert questions opt-in; preserve 30-second default and migrate legacy records without replacing saved edits. |
+| 1.3.0 | Add ten expert secular questions with source references. Preserve existing runtime banks and the 30-second default. |
+| 1.2.0 | Add ten expert questions; retain a uniform default of 30 seconds per question. Existing server banks are preserved, so import the updated defaults or manually add the new questions if already customized. |
+| 1.1.0 | Public admin entry and shared JSON persistence with validation, atomic writes and stale-edit detection. |
+| 1.0.0 | Initial host dashboard, local question management, synchronized same-browser display and seed bank. |
 
-### 1.6.0 — 2026-12-03
-- Replace ten seed riddles with factual Christmas trivia featuring funny distractors; retain the original Elf food-groups question. Remove the game-level comedy toggle, retain the optional humorous-trivia editor label, and add manual selection plus a 20-question default limit and estimated duration. Existing runtime banks are not overwritten; if a previous preview saved the riddles, export a backup and edit or import updated defaults explicitly.
+### Jeopardy
 
-### 1.5.0 — 2026-12-03
-- Add ten easy secular comedy riddles with an optional Comedy style field, editable in admin, and an Include comedy riddles game toggle (on by default). The answers are intended punchlines rather than objective trivia. Test the toggle and edit/import/export of the style field. Existing saved banks are preserved.
+| Revision | Changes |
+| --- | --- |
+| 1.6.1 | Add modified date and standardize the small bottom-right revision footer; hide it on TV. |
+| 1.6.0 | Animate tile expansion into the clue, gold expected-question reveal and contraction toward the completed tile. Compensate countdown for opening animation; respect reduced motion. |
+| 1.5.0 | Add animated Daily Double and Final Jeopardy introductions, gold lettering, festive lights and snow, optional original chimes and mute control; keep timer stopped until the clue opens. |
+| 1.4.0 | Default to a 4 × 4 board, adjustable to 1–6 rows and columns. Use answer-first clues without choices, humorous category titles and nondecreasing difficulty; update bonus indexing and duration estimates. |
+| 1.3.0 / 1.2.0 | Intermediate styling and gameplay revisions are not individually documented in the previous README; the blue background, white handwritten clue typography and manual reveal styling were introduced during this sequence. Exact version attribution is unverified. |
+| 1.1.0 | Add optional Daily Double and Final Jeopardy, separate announcements, manual wagers or tiebreaker rules, and an updated duration estimate. |
+| 1.0.0 | Initial separate Jeopardy-style board and TV display, customizable categories and tile questions, increasing point values and shared question bank. |
 
-### 1.4.0 — 2026-12-03
-- Separate category and difficulty in the bank, API, editor and game filters; expert questions opt-in; preserve 30-second default and migrate legacy records without replacing saved edits.
+### Repository and validation changes
 
-### 1.3.0 — 2026-12-03
-- Add ten expert secular questions with source references. Preserve existing runtime banks and the 30-second default.
+- Add Christmas Trivia to the generated root README and project navigation; automated index verification remains outstanding.
+- Address Copilot review findings; four review threads were resolved and the project-index thread remains pending verification.
+- Browser, TV synchronization, animation and audio testing remain pending. No merge or deployment is implied.
 
-### 1.2.0 — 2026-12-03
-- Add ten expert questions; retain a uniform default of 30 seconds per question. Existing server banks are preserved, so import the updated defaults or manually add the new questions if already customized.
-
-### 1.1.0 — 2026-12-03
-- Public admin entry and shared JSON persistence with validation, atomic writes and stale-edit detection.
-
-### 1.0.0 — 2026-12-03
-- Initial host dashboard, local question management, synchronized same-browser display and seed bank.
