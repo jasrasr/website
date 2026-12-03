@@ -3,10 +3,10 @@
  * File Name: bank.php
  * Author: Jason Lamb (with help from ChatGPT)
  * Description: Public question-bank API; intentionally unauthenticated.
- * Revision: 1.2.0
+ * Revision: 1.3.0
  * Created Date: 2026-12-03
  * Modified Date: 2026-12-03
- * Changelog: 1.2.0 - Accept expert secular category. 1.1.0 - Accept expert category. 1.0.0 - Shared server persistence.
+ * Changelog: 1.3.0 - Split category and difficulty; normalize legacy records. 1.2.0 - Accept expert secular category. 1.1.0 - Accept expert category. 1.0.0 - Shared server persistence.
  */
 declare(strict_types=1);
 use Jasr\Framework\JsonStore;
@@ -18,12 +18,26 @@ function reply(int $status, array $data): never {
     echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
     exit;
 }
+// Legacy categories are migrated in memory, then persisted on the next successful save.
+function normalizeBank(array $rows): array {
+    $legacy=['Biblical'=>['Christian','Medium'],'Secular'=>['Secular','Medium'],
+        'Advanced Biblical'=>['Christian','Hard'],'Expert Biblical'=>['Christian','Expert'],
+        'Expert Secular'=>['Secular','Expert']];
+    foreach ($rows as &$q) {
+        if (is_array($q) && !array_key_exists('difficulty',$q) && is_string($q['category']??null) && isset($legacy[$q['category']])) {
+            [$q['category'],$q['difficulty']]=$legacy[$q['category']];
+        }
+    }
+    unset($q);
+    return $rows;
+}
 function validBank(mixed $rows): bool {
     if (!is_array($rows) || !array_is_list($rows) || count($rows)>1000) return false;
     $ids=[];
     foreach ($rows as $q) {
         if (!is_array($q) || !is_int($q['id']??null) || $q['id']<1 || $q['id']>9007199254740991 || isset($ids[$q['id']]) ||
-            !in_array($q['category']??null,['Biblical','Secular','Advanced Biblical','Expert Biblical','Expert Secular'],true) ||
+            !in_array($q['category']??null,['Christian','Secular'],true) ||
+            !in_array($q['difficulty']??null,['Easy','Medium','Hard','Expert'],true) ||
             !is_string($q['question']??null) || trim($q['question'])==='' || strlen($q['question'])>4000 ||
             !is_array($q['answers']??null) || !array_is_list($q['answers']) || count($q['answers'])!==4 ||
             !is_int($q['correct']??null) || $q['correct']<0 || $q['correct']>3 ||
@@ -43,7 +57,7 @@ try {
     if (!validBank($defaults)) throw new RuntimeException('Invalid defaults');
     $method=$_SERVER['REQUEST_METHOD']??'GET';
     if ($method==='GET') {
-        $rows=is_file($path)?JsonStore::read($path)['records']:$defaults;
+        $rows=normalizeBank(is_file($path)?JsonStore::read($path)['records']:$defaults);
         if (!validBank($rows)) throw new RuntimeException('Invalid stored bank');
         reply(200,['questions'=>$rows,'version'=>versionOf($rows)]);
     }
@@ -57,10 +71,10 @@ try {
     try {$body=json_decode($raw,true,512,JSON_THROW_ON_ERROR);} catch (JsonException $e) {reply(400,['error'=>'Invalid JSON']);}
     if (!is_array($body) || !validBank($body['questions']??null) || !is_string($body['version']??null)) reply(422,['error'=>'Invalid question bank']);
     $rows=JsonStore::update($path,function(array $old) use ($path,$defaults,$body): array {
-        $existing=is_file($path)?$old:$defaults;
+        $existing=normalizeBank(is_file($path)?$old:$defaults);
         if (!validBank($existing)) throw new RuntimeException('Invalid stored bank');
         if (!hash_equals(versionOf($existing),$body['version'])) throw new DomainException('Stale version');
-        return array_map(static fn(array $q): array => array_intersect_key($q,array_flip(['id','category','question','answers','correct','explanation','enabled'])),$body['questions']);
+        return array_map(static fn(array $q): array => array_intersect_key($q,array_flip(['id','category','difficulty','question','answers','correct','explanation','enabled'])),$body['questions']);
     });
     reply(200,['questions'=>$rows,'version'=>versionOf($rows)]);
 } catch (DomainException $e) {
