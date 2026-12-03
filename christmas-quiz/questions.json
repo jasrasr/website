@@ -3,10 +3,11 @@
     "File Name": "questions.json",
     "Author": "Jason Lamb (with help from ChatGPT)",
     "Description": "Editable default Christmas question bank",
-    "Revision": "1.0.0",
+    "Revision": "1.1.0",
     "Created Date": "2026-12-03",
     "Modified Date": "2026-12-03",
     "Changelog": [
+      "Rev 1.1.0 - Add ten expert biblical Christmas questions.",
       "Rev 1.0.0 - Initial release."
     ]
   },
@@ -569,6 +570,146 @@
       ],
       "correct": 1,
       "explanation": "Luke 1:20, 59–64",
+      "enabled": true
+    },
+    {
+      "id": 41,
+      "category": "Expert Biblical",
+      "question": "To which priestly division did Zechariah belong?",
+      "answers": [
+        "Abijah",
+        "Aaron",
+        "Zadok",
+        "The night shift"
+      ],
+      "correct": 0,
+      "explanation": "Luke 1:5",
+      "enabled": true
+    },
+    {
+      "id": 42,
+      "category": "Expert Biblical",
+      "question": "What was the name of the tax census official described as governor of Syria in Luke 2?",
+      "answers": [
+        "Pontius Pilate",
+        "Quirinius",
+        "Felix",
+        "Augustus Junior"
+      ],
+      "correct": 1,
+      "explanation": "Luke 2:2",
+      "enabled": true
+    },
+    {
+      "id": 43,
+      "category": "Expert Biblical",
+      "question": "From which tribe of Israel was Anna the prophetess?",
+      "answers": [
+        "Judah",
+        "Levi",
+        "Asher",
+        "Benjamin"
+      ],
+      "correct": 2,
+      "explanation": "Luke 2:36",
+      "enabled": true
+    },
+    {
+      "id": 44,
+      "category": "Expert Biblical",
+      "question": "What was the name of Anna the prophetess's father?",
+      "answers": [
+        "Eli",
+        "Jesse",
+        "Zechariah",
+        "Phanuel"
+      ],
+      "correct": 3,
+      "explanation": "Luke 2:36",
+      "enabled": true
+    },
+    {
+      "id": 45,
+      "category": "Expert Biblical",
+      "question": "According to Matthew, how many generations were there from Abraham to David?",
+      "answers": [
+        "Fourteen",
+        "Twelve",
+        "Forty",
+        "Too many for a family group chat"
+      ],
+      "correct": 0,
+      "explanation": "Matthew 1:17",
+      "enabled": true
+    },
+    {
+      "id": 46,
+      "category": "Expert Biblical",
+      "question": "In Matthew's genealogy, who was the father of Joseph, Mary's husband?",
+      "answers": [
+        "Heli",
+        "Jacob",
+        "Jesse",
+        "Joseph Senior"
+      ],
+      "correct": 1,
+      "explanation": "Matthew 1:16. Luke 3:23 presents a different genealogical formulation.",
+      "enabled": true
+    },
+    {
+      "id": 47,
+      "category": "Expert Biblical",
+      "question": "What age range did Herod target when he ordered the killing of boys in Bethlehem and its vicinity?",
+      "answers": [
+        "Newborns only",
+        "Five years and younger",
+        "Two years and younger",
+        "Twelve years and younger"
+      ],
+      "correct": 2,
+      "explanation": "Matthew 2:16",
+      "enabled": true
+    },
+    {
+      "id": 48,
+      "category": "Expert Biblical",
+      "question": "Who ruled Judea after Herod, causing Joseph to avoid settling there?",
+      "answers": [
+        "Antipas",
+        "Pilate",
+        "Caesar Augustus",
+        "Archelaus"
+      ],
+      "correct": 3,
+      "explanation": "Matthew 2:22",
+      "enabled": true
+    },
+    {
+      "id": 49,
+      "category": "Expert Biblical",
+      "question": "Which prophet's book contains the words about Rachel weeping for her children, quoted in Matthew 2?",
+      "answers": [
+        "Jeremiah",
+        "Isaiah",
+        "Hosea",
+        "Malachi"
+      ],
+      "correct": 0,
+      "explanation": "Matthew 2:17–18; Jeremiah 31:15",
+      "enabled": true
+    },
+    {
+      "id": 50,
+      "category": "Expert Biblical",
+      "question": "Which Old Testament book contains the line about God calling his son out of Egypt, quoted in Matthew 2?",
+      "answers": [
+        "Exodus",
+        "Hosea",
+        "Micah",
+        "Deuteronomy"
+      ],
+      "correct": 1,
+      "explanation": "Matthew 2:15; Hosea 11:1",
       "enabled": true
     }
   ]
