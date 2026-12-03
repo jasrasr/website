@@ -21,7 +21,7 @@ Open admin.php or Manage questions to add, edit question text and all four answe
 
 ## Jeopardy-style mode
 
-Open `jeopardy.html` from the classic navigation. The separate host page uses the same bank API, and provides a suggested 5-column × 4-row board (100/200/300/400 points), with 12 Christian and 8 secular clues. All 20 slots and five column names are editable before starting, with duplicate or missing question IDs rejected. The suggested ordering is editorial, not a strict difficulty mapping; expert questions are not selected by default. Choose a tile, use the 30-second timer and manual reveal, then return to the board to mark the tile complete. The TV view follows via a separate localStorage key, same browser/profile/origin only. Scores are tracked outside the app using physical answer cards; no registration. The board is not saved as a reusable configuration and a host reload loses the active host state. No daily doubles or final wager in this version.
+Open `jeopardy.html` from the classic navigation. The separate host page uses the same bank API, and provides a suggested 5-column × 4-row board (100/200/300/400 points), with 12 Christian and 8 secular clues. All 20 slots and five column names are editable before starting, with duplicate or missing question IDs rejected. The suggested ordering is editorial, not a strict difficulty mapping; expert questions are not selected by default. Choose a tile, use the 30-second timer and manual reveal, then return to the board to mark the tile complete. The TV view follows via a separate localStorage key, same browser/profile/origin only. Scores are tracked outside the app using physical answer cards; no registration. The board is not saved as a reusable configuration and a host reload loses the active host state. Daily Double and Final Jeopardy are independently optional and enabled by default. Daily Double randomly selects one of the 20 tiles (all teams play for twice its value); the announcement precedes the clue and timer. Final Jeopardy uses a separate, unused enabled question (default #39), selected before play. The host can start it after the board or end regular play early with confirmation. Teams record manual wagers before the question is shown, or the host selects tiebreaker-only rules. The app does not track or calculate team scores or wagers. After Final Jeopardy is revealed and finished, remaining tiles are locked. Estimated full duration at 30 seconds per clue is 14 min 25 sec (assumes 10 seconds per regular reveal/transition, 5 seconds for Daily Double announcement, and 30 seconds of additional final-round overhead). Actual timing varies; no automatic overall deadline.
 
 ## Category and difficulty
 
@@ -29,6 +29,7 @@ Each record has separate `category` (Christian or Secular) and `difficulty` (Eas
 
 ## Manual validation (not yet executed)
 
+- Bonus rounds: test both options independently and together; verify exactly one random tile doubles when enabled, its announcement does not start the timer, final question cannot duplicate a board clue, wagering/tiebreaker prompts precede the final clue, early start requires confirmation, and remaining board tiles are locked after finishing. Verify host and TV stay synchronized at each stage.
 - Jeopardy: check suggested board and all 20 unique slots; edit title and question selection; reject duplicate or missing slots; start, choose arbitrary tile, pause/resume/reset, wait for expiry without reveal, reveal, return, verify used tile disabled and TV stays synchronized. Complete all tiles and verify completion. Confirm classic mode remains independent.
 
 - Test individual selections, visible select/clear, category/difficulty filtering, the default limit of 20 and time estimate; verify only selected eligible IDs appear in play. Verify the ten new humorous questions each have one factual answer.
@@ -41,6 +42,9 @@ Each record has separate `category` (Christian or Secular) and `difficulty` (Eas
 - Confirm generated project index before merging and check deployed URL after sync.
 
 ## Changelog
+
+### Jeopardy 1.1.0 — 2026-12-03
+- Add optional Daily Double and Final Jeopardy, separate announcements, manual wagering or tiebreaker rules, and an updated duration estimate.
 
 ### 1.7.0 — 2026-12-03
 - Add separate Jeopardy-style gameplay and TV board with manually configurable columns and questions, using the shared bank.
