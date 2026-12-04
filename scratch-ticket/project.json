@@ -1,4 +1,15 @@
 {
+  "_header": {
+    "File Name": "project.json",
+    "Author": "Jason Lamb (with help from ChatGPT)",
+    "Description": "Scratch Ticket project index metadata",
+    "Revision": "1.0.1",
+    "Created Date": "Unknown",
+    "Modified Date": "2026-12-03",
+    "Changelog": [
+      "Rev 1.0.1 - Add missing required metadata header; preserve existing project settings."
+    ]
+  },
   "name": "Scratch Ticket",
   "category": "games",
   "description": "Scratch through a Matrix-style grid to uncover a hidden message.",
