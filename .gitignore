@@ -90,3 +90,8 @@ fake-chatbot/config.local.php
 fake-chatbot/storage/*
 !fake-chatbot/storage/.htaccess
 !fake-chatbot/storage/.placeholder
+
+# Christmas quiz — preserve server-managed bank and lock
+christmas-quiz/storage/*
+!christmas-quiz/storage/.htaccess
+!christmas-quiz/storage/.placeholder

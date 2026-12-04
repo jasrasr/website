@@ -1,0 +1,1241 @@
+{
+  "_header": {
+    "File Name": "questions.json",
+    "Author": "Jason Lamb (with help from ChatGPT)",
+    "Description": "Editable default Christmas question bank",
+    "Revision": "1.6.0",
+    "Created Date": "2026-12-03",
+    "Modified Date": "2026-12-03",
+    "Changelog": [
+      "Rev 1.6.0 - Add ten Minecraft Christmas questions.",
+      "Rev 1.5.0 - Replace joke riddles with factual humorous trivia.",
+      "Rev 1.4.0 - Add ten clean Christmas comedy riddles.",
+      "Rev 1.3.0 - Separate category and difficulty and classify defaults.",
+      "Rev 1.2.0 - Add ten expert secular Christmas questions.",
+      "Rev 1.1.0 - Add ten expert biblical Christmas questions.",
+      "Rev 1.0.0 - Initial release."
+    ]
+  },
+  "questions": [
+    {
+      "id": 1,
+      "category": "Christian",
+      "question": "What does Christmas celebrate?",
+      "answers": [
+        "The birth of Jesus",
+        "The invention of wrapping paper",
+        "Noah building the ark",
+        "Santa's birthday"
+      ],
+      "correct": 0,
+      "explanation": "Luke 2:1–20",
+      "enabled": true,
+      "difficulty": "Easy"
+    },
+    {
+      "id": 2,
+      "category": "Christian",
+      "question": "In what town was Jesus born?",
+      "answers": [
+        "Jerusalem",
+        "Bethlehem",
+        "Nazareth",
+        "Cleveland, Ohio"
+      ],
+      "correct": 1,
+      "explanation": "Luke 2:4–7",
+      "enabled": true,
+      "difficulty": "Easy"
+    },
+    {
+      "id": 3,
+      "category": "Christian",
+      "question": "Who was Jesus' mother?",
+      "answers": [
+        "Elizabeth",
+        "Ruth",
+        "Mary",
+        "Mrs. Claus"
+      ],
+      "correct": 2,
+      "explanation": "Luke 1:30–31",
+      "enabled": true,
+      "difficulty": "Easy"
+    },
+    {
+      "id": 4,
+      "category": "Christian",
+      "question": "Which angel told Mary she would have a baby?",
+      "answers": [
+        "Michael",
+        "Raphael",
+        "The Tooth Fairy",
+        "Gabriel"
+      ],
+      "correct": 3,
+      "explanation": "Luke 1:26–31",
+      "enabled": true,
+      "difficulty": "Easy"
+    },
+    {
+      "id": 5,
+      "category": "Christian",
+      "question": "What was Jesus laid in after he was born?",
+      "answers": [
+        "A manger",
+        "A golden crib",
+        "A laundry basket",
+        "An Amazon delivery box"
+      ],
+      "correct": 0,
+      "explanation": "Luke 2:7",
+      "enabled": true,
+      "difficulty": "Easy"
+    },
+    {
+      "id": 6,
+      "category": "Christian",
+      "question": "Who heard about Jesus' birth from an angel while watching their flocks?",
+      "answers": [
+        "Fishermen",
+        "Shepherds",
+        "Roman soldiers",
+        "The neighborhood watch"
+      ],
+      "correct": 1,
+      "explanation": "Luke 2:8–12",
+      "enabled": true,
+      "difficulty": "Easy"
+    },
+    {
+      "id": 7,
+      "category": "Christian",
+      "question": "What guided the Wise Men toward Jesus?",
+      "answers": [
+        "A rainbow",
+        "A pillar of smoke",
+        "A star",
+        "Google Maps"
+      ],
+      "correct": 2,
+      "explanation": "Matthew 2:9–10",
+      "enabled": true,
+      "difficulty": "Easy"
+    },
+    {
+      "id": 8,
+      "category": "Christian",
+      "question": "What gifts did the Wise Men bring?",
+      "answers": [
+        "Gold, silver and bronze",
+        "Socks, pajamas and a gift card",
+        "Bread, fish and honey",
+        "Gold, frankincense and myrrh"
+      ],
+      "correct": 3,
+      "explanation": "Matthew 2:11",
+      "enabled": true,
+      "difficulty": "Easy"
+    },
+    {
+      "id": 9,
+      "category": "Christian",
+      "question": "According to the Bible, exactly how many Wise Men visited Jesus?",
+      "answers": [
+        "Three",
+        "Twelve",
+        "The Bible doesn't say",
+        "Enough to start a basketball team"
+      ],
+      "correct": 2,
+      "explanation": "Matthew 2:1–12 lists three gifts, not a head count.",
+      "enabled": true,
+      "difficulty": "Medium"
+    },
+    {
+      "id": 10,
+      "category": "Christian",
+      "question": "Who was king of Judea when Jesus was born?",
+      "answers": [
+        "King Herod",
+        "King David",
+        "King Solomon",
+        "Burger King"
+      ],
+      "correct": 0,
+      "explanation": "Matthew 2:1",
+      "enabled": true,
+      "difficulty": "Medium"
+    },
+    {
+      "id": 11,
+      "category": "Christian",
+      "question": "Why did Mary and Joseph travel to Bethlehem?",
+      "answers": [
+        "To visit relatives for Christmas",
+        "To register for a census",
+        "To buy a donkey",
+        "Because their flight was canceled"
+      ],
+      "correct": 1,
+      "explanation": "Luke 2:1–5",
+      "enabled": true,
+      "difficulty": "Medium"
+    },
+    {
+      "id": 12,
+      "category": "Christian",
+      "question": "What does Emmanuel mean?",
+      "answers": [
+        "King of kings",
+        "Prince of Peace",
+        "Merry Christmas",
+        "God with us"
+      ],
+      "correct": 3,
+      "explanation": "Matthew 1:23",
+      "enabled": true,
+      "difficulty": "Medium"
+    },
+    {
+      "id": 13,
+      "category": "Christian",
+      "question": "Which two books contain accounts of Jesus' birth?",
+      "answers": [
+        "Genesis and Exodus",
+        "Mark and John",
+        "Matthew and Luke",
+        "First and Second Christmas"
+      ],
+      "correct": 2,
+      "explanation": "Matthew 1–2; Luke 1–2",
+      "enabled": true,
+      "difficulty": "Medium"
+    },
+    {
+      "id": 14,
+      "category": "Christian",
+      "question": "What animal does the Bible specifically say Mary rode to Bethlehem?",
+      "answers": [
+        "A donkey",
+        "A camel",
+        "A reindeer",
+        "The Bible doesn't specify"
+      ],
+      "correct": 3,
+      "explanation": "Luke 2:4–5 does not identify transportation.",
+      "enabled": true,
+      "difficulty": "Medium"
+    },
+    {
+      "id": 15,
+      "category": "Christian",
+      "question": "Where did Joseph take Mary and Jesus to escape Herod?",
+      "answers": [
+        "Egypt",
+        "Rome",
+        "Greece",
+        "The North Pole"
+      ],
+      "correct": 0,
+      "explanation": "Matthew 2:13–15",
+      "enabled": true,
+      "difficulty": "Medium"
+    },
+    {
+      "id": 16,
+      "category": "Christian",
+      "question": "What was Joseph's occupation, traditionally understood from Scripture?",
+      "answers": [
+        "Fisherman",
+        "Carpenter",
+        "Tax collector",
+        "Professional gift wrapper"
+      ],
+      "correct": 1,
+      "explanation": "Matthew 13:55",
+      "enabled": true,
+      "difficulty": "Medium"
+    },
+    {
+      "id": 17,
+      "category": "Christian",
+      "question": "Which prophet foretold a ruler from Bethlehem?",
+      "answers": [
+        "Jonah",
+        "Elijah",
+        "Micah",
+        "Nostradamus"
+      ],
+      "correct": 2,
+      "explanation": "Micah 5:2; Matthew 2:5–6",
+      "enabled": true,
+      "difficulty": "Medium"
+    },
+    {
+      "id": 18,
+      "category": "Christian",
+      "question": "What exact date does the Bible give for Jesus' birth?",
+      "answers": [
+        "December 25",
+        "January 6",
+        "December 24",
+        "No exact date is given"
+      ],
+      "correct": 3,
+      "explanation": "Matthew and Luke give no exact calendar date.",
+      "enabled": true,
+      "difficulty": "Medium"
+    },
+    {
+      "id": 19,
+      "category": "Christian",
+      "question": "Who recognized Jesus at the temple and said he had seen God's salvation?",
+      "answers": [
+        "Simeon",
+        "Nicodemus",
+        "Zacchaeus",
+        "Grandpa Moses"
+      ],
+      "correct": 0,
+      "explanation": "Luke 2:25–32",
+      "enabled": true,
+      "difficulty": "Medium"
+    },
+    {
+      "id": 20,
+      "category": "Christian",
+      "question": "According to the angel in Luke 2, the good news would bring great joy to whom?",
+      "answers": [
+        "Only the shepherds",
+        "Only people in Bethlehem",
+        "All the people",
+        "Everyone who finished shopping early"
+      ],
+      "correct": 2,
+      "explanation": "Luke 2:10",
+      "enabled": true,
+      "difficulty": "Medium"
+    },
+    {
+      "id": 21,
+      "category": "Secular",
+      "question": "What is the name of the Grinch's dog?",
+      "answers": [
+        "Buddy",
+        "Max",
+        "Rudolph",
+        "Sir Barks-a-Lot"
+      ],
+      "correct": 1,
+      "explanation": "",
+      "enabled": true,
+      "difficulty": "Easy"
+    },
+    {
+      "id": 22,
+      "category": "Secular",
+      "question": "In Home Alone, where is Kevin's family flying?",
+      "answers": [
+        "London",
+        "Rome",
+        "Florida",
+        "Paris"
+      ],
+      "correct": 3,
+      "explanation": "",
+      "enabled": true,
+      "difficulty": "Easy"
+    },
+    {
+      "id": 23,
+      "category": "Secular",
+      "question": "What is traditionally placed on top of a Christmas tree?",
+      "answers": [
+        "A star or angel",
+        "A snowball",
+        "A candy cane",
+        "The Wi-Fi router"
+      ],
+      "correct": 0,
+      "explanation": "",
+      "enabled": true,
+      "difficulty": "Easy"
+    },
+    {
+      "id": 24,
+      "category": "Secular",
+      "question": "What is Frosty's nose made of in the original song?",
+      "answers": [
+        "A carrot",
+        "A potato",
+        "A button",
+        "A chicken nugget"
+      ],
+      "correct": 2,
+      "explanation": "",
+      "enabled": true,
+      "difficulty": "Easy"
+    },
+    {
+      "id": 25,
+      "category": "Secular",
+      "question": "Which country is generally credited with popularizing the modern Christmas tree tradition?",
+      "answers": [
+        "France",
+        "Germany",
+        "Canada",
+        "Antarctica"
+      ],
+      "correct": 1,
+      "explanation": "",
+      "enabled": true,
+      "difficulty": "Medium"
+    },
+    {
+      "id": 26,
+      "category": "Secular",
+      "question": "In Elf, what are Buddy's four main food groups?",
+      "answers": [
+        "Meat, vegetables, fruit and dairy",
+        "Pizza, tacos, burgers and fries",
+        "Cookies, milk, ice cream and cake",
+        "Candy, candy canes, candy corns and syrup"
+      ],
+      "correct": 3,
+      "explanation": "",
+      "enabled": true,
+      "difficulty": "Medium"
+    },
+    {
+      "id": 27,
+      "category": "Secular",
+      "question": "How many sizes does the Grinch's heart grow?",
+      "answers": [
+        "Three",
+        "Two",
+        "Five",
+        "Enough to concern his cardiologist"
+      ],
+      "correct": 0,
+      "explanation": "",
+      "enabled": true,
+      "difficulty": "Easy"
+    },
+    {
+      "id": 28,
+      "category": "Secular",
+      "question": "Who is the main character in A Christmas Carol?",
+      "answers": [
+        "Bob Cratchit",
+        "George Bailey",
+        "Ebenezer Scrooge",
+        "Ebenezer McGrumpy"
+      ],
+      "correct": 2,
+      "explanation": "",
+      "enabled": true,
+      "difficulty": "Medium"
+    },
+    {
+      "id": 29,
+      "category": "Secular",
+      "question": "How many reindeer pull Santa's sleigh in the original Night Before Christmas poem?",
+      "answers": [
+        "Nine",
+        "Eight",
+        "Twelve",
+        "None. Santa drives a Tesla."
+      ],
+      "correct": 1,
+      "explanation": "",
+      "enabled": true,
+      "difficulty": "Medium"
+    },
+    {
+      "id": 30,
+      "category": "Secular",
+      "question": "How many gifts are given in The Twelve Days of Christmas, counting repeats?",
+      "answers": [
+        "78",
+        "144",
+        "365",
+        "364"
+      ],
+      "correct": 3,
+      "explanation": "Sum of daily cumulative gift totals.",
+      "enabled": true,
+      "difficulty": "Hard"
+    },
+    {
+      "id": 31,
+      "category": "Christian",
+      "question": "Which Roman emperor is named in Luke's account?",
+      "answers": [
+        "Caesar Augustus",
+        "Julius Caesar",
+        "Nero",
+        "Little Caesars"
+      ],
+      "correct": 0,
+      "explanation": "Luke 2:1",
+      "enabled": true,
+      "difficulty": "Hard"
+    },
+    {
+      "id": 32,
+      "category": "Christian",
+      "question": "Who was John the Baptist's father?",
+      "answers": [
+        "Joseph",
+        "Zechariah",
+        "Abraham",
+        "John the Baptist Senior"
+      ],
+      "correct": 1,
+      "explanation": "Luke 1:13",
+      "enabled": true,
+      "difficulty": "Hard"
+    },
+    {
+      "id": 33,
+      "category": "Christian",
+      "question": "Approximately how long did Mary stay with Elizabeth?",
+      "answers": [
+        "Three days",
+        "Six months",
+        "Three months",
+        "Until the Wi-Fi stopped working"
+      ],
+      "correct": 2,
+      "explanation": "Luke 1:56",
+      "enabled": true,
+      "difficulty": "Hard"
+    },
+    {
+      "id": 34,
+      "category": "Christian",
+      "question": "Where did the Wise Men find Jesus when they arrived?",
+      "answers": [
+        "In a temple",
+        "In a field",
+        "In a stable, according to Matthew",
+        "In a house"
+      ],
+      "correct": 3,
+      "explanation": "Matthew 2:11",
+      "enabled": true,
+      "difficulty": "Hard"
+    },
+    {
+      "id": 35,
+      "category": "Christian",
+      "question": "What is the traditional name for Mary's song of praise?",
+      "answers": [
+        "The Magnificat",
+        "The Beatitudes",
+        "The Benedictus",
+        "Mary's Christmas Mixtape"
+      ],
+      "correct": 0,
+      "explanation": "Luke 1:46–55",
+      "enabled": true,
+      "difficulty": "Hard"
+    },
+    {
+      "id": 36,
+      "category": "Christian",
+      "question": "What sign did the angel tell the shepherds to look for?",
+      "answers": [
+        "A golden crown",
+        "A baby wrapped in cloths and lying in a manger",
+        "A white dove",
+        "A flashing neon sign"
+      ],
+      "correct": 1,
+      "explanation": "Luke 2:12",
+      "enabled": true,
+      "difficulty": "Hard"
+    },
+    {
+      "id": 37,
+      "category": "Christian",
+      "question": "What was the name of the prophetess who saw Jesus at the temple?",
+      "answers": [
+        "Deborah",
+        "Miriam",
+        "Anna",
+        "Elizabeth"
+      ],
+      "correct": 2,
+      "explanation": "Luke 2:36–38",
+      "enabled": true,
+      "difficulty": "Hard"
+    },
+    {
+      "id": 38,
+      "category": "Christian",
+      "question": "What offering did Mary and Joseph bring at the temple?",
+      "answers": [
+        "A basket of bread",
+        "Gold and frankincense",
+        "Three sheep",
+        "A pair of turtledoves or two young pigeons"
+      ],
+      "correct": 3,
+      "explanation": "Luke 2:24",
+      "enabled": true,
+      "difficulty": "Hard"
+    },
+    {
+      "id": 39,
+      "category": "Christian",
+      "question": "Which prophet foretold a virgin would conceive and bear a son called Immanuel?",
+      "answers": [
+        "Isaiah",
+        "Jeremiah",
+        "Ezekiel",
+        "Elijah"
+      ],
+      "correct": 0,
+      "explanation": "Isaiah 7:14; Matthew 1:22–23",
+      "enabled": true,
+      "difficulty": "Hard"
+    },
+    {
+      "id": 40,
+      "category": "Christian",
+      "question": "What happened to Zechariah after he questioned Gabriel's announcement?",
+      "answers": [
+        "He temporarily lost his eyesight",
+        "He was unable to speak until John was named",
+        "He was sent to Bethlehem",
+        "Gabriel put him on mute"
+      ],
+      "correct": 1,
+      "explanation": "Luke 1:20, 59–64",
+      "enabled": true,
+      "difficulty": "Hard"
+    },
+    {
+      "id": 41,
+      "category": "Christian",
+      "question": "To which priestly division did Zechariah belong?",
+      "answers": [
+        "Abijah",
+        "Aaron",
+        "Zadok",
+        "The night shift"
+      ],
+      "correct": 0,
+      "explanation": "Luke 1:5",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 42,
+      "category": "Christian",
+      "question": "What was the name of the tax census official described as governor of Syria in Luke 2?",
+      "answers": [
+        "Pontius Pilate",
+        "Quirinius",
+        "Felix",
+        "Augustus Junior"
+      ],
+      "correct": 1,
+      "explanation": "Luke 2:2",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 43,
+      "category": "Christian",
+      "question": "From which tribe of Israel was Anna the prophetess?",
+      "answers": [
+        "Judah",
+        "Levi",
+        "Asher",
+        "Benjamin"
+      ],
+      "correct": 2,
+      "explanation": "Luke 2:36",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 44,
+      "category": "Christian",
+      "question": "What was the name of Anna the prophetess's father?",
+      "answers": [
+        "Eli",
+        "Jesse",
+        "Zechariah",
+        "Phanuel"
+      ],
+      "correct": 3,
+      "explanation": "Luke 2:36",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 45,
+      "category": "Christian",
+      "question": "According to Matthew, how many generations were there from Abraham to David?",
+      "answers": [
+        "Fourteen",
+        "Twelve",
+        "Forty",
+        "Too many for a family group chat"
+      ],
+      "correct": 0,
+      "explanation": "Matthew 1:17",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 46,
+      "category": "Christian",
+      "question": "In Matthew's genealogy, who was the father of Joseph, Mary's husband?",
+      "answers": [
+        "Heli",
+        "Jacob",
+        "Jesse",
+        "Joseph Senior"
+      ],
+      "correct": 1,
+      "explanation": "Matthew 1:16. Luke 3:23 presents a different genealogical formulation.",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 47,
+      "category": "Christian",
+      "question": "What age range did Herod target when he ordered the killing of boys in Bethlehem and its vicinity?",
+      "answers": [
+        "Newborns only",
+        "Five years and younger",
+        "Two years and younger",
+        "Twelve years and younger"
+      ],
+      "correct": 2,
+      "explanation": "Matthew 2:16",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 48,
+      "category": "Christian",
+      "question": "Who ruled Judea after Herod, causing Joseph to avoid settling there?",
+      "answers": [
+        "Antipas",
+        "Pilate",
+        "Caesar Augustus",
+        "Archelaus"
+      ],
+      "correct": 3,
+      "explanation": "Matthew 2:22",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 49,
+      "category": "Christian",
+      "question": "Which prophet's book contains the words about Rachel weeping for her children, quoted in Matthew 2?",
+      "answers": [
+        "Jeremiah",
+        "Isaiah",
+        "Hosea",
+        "Malachi"
+      ],
+      "correct": 0,
+      "explanation": "Matthew 2:17–18; Jeremiah 31:15",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 50,
+      "category": "Christian",
+      "question": "Which Old Testament book contains the line about God calling his son out of Egypt, quoted in Matthew 2?",
+      "answers": [
+        "Exodus",
+        "Hosea",
+        "Micah",
+        "Deuteronomy"
+      ],
+      "correct": 1,
+      "explanation": "Matthew 2:15; Hosea 11:1",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 51,
+      "category": "Secular",
+      "question": "Which department store originally commissioned Rudolph the Red-Nosed Reindeer?",
+      "answers": [
+        "Macy's",
+        "Montgomery Ward",
+        "Sears",
+        "Santa's Outlet Mall"
+      ],
+      "correct": 1,
+      "explanation": "Rudolph was created for a 1939 promotion. Source: https://www.si.edu/stories/where-did-rudolph-get-his-shiny-nose",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 52,
+      "category": "Secular",
+      "question": "In what year was the first commercial Christmas card produced in Britain?",
+      "answers": [
+        "1823",
+        "1863",
+        "1843",
+        "1903"
+      ],
+      "correct": 2,
+      "explanation": "Source: https://www.vam.ac.uk/articles/the-first-christmas-card/",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 53,
+      "category": "Secular",
+      "question": "What was the original published title of Jingle Bells?",
+      "answers": [
+        "Winter Sleigh Ride",
+        "Christmas Bells",
+        "The Snowy Road",
+        "The One Horse Open Sleigh"
+      ],
+      "correct": 3,
+      "explanation": "Published in 1857. Source: https://blogs.loc.gov/music/2010/12/jingle-bells/",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 54,
+      "category": "Secular",
+      "question": "Which space mission featured astronauts playing Jingle Bells in 1965?",
+      "answers": [
+        "Gemini 6",
+        "Apollo 11",
+        "Mercury 7",
+        "Santa One"
+      ],
+      "correct": 0,
+      "explanation": "Source: https://www.nasa.gov/history/space-station-20th-music-on-iss/",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 55,
+      "category": "Secular",
+      "question": "Which country has a Christmas tradition of ordering Kentucky Fried Chicken?",
+      "answers": [
+        "Norway",
+        "Japan",
+        "Italy",
+        "Kentucky (not a country)"
+      ],
+      "correct": 1,
+      "explanation": "A 1974 advertising campaign helped popularize it. Source: https://www.kpbs.org/news/international/2023/12/14/these-are-some-christmas-traditions-around-the-world-from-fistfights-to-kfc",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 56,
+      "category": "Secular",
+      "question": "How many Yule Lads appear in Icelandic Christmas folklore?",
+      "answers": [
+        "7",
+        "12",
+        "13",
+        "A whole classroom"
+      ],
+      "correct": 2,
+      "explanation": "Source: https://apnews.com/article/af37867c2911d7368a9b8c835d6be138",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 57,
+      "category": "Secular",
+      "question": "In which 1942 movie was the song White Christmas featured?",
+      "answers": [
+        "It's a Wonderful Life",
+        "White Christmas",
+        "Miracle on 34th Street",
+        "Holiday Inn"
+      ],
+      "correct": 3,
+      "explanation": "Source: https://www.history.com/articles/the-origins-of-6-classic-christmas-songs",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 58,
+      "category": "Secular",
+      "question": "In what year did Christmas become a U.S. federal holiday?",
+      "answers": [
+        "1870",
+        "1776",
+        "1900",
+        "1492"
+      ],
+      "correct": 0,
+      "explanation": "Source: https://www.history.com/articles/history-of-christmas",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 59,
+      "category": "Secular",
+      "question": "Who wrote the original Rudolph story in 1939?",
+      "answers": [
+        "Dr. Seuss",
+        "Robert L. May",
+        "Charles Dickens",
+        "Walt Disney"
+      ],
+      "correct": 1,
+      "explanation": "Source: https://www.si.edu/object/nmah_1200958",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 60,
+      "category": "Secular",
+      "question": "Who commissioned the first commercial Christmas card in Britain?",
+      "answers": [
+        "Charles Dickens",
+        "Queen Victoria",
+        "Henry Cole",
+        "The Hallmark CEO"
+      ],
+      "correct": 2,
+      "explanation": "Source: https://www.vam.ac.uk/articles/the-first-christmas-card/",
+      "enabled": true,
+      "difficulty": "Expert"
+    },
+    {
+      "id": 61,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "In Elf, what does Buddy pour over his spaghetti, proving he should never run a restaurant?",
+      "answers": [
+        "Maple syrup",
+        "Ranch dressing",
+        "Motor oil",
+        "A melted snowman"
+      ],
+      "correct": 0,
+      "explanation": "In Elf (2003), Buddy pours syrup over spaghetti.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 62,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "In Home Alone, what pet belonging to Buzz ends up crawling on Marv's face?",
+      "answers": [
+        "A goldfish",
+        "A tarantula",
+        "A furious hamster",
+        "A certified emotional-support crocodile"
+      ],
+      "correct": 1,
+      "explanation": "In Home Alone (1990), Kevin places Buzz's tarantula on Marv.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 63,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "In A Christmas Carol, how many ghosts visit Scrooge, including Jacob Marley?",
+      "answers": [
+        "Two",
+        "Three",
+        "Four",
+        "Enough to call Ghostbusters"
+      ],
+      "correct": 2,
+      "explanation": "Marley and the spirits of Christmas Past, Present and Yet to Come.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 64,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "In Frosty the Snowman, what are Frosty's eyes made of?",
+      "answers": [
+        "Buttons",
+        "Expired meatballs",
+        "Two security cameras",
+        "Coal"
+      ],
+      "correct": 3,
+      "explanation": "The original song describes two eyes made of coal.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 65,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "In Elf, what city does Buddy travel to to find his father?",
+      "answers": [
+        "New York City",
+        "Chicago",
+        "Cleveland",
+        "The North Pole customer service department"
+      ],
+      "correct": 0,
+      "explanation": "Buddy travels to New York City.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 66,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "In Home Alone, what is Kevin's last name?",
+      "answers": [
+        "Griswold",
+        "McCallister",
+        "McNugget",
+        "Home-Alone-Senior"
+      ],
+      "correct": 1,
+      "explanation": "Kevin McCallister is the main character.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 67,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "In A Christmas Story, what gift does Ralphie desperately want?",
+      "answers": [
+        "A bicycle",
+        "A lifetime supply of homework",
+        "A Red Ryder BB gun",
+        "A leg lamp for his bedroom"
+      ],
+      "correct": 2,
+      "explanation": "Ralphie wants a Red Ryder BB gun.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 68,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "In the 1966 animated Grinch special, what town does the Grinch steal Christmas presents from?",
+      "answers": [
+        "Snowville",
+        "Cleveland Heights",
+        "The North Pole outlet mall",
+        "Whoville"
+      ],
+      "correct": 3,
+      "explanation": "The Grinch steals from the Whos of Whoville.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 69,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "In The Polar Express, what does the boy receive as the first gift of Christmas?",
+      "answers": [
+        "A silver bell",
+        "A train maintenance invoice",
+        "A snow shovel",
+        "A lifetime supply of hot chocolate"
+      ],
+      "correct": 0,
+      "explanation": "Santa gives him a silver bell from the sleigh.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 70,
+      "category": "Secular",
+      "difficulty": "Easy",
+      "question": "In the 1964 Rudolph TV special, what career does Hermey the elf want instead of making toys?",
+      "answers": [
+        "Professional reindeer therapist",
+        "Dentist",
+        "IT support for Santa",
+        "Chief cookie inspector"
+      ],
+      "correct": 1,
+      "explanation": "Hermey wants to be a dentist.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 71,
+      "category": "Minecraft Christmas",
+      "difficulty": "Easy",
+      "question": "Which Minecraft mob is basically a snowman with a pumpkin for a head?",
+      "answers": [
+        "Snow golem",
+        "Creeper in pajamas",
+        "Frozen zombie",
+        "Santa Villager"
+      ],
+      "correct": 0,
+      "explanation": "A snow golem is built from snow blocks and a carved pumpkin. https://minecraft.wiki/w/Snow_Golem",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 72,
+      "category": "Minecraft Christmas",
+      "difficulty": "Easy",
+      "question": "What type of tree would you use for a traditional evergreen Christmas tree in Minecraft?",
+      "answers": [
+        "Acacia",
+        "Spruce",
+        "Jungle",
+        "Mushroom"
+      ],
+      "correct": 1,
+      "explanation": "Spruce trees are evergreen conifers. https://minecraft.wiki/w/Spruce",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 73,
+      "category": "Minecraft Christmas",
+      "difficulty": "Easy",
+      "question": "In Minecraft Java Edition, which storage block gets a festive wrapped-present appearance at Christmas?",
+      "answers": [
+        "Furnace",
+        "Crafting table",
+        "Chest",
+        "Composter"
+      ],
+      "correct": 2,
+      "explanation": "Regular chests receive festive textures in Java Edition. https://minecraft.wiki/w/Chest",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 74,
+      "category": "Minecraft Christmas",
+      "difficulty": "Medium",
+      "question": "How many snow blocks make up the body of a player-built Minecraft snow golem?",
+      "answers": [
+        "One",
+        "Four",
+        "Sixty-four, because Minecraft",
+        "Two"
+      ],
+      "correct": 3,
+      "explanation": "Two snow blocks form the body. https://minecraft.wiki/w/Snow_Golem",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 75,
+      "category": "Minecraft Christmas",
+      "difficulty": "Medium",
+      "question": "What can you use to remove a snow golem's pumpkin head without destroying the golem?",
+      "answers": [
+        "Shears",
+        "Diamond pickaxe",
+        "A cookie",
+        "Fishing rod"
+      ],
+      "correct": 0,
+      "explanation": "Shears remove the pumpkin. https://minecraft.wiki/w/Snow_Golem",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 76,
+      "category": "Minecraft Christmas",
+      "difficulty": "Medium",
+      "question": "What footwear lets a Minecraft player stand on powder snow instead of sinking into it?",
+      "answers": [
+        "Diamond boots",
+        "Leather boots",
+        "Iron boots",
+        "Santa's imaginary slippers"
+      ],
+      "correct": 1,
+      "explanation": "Leather boots allow walking on powder snow. https://minecraft.wiki/w/Powder_Snow",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 77,
+      "category": "Minecraft Christmas",
+      "difficulty": "Hard",
+      "question": "How many snowballs are needed to craft one snow block?",
+      "answers": [
+        "Two",
+        "Nine",
+        "Four",
+        "An entire inventory"
+      ],
+      "correct": 2,
+      "explanation": "Four snowballs form a snow block in the crafting grid. https://minecraft.wiki/w/Snow_Block",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 78,
+      "category": "Minecraft Christmas",
+      "difficulty": "Hard",
+      "question": "Which three calendar dates trigger the traditional Christmas chest textures in Minecraft Java Edition?",
+      "answers": [
+        "December 1–3",
+        "December 25–27",
+        "Every Friday in December",
+        "December 24–26"
+      ],
+      "correct": 3,
+      "explanation": "The seasonal chest textures use December 24 through 26. https://minecraft.wiki/w/Easter_egg",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 79,
+      "category": "Minecraft Christmas",
+      "difficulty": "Hard",
+      "question": "Which tool with Silk Touch can directly collect a snow block rather than breaking it into snowballs?",
+      "answers": [
+        "Shovel",
+        "Sword",
+        "Hoe",
+        "Candy cane"
+      ],
+      "correct": 0,
+      "explanation": "A Silk Touch shovel can harvest snow blocks. https://minecraft.wiki/w/Snow_Block",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 80,
+      "category": "Minecraft Christmas",
+      "difficulty": "Expert",
+      "question": "In what year were Christmas chest textures first added to Minecraft Java Edition?",
+      "answers": [
+        "2009",
+        "2012",
+        "2016",
+        "2020"
+      ],
+      "correct": 1,
+      "explanation": "The textures appeared in snapshot 12w50a in December 2012. https://minecraft.wiki/w/Java_Edition_12w50a",
+      "enabled": true,
+      "style": "Comedy"
+    }
+  ]
+}

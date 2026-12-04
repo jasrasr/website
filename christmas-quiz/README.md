@@ -1,0 +1,94 @@
+<!--
+File Name: README.md
+Author: Jason Lamb (with help from ChatGPT)
+Description: Christmas quiz usage and validation.
+Revision: 1.9.0
+Created Date: 2026-12-03
+Modified Date: 2026-12-03
+Changelog: 1.9.0 - Document Minecraft Christmas category and presets. 1.8.0 - Consolidate Classic and Jeopardy revision histories. 1.7.0 - Separate Jeopardy mode. 1.6.0 - Manual question selection and factual comedy trivia. 1.5.0 - Comedy riddles. 1.4.0 - Independent category and difficulty. 1.3.0 - Expert secular round. 1.2.0 - Expert round. 1.1.0 - Public server-backed editor. 1.0.0 - Initial release.
+-->
+# Christmas Trivia
+
+Host-operated middle-school quiz with 80 questions (40 Christian, 30 Secular, 10 Minecraft Christmas), with independent Easy, Medium, Hard and Expert difficulty levels. Intended deployment: https://jasr.me/github/christmas-quiz/ after approval and sync.
+
+## Usage
+
+Serve this directory via HTTP, e.g. from the repo root run `php -S localhost:8080` and open `http://localhost:8080/christmas-quiz/`. Requires PHP 8.1+ and writable storage/; no account, secrets or database required. Select categories and difficulty levels independently (Expert is off by default), then check individual questions or Select visible/Clear visible. The selection starts empty; filtering hides but retains selections, and only currently eligible selected questions play. The default limit is 20 (0 plays all selected), default timer is 30 seconds, and the setup estimates total time using 10 seconds per reveal/transition. Twenty questions at these defaults take about 13 minutes 20 seconds, leaving 1 minute 40 seconds for setup in a 15-minute slot. The estimate is not a hard deadline. Start game; answers appear with the timer. Time expiration does not reveal the answer. Use Reveal Answer, then Next. Keyboard shortcuts: arrows for previous/next, R reveal, space pause (when not focused on a control).
+
+Open TV display in a second window of the same browser/profile and origin, move it onto the TV via extended desktop, and use browser fullscreen (F11 where supported). The host controls the game. This is not remote multi-device synchronization. Use one host window at a time.
+
+Open Manage questions (or `index.html?admin=1`) to add, edit question text and all four answers, set the correct answer, category and difficulty, duplicate, delete, disable, search, and import/export JSON. Saves write the full shared bank atomically through the framework JsonStore to storage/questions.json (records envelope), created on the first successful save. The tracked questions.json provides defaults until then. Existing browser-only edits are not automatically migrated; export/import any existing changes before upgrading. All browsers read the shared bank on load; reload to see other edits. Stale writes are rejected; reload before retrying. The runtime file and lock are ignored by Git; preserve them during deployment. Verify storage/.htaccess denies HTTP access on Hostinger. **No authentication: anyone who can reach the app/API can change or delete every question.** This is suitable only for temporary trusted use; export backups and restrict access before public use. TV synchronization remains same-browser only. The quiz is not a secure anti-cheating system.
+
+## Jeopardy-style mode
+
+Open `jeopardy.html` from the classic navigation. The separate host page uses the same bank API. The suggested board has four columns and four rows (16 clues), worth 100, 200, 300 and 400 points per column. Configure 1–6 rows and 1–6 columns, apply the size, customize category names, and select a unique enabled question for each tile. Difficulty cannot decrease down a column; adjacent rows may share a difficulty level because the bank has four difficulty labels and boards can have up to six rows. The default categories are Bethlehem or Bust! (Nativity), Manger Management (People), Reel Christmas Chaos (Movies), and Deck the Blocks! (Minecraft Christmas). All eight category presets, including Sleigh What?! (Songs & Traditions), remain selectable from each column's preset menu. The suggested board includes one expert movie clue. Review the suggested selections, especially on larger boards, for topical fit and difficulty.
+
+For text clues the TV shows only the correct answer text on a blue background in white Comic Sans or an installed handwritten fallback. Teams supply the matching question aloud or in writing; the host judges equivalent wording. Reveal Question displays the original question and explanation; Return to Board marks the tile completed. No multiple-choice options appear in Jeopardy. Some answers have several plausible questions, so the category and host judgment matter. Classic Trivia still uses four choices. The TV follows the host via localStorage, same browser/profile/origin only. No account registration or automatic team scoring. Board configuration is not persisted and host reload loses active host state.
+
+### Minecraft movie pictures
+
+In Game setup, open **Load a category preset** for any column and choose **Christmas Movies: Blockbuster Edition**. The 4 × 4 board stays the same size. The preset fills four movie clues (Home Alone, Elf, The Polar Express, and A Christmas Story); six alternates are available in each point slot under **Christmas movie pictures**. Pick distinct clues with nondecreasing difficulty. The themed Minecraft text preset remains available separately.
+
+Teams name the movie from the block-built scene. The host and TV see the picture and timer first, then the title after reveal. A missing or slow picture falls back to a text description without revealing the title. Pictures are bundled with the game, separate from Classic Trivia, the editable question bank, and Final Jeopardy. For a room with two screens, use one host browser and mirror its audience output if the room hardware supports it. Two independent browser profiles will not share the host's board.
+
+Daily Double and Final Jeopardy are independently optional and enabled by default. Daily Double randomly selects one board tile, worth twice its value for all teams. Final Jeopardy uses a separate unused question, default #39, with manual wagering or tiebreaker rules. Both show an announcement before the answer clue and timer. The host can finish regular play early with confirmation. After the final reveal and finish, remaining tiles are locked. The default 16-clue board plus both bonus features is estimated at 11 minutes 45 seconds with a 30-second countdown, 10 seconds per regular transition, 5 seconds for Daily Double and 30 seconds additional final-round overhead. Actual timing varies; no overall automatic deadline.
+
+## Category and difficulty
+
+Each record has separate `category` (Christian, Secular or Minecraft Christmas) and `difficulty` (Easy, Medium, Hard or Expert) fields. Default counts: Christian 8 easy, 12 medium, 10 hard, 10 expert; Secular 15 easy (including ten humorous factual questions), 4 medium, 1 hard, 10 expert; Minecraft Christmas 3 easy, 3 medium, 3 hard, 1 expert. Difficulty ratings are editorial estimates and can be changed in admin. Legacy runtime records and imported backups without difficulty are mapped by original category: Biblical/Secular → Medium, Advanced Biblical → Hard, Expert Biblical/Secular → Expert. Existing records are normalized on read and persisted on next successful save; IDs, content and answers remain unchanged. Previously customized banks are not replaced by new defaults.
+
+## Manual validation (not yet executed)
+
+- Bonus rounds: test both options independently and together; verify exactly one random tile doubles when enabled across 1 × 1, 4 × 4 and 6 × 6 boards, its announcement does not start the timer, final question cannot duplicate a board clue, wagering/tiebreaker prompts precede the final clue, early start requires confirmation, and remaining board tiles are locked after finishing. Verify host and TV stay synchronized at each stage.
+- Jeopardy: check suggested board and all 16 unique slots; resize and verify slot preservation, point progression, duplicate rejection and rejection of decreasing difficulty; edit title and question selection; reject duplicate or missing slots; start, choose arbitrary tile, pause/resume/reset, wait for expiry without reveal, reveal, return, verify used tile disabled and TV stays synchronized. Verify answer-only clue and question reveal; complete all tiles and verify completion. Confirm classic mode remains independent.
+
+- Test individual selections, visible select/clear, category/difficulty filtering, the default limit of 20 and time estimate; verify only selected eligible IDs appear in play. Verify the ten new humorous questions each have one factual answer.
+- Verify all 80 default questions and category/difficulty counts; default selection excludes 21 expert questions. Test Minecraft-only Classic selection, editing, JSON import/export, and the four-row Minecraft Jeopardy preset; verify point progression and the six-row preset. Existing saved question banks are not overwritten: to add Minecraft questions to a customized bank, export it, append the new records from questions.json with unused IDs, then import the combined bank; choose matching IDs manually in Jeopardy if changed. Test Christian-only, Secular-only, mixed categories and individual difficulty selections. Import a legacy backup and verify migration, then edit and reload a difficulty.
+- Start with 5 seconds, wait until Time, verify no reveal, then reveal and check correct answer and reference.
+- Pause/resume/reset, previous/next/finish, and randomize answers; verify correct choice follows shuffled answer.
+- Open TV window, check sync, no controls, legibility at 1080p and 720p, and full-screen behavior.
+- Edit, duplicate, disable, delete, add; reload and verify persistence. Export then import; reject malformed or duplicate-ID files.
+- Test unwritable storage, missing defaults and empty category selection. Verify edits survive browser changes, two editors cannot silently overwrite each other, invalid API payloads fail, and direct HTTP access to storage is denied.
+- Confirm generated project index before merging and check deployed URL after sync.
+
+## Changelog
+
+Entries are dated 2026-12-03 unless otherwise noted. Classic and Jeopardy have independent revision numbers; these are preview-branch revisions, not confirmed production releases.
+
+### Classic Trivia
+
+| Revision | Changes |
+| --- | --- |
+| 1.9.0 | Add Minecraft Christmas category, ten factual questions and support in filters/editor/API. |
+| 1.8.2 | Standardize the revision and modified-date footer in small, subdued text at the bottom right; hide it on the audience TV display. |
+| 1.8.1 | Add Return to Active Game without losing progress; confirm replacement of an unfinished round; reject edits to deleted questions and clear the editor after imports. PHP-backed loading already avoids the original localStorage initialization issue. |
+| 1.8.0 | Animate new questions and stagger answer choices; highlight correct answers with a gold glow, dim incorrect answers, and fade in explanations. Preserve answering time and respect reduced motion. |
+| 1.7.0 | Add separate Jeopardy-style gameplay and TV board with manually configurable columns and questions, using the shared bank. |
+| 1.6.0 | Replace ten seed riddles with factual Christmas trivia featuring funny distractors; retain the original Elf food-groups question. Remove the game-level comedy toggle, retain the optional humorous-trivia editor label, and add manual selection plus a 20-question default limit and estimated duration. Existing runtime banks are not overwritten; if a previous preview saved the riddles, export a backup and edit or import updated defaults explicitly. |
+| 1.5.0 | Add ten easy secular comedy riddles with an optional Comedy style field, editable in admin, and an Include comedy riddles game toggle (on by default). The answers are intended punchlines rather than objective trivia. Test the toggle and edit/import/export of the style field. Existing saved banks are preserved. |
+| 1.4.0 | Separate category and difficulty in the bank, API, editor and game filters; expert questions opt-in; preserve 30-second default and migrate legacy records without replacing saved edits. |
+| 1.3.0 | Add ten expert secular questions with source references. Preserve existing runtime banks and the 30-second default. |
+| 1.2.0 | Add ten expert questions; retain a uniform default of 30 seconds per question. Existing server banks are preserved, so import the updated defaults or manually add the new questions if already customized. |
+| 1.1.0 | Public admin entry and shared JSON persistence with validation, atomic writes and stale-edit detection. |
+| 1.0.0 | Initial host dashboard, local question management, synchronized same-browser display and seed bank. |
+
+### Jeopardy
+
+| Revision | Changes |
+| --- | --- |
+| 1.8.0 (2026-12-04) | Add an optional Christmas movie picture column, ten original voxel-style clues, and title reveal on host and TV. |
+| 1.7.0 | Add Deck the Blocks! Minecraft Christmas as the fourth default column, with Easy through Expert clues and a preset picker retaining previous categories. |
+| 1.6.1 | Add modified date and standardize the small bottom-right revision footer; hide it on TV. |
+| 1.6.0 | Animate tile expansion into the clue, gold expected-question reveal and contraction toward the completed tile. Compensate countdown for opening animation; respect reduced motion. |
+| 1.5.0 | Add animated Daily Double and Final Jeopardy introductions, gold lettering, festive lights and snow, optional original chimes and mute control; keep timer stopped until the clue opens. |
+| 1.4.0 | Default to a 4 × 4 board, adjustable to 1–6 rows and columns. Use answer-first clues without choices, humorous category titles and nondecreasing difficulty; update bonus indexing and duration estimates. |
+| 1.3.0 / 1.2.0 | Intermediate styling and gameplay revisions are not individually documented in the previous README; the blue background, white handwritten clue typography and manual reveal styling were introduced during this sequence. Exact version attribution is unverified. |
+| 1.1.0 | Add optional Daily Double and Final Jeopardy, separate announcements, manual wagers or tiebreaker rules, and an updated duration estimate. |
+| 1.0.0 | Initial separate Jeopardy-style board and TV display, customizable categories and tile questions, increasing point values and shared question bank. |
+
+### Repository and validation changes
+
+- Add Christmas Trivia to the generated root README and project navigation; automated index verification remains outstanding.
+- Address Copilot review findings; four review threads were resolved and the project-index thread remains pending verification.
+- Jeopardy 1.8.0 preview: verified the picture preset, countdown, title reveal, missing-image fallback, text clue behavior, and same-browser host/TV synchronization in Chromium with the seed question bank. Checked 720p audience and a 390px-wide mobile viewport. PHP/Hostinger, room projectors, audio, and full-game rehearsal remain unverified. No merge or deployment is implied.
+
