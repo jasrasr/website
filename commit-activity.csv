@@ -2373,3 +2373,4 @@ a2017bd85d5c912ea019d4d53cc01f440b164a71,2026-12-02T21:18:18-05:00,commit,Add br
 dfb0a3a4a01dd82728f60d4930ed5592e76037b3,2026-12-03T21:13:28-05:00,commit,Preserve focus when toggling platforms,1,1,1,0,ai-model-timeline
 f5a891d98bf7d3be5824fa59d0556bbbebc25dc5,2026-12-03T21:15:13-05:00,commit,Add required project metadata header,1,11,0,0,scratch-ticket
 ff0fc5cf348c212c38e315062ff9072c9865a77b,2026-12-03T21:15:45-05:00,merge,Merge pull request #215 from jasrasr/feature/ai-timeline-platform-milestones-preview,4,220,0,0,ai-model-timeline | scratch-ticket
+1bbe5fa8310dc41b0d665590451cbc225c140d8a,2026-12-03T21:23:38-05:00,commit,Add Nelnet minimum payment plan documentation,1,61,0,0,debt-payoff

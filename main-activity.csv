@@ -1658,3 +1658,4 @@ fcfd7b6930a1f7583ecbc42f8cf7dbb7db0cf2f7,2026-12-01T11:44:51-05:00,commit,Open l
 d1d1ef24c5301cf1e7292510d2934eea0e357f6b,2026-12-01T16:26:09-05:00,commit,Require scratch coverage over message and support linked titles,2,49,10,0,scratch-ticket
 db3e63189419e7b838041cb92dba2381783676d3,2026-12-01T22:04:45-05:00,merge,Merge pull request #214 from jasrasr/debt-payoff-v1-1-import-plans,8,433,15,0,debt-payoff
 ff0fc5cf348c212c38e315062ff9072c9865a77b,2026-12-03T21:15:45-05:00,merge,Merge pull request #215 from jasrasr/feature/ai-timeline-platform-milestones-preview,4,220,0,0,ai-model-timeline | scratch-ticket
+1bbe5fa8310dc41b0d665590451cbc225c140d8a,2026-12-03T21:23:38-05:00,commit,Add Nelnet minimum payment plan documentation,1,61,0,0,debt-payoff
