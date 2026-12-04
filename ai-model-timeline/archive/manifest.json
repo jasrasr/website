@@ -1,7 +1,19 @@
 {
   "project": "AI Model Timeline",
-  "latest": "2.0.0",
+  "latest": "2.0.3",
   "releases": [
+    {
+      "version": "2.0.3",
+      "created": "2026-12-03",
+      "reason": "Align platform guide lines with model capsule borders",
+      "changes": "Move horizontal platform lines to the bottom edge of each model capsule so they do not cross model labels.",
+      "models": 194,
+      "graphic": "archive/v2.0.3/ai-model-timeline-v2.0.3-2026-12-03.svg",
+      "dataset": "archive/v2.0.3/models-v2.0.3-2026-12-03.json",
+      "graphic_sha256": "77565350d8708b36cf095336fac47dfb41202c0f985cdfe9cb6a6a256ac85417",
+      "png_export_filename": "ai-model-timeline-v2.0.3-2026-12-03.png",
+      "png_committed": false
+    },
     {
       "version": "2.0.0",
       "created": "2026-11-29",
@@ -48,6 +60,6 @@
       "graphic_git_blob_sha": "c7d69fd9f7833544ba0dec57f4037c2d57e5e4f3"
     }
   ],
-  "project_version": "2.0.2",
-  "latest_graphic_version": "2.0.0"
+  "project_version": "2.0.3",
+  "latest_graphic_version": "2.0.3"
 }

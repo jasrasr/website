@@ -1,5 +1,13 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.0.3] — 2026-12-03 (graphic release)
+
+**Why:** Align platform guide lines with model capsule borders
+
+**Changes:** Move horizontal platform lines to the bottom edge of each model capsule so they do not cross model labels.
+
+**Graphic:** New archive `archive/v2.0.3/ai-model-timeline-v2.0.3-2026-12-03.svg`
+
 ## [2.0.2] — 2026-11-29 (UI-only; graphic archive unchanged)
 
 - Unified year and platform visibility: each filter now changes both the current SVG graphic and release table, their visible model count, and current graphic exports.
