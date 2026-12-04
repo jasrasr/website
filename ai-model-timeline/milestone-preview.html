@@ -54,7 +54,7 @@ function render(){
  events=[...models.map(m=>({kind:'model',platform:m.platform,title:m.model,date:m.release_date,url:m.source_url})),...milestones.map(m=>({kind:'milestone',...m}))];
  platforms=[...new Set(events.map(e=>e.platform))].sort();
  [...new Set(events.map(e=>e.date.slice(0,4)))].sort().forEach(y=>{const o=document.createElement('option');o.value=o.textContent=y;$('year').append(o)});
- const drawButtons=()=>{$('platforms').replaceChildren();platforms.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=(hidden.has(p)?'Show ':'Hide ')+p;b.setAttribute('aria-pressed',String(!hidden.has(p)));b.onclick=()=>{hidden.has(p)?hidden.delete(p):hidden.add(p);drawButtons();render()};$('platforms').append(b)})};
+ const drawButtons=()=>{const container=$('platforms');platforms.forEach((p,index)=>{let b=container.children[index];if(!b){b=document.createElement('button');b.type='button';b.dataset.platform=p;container.append(b)}b.textContent=(hidden.has(p)?'Show ':'Hide ')+p;b.setAttribute('aria-pressed',String(!hidden.has(p)));if(!b.onclick)b.onclick=()=>{hidden.has(p)?hidden.delete(p):hidden.add(p);drawButtons();render()}})};
  $('showAll').onclick=()=>{hidden.clear();drawButtons();render()};
  $('year').onchange=render;$('type').onchange=render;drawButtons();render();
  }catch(e){$('status').textContent='Preview unavailable: '+e.message}
