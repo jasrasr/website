@@ -66,6 +66,12 @@ function displayDate(?string $value): string
     return easternDate($value)?->format('M j, Y g:i A') ?? '—';
 }
 
+function isOlderThanDays(?string $value, int $days = 7): bool
+{
+    $date = easternDate($value);
+    return $date !== null && $date->getTimestamp() < time() - $days * 86400;
+}
+
 function analyticsRows(array $analytics, string $key): array
 {
     if (!isset($analytics[$key]) || !is_array($analytics[$key])) return [];
@@ -159,6 +165,10 @@ function analyticsRows(array $analytics, string $key): array
         .trend-stat strong { display:block; margin-top:4px; font-size:.95rem; }
         .trend-coverage { margin:12px 0 0; color:var(--muted); font-size:.76rem; }
         .table-wrap { overflow:auto; }
+        .older-toggle { margin:0 0 12px; padding:6px 14px; border:1px solid var(--line); border-radius:999px; color:inherit; background:transparent; cursor:pointer; font:inherit; font-size:.85rem; font-weight:700; }
+        .older-toggle:hover { border-color:#8dbfff; }
+        table.has-older:not(.show-older) tr.older-row { display:none; }
+        td.nowrap { white-space:nowrap; }
         table { width:100%; border-collapse:collapse; min-width:680px; }
         th,td { padding:13px 10px; border-bottom:1px solid var(--line); text-align:left; }
         th { color:var(--muted); font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; }
