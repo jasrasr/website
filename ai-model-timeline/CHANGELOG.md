@@ -1,5 +1,13 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.0.4] — 2026-12-03 (graphic release)
+
+**Why:** Separate platform guide lines from model boxes
+
+**Changes:** Move horizontal platform lines below the model capsules and lower release dates to prevent visual overlap.
+
+**Graphic:** New archive `archive/v2.0.4/ai-model-timeline-v2.0.4-2026-12-03.svg`
+
 ## [2.0.3] — 2026-12-03 (graphic release)
 
 **Why:** Align platform guide lines with model capsule borders

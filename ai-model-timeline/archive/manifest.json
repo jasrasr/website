@@ -1,7 +1,19 @@
 {
   "project": "AI Model Timeline",
-  "latest": "2.0.3",
+  "latest": "2.0.4",
   "releases": [
+    {
+      "version": "2.0.4",
+      "created": "2026-12-03",
+      "reason": "Separate platform guide lines from model boxes",
+      "changes": "Move horizontal platform lines below the model capsules and lower release dates to prevent visual overlap.",
+      "models": 194,
+      "graphic": "archive/v2.0.4/ai-model-timeline-v2.0.4-2026-12-03.svg",
+      "dataset": "archive/v2.0.4/models-v2.0.4-2026-12-03.json",
+      "graphic_sha256": "00e277ffb2c845dfa5aa199a4210b1e51ce81ae0908683c41727964b6dfa73a3",
+      "png_export_filename": "ai-model-timeline-v2.0.4-2026-12-03.png",
+      "png_committed": false
+    },
     {
       "version": "2.0.3",
       "created": "2026-12-03",
@@ -60,6 +72,6 @@
       "graphic_git_blob_sha": "c7d69fd9f7833544ba0dec57f4037c2d57e5e4f3"
     }
   ],
-  "project_version": "2.0.3",
-  "latest_graphic_version": "2.0.3"
+  "project_version": "2.0.4",
+  "latest_graphic_version": "2.0.4"
 }

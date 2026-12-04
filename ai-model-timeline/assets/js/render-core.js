@@ -35,10 +35,10 @@ const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created
   for(const y of ys){const xs=starts[`${y}-Q1`], total=[1,2,3,4].reduce((a,q)=>a+widths[`${y}-Q${q}`],0);line.push(`<rect x="${xs}" y="86" width="${total}" height="34" fill="${yearColors[y]||'#245b76'}"/><text class="yr" x="${xs+total/2}" y="109" text-anchor="middle">${y}</text>`);}
   for(const q of qKeys){const xs=starts[q];line.push(`<line x1="${xs}" y1="120" x2="${xs}" y2="${H-45}" stroke="#294158" stroke-width="1"/><text x="${xs+widths[q]/2}" y="138" text-anchor="middle" class="qt">${q.slice(-2)}</text>`);}
   line.push(`<line x1="${W-34}" y1="120" x2="${W-34}" y2="${H-45}" stroke="#294158"/>`);
-  labs.forEach((lab,i)=>{const y=top+i*rowH, c=palette[lab];line.push(`<text x="14" y="${y+27}" class="lab">${esc(lab)}</text><line x1="205" y1="${y+52}" x2="${W-34}" y2="${y+52}" stroke="${c}" opacity=".6" stroke-width="2"/>`);
+  labs.forEach((lab,i)=>{const y=top+i*rowH, c=palette[lab];line.push(`<text x="14" y="${y+27}" class="lab">${esc(lab)}</text><line x1="205" y1="${y+58}" x2="${W-34}" y2="${y+58}" stroke="${c}" opacity=".6" stroke-width="2"/>`);
     for(const q of qKeys){
       groups[lab][q].forEach((m,j)=>{const slot=slots[q]?.[j],x=starts[q]+(slot?.offset??11+j*163),pillW=slot?.width??148,py=y+13; const dash=m.access==="restricted"||m.access==="mixed"?'stroke-dasharray="5 3"':'';
-        const pill=`<rect x="${x}" y="${py}" rx="9" width="${pillW}" height="39" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="1.7" ${dash}/><text x="${x+pillW/2}" y="${py+24}" text-anchor="middle" class="model">${esc(m.model)}</text><text x="${x+pillW/2}" y="${py+68}" text-anchor="middle" class="date">${esc(m.release_date)}</text>`;
+        const pill=`<rect x="${x}" y="${py}" rx="9" width="${pillW}" height="39" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="1.7" ${dash}/><text x="${x+pillW/2}" y="${py+24}" text-anchor="middle" class="model">${esc(m.model)}</text><text x="${x+pillW/2}" y="${py+76}" text-anchor="middle" class="date">${esc(m.release_date)}</text>`;
         const url=String(m.source_url||'');
         line.push(linkModels&&/^https:\/\//i.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Source for ${esc(m.model)}" class="model-link">${pill}</a>`:pill);
       });
