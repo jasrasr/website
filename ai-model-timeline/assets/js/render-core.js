@@ -28,6 +28,7 @@ const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created
   }
   const starts={};let xx=208;for(const q of qKeys){starts[q]=xx;xx+=widths[q];}
   const W=xx+34,rowH=100,top=150,H=top+labs.length*rowH+86;
+  const star=(cx,cy,r)=>Array.from({length:10},(_,i)=>{const angle=-Math.PI/2+i*Math.PI/5, radius=i%2?r:r*.45;return `${cx+Math.cos(angle)*radius},${cy+Math.sin(angle)*radius}`;}).join(' ');
   const line=[];
   line.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="AI model release timeline, 2023 through ${lastYear}"><rect width="${W}" height="${H}" fill="#091321"/><style>text{font-family:Arial,Helvetica,sans-serif;fill:#f5f8fd}.h{font-size:31px;font-weight:700}.sub{font-size:16px;fill:#a5b7cd}.lab{font-size:17px;font-weight:700}.yr{font-size:20px;font-weight:700}.qt{font-size:13px;fill:#eaf4ff}.model{font-size:12.5px;font-weight:700}.date{font-size:12px;fill:#c6d2df}.leg{font-size:12.5px;fill:#cbd9e8}</style>`);
   line.push(`<text x="24" y="43" class="h">Frontier AI Model Release Timeline</text><text x="25" y="69" class="sub">Single-source verified model inventory • 2023–${lastYear} • v${esc(meta.version)} • ${esc(meta.created)}</text>`);
@@ -38,7 +39,7 @@ const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created
   labs.forEach((lab,i)=>{const y=top+i*rowH, c=palette[lab];line.push(`<text x="14" y="${y+27}" class="lab">${esc(lab)}</text><line x1="205" y1="${y+58}" x2="${W-34}" y2="${y+58}" stroke="${c}" opacity=".6" stroke-width="2"/>`);
     for(const q of qKeys){
       groups[lab][q].forEach((m,j)=>{const slot=slots[q]?.[j],x=starts[q]+(slot?.offset??11+j*163),pillW=slot?.width??148,py=y+13; const dash=m.access==="restricted"||m.access==="mixed"?'stroke-dasharray="5 3"':'';
-        const pill=`<rect x="${x}" y="${py}" rx="9" width="${pillW}" height="39" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="1.7" ${dash}/><text x="${x+pillW/2}" y="${py+24}" text-anchor="middle" class="model">${esc(m.model)}</text><text x="${x+pillW/2}" y="${py+76}" text-anchor="middle" class="date">${esc(m.release_date)}</text>`;
+        const pill=m.isMilestone?`<polygon points="${star(x+14,py+20,10)}" fill="#efae32" stroke="#ffe4a4" stroke-width="1.4"/><text x="${x+29}" y="${py+24}" class="model">${esc(m.model)}</text><text x="${x+pillW/2}" y="${py+76}" text-anchor="middle" class="date">${esc(m.release_date)}</text>`:`<rect x="${x}" y="${py}" rx="9" width="${pillW}" height="39" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="1.7" ${dash}/><text x="${x+pillW/2}" y="${py+24}" text-anchor="middle" class="model">${esc(m.model)}</text><text x="${x+pillW/2}" y="${py+76}" text-anchor="middle" class="date">${esc(m.release_date)}</text>`;
         const url=String(m.source_url||'');
         line.push(linkModels&&/^https:\/\//i.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Source for ${esc(m.model)}" class="model-link">${pill}</a>`:pill);
       });

@@ -2,7 +2,7 @@
 const safe=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dl=(blob,name)=>{const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);};
 (async()=>{try{
-const r=await fetch('data/models.json',{cache:'no-store'});if(!r.ok)throw new Error('Data unavailable');const d=await r.json();const ms=[...d.models].sort((a,b)=>a.release_date.localeCompare(b.release_date)||a.platform.localeCompare(b.platform)||a.model.localeCompare(b.model));
+const [modelResponse,milestoneResponse]=await Promise.all([fetch('data/models.json',{cache:'no-store'}),fetch('data/milestones.json',{cache:'no-store'})]);if(!modelResponse.ok||!milestoneResponse.ok)throw new Error('Data unavailable');const d=await modelResponse.json();const milestoneData=await milestoneResponse.json();const ms=[...d.models,...(milestoneData.milestones||[]).map(m=>({id:m.id,platform:m.platform,model:m.title,release_date:m.date,status:'milestone',access:'public',source_url:m.url,date_precision:'day',source_scope:'platform_milestone',description:m.description,isMilestone:true}))].sort((a,b)=>a.release_date.localeCompare(b.release_date)||a.platform.localeCompare(b.platform)||a.model.localeCompare(b.model));
 const table=document.querySelector('#modelRows');
 const tableEl=table.closest('table');
 const collator=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});
@@ -11,7 +11,7 @@ const hiddenPlatforms=new Set();
 const collapsedYears=new Set();
 const filteredModels=()=>ms.filter(m=>!hiddenPlatforms.has(m.platform)&&!collapsedYears.has(Number(m.release_date.slice(0,4))));
 const validSourceUrl=url=>typeof url==='string'&&/^https:\/\//i.test(url);
-const sourceDescription=m=>m.source_scope==='model_announcement'?'Release announcement':m.source_scope==='official_model_repository'?'Model repository':'Provider documentation';
+const sourceDescription=m=>m.source_scope==='model_announcement'?'Release announcement':m.source_scope==='official_model_repository'?'Model repository':m.source_scope==='platform_milestone'?'Platform milestone':'Provider documentation';
 const sortedRows=()=>filteredModels().sort((a,b)=>{
  const av=String(a[sort.key]??''),bv=String(b[sort.key]??'');
  // ISO-style YYYY-MM and YYYY-MM-DD sort in proper chronological order.
@@ -22,7 +22,7 @@ const sortedRows=()=>filteredModels().sort((a,b)=>{
 const drawRows=()=>{
  const rows=sortedRows();
  table.innerHTML=rows.length?rows.map(m=>{
-  const source=validSourceUrl(m.source_url)?'<a class="model-source-link" target="_blank" rel="noopener noreferrer" href="'+safe(m.source_url)+'" title="Open '+safe(sourceDescription(m))+'">'+safe(m.model)+' <span aria-hidden="true">↗</span></a>':safe(m.model);
+  const source=validSourceUrl(m.source_url)?'<a class="model-source-link" target="_blank" rel="noopener noreferrer" href="'+safe(m.source_url)+'" title="Open '+safe(sourceDescription(m))+'">'+(m.isMilestone?'★ ':'')+safe(m.model)+' <span aria-hidden="true">↗</span></a>':(m.isMilestone?'★ ':'')+safe(m.model);
   const access=m.access==='restricted'||m.access==='mixed'?'<span class="access-label" title="Access: '+safe(m.access)+'">'+safe(m.access)+'</span>':'';
   return '<tr><td>'+safe(m.release_date)+'</td><td>'+safe(m.platform)+'</td><td>'+source+access+'</td></tr>';
  }).join(''):'<tr><td colspan="3" class="empty">No models match the selected years and platforms.</td></tr>';

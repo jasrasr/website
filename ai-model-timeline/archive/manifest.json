@@ -1,7 +1,19 @@
 {
   "project": "AI Model Timeline",
-  "latest": "2.0.4",
+  "latest": "2.0.5",
   "releases": [
+    {
+      "version": "2.0.5",
+      "created": "2026-12-03",
+      "reason": "Split Claude Fable and Mythos 5.2 records",
+      "changes": "Represent Claude Fable 5.2 and Claude Mythos 5.2 as separate named Anthropic models instead of one combined record.",
+      "models": 195,
+      "graphic": "archive/v2.0.5/ai-model-timeline-v2.0.5-2026-12-03.svg",
+      "dataset": "archive/v2.0.5/models-v2.0.5-2026-12-03.json",
+      "graphic_sha256": "da83c038ebde53ab2f8e14764d4d5eccfd125eae32206ffb11c398e257fbb173",
+      "png_export_filename": "ai-model-timeline-v2.0.5-2026-12-03.png",
+      "png_committed": false
+    },
     {
       "version": "2.0.4",
       "created": "2026-12-03",
@@ -72,6 +84,6 @@
       "graphic_git_blob_sha": "c7d69fd9f7833544ba0dec57f4037c2d57e5e4f3"
     }
   ],
-  "project_version": "2.0.4",
-  "latest_graphic_version": "2.0.4"
+  "project_version": "2.0.6",
+  "latest_graphic_version": "2.0.5"
 }

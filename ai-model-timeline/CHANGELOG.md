@@ -1,5 +1,21 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.0.6] — 2026-12-03 (project-only; graphic unchanged)
+
+**Why:** Add Genie 4 platform milestone
+
+**Changes:** Display Google DeepMind's Genie 4 world-generation milestone in the canonical timeline and release table.
+
+**Graphic:** Reused `archive/v2.0.5/ai-model-timeline-v2.0.5-2026-12-03.svg`; no new graphic generated
+
+## [2.0.5] — 2026-12-03 (graphic release)
+
+**Why:** Split Claude Fable and Mythos 5.2 records
+
+**Changes:** Represent Claude Fable 5.2 and Claude Mythos 5.2 as separate named Anthropic models instead of one combined record.
+
+**Graphic:** New archive `archive/v2.0.5/ai-model-timeline-v2.0.5-2026-12-03.svg`
+
 ## [2.0.4] — 2026-12-03 (graphic release)
 
 **Why:** Separate platform guide lines from model boxes

@@ -3,6 +3,14 @@
   "description": "Official-source platform milestone preview; separate from model inventory.",
   "milestones": [
     {
+      "id": "genie-4",
+      "platform": "Google DeepMind",
+      "title": "Genie 4 world model",
+      "date": "2026-10-27",
+      "url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/",
+      "description": "Interactive world-generation model with real-time steering, simulated environments, and native audio; broader Project Genie availability followed on November 18."
+    },
+    {
       "id": "grok-bot",
       "platform": "xAI",
       "title": "Grok Bot",

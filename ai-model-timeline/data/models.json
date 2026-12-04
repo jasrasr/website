@@ -1,5 +1,5 @@
 {
-  "project_version": "2.0.4",
+  "project_version": "2.0.6",
   "updated": "2026-12-03",
   "status": "initial-canonical-dataset",
   "source_policy": "The source_url is a primary provider announcement for directly sourced records, otherwise a provider catalog. Month precision retained when exact day not confirmed. Catalog-linked entries merit further model-specific checking.",
@@ -502,14 +502,26 @@
     {
       "id": "m046",
       "platform": "Anthropic",
-      "model": "Claude Fable/Mythos 5.2",
+      "model": "Claude Fable 5.2",
       "release_date": "2026-11-09",
       "status": "released",
       "access": "mixed",
       "source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "notes": "One underlying model with different access and safeguards, as documented by Anthropic."
+      "notes": "Anthropic announced Fable 5.2 as its model for demanding technical work."
+    },
+    {
+      "id": "m195",
+      "platform": "Anthropic",
+      "model": "Claude Mythos 5.2",
+      "release_date": "2026-11-09",
+      "status": "released",
+      "access": "mixed",
+      "source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "notes": "Anthropic announced Mythos 5.2 as its model for advanced technical and scientific work."
     },
     {
       "id": "m047",
@@ -2223,7 +2235,7 @@
     }
   ],
   "quality_note": "Initial canonical dataset: sourced model inventory, not independent primary-page verification of every exact historical date. Do not silently elevate month precision to day precision.",
-  "graphic_version": "2.0.4",
+  "graphic_version": "2.0.5",
   "graphic_created": "2026-12-03",
-  "models_updated": "2026-11-29"
+  "models_updated": "2026-12-03"
 }
