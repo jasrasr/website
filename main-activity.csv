@@ -1666,3 +1666,4 @@ cef0e9008fc73494ccb9e7149ca91ba00de98576,2026-12-03T22:00:03-05:00,commit,Update
 5f409b473d95a364ca51d3fe5dbedcc4420c0352,2026-12-03T22:37:00-05:00,commit,Add Genie 4 milestone and separate Claude Fable and Mythos records,9,2305,14,0,ai-model-timeline
 7aa06a04401e4168bd6569a47ecfc8d9bae79085,2026-12-04T05:55:25-05:00,commit,Fix blank Daily Babe pages (#217),2,6,5,0,daily-babe
 47a28603c98edff82fb977530a70c4cc131ab4b2,2026-12-04T16:33:20-05:00,commit,Add function to check if a date is older than specified days,1,10,0,0,fs
+7236eb4358df1b125fefdbb83512a41055b17630,2026-12-04T16:33:43-05:00,commit,Hide snapshot history and API pull log rows older than 7 days behind a show button; keep log timestamps on one line,1,19,5,0,fs
