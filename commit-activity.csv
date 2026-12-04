@@ -2364,3 +2364,12 @@ d1d1ef24c5301cf1e7292510d2934eea0e357f6b,2026-12-01T16:26:09-05:00,commit,Requir
 daa15cda7bee53ad196232ae117d8c02a2dfe571,2026-12-01T22:03:48-05:00,commit,Add condition to revert loan to old state if unchanged,1,3,0,0,debt-payoff
 356cef4832d95f814ec0e5f1755396d6890fcc8e,2026-12-01T22:04:02-05:00,commit,Fix negative amortization condition check,1,1,1,0,debt-payoff
 db3e63189419e7b838041cb92dba2381783676d3,2026-12-01T22:04:45-05:00,merge,Merge pull request #214 from jasrasr/debt-payoff-v1-1-import-plans,8,433,15,0,debt-payoff
+3077d31d75fc0fe56a7d776711a8ea0ed8ccbd8f,2026-12-02T21:18:16-05:00,commit,Add branch-only interactive AI timeline milestone preview,1,46,0,0,ai-model-timeline
+a2017bd85d5c912ea019d4d53cc01f440b164a71,2026-12-02T21:18:18-05:00,commit,Add branch-only interactive AI timeline milestone preview,1,62,0,0,ai-model-timeline
+6c8cb0544b0d41a422d27d7690f645021b5c45ce,2026-12-02T21:36:50-05:00,commit,Add PowerShell one-command launcher for branch-only milestone preview,1,85,0,0,ai-model-timeline
+8bde8df125629ac4d39d95791a697e594791e4a0,2026-12-03T13:18:03-05:00,commit,"Add milestone for Dots rollout in ChatGPT Plus on December 2, 2026",2,10,2,0,ai-model-timeline
+4ecf81947a39459861983425ffa11d34291d4ed3,2026-12-03T16:46:15-05:00,commit,Add ChatGPT Pro dots launch to milestone preview,1,8,0,0,ai-model-timeline
+48fb33435ea187e89cbbcd56e0ebc91304a3cc9f,2026-12-03T21:10:42-05:00,commit,Tighten timeline model capsule widths,1,2,2,0,ai-model-timeline
+dfb0a3a4a01dd82728f60d4930ed5592e76037b3,2026-12-03T21:13:28-05:00,commit,Preserve focus when toggling platforms,1,1,1,0,ai-model-timeline
+f5a891d98bf7d3be5824fa59d0556bbbebc25dc5,2026-12-03T21:15:13-05:00,commit,Add required project metadata header,1,11,0,0,scratch-ticket
+ff0fc5cf348c212c38e315062ff9072c9865a77b,2026-12-03T21:15:45-05:00,merge,Merge pull request #215 from jasrasr/feature/ai-timeline-platform-milestones-preview,4,220,0,0,ai-model-timeline | scratch-ticket
