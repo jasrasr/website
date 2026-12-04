@@ -3,10 +3,11 @@
     "File Name": "questions.json",
     "Author": "Jason Lamb (with help from ChatGPT)",
     "Description": "Editable default Christmas question bank",
-    "Revision": "1.5.0",
+    "Revision": "1.6.0",
     "Created Date": "2026-12-03",
     "Modified Date": "2026-12-03",
     "Changelog": [
+      "Rev 1.6.0 - Add ten Minecraft Christmas questions.",
       "Rev 1.5.0 - Replace joke riddles with factual humorous trivia.",
       "Rev 1.4.0 - Add ten clean Christmas comedy riddles.",
       "Rev 1.3.0 - Separate category and difficulty and classify defaults.",
@@ -1073,6 +1074,166 @@
       ],
       "correct": 1,
       "explanation": "Hermey wants to be a dentist.",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 71,
+      "category": "Minecraft Christmas",
+      "difficulty": "Easy",
+      "question": "Which Minecraft mob is basically a snowman with a pumpkin for a head?",
+      "answers": [
+        "Snow golem",
+        "Creeper in pajamas",
+        "Frozen zombie",
+        "Santa Villager"
+      ],
+      "correct": 0,
+      "explanation": "A snow golem is built from snow blocks and a carved pumpkin. https://minecraft.wiki/w/Snow_Golem",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 72,
+      "category": "Minecraft Christmas",
+      "difficulty": "Easy",
+      "question": "What type of tree would you use for a traditional evergreen Christmas tree in Minecraft?",
+      "answers": [
+        "Acacia",
+        "Spruce",
+        "Jungle",
+        "Mushroom"
+      ],
+      "correct": 1,
+      "explanation": "Spruce trees are evergreen conifers. https://minecraft.wiki/w/Spruce",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 73,
+      "category": "Minecraft Christmas",
+      "difficulty": "Easy",
+      "question": "In Minecraft Java Edition, which storage block gets a festive wrapped-present appearance at Christmas?",
+      "answers": [
+        "Furnace",
+        "Crafting table",
+        "Chest",
+        "Composter"
+      ],
+      "correct": 2,
+      "explanation": "Regular chests receive festive textures in Java Edition. https://minecraft.wiki/w/Chest",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 74,
+      "category": "Minecraft Christmas",
+      "difficulty": "Medium",
+      "question": "How many snow blocks make up the body of a player-built Minecraft snow golem?",
+      "answers": [
+        "One",
+        "Four",
+        "Sixty-four, because Minecraft",
+        "Two"
+      ],
+      "correct": 3,
+      "explanation": "Two snow blocks form the body. https://minecraft.wiki/w/Snow_Golem",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 75,
+      "category": "Minecraft Christmas",
+      "difficulty": "Medium",
+      "question": "What can you use to remove a snow golem's pumpkin head without destroying the golem?",
+      "answers": [
+        "Shears",
+        "Diamond pickaxe",
+        "A cookie",
+        "Fishing rod"
+      ],
+      "correct": 0,
+      "explanation": "Shears remove the pumpkin. https://minecraft.wiki/w/Snow_Golem",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 76,
+      "category": "Minecraft Christmas",
+      "difficulty": "Medium",
+      "question": "What footwear lets a Minecraft player stand on powder snow instead of sinking into it?",
+      "answers": [
+        "Diamond boots",
+        "Leather boots",
+        "Iron boots",
+        "Santa's imaginary slippers"
+      ],
+      "correct": 1,
+      "explanation": "Leather boots allow walking on powder snow. https://minecraft.wiki/w/Powder_Snow",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 77,
+      "category": "Minecraft Christmas",
+      "difficulty": "Hard",
+      "question": "How many snowballs are needed to craft one snow block?",
+      "answers": [
+        "Two",
+        "Nine",
+        "Four",
+        "An entire inventory"
+      ],
+      "correct": 2,
+      "explanation": "Four snowballs form a snow block in the crafting grid. https://minecraft.wiki/w/Snow_Block",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 78,
+      "category": "Minecraft Christmas",
+      "difficulty": "Hard",
+      "question": "Which three calendar dates trigger the traditional Christmas chest textures in Minecraft Java Edition?",
+      "answers": [
+        "December 1–3",
+        "December 25–27",
+        "Every Friday in December",
+        "December 24–26"
+      ],
+      "correct": 3,
+      "explanation": "The seasonal chest textures use December 24 through 26. https://minecraft.wiki/w/Easter_egg",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 79,
+      "category": "Minecraft Christmas",
+      "difficulty": "Hard",
+      "question": "Which tool with Silk Touch can directly collect a snow block rather than breaking it into snowballs?",
+      "answers": [
+        "Shovel",
+        "Sword",
+        "Hoe",
+        "Candy cane"
+      ],
+      "correct": 0,
+      "explanation": "A Silk Touch shovel can harvest snow blocks. https://minecraft.wiki/w/Snow_Block",
+      "enabled": true,
+      "style": "Comedy"
+    },
+    {
+      "id": 80,
+      "category": "Minecraft Christmas",
+      "difficulty": "Expert",
+      "question": "In what year were Christmas chest textures first added to Minecraft Java Edition?",
+      "answers": [
+        "2009",
+        "2012",
+        "2016",
+        "2020"
+      ],
+      "correct": 1,
+      "explanation": "The textures appeared in snapshot 12w50a in December 2012. https://minecraft.wiki/w/Java_Edition_12w50a",
       "enabled": true,
       "style": "Comedy"
     }
