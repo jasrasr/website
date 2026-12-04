@@ -116,7 +116,7 @@ The [repository-wide TODO list](ALL-TODOS.md) collects the TODO files kept in ea
 | **Random Wheel**<br>[`wheel/`](wheel/) | <a href="https://jasr.me/github/wheel/" target="_blank" rel="noopener noreferrer">jasr.me/github/wheel</a> | Editable random-choice wheel with a winner display and recent results. |
 | **Construction Sign Generator**<br>[`construction-sign/`](construction-sign/) / [README](construction-sign/README.md) | <a href="https://jasr.me/github/construction-sign/" target="_blank" rel="noopener noreferrer">jasr.me/github/construction-sign</a> | Client-side LED message-board preview with adjustable appearance and image/embed export. |
 | **Jeremy's Trip to Cleveland**<br>[`jeremy/`](jeremy/) | <a href="https://jasr.me/github/jeremy/" target="_blank" rel="noopener noreferrer">jasr.me/github/jeremy</a> | Trip progress and map pages for the California-to-Cleveland journey. |
-| **Christmas Trivia**<br>[`christmas-quiz/`](christmas-quiz/) / [README](christmas-quiz/README.md) | <a href="https://jasr.me/github/christmas-quiz/" target="_blank" rel="noopener noreferrer">jasr.me/github/christmas-quiz</a> | Host-operated Christmas quiz with 70 editable questions, countdown and TV display. |
+| **Christmas Trivia**<br>[`christmas-quiz/`](christmas-quiz/) / [README](christmas-quiz/README.md) | <a href="https://jasr.me/github/christmas-quiz/" target="_blank" rel="noopener noreferrer">jasr.me/github/christmas-quiz</a> | Host-operated Christmas quiz with 80 editable questions, countdown and TV display. |
 <!-- END GENERATED README games -->
 
 ### Personal and group trackers
