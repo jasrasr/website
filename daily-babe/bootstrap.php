@@ -2,11 +2,7 @@
 
 declare(strict_types=1);
 
-<<<<<<< Updated upstream
-const BABY_TRACKER_VERSION = '2.15.0';
-=======
-const BABY_TRACKER_VERSION = '2.14.2';
->>>>>>> Stashed changes
+const BABY_TRACKER_VERSION = '2.15.1';
 const BABY_TRACKER_PROJECT = 'daily-babe';
 
 require_once __DIR__ . '/lib/unlisted-access.php';

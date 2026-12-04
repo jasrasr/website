@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.15.1 - 2026-12-04
+
+- Remove unresolved Git conflict markers from `bootstrap.php` that caused a PHP parse error and blank pages.
+- Restore the signed-in Daily Babe app, public gallery directory, and individual shared gallery links.
+
 ## 2.15.0 - 2026-11-28
 
 - Add caption editing to the existing per-photo editor.
