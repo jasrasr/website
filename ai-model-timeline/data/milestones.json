@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "description": "Official-source platform milestone preview; separate from model inventory.",
+  "milestones": [
+    {
+      "id": "grok-bot",
+      "platform": "xAI",
+      "title": "Grok Bot",
+      "date": "2026-08-11",
+      "url": "https://x.ai/news/introducing-grok-bot",
+      "description": "Persistent AI teammates for delegated work."
+    },
+    {
+      "id": "muse-agent",
+      "platform": "Meta",
+      "title": "Muse personal agent",
+      "date": "2026-09-08",
+      "url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
+      "description": "Personal AI agent for proactive multistep assistance."
+    },
+    {
+      "id": "meta-enterprise",
+      "platform": "Meta",
+      "title": "Meta Enterprise Platform",
+      "date": "2026-09-28",
+      "url": "https://about.fb.com/news/2026/09/launching-meta-enterprise-platform",
+      "description": "Major enterprise platform and AI agent initiative."
+    },
+    {
+      "id": "dots-pro",
+      "platform": "OpenAI",
+      "title": "Dots for ChatGPT Pro",
+      "date": "2026-09-29",
+      "url": "https://openai.com/index/introducing-dots/",
+      "description": "Dots began rolling out to ChatGPT Pro and Business Premium users in eligible markets."
+    },
+    {
+      "id": "grok-1",
+      "platform": "xAI",
+      "title": "Grok Bot 1.0",
+      "date": "2026-11-11",
+      "url": "https://x.ai/news/grok-bot-1-0",
+      "description": "Major AI teammate capability update."
+    },
+    {
+      "id": "space-plus",
+      "platform": "OpenAI",
+      "title": "ChatGPT Space — Plus",
+      "date": "2026-11-20",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "description": "ChatGPT Space began rolling out to Plus."
+    },
+    {
+      "id": "dots-plus",
+      "platform": "OpenAI",
+      "title": "Dots for ChatGPT Plus",
+      "date": "2026-12-02",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+      "description": "Dots began rolling out to ChatGPT Plus worldwide."
+    }
+  ]
+}
