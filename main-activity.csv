@@ -1662,3 +1662,4 @@ ff0fc5cf348c212c38e315062ff9072c9865a77b,2026-12-03T21:15:45-05:00,merge,Merge p
 d7f950d1509a3a931c195fa82b51c96d261f51e7,2026-12-03T21:46:49-05:00,merge,Merge pull request #216 from jasrasr/feature/christmas-quiz,19,1693,0,10,(root) | christmas-quiz | projects
 f721394343a42de06cef57eff51617dff17d2f2a,2026-12-03T21:53:28-05:00,commit,Align timeline guide lines with capsule borders,1,1,1,0,ai-model-timeline
 cef0e9008fc73494ccb9e7149ca91ba00de98576,2026-12-03T22:00:03-05:00,commit,Update changelog for version 2.0.3 and remove milestone preview script,8,2258,155,0,ai-model-timeline
+0ab4ff0fe90440553d5e5b9119f10202e5e6d26e,2026-12-03T22:16:00-05:00,commit,Release version 2.0.4 and update changelog for graphic modifications,6,2257,7,0,ai-model-timeline
