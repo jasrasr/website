@@ -2364,6 +2364,64 @@ d1d1ef24c5301cf1e7292510d2934eea0e357f6b,2026-12-01T16:26:09-05:00,commit,Requir
 daa15cda7bee53ad196232ae117d8c02a2dfe571,2026-12-01T22:03:48-05:00,commit,Add condition to revert loan to old state if unchanged,1,3,0,0,debt-payoff
 356cef4832d95f814ec0e5f1755396d6890fcc8e,2026-12-01T22:04:02-05:00,commit,Fix negative amortization condition check,1,1,1,0,debt-payoff
 db3e63189419e7b838041cb92dba2381783676d3,2026-12-01T22:04:45-05:00,merge,Merge pull request #214 from jasrasr/debt-payoff-v1-1-import-plans,8,433,15,0,debt-payoff
+2a3ad5ded34bac240f56130c91f63ccf2d1d04d3,2026-12-03T17:45:53-05:00,commit,Add 40 Christmas trivia questions,1,575,0,0,christmas-quiz
+231018aeec917ee6a25e041c5168983ca6900340,2026-12-03T17:46:54-05:00,commit,"Build Christmas quiz host, TV display and question editor",1,50,0,0,christmas-quiz
+aa148b527659a6436b1fb1ff54763f3b7537644a,2026-12-03T17:47:12-05:00,commit,Document and register Christmas quiz,1,35,0,0,christmas-quiz
+72c9129443919fc43b267850e7331a0f4cac8694,2026-12-03T17:47:14-05:00,commit,Document and register Christmas quiz,1,17,0,0,christmas-quiz
+38539ab384614aa761f29167aecbeab56fa6a9d3,2026-12-03T17:50:22-05:00,commit,Add public admin and protected runtime storage,1,71,0,0,christmas-quiz
+dd21c99146a83ff3d33a4ba2203aed91538ac9cc,2026-12-03T17:50:43-05:00,commit,Connect full question editor to shared PHP JSON persistence,1,12,12,0,christmas-quiz
+b7db001effdaef616b2f68375dec030dfac09fd8,2026-12-03T17:50:59-05:00,commit,Document shared public editor and preserve runtime JSON,1,5,0,0,(root)
+d310c1a941a1329fdff3e0b29e19c753c567c4ef,2026-12-03T17:51:01-05:00,commit,Document shared public editor and preserve runtime JSON,1,8,5,0,christmas-quiz
+21c35a09ffb1e25292df0633c1ff70ca422a6b3c,2026-12-03T17:54:59-05:00,commit,Expand Christmas bank to 50 questions with expert round,1,142,1,0,christmas-quiz
+a2cc91dd02b997ae419860c549a251095f6b5eff,2026-12-03T17:55:18-05:00,commit,Support expert round throughout quiz and admin,1,4,4,0,christmas-quiz
+423f3faa8488d8dc3433630dba965a904bb2c5e3,2026-12-03T17:55:20-05:00,commit,Support expert round throughout quiz and admin,1,3,3,0,christmas-quiz
+aae868e39f6564c062644428c302da180248acd5,2026-12-03T17:55:22-05:00,commit,Support expert round throughout quiz and admin,1,7,4,0,christmas-quiz
+ec372c1efb3d818223c80489890f666a59b4f5ac,2026-12-03T17:55:24-05:00,commit,Support expert round throughout quiz and admin,1,3,2,0,christmas-quiz
+45ef18e5a0c9257d3d171d0b5abfe993668b220f,2026-12-03T17:56:36-05:00,commit,Add ten expert secular Christmas trivia questions,1,142,1,0,christmas-quiz
+d3519ebeb1f89111fe003c3e7b22013f37a36ecd,2026-12-03T17:56:47-05:00,commit,Enable expert secular category in game and editor,1,4,4,0,christmas-quiz
+854783b8a6a649491d77a98906c0a9da5f37f58a,2026-12-03T17:56:49-05:00,commit,Enable expert secular category in game and editor,1,3,3,0,christmas-quiz
+38cd4c20891b3608f591e79bca6a8b0e26673c07,2026-12-03T17:56:52-05:00,commit,Enable expert secular category in game and editor,1,7,4,0,christmas-quiz
+4fbdd9c6fb0a7def78af9699be3147e24081a786,2026-12-03T17:56:54-05:00,commit,Enable expert secular category in game and editor,1,3,2,0,christmas-quiz
+f59739a35bf9dce8cc0796bfde0968214d2fb310,2026-12-03T18:11:33-05:00,commit,Separate category and difficulty in API with legacy migration,1,20,6,0,christmas-quiz
+5657f396812c01dc3af016c34f2e843d94be2dd8,2026-12-03T18:11:42-05:00,commit,Classify 60 questions by independent topic and difficulty,1,172,111,0,christmas-quiz
+b27c51bc799e289b02d6d3066a2143e8cdd625ac,2026-12-03T18:11:56-05:00,commit,Add independent difficulty selection and admin editing; opt in to expert round,1,14,13,0,christmas-quiz
+4549452d3b0d77458739abcc4db8de35b9808b21,2026-12-03T18:12:10-05:00,commit,Document independent filters and backward-compatible migration,1,13,6,0,christmas-quiz
+13ed60eeecb8d5abd4da0902e6171194c0b4acf4,2026-12-03T18:13:16-05:00,commit,Add ten Christmas comedy bonus questions,1,162,1,0,christmas-quiz
+892580fdd6d2a3d34d57d0917519fe05ee1f6f54,2026-12-03T18:13:33-05:00,commit,Support optional comedy riddles in game and admin,1,9,9,0,christmas-quiz
+fdb2aa37e363fd820472bfe26c71fe74ff4b3fa6,2026-12-03T18:13:36-05:00,commit,Support optional comedy riddles in game and admin,1,4,3,0,christmas-quiz
+269de8c89b45159215ab877ff5da113ad96dd4d5,2026-12-03T18:13:38-05:00,commit,Support optional comedy riddles in game and admin,1,8,5,0,christmas-quiz
+f2ab49b3034d5be0f06262da28a55a468b130182,2026-12-03T18:13:40-05:00,commit,Support optional comedy riddles in game and admin,1,3,2,0,christmas-quiz
+a0eb385d111d81f10c0a149e5ed7a64741715e8e,2026-12-03T18:19:38-05:00,commit,Replace comedy riddles with objective Christmas trivia,1,62,61,0,christmas-quiz
+7dff27106b361c6ebdb5426250602ba53367cd0c,2026-12-03T18:19:55-05:00,commit,Replace comedy toggle with manual question selection and 15-minute estimate,1,13,9,0,christmas-quiz
+7004b05283cbd0d062cc72a3378358978105f6b9,2026-12-03T18:20:08-05:00,commit,Document 15-minute handpicked quiz setup and updated comedy trivia,1,9,5,0,christmas-quiz
+842b6081a2dd4a08f6cbd3510df446b82f8bc300,2026-12-03T18:25:06-05:00,commit,Add separate Christmas Jeopardy host and synchronized TV board,1,52,0,0,christmas-quiz
+2c8780a92f7b2f88b08cc5e2976edcd16992e043,2026-12-03T18:25:23-05:00,commit,Link and document separate Jeopardy game mode,1,4,4,0,christmas-quiz
+8ee6750d25f6113f1b95736639893334660b46b9,2026-12-03T18:25:25-05:00,commit,Link and document separate Jeopardy game mode,1,11,2,0,christmas-quiz
+3ec042dcd168124f44e784f409be746abeafe104,2026-12-03T18:27:37-05:00,commit,Add optional Daily Double and Final Jeopardy with separate bonus reveal screens,1,14,14,0,christmas-quiz
+40fcd0c29663462682a019f2e3005384a3547e09,2026-12-03T18:27:51-05:00,commit,Document bonus round rules and validation checklist,1,5,1,0,christmas-quiz
+7571b12cf62552a3701d32f09ac60940edfeb8e5,2026-12-03T18:29:16-05:00,commit,Style Jeopardy questions and answer reveals with blue background and handwritten white text,1,13,3,0,christmas-quiz
+78278bd1ea2a0a0a4e08bd0e41e4f4595c4bd23c,2026-12-03T18:32:04-05:00,commit,Switch Jeopardy to answer-first question responses and humorous themed columns,1,13,13,0,christmas-quiz
+a4cd108d0796c8562e6c83c246b7930643155567,2026-12-03T18:32:46-05:00,commit,Default Jeopardy to 4 by 4 and support configurable board dimensions,1,18,16,0,christmas-quiz
+9c2b27310b517642ae279e27eab32722f2e9d849,2026-12-03T18:33:10-05:00,commit,Document configurable answer-first Jeopardy board and revised timing,1,10,3,0,christmas-quiz
+15da2a03522cad237f5a2b91b12781ef721f4870,2026-12-03T18:35:31-05:00,commit,Animate Christmas bonus introductions with lights snow and optional original chimes,1,28,8,0,christmas-quiz
+42c0b9627bcd8b0f05855921c8c819f9fbf71946,2026-12-03T18:40:27-05:00,commit,"Animate Jeopardy tile selection, response reveal and board return",1,36,6,0,christmas-quiz
+e4edebe35bf18fe064b4b4c9defe188cf3b1acb4,2026-12-03T18:44:33-05:00,commit,Animate Classic Trivia question entrances and correct answer reveal,1,24,6,0,christmas-quiz
+f74575ccc39888ba759a9aadd877d4ef6f4f0a1b,2026-12-03T18:46:50-05:00,commit,Preserve paused Classic rounds and guard stale question edits,1,10,8,0,christmas-quiz
+f320b719bc6bd095c4191722144a1a06d626dfdf,2026-12-03T18:46:57-05:00,commit,Register Christmas Trivia in generated project index,1,1,0,0,(root)
+175802dd8f3e637bc617dd607d3bd3b09799d67f,2026-12-03T18:46:59-05:00,commit,Register Christmas Trivia in generated project index,1,1,0,0,projects
+4591d88845529e11567d9aa3dec5e937c786f1cd,2026-12-03T18:48:28-05:00,commit,Standardize discreet revision and modified date footer,1,5,3,0,christmas-quiz
+be2946a7ffc966277e77037cf6eb23d4365d7f85,2026-12-03T18:48:31-05:00,commit,Standardize discreet revision and modified date footer,1,5,3,0,christmas-quiz
+0606d08cc729dab8d95ec36cc88b058e886089bd,2026-12-03T18:49:39-05:00,commit,Document Classic and Jeopardy revision history through latest preview changes,1,38,31,0,christmas-quiz
+e45559605d6c85dbd20a7ba3ab1aa7a049fe0919,2026-12-03T19:36:33-05:00,commit,Add Minecraft Christmas: questions.json,1,163,2,0,christmas-quiz
+521b3768a5b896e3372425a36015933094177af1,2026-12-03T19:36:35-05:00,commit,Add Minecraft Christmas: bank.php,1,3,3,0,christmas-quiz
+c4b18988687f9f72a7447c2ffc53d0b8e3936d81,2026-12-03T19:36:37-05:00,commit,Add Minecraft Christmas: index.html,1,4,4,0,christmas-quiz
+c909b90fa68e8781ec350de4a65d95b866d11603,2026-12-03T19:36:39-05:00,commit,Add Minecraft Christmas: jeopardy.html,1,5,3,0,christmas-quiz
+c9b59d96a96ff0a6df440ef01769fe896e92f53b,2026-12-03T19:36:41-05:00,commit,Add Minecraft Christmas: README.md,1,8,6,0,christmas-quiz
+2967d624fc39ac7e26d3896484bd280d6f223c9c,2026-12-03T19:36:43-05:00,commit,Add Minecraft Christmas: project.json,1,4,3,0,christmas-quiz
+49b977678d89eb5c02852cd64ff4b1d5af32438c,2026-12-03T19:36:54-05:00,commit,Update Christmas Trivia listing to 80 questions,1,1,1,0,(root)
+3b39ef0a9122f424b56ad96db98852510cbd5324,2026-12-03T20:34:30-05:00,commit,Add Minecraft-style Christmas movie clues to Jeopardy,12,76,22,10,christmas-quiz
+5efcdc3bb34611344e8741d9f4f2ae19d3ca8629,2026-12-03T20:54:16-05:00,commit,Fix missing Scratch Ticket project index metadata header,1,11,0,0,scratch-ticket
+e17cecf17312b63bf1c0ff378fcdb95fe9621565,2026-12-03T21:35:28-05:00,commit,Refresh generated project index,2,3,1,0,(root) | projects
 3077d31d75fc0fe56a7d776711a8ea0ed8ccbd8f,2026-12-02T21:18:16-05:00,commit,Add branch-only interactive AI timeline milestone preview,1,46,0,0,ai-model-timeline
 a2017bd85d5c912ea019d4d53cc01f440b164a71,2026-12-02T21:18:18-05:00,commit,Add branch-only interactive AI timeline milestone preview,1,62,0,0,ai-model-timeline
 6c8cb0544b0d41a422d27d7690f645021b5c45ce,2026-12-02T21:36:50-05:00,commit,Add PowerShell one-command launcher for branch-only milestone preview,1,85,0,0,ai-model-timeline
@@ -2374,3 +2432,6 @@ dfb0a3a4a01dd82728f60d4930ed5592e76037b3,2026-12-03T21:13:28-05:00,commit,Preser
 f5a891d98bf7d3be5824fa59d0556bbbebc25dc5,2026-12-03T21:15:13-05:00,commit,Add required project metadata header,1,11,0,0,scratch-ticket
 ff0fc5cf348c212c38e315062ff9072c9865a77b,2026-12-03T21:15:45-05:00,merge,Merge pull request #215 from jasrasr/feature/ai-timeline-platform-milestones-preview,4,220,0,0,ai-model-timeline | scratch-ticket
 1bbe5fa8310dc41b0d665590451cbc225c140d8a,2026-12-03T21:23:38-05:00,commit,Add Nelnet minimum payment plan documentation,1,61,0,0,debt-payoff
+9cf67030deede094a1992ab7732e826018c8426b,2026-12-03T21:37:01-05:00,merge,Resolve scratch ticket metadata conflict,5,276,6,0,ai-model-timeline | debt-payoff | scratch-ticket
+ed82addc9e22b5ec3617058dfa935a47780b4136,2026-12-04T02:43:02Z,commit,Fix generated computer dashboard README link,1,1,1,0,(root)
+d7f950d1509a3a931c195fa82b51c96d261f51e7,2026-12-03T21:46:49-05:00,merge,Merge pull request #216 from jasrasr/feature/christmas-quiz,19,1693,0,10,(root) | christmas-quiz | projects
