@@ -1,0 +1,76 @@
+/*
+File Name: festive-preview.css
+Author: Jason Lamb (with help from ChatGPT)
+Description: Shared festive presentation and responsive host dashboard.
+Revision: 1.0.0
+Created Date: 2026-12-05
+Modified Date: 2026-12-05
+Changelog: 1.0.0 - Initial visual preview.
+*/
+:root{color-scheme:dark;--gold:#ffe39a;--cream:#fff8e7;--green:#103f32;--red:#a82736;--line:#bda66d;--shadow:0 14px 40px #0005}
+body{background:radial-gradient(ellipse at 50% 0,#205b42 0,transparent 52%),linear-gradient(145deg,#061c18,#102b24 70%,#071714);color:var(--cream);font-family:system-ui,-apple-system,sans-serif}
+main{max-width:1500px;padding:clamp(12px,2.5vw,38px);position:relative}
+main>header{position:relative;text-align:center;padding:clamp(18px,3vw,44px) 12px 10px;border:1px solid #d5b56666;border-radius:22px;background:linear-gradient(115deg,#0b3025,#19523d,#0b3025);box-shadow:var(--shadow);overflow:hidden}
+main>header::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,#f7cf69 0 10px,transparent 10px 35px,#e86161 35px 45px,transparent 45px 70px,#86d9aa 70px 80px,transparent 80px 105px);filter:drop-shadow(0 2px 6px #ffdd77)}
+main>header::after{content:"❄";position:absolute;right:18px;top:18px;color:#fff8e770;font-size:clamp(24px,4vw,56px);pointer-events:none}
+main>header h1{font-family:Georgia,serif;font-weight:800;font-size:clamp(32px,5vw,76px);letter-spacing:-.035em;color:var(--gold);text-shadow:0 3px 0 #5d361a,0 8px 24px #0006;margin:0 0 8px}
+main>header .bar{justify-content:center}
+button,main>header a{border:1px solid #dbc17b;border-radius:10px;background:linear-gradient(#fff5d6,#ecd29a);color:#14372a;font-weight:750;padding:.65em 1em;min-height:44px;text-decoration:none;box-shadow:0 3px 0 #816a3b44}
+button:hover:not(:disabled),main>header a:hover{filter:brightness(1.08)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff1a5;outline-offset:3px}
+#start,#next,#back,#showBonus{background:linear-gradient(#2e9566,#17613f);color:white;border-color:#89c9a2}
+#reveal,#beginFinal{background:linear-gradient(#ffe9ac,#d5a44a);color:#392707}
+.panel{background:linear-gradient(155deg,#194b39,#102d25);border:1px solid #a58e555e;border-radius:18px;padding:clamp(16px,2vw,28px);box-shadow:var(--shadow)}
+#setup,#editor{max-width:1250px;margin:20px auto}
+#setup h2,#editor h2{font-family:Georgia,serif;color:var(--gold);font-size:clamp(26px,3vw,40px)}
+fieldset{min-width:0;border:1px solid #b6ad7970;border-radius:12px;padding:12px 16px;margin:14px 0;background:#08291f66}
+legend{color:var(--gold);font-weight:700;padding:0 8px}
+input,select,textarea{color:#19362a;background:#fffdf3;border:1px solid #a8b5a9;max-width:100%;min-height:40px}
+input[type=checkbox]{accent-color:#cba554;min-height:0;vertical-align:middle}
+#categories,#difficulties{display:flex;flex-wrap:wrap;gap:8px 24px}
+#picker{background:#07271d;border-radius:10px;padding:10px 16px}
+#picker label{padding:6px 0;border-bottom:1px solid #ffffff16}
+#estimate,#selectedCount{color:var(--gold);font-weight:650}
+#play,#questionView{margin:20px auto;padding:clamp(14px,2.3vw,36px);border:1px solid #bba76a99;border-radius:24px;background:radial-gradient(ellipse at 50% 0,#266449,#10372a 60%);box-shadow:var(--shadow)}
+#play>.bar:first-child,#questionView>.bar:first-child{margin-top:0;gap:12px}
+#progress,#value{font-weight:700;color:var(--gold);font-size:clamp(14px,1.8vw,24px)}
+.clock-ring{--fraction:100%;position:relative;isolation:isolate;display:grid;place-items:center;flex:none;width:clamp(76px,10vw,132px);aspect-ratio:1;border-radius:50%;background:conic-gradient(#f8d576 var(--fraction),#ffffff24 0);box-shadow:0 0 24px #f8d57625}
+.clock-ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#112e25;z-index:-1}
+#clock,.clock{font-size:clamp(28px,4.5vw,60px);line-height:1;font-weight:850;color:#fff4cc;font-variant-numeric:tabular-nums}
+#clock.urgent,.clock.urgent{color:#ffad9e}
+#meter{height:8px;border:0;border-radius:99px;overflow:hidden;display:block;margin:0 0 18px;width:100%;accent-color:#f8d576}
+#question{font-family:Georgia,serif;font-size:clamp(27px,4.3vw,70px);line-height:1.13;min-height:0;padding:clamp(12px,2vw,25px);margin:12px 0 24px;color:#fff9e8;text-wrap:balance}
+#answers{gap:clamp(10px,1.5vw,22px)}
+#answers .answer{border:2px solid #ffffff52;border-radius:18px;padding:clamp(16px,2.2vw,32px);background:linear-gradient(145deg,#ad3647,#75202e);box-shadow:0 6px 0 #0004,0 12px 24px #0003;color:white;font-weight:750;line-height:1.2;min-height:clamp(90px,14vh,156px);display:flex;align-items:center}
+#answers .answer:nth-child(2){background:linear-gradient(145deg,#2d79c1,#164579)}
+#answers .answer:nth-child(3){background:linear-gradient(145deg,#a87319,#765016)}
+#answers .answer:nth-child(4){background:linear-gradient(145deg,#35875d,#195338)}
+#answers .answer.correct{background:linear-gradient(145deg,#35995e,#125330);border-color:#ffe293;box-shadow:0 0 0 3px #e8bf5960,0 0 24px #f9d37540}
+#answers .answer.wrong{opacity:.36}
+#explanation{color:#fff0c5}
+#host,#questionView>.bar:last-child{justify-content:center}
+footer{color:#e7d8ae;opacity:.75;font-size:12px;text-align:right}
+body.jeopardy-theme{background:radial-gradient(ellipse at 50% 0,#233e87,#081b49 52%,#060f2a)}
+body.jeopardy-theme main>header{background:linear-gradient(110deg,#101e50,#294a95,#101e50)}
+body.jeopardy-theme .panel{background:linear-gradient(155deg,#19386f,#10254b)}
+body.jeopardy-theme #builder .panel{padding:16px;margin:0}
+body.jeopardy-theme #builder{gap:14px}
+body.jeopardy-theme #summary{justify-content:center;color:var(--gold);font-weight:700}
+body.jeopardy-theme #board{gap:clamp(5px,1vw,14px);padding:clamp(8px,1.4vw,20px);background:#081b48;border:2px solid #caa85b;border-radius:18px;box-shadow:var(--shadow)}
+body.jeopardy-theme .heading{background:linear-gradient(#243d7f,#14275b);border:1px solid #e0bb65;color:#fff3cf;font-family:Georgia,serif;min-height:clamp(64px,10vh,112px);line-height:1.15}
+body.jeopardy-theme .tile{background:linear-gradient(155deg,#2958ba,#10357f 65%,#0c255d);border:2px solid #d7b769;color:#ffe29b;text-shadow:0 3px 0 #644719,0 5px 12px #0006;box-shadow:inset 0 0 0 3px #ffffff0c,0 5px 0 #040d27;font-family:Georgia,serif}
+body.jeopardy-theme .tile.used{background:#122750;border-color:#66728b;color:#8291ae;box-shadow:none;text-shadow:none}
+body.jeopardy-theme.clue-active{background:radial-gradient(ellipse at 50% 0,#254bc3,#0d247a 60%,#091b56)}
+body.jeopardy-theme.clue-active #questionView{background:linear-gradient(145deg,#2146b2,#102778);border:2px solid #e0bb65;box-shadow:var(--shadow)}
+body.jeopardy-theme .clock-ring::before{background:#152c6b}
+body.jeopardy-theme #expected{color:var(--gold)}
+body.jeopardy-theme #pictureFrame{margin:12px auto;text-align:center}
+body.jeopardy-theme #picture{max-width:100%;max-height:55vh;object-fit:contain;border-radius:12px;box-shadow:0 6px 24px #0005}
+body.jeopardy-theme #bonusView{background:radial-gradient(ellipse,#264f9b,#07163a 75%)}
+body.display main{max-width:1800px}
+body.display main>header{padding:16px 12px 10px}
+body.display main>header h1{font-size:clamp(28px,4vw,58px)}
+body.display footer{display:none}
+@media(min-width:900px){#setup:has(#categories){display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;align-items:start}#setup:has(#categories)[hidden]{display:none!important}#setup:has(#categories)>h2,#setup:has(#categories)>fieldset:nth-of-type(3),#setup:has(#categories)>#start{grid-column:1/-1}#setup:has(#categories)>fieldset{margin:0}}
+@media(max-width:650px){main{padding:10px}main>header{border-radius:14px}main>header .bar{gap:6px}main>header a,button{font-size:14px}#play,#questionView{padding:12px;border-radius:14px}#answers .answer{min-height:64px;padding:14px}body.jeopardy-theme .heading{font-size:12px;padding:4px;min-height:62px}body.jeopardy-theme .tile{font-size:clamp(14px,4vw,25px);min-height:54px;padding:4px}body.jeopardy-theme #board{gap:4px;padding:5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
