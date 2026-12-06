@@ -1,0 +1,394 @@
+/* Shared stage typography and trim */
+.classic-theme,
+.jeopardy-theme {
+  --stage-gold: #ffd982;
+  --stage-trim: #bd802f;
+  --stage-frame: linear-gradient(145deg, #926022, #ffe4a3 29%, #ab6922 57%, #ffdf89 82%, #70421e);
+}
+
+:is(.classic-theme,.jeopardy-theme) main > header h1 {
+  color: #fff3cd;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 6.8vmin, 96px);
+  font-weight: 900;
+  letter-spacing: -.045em;
+  line-height: 1.04;
+  margin: 0;
+  text-shadow: 0 3px #b77830, 0 5px #70401d, 0 10px 24px #000b;
+}
+
+.mode-title {
+  width: fit-content;
+  max-width: 100%;
+  margin: .5em auto 0;
+  padding: .25em 1.15em .32em;
+  border: 1px solid #ffdfa0;
+  border-radius: .35em;
+  background: linear-gradient(#ffe7a6,#be7a2d);
+  color: #071334;
+  font: italic 800 clamp(17px, 3.25vmin, 44px)/1.1 Georgia,serif;
+  box-shadow: 0 3px 12px #0008, inset 0 1px #fff8dd;
+}
+
+body.jeopardy-theme,
+body.jeopardy-theme.clue-active {
+  background: #050e2f radial-gradient(ellipse at 50% 3%, #164abb, #081a56 46%, #050b24 88%) fixed;
+}
+
+body.jeopardy-theme main > header {
+  background: radial-gradient(ellipse at top, #153d8a, #071837 72%);
+  border-color: #cd9b5466;
+}
+
+body.jeopardy-theme #board,
+body.jeopardy-theme.clue-active #questionView,
+body.jeopardy-theme #bonusView,
+.tv-clue-waiting {
+  border: 2px solid transparent;
+  border-radius: clamp(12px, 2vmin, 24px);
+  background: linear-gradient(160deg, #071733, #050e28) padding-box, var(--stage-frame) border-box;
+  box-shadow: 0 12px 25px #01051caa, inset 0 0 10px #dca75b35;
+}
+
+body.jeopardy-theme .heading {
+  background: radial-gradient(ellipse at top, #153c89, #061332 75%);
+  border-color: #e7bd73;
+  color: #fff0cb;
+  text-shadow: 0 2px 4px #000b;
+  font-weight: 800;
+}
+
+body.jeopardy-theme .tile {
+  background: linear-gradient(158deg, #1341a5, #03185d 66%, #061332);
+  border-color: #568bff;
+  border-radius: 9px;
+  color: #ffebba;
+  box-shadow: inset 0 0 10px #458aff74, inset 0 1px 1px #c6e1ff90, 0 3px 0 #0009;
+  text-shadow: 0 2px #a96830, 0 4px 5px #0009;
+}
+body.jeopardy-theme .tile.used {
+  background: #081636;
+  border-color: #5070a1;
+  color: #9fb2d3;
+  box-shadow: none;
+  text-shadow: none;
+}
+body.jeopardy-theme .tile.selected {
+  background: radial-gradient(ellipse at center, #aa3217, #4c0e1d);
+  border-color: #ffe9a8;
+  box-shadow: 0 0 12px #ff794c, inset 0 0 12px #ff703e;
+}
+
+body.jeopardy-theme.clue-active #questionView {
+  font-family: Georgia, serif;
+  background: radial-gradient(ellipse at 50% 8%, #174394, #071842 63%, #050d2b) padding-box, var(--stage-frame) border-box;
+}
+
+body.jeopardy-theme #response {
+  border: 1px solid #dfb960;
+  background: #08183be6;
+}
+body.jeopardy-theme #expected {
+  color: #ffe096;
+  text-shadow: 0 2px 6px #0009;
+}
+body.jeopardy-theme #bonusView {
+  background: radial-gradient(ellipse at 50% 40%, #781c23, #210d24 74%) padding-box, var(--stage-frame) border-box;
+}
+body.jeopardy-theme #bonusView.final-stage {
+  background: radial-gradient(ellipse at 50% 40%, #4b258a, #100c32 74%) padding-box, var(--stage-frame) border-box;
+}
+
+.tv-clue-title { display: none; }
+body.display.jeopardy-theme main > header {
+  display: block;
+  width: min(100%, 1050px);
+  margin: 0 auto;
+  padding: clamp(8px, 1.5vmin, 17px);
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+body.display.jeopardy-theme main > header::before,
+body.display.jeopardy-theme main > header::after {
+  display: none;
+}
+body.display.jeopardy-theme #game {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-areas: "summary summary" "board clue";
+  align-items: stretch;
+  gap: clamp(8px, 1.6vmin, 22px);
+}
+body.display.jeopardy-theme #summary {
+  grid-area: summary;
+  margin: 0;
+  color: #ffebc0;
+  font-size: clamp(13px, 1.9vmin, 22px);
+  text-shadow: 0 2px 6px #000;
+}
+body.display.jeopardy-theme #game #board {
+  grid-area: board;
+  gap: clamp(3px, .7vmin, 10px);
+  padding: clamp(5px, 1.1vmin, 15px);
+  align-content: center;
+}
+body.display.jeopardy-theme #game .heading {
+  min-height: 8.5vmin;
+  padding: .45em .25em;
+  font-size: clamp(11px, calc(10vmin / var(--board-columns)), 28px);
+}
+body.display.jeopardy-theme #game .tile {
+  min-height: clamp(30px, calc(45vmin / var(--board-rows)), 130px);
+  font-size: clamp(15px, calc(17vmin / var(--board-rows)), 62px);
+  padding: .12em 0;
+}
+body.display.jeopardy-theme #game > :is(#questionView,#bonusView,.tv-clue-waiting) {
+  grid-area: clue;
+  min-height: 0;
+  margin: 0;
+  padding: clamp(10px, 2vmin, 26px);
+}
+body.display.jeopardy-theme #game .tv-clue-waiting {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 80%, #194793, #061739 75%) padding-box, var(--stage-frame) border-box;
+}
+.tv-clue-waiting p {
+  align-self: center;
+  color: #e8efff;
+  margin: 0;
+  font: 700 clamp(17px, 3vmin, 37px)/1.2 Georgia,serif;
+}
+body.display.jeopardy-theme :is(.tv-clue-title,.tv-clue-waiting h2) {
+  display: block;
+  width: fit-content;
+  margin: 0 auto .35em;
+  padding: .25em .9em;
+  border: 1px solid #efc473;
+  border-radius: 8px;
+  background: #071941;
+  color: #ffdf95;
+  font: 800 clamp(17px, 2.9vmin, 36px)/1.1 Georgia,serif;
+  box-shadow: inset 0 0 8px #5e89ed55;
+}
+.jeopardy-theme #questionView > .tv-clue-title + .bar {
+  margin-top: 0;
+}
+body.display.jeopardy-theme #questionView > .bar {
+  margin: 0 0 .55em;
+  gap: .5em;
+  flex-wrap: nowrap;
+}
+body.display.jeopardy-theme #value {
+  font: 700 clamp(12px, 1.8vmin, 20px)/1.2 system-ui,sans-serif;
+}
+body.display.jeopardy-theme #game .clock-ring {
+  width: clamp(42px, 7.4vmin, 82px);
+}
+body.display.jeopardy-theme #game #clock {
+  font-size: clamp(14px, 2.7vmin, 32px);
+}
+body.display.jeopardy-theme #game #meter {
+  height: 5px;
+}
+body.display.jeopardy-theme #game .note {
+  font-size: clamp(14px, 2vmin, 24px);
+}
+body.display.jeopardy-theme #game #clue {
+  margin: .35em 0;
+  color: #fff9eb;
+  font-size: clamp(19px, 3.65vmin, 50px);
+  line-height: 1.13;
+  text-wrap: balance;
+}
+body.display.jeopardy-theme #game #expected {
+  margin: .12em 0;
+  font-size: clamp(18px, 3.2vmin, 42px);
+}
+body.display.jeopardy-theme #game #responseLabel {
+  font-size: clamp(13px, 1.85vmin, 22px);
+}
+body.display.jeopardy-theme #game #pictureFrame {
+  margin: .6em 0 0;
+}
+body.display.jeopardy-theme #game #picture {
+  width: auto;
+  height: min(30vh, 440px);
+  max-width: 100%;
+}
+body.display.jeopardy-theme #game .revealed #picture {
+  height: min(23vh, 360px);
+}
+body.display.jeopardy-theme #game .bonus-content {
+  padding: 37px 4px 8px;
+}
+body.display.jeopardy-theme #game #bonusTitle {
+  font-size: clamp(28px, 6vmin, 88px);
+}
+body.display.jeopardy-theme #game #bonusPoints {
+  font-size: clamp(19px, 4vmin, 55px);
+}
+
+/* Classic quiz styling */
+body.classic-theme {
+  background: radial-gradient(ellipse at 11% 12%, #235c3e, transparent 48%), radial-gradient(ellipse at 88% 4%, #7c111d, #200e1e 74%);
+}
+body.classic-theme main > header {
+  background: linear-gradient(120deg,#5b0a17,#a61e28 50%,#5b0a17);
+  border: 2px solid var(--stage-trim);
+}
+body.classic-theme .mode-title {
+  background: linear-gradient(#227c45,#0b3a25);
+  color: #fff4d9;
+  font-style: normal;
+}
+body.classic-theme #play {
+  background: radial-gradient(ellipse at bottom, #244388, #0b2255 52%, #050f2c) padding-box, var(--stage-frame) border-box;
+  border: 2px solid transparent;
+}
+body.classic-theme #progress {
+  padding: .2em .65em;
+  border-radius: 2em;
+  border: 1px solid #9cb7f280;
+  background: #06142d;
+  color: #fff7e9;
+}
+body.classic-theme #progress:empty { visibility: hidden; }
+body.classic-theme #question {
+  margin: .35em auto .55em;
+  padding: .42em .65em;
+  width: min(100%, 29ch);
+  border: 2px solid #dea74e;
+  border-radius: .4em;
+  color: #10233a;
+  background: linear-gradient(#fff9e9,#f3dab1);
+  box-shadow: inset 0 0 0 2px #fff4d3, 0 6px 12px #0007;
+  font-family: system-ui,sans-serif;
+  font-weight: 850;
+  letter-spacing: -.03em;
+  overflow-wrap: anywhere;
+}
+body.classic-theme #answers .answer {
+  gap: .5em;
+  border-radius: .75em;
+  border-color: var(--answer-edge, #ffabad);
+  color: #fffaf1;
+  background: linear-gradient(var(--answer-top, #d72d3c),var(--answer-bottom, #800d1b));
+  box-shadow: inset 0 1px #fff6, 0 5px 8px #0007;
+}
+body.classic-theme #answers .answer:nth-child(2) { --answer-top:#298642; --answer-bottom:#095422; --answer-edge:#9ae288; }
+body.classic-theme #answers .answer:nth-child(3) { --answer-top:#a36b0d; --answer-bottom:#6e3e08; --answer-edge:#ffd474; }
+body.classic-theme #answers .answer:nth-child(4) { --answer-top:#883fbb; --answer-bottom:#4e157a; --answer-edge:#d7a5ff; }
+body.classic-theme #answers .answer.correct {
+  background: linear-gradient(#29934e,#15562e);
+  border-color: #ffe5a2;
+  box-shadow: 0 0 18px #facc6f90;
+}
+.answer-letter {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.55em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff1ce;
+  color: #20152a;
+  line-height: 1;
+}
+.answer-text { min-width: 0; }
+body.classic-theme .clock-ring {
+  background: conic-gradient(#ec4351 var(--fraction),#f8c8b654 0);
+  box-shadow: 0 0 15px #e53a5355;
+}
+body.classic-theme .clock-ring::before { background: #120f2b; }
+
+@media (max-width:650px) and (orientation:portrait) {
+  body.display.jeopardy-theme #game {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "summary" "board" "clue";
+  }
+}
+
+body.jeopardy-theme,
+body.jeopardy-theme.clue-active {
+  background: linear-gradient(#020b2966, #07143a08 58%, #0209233d),
+              #050e2f url("assets/jeopardy-stage.webp") center / cover fixed;
+}
+body.display.jeopardy-theme #game {
+  width: min(94%, 1760px);
+  margin: clamp(4px, 1vmin, 12px) auto 0;
+}
+body.display.classic-theme main > header,
+body.display.classic-theme #play {
+  max-width: min(94%, 1300px);
+  margin-inline: auto;
+}
+body.display.classic-theme main > header {
+  border-radius: 26px;
+  padding: clamp(10px, 1.55vmin, 18px);
+}
+@media (max-width:650px) {
+  body.display.jeopardy-theme #game,
+  body.display.classic-theme main > header,
+  body.display.classic-theme #play {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+body.classic-theme {
+  background: linear-gradient(#19081830, #0b121136),
+              #24141f url("assets/classic-stage.webp") center / cover fixed;
+}
+body.display.classic-theme main > header {
+  width: fit-content;
+  padding-inline: clamp(1rem, 5vmin, 4rem);
+}
+body.display.classic-theme main > header h1 {
+  font-family: system-ui,sans-serif;
+  letter-spacing: -.05em;
+}
+body.display.jeopardy-theme main > header h1 {
+  font-size: clamp(32px, 8.6vmin, 105px);
+  font-style: italic;
+}
+body.display.jeopardy-theme #game #questionView {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+}
+body.display.jeopardy-theme #questionView .clue-body {
+  align-self: center;
+}
+:is(.jeopardy-theme,.classic-theme) #meter {
+  appearance: none;
+  background: #d4e0ff33;
+}
+:is(.jeopardy-theme,.classic-theme) #meter::-webkit-progress-bar {
+  border-radius: inherit;
+  background: #d4e0ff33;
+}
+:is(.jeopardy-theme,.classic-theme) #meter::-webkit-progress-value {
+  border-radius: inherit;
+  background: #ffcf73;
+}
+:is(.jeopardy-theme,.classic-theme) #meter::-moz-progress-bar {
+  background: #ffcf73;
+}
+
+body.display.jeopardy-theme #game :is(#questionView,.tv-clue-waiting),
+body.classic-theme #play {
+  background: linear-gradient(#040b2180, #07142b29) padding-box,
+              url("assets/snowy-stage.webp") center bottom / cover padding-box,
+              var(--stage-frame) border-box;
+}
+
+body.display.classic-theme main > header h1 {
+  font-size: clamp(30px, 8vmin, 100px);
+}
+body.display.classic-theme main > header::after,
+body.display.jeopardy-theme #questionView.revealed #clueInstruction {
+  display: none;
+}
