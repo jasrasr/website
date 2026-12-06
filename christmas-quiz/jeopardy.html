@@ -58,7 +58,7 @@ body.display footer{display:none}
 #hostAnswer{margin:.75rem 0 0;padding:.55rem .75rem;border:1px solid #e8b95d;border-radius:8px;background:#0a193a;color:#fff0c4;font:600 1rem/1.35 system-ui,sans-serif;overflow-wrap:anywhere}
 #hostAnswer strong{color:#fff6d9}
 #tvSound{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:2;min-height:26px;padding:3px 7px;border-radius:6px;font-size:11px}
-</style><link rel="stylesheet" href="festive-preview.css?v=host-options-1"><link rel="stylesheet" href="game-stage.css?v=compact-tv-2"></head><body class="jeopardy-theme"><main>
+</style><link rel="stylesheet" href="festive-preview.css?v=host-options-1"><link rel="stylesheet" href="game-stage.css?v=stage-motion-1"></head><body class="jeopardy-theme"><main>
 <header><h1>Christmas Trivia</h1><p class="mode-title">Jeopardy Mode</p><div id="navigation" class="bar hostonly"><a class="switch-game" href="index.html">Classic Trivia</a><a href="index.html?admin=1" target="_blank" rel="noopener">Manage questions</a><button id="openTV">Open TV display</button><button id="shareTV">Share TV link</button><button id="fullscreen">Full screen</button><button id="newGame">Game setup</button></div></header>
 <p id="status" role="status"></p>
 <section id="setup" class="panel hostonly"><h2>Build your board</h2><p>Choose different enabled questions from the shared bank. Text tiles display the question; teams supply the answer without multiple-choice options. Deck the Blocks! uses its pictures as clues. Teams name the Christmas movie shown. Use a category preset to move the picture round to another column. The host accepts equivalent wording. Customize the funny category names and choose questions that fit each category. Difficulty must stay the same or increase down each column, with the hardest clue at the bottom. Point values increase by 100 per row.</p><div class="bar"><label>Columns <input id="cols" type="number" min="1" max="6" value="4"></label><label>Rows <input id="rows" type="number" min="1" max="6" value="4"></label><button id="resize">Apply board size</button><label>Seconds per question <input id="seconds" type="number" min="5" max="300" value="30"></label><button id="defaults">Restore suggested board</button></div><fieldset><legend>Bonus options</legend><label><input id="bonusSound" type="checkbox" checked> Clue sounds, bonus sounds and Final Jeopardy music on TV</label><label><input id="daily" type="checkbox" checked> Daily Double (one random tile, double points for all teams)</label><label><input id="final" type="checkbox" checked> Final Jeopardy</label><div id="finalSetup"><label>Final Jeopardy seconds <input id="finalSeconds" type="number" min="5" max="600" placeholder="60" aria-describedby="finalTimerDefault"></label><p id="finalTimerDefault">Leave blank to use twice the regular timer (60 seconds).</p><label>Final question <select id="finalQuestion"></select></label><label>Final rules <select id="finalRules"><option value="wager">Manual wagers</option><option value="tie">Tiebreaker only</option></select></label></div></fieldset><p id="estimate"></p><div id="builder" class="setupgrid"></div><div class="bar"><button id="start" disabled>Start game</button><button id="saveSetup" disabled>Save game setup</button></div></section>
@@ -205,6 +205,41 @@ $('tvSound').onclick=()=>{
   enableTVAudio();
   if(alreadyRunning&&state?.bonus)playBonusSound(state.active.final);
 };
+
+function addTVAtmosphere(){
+  const main=document.querySelector('main');
+  const lights=node('div','','stage-twinkles');
+  lights.setAttribute('aria-hidden','true');
+  main.before(lights);
+  const snow=node('div','','clue-snow');
+  snow.setAttribute('aria-hidden','true');
+  $('questionView').prepend(snow);
+
+  for(let i=0;i<36;i++){
+    const light=node('span','');
+    const [x,y]=i<20
+      ? [Math.random()*100, i<12?Math.random()*22:92+Math.random()*8]
+      : [i<28?Math.random()*6:94+Math.random()*6,16+Math.random()*76];
+    const duration=4+Math.random()*8;
+    light.style.setProperty('--x',x+'%');
+    light.style.setProperty('--y',y+'%');
+    light.style.setProperty('--size',(3+Math.random()*5)+'px');
+    light.style.setProperty('--cycle',duration+'s');
+    light.style.setProperty('--offset',(-Math.random()*duration)+'s');
+    lights.append(light);
+  }
+
+  for(let i=0;i<18;i++){
+    const flake=node('span',i%3===0?'❄':'•');
+    const duration=9+Math.random()*10;
+    flake.style.setProperty('--x',(4+Math.random()*90)+'%');
+    flake.style.setProperty('--drift',(-30+Math.random()*60)+'px');
+    flake.style.setProperty('--size',(8+Math.random()*11)+'px');
+    flake.style.setProperty('--cycle',duration+'s');
+    flake.style.setProperty('--offset',(-Math.random()*duration)+'s');
+    snow.append(flake);
+  }
+}
 
 function initTVAudio(){
   $('tvSound').hidden=false;
@@ -357,7 +392,7 @@ function openingDelay(){return motionAllowed()?600:0}
 function openClue(c,r){if(display||!state||state.active||state.finalTile?.used||state.columns[c].tiles[r].used)return;state.active={c,r};state.revealed=false;state.remaining=state.seconds;state.bonus=c*state.columns[0].tiles.length+r===state.dailyIndex;state.waitingForPicture=!state.bonus&&pictureClues.has(tileAt().q.id);state.running=false;state.deadline=0;if(!state.bonus&&!state.waitingForPicture)startClueClock();publish()}
 function stop(){state.remaining=timeLeft();state.running=false}
 let sharedTV;
-async function init(){fitGame=fitTVDisplay();if(display){document.body.classList.add('display');$('summary').hidden=true;initTVAudio();const room=new URLSearchParams(location.search).get('room');if(room!==null){watchTVRoom('jeopardy',room,s=>{state=s;render()},msg);setInterval(()=>{tick();syncFinalMusic()},100);return}const read=()=>{try{state=JSON.parse(localStorage.getItem(key));render()}catch(e){msg('TV state unavailable.')}};window.addEventListener('storage',e=>{if(e.key===key||e.key===null)read()});read();setInterval(()=>{tick();syncFinalMusic()},100);return}sharedTV=shareTVRoom('jeopardy',$('shareTV'),()=>state,msg);savedTVSetup('jeopardy',$('saveSetup'),readSetup,startBoard,sharedTV);try{const r=await fetch('bank.php',{cache:'no-store'}),d=await r.json();if(!r.ok||!Array.isArray(d.questions))throw Error(d.error||'Question bank unavailable');bank=d.questions.filter(q=>q.enabled&&Array.isArray(q.answers)&&q.answers.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4);loaded=true;build();$('start').disabled=false;$('saveSetup').disabled=false}catch(e){msg(e.message)}setInterval(tick,100)}
+async function init(){fitGame=fitTVDisplay();if(display){document.body.classList.add('display');$('summary').hidden=true;addTVAtmosphere();initTVAudio();const room=new URLSearchParams(location.search).get('room');if(room!==null){watchTVRoom('jeopardy',room,s=>{state=s;render()},msg);setInterval(()=>{tick();syncFinalMusic()},100);return}const read=()=>{try{state=JSON.parse(localStorage.getItem(key));render()}catch(e){msg('TV state unavailable.')}};window.addEventListener('storage',e=>{if(e.key===key||e.key===null)read()});read();setInterval(()=>{tick();syncFinalMusic()},100);return}sharedTV=shareTVRoom('jeopardy',$('shareTV'),()=>state,msg);savedTVSetup('jeopardy',$('saveSetup'),readSetup,startBoard,sharedTV);try{const r=await fetch('bank.php',{cache:'no-store'}),d=await r.json();if(!r.ok||!Array.isArray(d.questions))throw Error(d.error||'Question bank unavailable');bank=d.questions.filter(q=>q.enabled&&Array.isArray(q.answers)&&q.answers.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4);loaded=true;build();$('start').disabled=false;$('saveSetup').disabled=false}catch(e){msg(e.message)}setInterval(tick,100)}
 $('resize').onclick=()=>{if(!loaded)return;const c=Number($('cols').value),r=Number($('rows').value);if(!Number.isInteger(c)||!Number.isInteger(r)||c<1||c>6||r<1||r>6){msg('Choose 1–6 rows and columns.');return}cols=c;rows=r;build(true);msg('Board resized. Review question choices before starting.')};$('seconds').oninput=setupEstimate;$('finalSeconds').oninput=setupEstimate;$('daily').onchange=setupEstimate;$('final').onchange=setupEstimate;$('beginFinal').onclick=()=>{if(!state||state.active||!state.finalTile||state.finalTile.used)return;if(state.columns.some(c=>c.tiles.some(t=>!t.used))&&!confirm('End regular play early and start Final Jeopardy?'))return;state.active={final:true};state.bonus=true;state.waitingForPicture=false;state.revealed=false;state.running=false;state.remaining=clueSeconds();state.deadline=0;publish()};$('showBonus').onclick=()=>{if(!tileAt()||!state.bonus)return;state.bonus=false;state.waitingForPicture=pictureClues.has(tileAt().q.id);if(!state.waitingForPicture)startClueClock();publish()};$('defaults').onclick=()=>{if(loaded){cols=4;rows=4;$('cols').value=4;$('rows').value=4;build()}};
 function readSetup(){
   if(Number($('cols').value)!==cols||Number($('rows').value)!==rows)throw Error('Apply board size before starting.');

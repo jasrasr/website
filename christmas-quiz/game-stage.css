@@ -480,3 +480,64 @@ body.display.jeopardy-theme main .mode-title {
   margin-top: .28em;
   font-size: clamp(14px, 2.15vmin, 30px);
 }
+
+/* Decorative TV layers stay outside the play grid and behind readable content. */
+.stage-twinkles,
+.clue-snow {
+  pointer-events: none;
+  overflow: hidden;
+}
+.stage-twinkles {
+  position: fixed;
+  inset: 0;
+}
+.stage-twinkles span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #ffdb84;
+  background: currentColor;
+  box-shadow: 0 0 10px 3px currentColor;
+  animation: stage-twinkle var(--cycle) ease-in-out var(--offset) infinite;
+}
+.stage-twinkles span:nth-child(3n) { color: #a8d8ff; }
+
+body.display.jeopardy-theme #game #questionView {
+  position: relative;
+  isolation: isolate;
+}
+.clue-snow {
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  container-type: size;
+}
+.clue-snow span {
+  position: absolute;
+  left: var(--x);
+  top: 0;
+  font-size: var(--size);
+  line-height: 1;
+  color: #dbeeff;
+  opacity: .24;
+  animation: clue-drift var(--cycle) linear var(--offset) infinite;
+}
+@keyframes stage-twinkle {
+  0%, 100% { opacity: .06; transform: scale(.75); }
+  35% { opacity: .68; transform: scale(1.12); }
+  65% { opacity: .18; transform: scale(.88); }
+}
+@keyframes clue-drift {
+  from { transform: translate(0, -12cqh) rotate(0turn); }
+  to { transform: translate(var(--drift), 110cqh) rotate(.35turn); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-twinkles,
+  .clue-snow {
+    display: none;
+  }
+}
