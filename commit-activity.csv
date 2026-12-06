@@ -2475,3 +2475,4 @@ f40bf70ca6ae3961de8890e335f07bd7a91712ef,2026-12-06T00:23:06-05:00,commit,Recove
 195810fc97c329c27be5a025b0cfa682f79ab653,2026-12-06T00:27:07-05:00,commit,Let Jeopardy hosts back out of unrevealed clues,1,17,3,0,christmas-quiz
 43ebfc557481e361fbf9ebcc0fb1a7eeafe3814f,2026-12-06T00:33:01-05:00,commit,Edit saved Jeopardy boards from the private host,5,273,18,0,christmas-quiz
 a27cbfca7368201bf6790c629b790af12287b792,2026-12-06T00:35:38-05:00,commit,Animate the Jeopardy TV panel between clues,2,70,2,0,christmas-quiz
+00774038f5dc36fa08be6d1ced321e01bcb15757,2026-12-06T00:37:07-05:00,commit,Catch up the Christmas Quiz user-facing changelog,1,20,1,0,christmas-quiz
