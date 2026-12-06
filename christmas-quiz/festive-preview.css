@@ -67,74 +67,101 @@ body.jeopardy-theme #expected{color:var(--gold)}
 body.jeopardy-theme #pictureFrame{margin:12px auto;text-align:center}
 body.jeopardy-theme #picture{max-width:100%;max-height:55vh;object-fit:contain;border-radius:12px;box-shadow:0 6px 24px #0005}
 body.jeopardy-theme #bonusView{background:radial-gradient(ellipse,#264f9b,#07163a 75%)}
-body.display {
+body.display,
+body.jeopardy-theme:not(.display):has(#game:not([hidden])) {
   height: 100vh;
   height: 100dvh;
   min-height: 0;
   overflow: clip;
 }
-body.display main {
+body.display main,
+body.jeopardy-theme:not(.display):has(#game:not([hidden])) main {
   max-width: 1800px;
   padding: clamp(10px, 2vmin, 28px);
   transform: scale(var(--tv-scale, 1));
   transform-origin: top center;
   overflow-wrap: anywhere;
 }
-body.display #status:empty {
+body.display #status:empty,
+body.jeopardy-theme:not(.display):has(#game:not([hidden])) #status:empty {
   display: none;
 }
-body.display.jeopardy-theme main {
+body.jeopardy-theme:is(.display,:has(#game:not([hidden]))) main {
   max-width: none;
 }
-body.display.jeopardy-theme #summary {
+body.jeopardy-theme:is(.display,:has(#game:not([hidden]))) #summary {
   margin: 1vmin 0;
 }
-body.display.jeopardy-theme #board {
+body.jeopardy-theme:is(.display,:has(#game:not([hidden]))) #board {
   gap: clamp(4px, 1vmin, 12px);
   padding: clamp(5px, 1.5vmin, 18px);
 }
-body.display.jeopardy-theme .heading {
+body.jeopardy-theme:is(.display,:has(#game:not([hidden]))) .heading {
   min-height: 8vmin;
   padding: clamp(3px, 1vmin, 10px);
   font-size: clamp(12px, 2.8vmin, 32px);
 }
-body.display.jeopardy-theme .tile {
+body.jeopardy-theme:is(.display,:has(#game:not([hidden]))) .tile {
   min-height: 9vmin;
   padding: .1em 0;
   font-size: clamp(14px, 5.5vmin, 72px);
 }
-body.display.jeopardy-theme #questionView {
+body.jeopardy-theme:is(.display,:has(#game:not([hidden]))) #questionView {
   margin: 1.5vmin 0 0;
   padding: clamp(10px, 2vmin, 28px);
 }
-body.display.jeopardy-theme .clock-ring {
+body.jeopardy-theme:is(.display,:has(#game:not([hidden]))) .clock-ring {
   width: clamp(64px, 11vmin, 120px);
 }
-body.display.jeopardy-theme #questionView #clock {
+body.jeopardy-theme:is(.display,:has(#game:not([hidden]))) #questionView #clock {
   font-size: clamp(20px, 3.8vmin, 45px);
 }
-body.display.jeopardy-theme #meter {
+body.jeopardy-theme:is(.display,:has(#game:not([hidden]))) #meter {
   margin-bottom: 1vmin;
 }
-body.display.jeopardy-theme.clue-active #clue {
+body.jeopardy-theme:is(.display,:has(#game:not([hidden]))).clue-active #clue {
   font-size: clamp(26px, 6vmin, 84px);
   min-height: 0;
 }
-body.display.jeopardy-theme #questionView .response {
+body.jeopardy-theme:is(.display,:has(#game:not([hidden]))) #questionView .response {
   margin: 1.5vmin auto 0;
   padding: clamp(8px, 1.5vmin, 18px);
 }
-body.display.jeopardy-theme #questionView .note {
+body.jeopardy-theme:is(.display,:has(#game:not([hidden]))) #questionView .note {
   font-size: clamp(16px, 2.8vmin, 34px);
 }
-body.display.jeopardy-theme #questionView #explanation {
+body.jeopardy-theme:is(.display,:has(#game:not([hidden]))) #questionView #explanation {
   margin: .25em 0 0;
 }
-body.display.jeopardy-theme #explanation:empty {
+body.jeopardy-theme:is(.display,:has(#game:not([hidden]))) #explanation:empty {
   display: none;
 }
-body.display.jeopardy-theme #bonusView {
+body.jeopardy-theme:is(.display,:has(#game:not([hidden]))) #bonusView {
   min-height: 65vh;
+}
+body.jeopardy-theme:not(.display):has(#game:not([hidden])) main > header {
+  padding: clamp(12px, 2vmin, 22px) 12px 8px;
+}
+body.jeopardy-theme:not(.display):has(#game:not([hidden])) main > header h1 {
+  font-size: clamp(26px, 4.5vmin, 52px);
+  margin-bottom: 4px;
+}
+body.jeopardy-theme:not(.display):has(#game:not([hidden])) main > header .bar {
+  margin: 4px 0 0;
+}
+body.jeopardy-theme:not(.display):has(#game:not([hidden])) main > header :is(button, a) {
+  font-size: 15px;
+  min-height: 38px;
+  padding: .45em .7em;
+}
+body.jeopardy-theme:not(.display):has(#game:not([hidden])) #game > .bar.hostonly:has(#beginFinal[hidden]) {
+  display: none;
+}
+body.jeopardy-theme:not(.display):has(#game:not([hidden])) #game > .bar.hostonly {
+  margin: 1.5vmin 0 0;
+}
+body.jeopardy-theme:not(.display):has(#game:not([hidden])) footer {
+  margin-top: 1vmin;
 }
 body.display main>header{padding:16px 12px 10px}
 body.display main>header h1{font-size:clamp(28px,4vw,58px)}
