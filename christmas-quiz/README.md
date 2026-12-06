@@ -2,10 +2,10 @@
 File Name: README.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: Christmas quiz usage and validation.
-Revision: 1.10.0
+Revision: 1.10.1
 Created Date: 2026-12-03
 Modified Date: 2026-12-05
-Changelog: 1.10.0 - Document festive visual preview. 1.9.0 - Document Minecraft Christmas category and presets. 1.8.0 - Consolidate Classic and Jeopardy revision histories. 1.7.0 - Separate Jeopardy mode. 1.6.0 - Manual question selection and factual comedy trivia. 1.5.0 - Comedy riddles. 1.4.0 - Independent category and difficulty. 1.3.0 - Expert secular round. 1.2.0 - Expert round. 1.1.0 - Public server-backed editor. 1.0.0 - Initial release.
+Changelog: 1.10.1 - Document open-ended Jeopardy and navigation contrast fix. 1.10.0 - Document festive visual preview. 1.9.0 - Document Minecraft Christmas category and presets. 1.8.0 - Consolidate Classic and Jeopardy revision histories. 1.7.0 - Separate Jeopardy mode. 1.6.0 - Manual question selection and factual comedy trivia. 1.5.0 - Comedy riddles. 1.4.0 - Independent category and difficulty. 1.3.0 - Expert secular round. 1.2.0 - Expert round. 1.1.0 - Public server-backed editor. 1.0.0 - Initial release.
 -->
 # Christmas Trivia
 
@@ -34,7 +34,7 @@ Open Manage questions (or `index.html?admin=1`) to add, edit question text and a
 
 Open `jeopardy.html` from the classic navigation. The separate host page uses the same bank API. The suggested board has four columns and four rows (16 clues), worth 100, 200, 300 and 400 points per column. Configure 1–6 rows and 1–6 columns, apply the size, customize category names, and select a unique enabled question for each tile. Difficulty cannot decrease down a column; adjacent rows may share a difficulty level because the bank has four difficulty labels and boards can have up to six rows. The default categories are Bethlehem or Bust! (Nativity), Manger Management (People), Reel Christmas Chaos (Movies), and Deck the Blocks! (Minecraft Christmas). All eight category presets, including Sleigh What?! (Songs & Traditions), remain selectable from each column's preset menu. The suggested board includes one expert movie clue. Review the suggested selections, especially on larger boards, for topical fit and difficulty.
 
-For text clues the TV shows only the correct answer text on a blue background in white Comic Sans or an installed handwritten fallback. Teams supply the matching question aloud or in writing; the host judges equivalent wording. Reveal Question displays the original question and explanation; Return to Board marks the tile completed. No multiple-choice options appear in Jeopardy. Some answers have several plausible questions, so the category and host judgment matter. Classic Trivia still uses four choices. The TV follows the host via localStorage, same browser/profile/origin only. No account registration or automatic team scoring. Board configuration is not persisted and host reload loses active host state.
+For text clues the TV shows the original question without answer choices. Teams supply the answer aloud or in writing; the host judges equivalent wording. Reveal Answer displays the correct answer and explanation; Return to Board marks the tile completed. Picture clues still ask teams to identify the movie. Classic Trivia still uses four choices. The TV follows the host via localStorage, same browser/profile/origin only. No account registration or automatic team scoring. Board configuration is not persisted and host reload loses active host state.
 
 ### Minecraft movie pictures
 
@@ -42,7 +42,7 @@ In Game setup, open **Load a category preset** for any column and choose **Chris
 
 Teams name the movie from the block-built scene. The host and TV see the picture and timer first, then the title after reveal. A missing or slow picture falls back to a text description without revealing the title. Pictures are bundled with the game, separate from Classic Trivia, the editable question bank, and Final Jeopardy. For a room with two screens, use one host browser and mirror its audience output if the room hardware supports it. Two independent browser profiles will not share the host's board.
 
-Daily Double and Final Jeopardy are independently optional and enabled by default. Daily Double randomly selects one board tile, worth twice its value for all teams. Final Jeopardy uses a separate unused question, default #39, with manual wagering or tiebreaker rules. Both show an announcement before the answer clue and timer. The host can finish regular play early with confirmation. After the final reveal and finish, remaining tiles are locked. The default 16-clue board plus both bonus features is estimated at 11 minutes 45 seconds with a 30-second countdown, 10 seconds per regular transition, 5 seconds for Daily Double and 30 seconds additional final-round overhead. Actual timing varies; no overall automatic deadline.
+Daily Double and Final Jeopardy are independently optional and enabled by default. Daily Double randomly selects one board tile, worth twice its value for all teams. Final Jeopardy uses a separate unused question, default #39, with manual wagering or tiebreaker rules. Both show an announcement before the question and timer. The host can finish regular play early with confirmation. After the final reveal and finish, remaining tiles are locked. The default 16-clue board plus both bonus features is estimated at 11 minutes 45 seconds with a 30-second countdown, 10 seconds per regular transition, 5 seconds for Daily Double and 30 seconds additional final-round overhead. Actual timing varies; no overall automatic deadline.
 
 ## Category and difficulty
 
@@ -70,6 +70,7 @@ Entries are dated 2026-12-03 unless otherwise noted. Classic and Jeopardy have i
 
 | Revision | Changes |
 | --- | --- |
+| 1.10.1 (2026-12-05) | Fix low-contrast Jeopardy navigation link. |
 | 1.10.0 (2026-12-05) | Festive Classic redesign, responsive setup/editor, circular timer and richer answer tiles. |
 | 1.9.0 | Add Minecraft Christmas category, ten factual questions and support in filters/editor/API. |
 | 1.8.2 | Standardize the revision and modified-date footer in small, subdued text at the bottom right; hide it on the audience TV display. |
@@ -88,6 +89,7 @@ Entries are dated 2026-12-03 unless otherwise noted. Classic and Jeopardy have i
 
 | Revision | Changes |
 | --- | --- |
+| 1.10.0 (2026-12-05) | Show open-ended questions first; reveal correct answers in regular and bonus rounds. |
 | 1.9.0 (2026-12-05) | Blue/gold Jeopardy redesign, festive header, circular timer and refined board and picture clue styling. |
 | 1.8.0 (2026-12-04) | Add an optional Christmas movie picture column, ten original voxel-style clues, and title reveal on host and TV. |
 | 1.7.0 | Add Deck the Blocks! Minecraft Christmas as the fourth default column, with Easy through Expert clues and a preset picker retaining previous categories. |
