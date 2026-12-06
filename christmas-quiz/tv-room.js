@@ -171,6 +171,10 @@ function shareTVRoom(mode, button, getState, report) {
       if(room)publish(state,feedback);
       else feedback('Open the private host link again to recover the game.');
     },
+    editCredentials() {
+      if(!room||pending||sending)throw Error('Wait for the current move to sync before editing.');
+      return room;
+    },
     adopt(session) {
       recoverable=mode==='jeopardy';
       room = {room: session.room, hostKey: session.hostKey};
@@ -193,7 +197,7 @@ function usePrivateHostLayout() {
   document.body.classList.add('private-host');
 }
 
-function savedTVSetup(mode, saveButton, readSetup, startGame, sharedTV, resumeGame) {
+function savedTVSetup(mode, saveButton, readSetup, startGame, sharedTV, resumeGame, editGame) {
   const dialog = document.createElement('dialog');
   dialog.className = 'tv-share';
   dialog.innerHTML = `
@@ -247,6 +251,7 @@ function savedTVSetup(mode, saveButton, readSetup, startGame, sharedTV, resumeGa
       <p role="status"></p>
       <button type="button">Start saved game</button>
       <button type="button" id="resumeSaved" hidden>Resume saved game</button>
+      <button type="button" id="editSetupLink" hidden>Edit saved board</button>
       <button>Cancel</button>
     </form>`;
   document.body.append(launch);
@@ -254,15 +259,18 @@ function savedTVSetup(mode, saveButton, readSetup, startGame, sharedTV, resumeGa
   const launchStatus = launch.querySelector('[role="status"]');
   const resume=launch.querySelector('#resumeSaved');
   resume.hidden=!resumeGame;
+  const edit=launch.querySelector('#editSetupLink');
+  edit.hidden=!editGame;
+  const privateLink={room:saved.get('savedGame'),setupKey:saved.get('setupKey')};
+  if(editGame)edit.addEventListener('click',()=>editGame(privateLink,false));
   async function openSaved(resuming) {
-    start.disabled=resume.disabled=true;
+    start.disabled=resume.disabled=edit.disabled=true;
     launchStatus.textContent=resuming?'Recovering progress…':'Loading saved setup…';
-    const room=saved.get('savedGame');
-    const recovery=resuming?recoverHostUpdate(room):null;
+    const recovery=resuming?recoverHostUpdate(privateLink.room):null;
     if(recovery)recovery.timerMs=timerMilliseconds(mode,recovery.state);
     try {
       const session = await postTVRoom({
-        mode, action: resuming?'resume':'launch', room, setupKey:saved.get('setupKey'), recovery
+        mode, action: resuming?'resume':'launch', ...privateLink, recovery
       });
       sharedTV.adopt(session);
       usePrivateHostLayout();
@@ -272,7 +280,7 @@ function savedTVSetup(mode, saveButton, readSetup, startGame, sharedTV, resumeGa
     } catch (error) {
       launchStatus.textContent=error.status?error.message:'Could not reach the game. Check your connection and try again.';
     } finally {
-      start.disabled=resume.disabled=false;
+      start.disabled=resume.disabled=edit.disabled=false;
     }
   }
   start.addEventListener('click',()=>openSaved(false));

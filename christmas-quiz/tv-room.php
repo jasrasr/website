@@ -21,6 +21,58 @@ function roomId(mixed $value): bool
     return is_string($value) && preg_match('/\A[a-f0-9]{32}\z/', $value) === 1;
 }
 
+function savedRoom(array $rooms, string $room, string $setupKey, string $mode, int $now): array
+{
+    $record = $rooms[$room] ?? null;
+    if (!$record || $record['expires'] <= $now || $record['mode'] !== $mode
+        || !isset($record['setupHash']) || !hash_equals($record['setupHash'], hash('sha256', $setupKey))) {
+        throw new DomainException('Private host link expired or unavailable.');
+    }
+    return $record;
+}
+
+function editedBoard(array $board, array $edits): array
+{
+    foreach ($edits as $edit) {
+        $column = $edit['column'] ?? null;
+        if (array_key_exists('title', $edit)) {
+            $title = $edit['title'];
+            if (!is_int($column) || !isset($board['columns'][$column]) || !is_string($title)
+                || trim($title) === '' || strlen($title) > 240) {
+                throw new InvalidArgumentException('Enter a column title with up to 60 characters.');
+            }
+            $board['columns'][$column]['title'] = trim($title);
+            continue;
+        }
+        $row = $edit['row'] ?? null;
+        if (($edit['final'] ?? false) === true && isset($board['finalTile']['q'])) {
+            $question = &$board['finalTile']['q'];
+        } elseif (is_int($column) && is_int($row) && isset($board['columns'][$column]['tiles'][$row]['q'])) {
+            $question = &$board['columns'][$column]['tiles'][$row]['q'];
+        } else {
+            throw new InvalidArgumentException('That clue is no longer on the saved board.');
+        }
+        $answer = $edit['answer'] ?? null;
+        $note = $edit['note'] ?? null;
+        $prompt = $edit['question'] ?? null;
+        if (!is_string($answer) || trim($answer) === '' || strlen($answer) > 4000
+            || !is_string($note) || strlen($note) > 4000
+            || ($question['id'] >= 0 && (!is_string($prompt) || trim($prompt) === '' || strlen($prompt) > 4000))) {
+            throw new InvalidArgumentException('Enter a question and answer of up to 4,000 bytes each.');
+        }
+        if ($question['id'] < 0) {
+            $question['pictureAnswer'] = trim($answer);
+            $question['pictureNote'] = trim($note);
+        } else {
+            $question['question'] = trim($prompt);
+            $question['answers'][$question['correct']] = trim($answer);
+            $question['explanation'] = trim($note);
+        }
+        unset($question);
+    }
+    return $board;
+}
+
 $path = __DIR__.'/storage/tv-rooms.json';
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $now = time();
@@ -59,6 +111,54 @@ try {
         respond(422, ['error' => 'Invalid game mode.']);
     }
     $action = $body['action'] ?? 'publish';
+    if ($mode === 'jeopardy' && in_array($action, ['inspect-setup', 'edit-setup'], true)) {
+        $room = $body['room'] ?? null;
+        $setupKey = $body['setupKey'] ?? null;
+        if (!roomId($room) || !is_string($setupKey) || !preg_match('/\A[a-f0-9]{64}\z/', $setupKey)) {
+            respond(403, ['error' => 'Invalid private host link.']);
+        }
+        if ($action === 'inspect-setup') {
+            $record = savedRoom(JsonStore::read($path)['records'], $room, $setupKey, $mode, $now);
+            respond(200, ['setup' => $record['setup'], 'revision' => $record['revision']]);
+        }
+        $edits = $body['edits'] ?? null;
+        $expected = $body['revision'] ?? null;
+        $hostKey = $body['hostKey'] ?? null;
+        if (!is_array($edits) || !array_is_list($edits) || !$edits || count($edits) > 43
+            || array_filter($edits, static fn($edit) => !is_array($edit)) || !is_int($expected)) {
+            respond(422, ['error' => 'Invalid board changes.']);
+        }
+        $newHostKey = bin2hex(random_bytes(32));
+        $rooms = JsonStore::update($path, static function (array $rooms) use ($room, $setupKey, $mode, $now, $edits, $expected, $hostKey, $newHostKey): array {
+            $record = savedRoom($rooms, $room, $setupKey, $mode, $now);
+            if ($record['revision'] !== $expected) {
+                throw new UnderflowException('The game changed. Close and reopen the editor to load the latest board.');
+            }
+            if ($record['state'] !== null) {
+                if (!is_string($hostKey) || !isset($record['hostHash']) || !hash_equals($record['hostHash'], hash('sha256', $hostKey))) {
+                    throw new UnderflowException('Resume the game from this device before editing its active board.');
+                }
+                if (!empty($record['state']['active'])) {
+                    throw new UnderflowException('Return to the board before editing.');
+                }
+                $record['state'] = editedBoard($record['state'], $edits);
+                $record['hostHash'] = hash('sha256', $newHostKey);
+            }
+            $record['setup']['board'] = editedBoard($record['setup']['board'], $edits);
+            $record['revision']++;
+            $rooms[$room] = $record;
+            return $rooms;
+        });
+        $record = $rooms[$room];
+        respond(200, [
+            'setup' => $record['setup'],
+            'state' => $record['state'],
+            'revision' => $record['revision'],
+            'room' => $room,
+            'hostKey' => $record['state'] === null ? null : $newHostKey,
+        ]);
+    }
+
     if ($action === 'launch' || ($action === 'resume' && $mode === 'jeopardy')) {
         $resume = $action === 'resume';
         $local = $body['recovery'] ?? null;
@@ -69,11 +169,7 @@ try {
         }
         $hostKey = bin2hex(random_bytes(32));
         $rooms = JsonStore::update($path, static function (array $rooms) use ($room, $setupKey, $mode, $now, $hostKey, $resume, $local, $serverTime): array {
-            $record = $rooms[$room] ?? null;
-            if (!$record || $record['expires'] <= $now || $record['mode'] !== $mode
-                || !isset($record['setupHash']) || !hash_equals($record['setupHash'], hash('sha256', $setupKey))) {
-                throw new DomainException('Private host link expired or unavailable.');
-            }
+            $record = savedRoom($rooms, $room, $setupKey, $mode, $now);
             if ($resume) {
                 $state = $record['state'];
                 $remaining = null;
@@ -187,6 +283,8 @@ try {
     respond(400, ['error' => 'Invalid TV request.']);
 } catch (DomainException $error) {
     respond(403, ['error' => $error->getMessage() ?: 'TV host access expired or moved to another device.']);
+} catch (InvalidArgumentException $error) {
+    respond(422, ['error' => $error->getMessage()]);
 } catch (UnderflowException $error) {
     respond(409, ['error' => $error->getMessage()]);
 } catch (OverflowException) {
