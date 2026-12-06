@@ -104,7 +104,7 @@ body.display.jeopardy-theme main > header {
   display: block;
   width: min(100%, 1050px);
   margin: 0 auto;
-  padding: clamp(8px, 1.5vmin, 17px);
+  padding: clamp(4px, .7vmin, 9px);
   background: none;
   border: 0;
   box-shadow: none;
@@ -139,7 +139,7 @@ body.display.jeopardy-theme #game .heading {
   font-size: clamp(11px, calc(10vmin / var(--board-columns)), 28px);
 }
 body.display.jeopardy-theme #game .tile {
-  min-height: clamp(30px, calc(45vmin / var(--board-rows)), 130px);
+  min-height: clamp(30px, calc(53vmin / var(--board-rows)), 150px);
   font-size: clamp(15px, calc(17vmin / var(--board-rows)), 62px);
   padding: .12em 0;
 }
@@ -318,7 +318,7 @@ body.jeopardy-theme.clue-active {
               #050e2f url("assets/jeopardy-stage.webp") center / cover fixed;
 }
 body.display.jeopardy-theme #game {
-  width: min(94%, 1760px);
+  width: min(97%, 1840px);
   margin: clamp(4px, 1vmin, 12px) auto 0;
 }
 body.display.classic-theme main > header,
@@ -352,7 +352,7 @@ body.display.classic-theme main > header h1 {
   letter-spacing: -.05em;
 }
 body.display.jeopardy-theme main > header h1 {
-  font-size: clamp(32px, 8.6vmin, 105px);
+  font-size: clamp(25px, 5.5vmin, 70px);
   font-style: italic;
 }
 body.display.jeopardy-theme #game #questionView {
@@ -478,4 +478,12 @@ body.jeopardy-theme #game #questionView #clock.expired {
   font-size: 25cqi;
   white-space: nowrap;
   overflow-wrap: normal;
+}
+
+body.display.jeopardy-theme main {
+  padding-bottom: max(38px, calc(env(safe-area-inset-bottom) + 32px));
+}
+body.display.jeopardy-theme main .mode-title {
+  margin-top: .28em;
+  font-size: clamp(14px, 2.15vmin, 30px);
 }
