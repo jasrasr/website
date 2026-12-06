@@ -58,9 +58,10 @@ function shareTVRoom(mode, button, getState, report) {
   const copy = dialog.querySelector('[type="button"]');
 
   function send(state, credentials = {}) {
+    const timerLimit = mode === 'jeopardy' && state?.active?.final ? 601000 : 301000;
     return postTVRoom({
       mode, state, ...credentials,
-      timerMs: state?.running ? Math.min(301000, Math.max(0, state.deadline - Date.now())) : null
+      timerMs: state?.running ? Math.min(timerLimit, Math.max(0, state.deadline - Date.now())) : null
     });
   }
 

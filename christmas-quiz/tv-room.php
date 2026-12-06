@@ -104,7 +104,8 @@ try {
 
     if (($state['running'] ?? false) === true) {
         $remaining = $body['timerMs'] ?? null;
-        if (!is_int($remaining) || $remaining < 0 || $remaining > 301000) {
+        $timerLimit = $mode === 'jeopardy' && ($state['active']['final'] ?? false) === true ? 601000 : 301000;
+        if (!is_int($remaining) || $remaining < 0 || $remaining > $timerLimit) {
             respond(422, ['error' => 'Invalid TV timer.']);
         }
         $state['deadline'] = $serverTime + $remaining;
