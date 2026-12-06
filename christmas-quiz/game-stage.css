@@ -116,16 +116,9 @@ body.display.jeopardy-theme main > header::after {
 body.display.jeopardy-theme #game {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  grid-template-areas: "summary summary" "board clue";
+  grid-template-areas: "board clue";
   align-items: stretch;
   gap: clamp(8px, 1.6vmin, 22px);
-}
-body.display.jeopardy-theme #summary {
-  grid-area: summary;
-  margin: 0;
-  color: #ffebc0;
-  font-size: clamp(13px, 1.9vmin, 22px);
-  text-shadow: 0 2px 6px #000;
 }
 body.display.jeopardy-theme #game #board {
   grid-area: board;
@@ -308,7 +301,7 @@ body.classic-theme .clock-ring::before { background: #120f2b; }
 @media (max-width:650px) and (orientation:portrait) {
   body.display.jeopardy-theme #game {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "summary" "board" "clue";
+    grid-template-areas: "board" "clue";
   }
 }
 
