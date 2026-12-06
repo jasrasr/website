@@ -15,8 +15,9 @@ main>header::before{content:"";position:absolute;top:0;left:0;right:0;height:8px
 main>header::after{content:"❄";position:absolute;right:18px;top:18px;color:#fff8e770;font-size:clamp(24px,4vw,56px);pointer-events:none}
 main>header h1{font-family:Georgia,serif;font-weight:800;font-size:clamp(32px,5vw,76px);letter-spacing:-.035em;color:var(--gold);text-shadow:0 3px 0 #5d361a,0 8px 24px #0006;margin:0 0 8px}
 main>header .bar{justify-content:center}
-button,main>header a{border:1px solid #dbc17b;border-radius:10px;background:linear-gradient(#fff5d6,#ecd29a);color:#14372a;font-weight:750;padding:.65em 1em;min-height:44px;text-decoration:none;box-shadow:0 3px 0 #816a3b44}
-button:hover:not(:disabled),main>header a:hover{filter:brightness(1.08)}
+button,main>header a,.host-options a{border:1px solid #dbc17b;border-radius:10px;background:linear-gradient(#fff5d6,#ecd29a);color:#14372a;font-weight:750;padding:.65em 1em;min-height:44px;text-decoration:none;box-shadow:0 3px 0 #816a3b44}
+button:hover:not(:disabled),main>header a:hover,.host-options a:hover{filter:brightness(1.08)}
+.host-options a{display:inline-flex;align-items:center}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff1a5;outline-offset:3px}
 #start,#next,#back,#showBonus{background:linear-gradient(#2e9566,#17613f);color:white;border-color:#89c9a2}
 #reveal,#beginFinal{background:linear-gradient(#ffe9ac,#d5a44a);color:#392707}
