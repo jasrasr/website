@@ -59,21 +59,49 @@ try {
         respond(422, ['error' => 'Invalid game mode.']);
     }
     $action = $body['action'] ?? 'publish';
-    if ($action === 'launch') {
+    if ($action === 'launch' || ($action === 'resume' && $mode === 'jeopardy')) {
+        $resume = $action === 'resume';
+        $local = $body['recovery'] ?? null;
         $room = $body['room'] ?? null;
         $setupKey = $body['setupKey'] ?? null;
         if (!roomId($room) || !is_string($setupKey) || !preg_match('/\A[a-f0-9]{64}\z/', $setupKey)) {
             respond(403, ['error' => 'Invalid private host link.']);
         }
         $hostKey = bin2hex(random_bytes(32));
-        $rooms = JsonStore::update($path, static function (array $rooms) use ($room, $setupKey, $mode, $now, $hostKey): array {
+        $rooms = JsonStore::update($path, static function (array $rooms) use ($room, $setupKey, $mode, $now, $hostKey, $resume, $local, $serverTime): array {
             $record = $rooms[$room] ?? null;
             if (!$record || $record['expires'] <= $now || $record['mode'] !== $mode
                 || !isset($record['setupHash']) || !hash_equals($record['setupHash'], hash('sha256', $setupKey))) {
                 throw new DomainException('Private host link expired or unavailable.');
             }
+            if ($resume) {
+                $state = $record['state'];
+                $remaining = null;
+                // Recover unsent moves only from the current writer, never from an older host.
+                if (is_array($local) && is_string($local['hostKey'] ?? null)
+                    && isset($record['hostHash']) && hash_equals($record['hostHash'], hash('sha256', $local['hostKey']))
+                    && is_int($local['revision'] ?? null) && $local['revision'] > $record['revision']
+                    && is_array($local['state'] ?? null) && !empty($local['state']['columns'])) {
+                    $state = $local['state'];
+                    $remaining = $local['timerMs'] ?? null;
+                    $record['revision'] = $local['revision'];
+                }
+                if (!is_array($state) || empty($state['columns'])) {
+                    throw new UnderflowException('No game progress yet. Choose Start saved game.');
+                }
+                if (($state['running'] ?? false) === true) {
+                    $remaining = is_int($remaining) ? $remaining : ($state['deadline'] ?? $serverTime) - $serverTime;
+                    $duration = ($state['active']['final'] ?? false)
+                        ? ($state['finalSeconds'] ?? $state['seconds'] * 2) : $state['seconds'];
+                    $state['remaining'] = (int) ceil(max(0, min($duration * 1000, $remaining)) / 1000);
+                    $state['running'] = false;
+                    $state['deadline'] = 0;
+                }
+                $record['state'] = $state;
+            } else {
+                $record['state'] = null;
+            }
             $record['hostHash'] = hash('sha256', $hostKey);
-            $record['state'] = null;
             $record['revision']++;
             $rooms[$room] = $record;
             return $rooms;
@@ -83,6 +111,7 @@ try {
             'hostKey' => $hostKey,
             'revision' => $rooms[$room]['revision'],
             'setup' => $rooms[$room]['setup'],
+            'state' => $rooms[$room]['state'],
         ]);
     }
 
@@ -158,6 +187,8 @@ try {
     respond(400, ['error' => 'Invalid TV request.']);
 } catch (DomainException $error) {
     respond(403, ['error' => $error->getMessage() ?: 'TV host access expired or moved to another device.']);
+} catch (UnderflowException $error) {
+    respond(409, ['error' => $error->getMessage()]);
 } catch (OverflowException) {
     respond(503, ['error' => 'Shared TV sessions are busy. Try again later.']);
 } catch (Throwable $e) {

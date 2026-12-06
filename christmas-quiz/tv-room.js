@@ -39,8 +39,25 @@ function copyTVLink(button, input, status) {
   input.addEventListener('click', () => input.select());
 }
 
+function recoveryKey(room) {
+  return 'christmas-quiz.pending-host.' + room;
+}
+
+function recoverHostUpdate(room) {
+  try {
+    return JSON.parse(localStorage.getItem(recoveryKey(room)));
+  } catch {
+    return null;
+  }
+}
+
+function timerMilliseconds(mode, state) {
+  const limit=mode==='jeopardy'&&state?.active?.final?601000:301000;
+  return state?.running?Math.min(limit,Math.max(0,state.deadline-Date.now())):null;
+}
+
 function shareTVRoom(mode, button, getState, report) {
-  let room, pending, sending = false, reconnecting = false, revision = 0;
+  let room, pending, checkpoint, recoverable = false, sending = false, reconnecting = false, revision = 0;
   const dialog = document.createElement('dialog');
   dialog.className = 'tv-share';
   dialog.innerHTML = `
@@ -58,10 +75,9 @@ function shareTVRoom(mode, button, getState, report) {
   const copy = dialog.querySelector('[type="button"]');
 
   function send(state, credentials = {}) {
-    const timerLimit = mode === 'jeopardy' && state?.active?.final ? 601000 : 301000;
     return postTVRoom({
       mode, state, ...credentials,
-      timerMs: state?.running ? Math.min(timerLimit, Math.max(0, state.deadline - Date.now())) : null
+      timerMs: timerMilliseconds(mode,state)
     });
   }
 
@@ -73,12 +89,26 @@ function shareTVRoom(mode, button, getState, report) {
     let delay = 0;
     try {
       await send(update.state, {...room, revision: update.revision});
+      if (recoverable) {
+        try {
+          const local=recoverHostUpdate(room.room);
+          if(local?.hostKey===room.hostKey&&local.revision<=update.revision) {
+            localStorage.removeItem(recoveryKey(room.room));
+          }
+        } catch {}
+      }
+      if (checkpoint && update.revision >= checkpoint.revision) {
+        checkpoint.feedback('Progress saved.');
+        checkpoint=null;
+      }
       if (reconnecting) {
         reconnecting = false;
         report('Shared TV reconnected.');
       }
     } catch (error) {
       if (error.status >= 400 && error.status < 500) {
+        checkpoint?.feedback(error.message);
+        checkpoint=null;
         room = null;
         reconnecting = false;
         report(error.message);
@@ -95,9 +125,20 @@ function shareTVRoom(mode, button, getState, report) {
     }
   }
 
-  function publish(state) {
+  function publish(state,feedback) {
     // Game state is mutable in Jeopardy. Queue an independent snapshot.
     pending = {state: structuredClone(state), revision: ++revision};
+    let stored=false;
+    if(recoverable){
+      try {
+        localStorage.setItem(recoveryKey(room.room),JSON.stringify({...pending,hostKey:room.hostKey}));
+        stored=true;
+      } catch {}
+    }
+    if(feedback){
+      checkpoint={revision,feedback};
+      feedback(stored?'Saved on this device. Syncing…':'Saving progress…');
+    }
     flush();
   }
 
@@ -126,7 +167,12 @@ function shareTVRoom(mode, button, getState, report) {
     publish(state) {
       if (room) publish(state);
     },
+    checkpoint(state,feedback) {
+      if(room)publish(state,feedback);
+      else feedback('Open the private host link again to recover the game.');
+    },
     adopt(session) {
+      recoverable=mode==='jeopardy';
       room = {room: session.room, hostKey: session.hostKey};
       revision = session.revision;
       input.value = tvRoomURL(room.room);
@@ -147,7 +193,7 @@ function usePrivateHostLayout() {
   document.body.classList.add('private-host');
 }
 
-function savedTVSetup(mode, saveButton, readSetup, startGame, sharedTV) {
+function savedTVSetup(mode, saveButton, readSetup, startGame, sharedTV, resumeGame) {
   const dialog = document.createElement('dialog');
   dialog.className = 'tv-share';
   dialog.innerHTML = `
@@ -200,28 +246,37 @@ function savedTVSetup(mode, saveButton, readSetup, startGame, sharedTV) {
       <p>Start from the saved setup and take control of its TV display. This restarts any game already using that TV link.</p>
       <p role="status"></p>
       <button type="button">Start saved game</button>
+      <button type="button" id="resumeSaved" hidden>Resume saved game</button>
       <button>Cancel</button>
     </form>`;
   document.body.append(launch);
   const start = launch.querySelector('[type="button"]');
   const launchStatus = launch.querySelector('[role="status"]');
-  start.addEventListener('click', async () => {
-    start.disabled = true;
-    launchStatus.textContent = 'Loading saved setup…';
+  const resume=launch.querySelector('#resumeSaved');
+  resume.hidden=!resumeGame;
+  async function openSaved(resuming) {
+    start.disabled=resume.disabled=true;
+    launchStatus.textContent=resuming?'Recovering progress…':'Loading saved setup…';
+    const room=saved.get('savedGame');
+    const recovery=resuming?recoverHostUpdate(room):null;
+    if(recovery)recovery.timerMs=timerMilliseconds(mode,recovery.state);
     try {
       const session = await postTVRoom({
-        mode, action: 'launch', room: saved.get('savedGame'), setupKey: saved.get('setupKey')
+        mode, action: resuming?'resume':'launch', room, setupKey:saved.get('setupKey'), recovery
       });
       sharedTV.adopt(session);
       usePrivateHostLayout();
-      startGame(session.setup);
+      if(resuming)resumeGame(session);
+      else startGame(session.setup);
       launch.close();
     } catch (error) {
-      launchStatus.textContent = error.status ? error.message : 'Could not start the saved game. Try again.';
+      launchStatus.textContent=error.status?error.message:'Could not reach the game. Check your connection and try again.';
     } finally {
-      start.disabled = false;
+      start.disabled=resume.disabled=false;
     }
-  });
+  }
+  start.addEventListener('click',()=>openSaved(false));
+  resume.addEventListener('click',()=>openSaved(true));
   launch.showModal();
 }
 
