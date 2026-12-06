@@ -66,7 +66,26 @@ Each record has separate `category` (Christian, Secular or Minecraft Christmas) 
 
 ## Changelog
 
-Entries are dated 2026-12-03 unless otherwise noted. Classic and Jeopardy have independent revision numbers; these are preview-branch revisions, not confirmed production releases.
+### December 6, 2026
+
+- **Jeopardy host:** Back out of an unrevealed text, picture, or bonus clue without using the tile. The private phone host has the back button above the clue and can preview answers before revealing them on TV.
+- **Saved Jeopardy games:** Edit column titles, clue text, accepted answers, and reveal notes from the private link. Edit before starting or through Host options between clues. Edits preserve the private and TV links and completed tiles.
+- **Save and recover:** Save or reset a private-host game from Host options. Moves sync automatically. Resume from the same private link with the timer paused. The original browser can recover moves that were still waiting to sync.
+- **Daily Double:** Draw a random tile at each start or reset, including for a saved setup. Only the private host sees the faint outline.
+- **TV sound:** Default to sound on, with a click to unlock audio if required by the browser. Add distinct clue and reveal cues and an original thinking tune during the Final Jeopardy countdown. Move the sound control to the bottom right.
+- **TV layout and animation:** Shrink the header, remove the audience clue count, and enlarge the board. Add backdrop twinkles, snowfall behind clues and reveals, a binocular-wielding snowman before play, and a Santa-and-Rudolph cookie animation between clues. Decorative animations respect reduced motion.
+
+### December 5, 2026
+
+- **Classic and Jeopardy displays:** Fit TV gameplay to the screen without scrolling. Update the cached stylesheet reference so the TV receives the viewport styles. Fit the regular Jeopardy host board and controls during play.
+- **Cross-device hosting:** Share a read-only TV link from either mode. Save a setup on a computer and open its private link on a phone to host later. Give private hosts larger touch targets and move secondary controls into Host options.
+- **Christmas stage redesign:** Add new stage artwork, color-coded Classic answers, and a Jeopardy TV layout that keeps the board beside the clue, picture, or revealed answer.
+- **Jeopardy setup and controls:** Give Final Jeopardy its own adjustable timer, defaulting to twice the regular clue time. Keep the expiry label on one line. Make Manage questions open the shared editor in a separate tab so the host can keep the game open.
+- **Picture clues:** Make Deck the Blocks! a guess-the-movie category by default, starting with Home Alone at 100 points. Keep Minecraft Christmas Trivia as a separate text preset.
+- **Question bank:** Add two selectable Die Hard 2 questions, bringing the default bank to 82 questions.
+- **Bonus chimes:** Play Daily Double and Final Jeopardy chimes on the TV computer.
+
+The older revision tables below record the Classic and Jeopardy preview history. Undated entries in those tables are from December 3, 2026.
 
 ### Classic Trivia
 
