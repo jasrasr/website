@@ -2,14 +2,25 @@
 File Name: README.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: Christmas quiz usage and validation.
-Revision: 1.9.0
+Revision: 1.10.0
 Created Date: 2026-12-03
-Modified Date: 2026-12-03
-Changelog: 1.9.0 - Document Minecraft Christmas category and presets. 1.8.0 - Consolidate Classic and Jeopardy revision histories. 1.7.0 - Separate Jeopardy mode. 1.6.0 - Manual question selection and factual comedy trivia. 1.5.0 - Comedy riddles. 1.4.0 - Independent category and difficulty. 1.3.0 - Expert secular round. 1.2.0 - Expert round. 1.1.0 - Public server-backed editor. 1.0.0 - Initial release.
+Modified Date: 2026-12-05
+Changelog: 1.10.0 - Document festive visual preview. 1.9.0 - Document Minecraft Christmas category and presets. 1.8.0 - Consolidate Classic and Jeopardy revision histories. 1.7.0 - Separate Jeopardy mode. 1.6.0 - Manual question selection and factual comedy trivia. 1.5.0 - Comedy riddles. 1.4.0 - Independent category and difficulty. 1.3.0 - Expert secular round. 1.2.0 - Expert round. 1.1.0 - Public server-backed editor. 1.0.0 - Initial release.
 -->
 # Christmas Trivia
 
 Host-operated middle-school quiz with 80 questions (40 Christian, 30 Secular, 10 Minecraft Christmas), with independent Easy, Medium, Hard and Expert difficulty levels. Intended deployment: https://jasr.me/github/christmas-quiz/ after approval and sync.
+
+## Visual redesign preview (2026-12-05)
+
+The separate preview branch adds a shared festive stylesheet, red/green/gold Classic presentation, blue/gold Jeopardy board, circular countdown rings, and responsive host setup and question management styling. Existing game controls, question storage, picture clues and bonus-round logic are retained. No remote-control functionality is added. This is a design approximation of the promotional mockups, not a pixel-identical reproduction.
+
+### Preview validation checklist (not yet executed)
+
+- Run `php -S localhost:8080` from the repository root and open `/christmas-quiz/` and `/christmas-quiz/jeopardy.html`.
+- Test host and separate TV windows at 1920×1080, 1280×720 and narrow mobile widths; check overflow, contrast, controls and readability.
+- Verify the countdown ring tracks the numeric timer through pause, resume, reset and expiry; verify question reveal, animation, picture clues and both bonus rounds.
+- Verify setup filters, question editing, keyboard controls, reduced motion, board resizing and footer revisions. Do not edit production question data during preview tests.
 
 ## Usage
 
@@ -59,6 +70,7 @@ Entries are dated 2026-12-03 unless otherwise noted. Classic and Jeopardy have i
 
 | Revision | Changes |
 | --- | --- |
+| 1.10.0 (2026-12-05) | Festive Classic redesign, responsive setup/editor, circular timer and richer answer tiles. |
 | 1.9.0 | Add Minecraft Christmas category, ten factual questions and support in filters/editor/API. |
 | 1.8.2 | Standardize the revision and modified-date footer in small, subdued text at the bottom right; hide it on the audience TV display. |
 | 1.8.1 | Add Return to Active Game without losing progress; confirm replacement of an unfinished round; reject edits to deleted questions and clear the editor after imports. PHP-backed loading already avoids the original localStorage initialization issue. |
@@ -76,6 +88,7 @@ Entries are dated 2026-12-03 unless otherwise noted. Classic and Jeopardy have i
 
 | Revision | Changes |
 | --- | --- |
+| 1.9.0 (2026-12-05) | Blue/gold Jeopardy redesign, festive header, circular timer and refined board and picture clue styling. |
 | 1.8.0 (2026-12-04) | Add an optional Christmas movie picture column, ten original voxel-style clues, and title reveal on host and TV. |
 | 1.7.0 | Add Deck the Blocks! Minecraft Christmas as the fourth default column, with Easy through Expert clues and a preset picker retaining previous categories. |
 | 1.6.1 | Add modified date and standardize the small bottom-right revision footer; hide it on TV. |
