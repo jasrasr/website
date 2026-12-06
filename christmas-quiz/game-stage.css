@@ -470,3 +470,12 @@ body.private-host :is(#questionView,#bonusView) .bar.hostonly {
     font-size: clamp(11px, calc(12.5vw / var(--board-columns)), 16px);
   }
 }
+
+body.jeopardy-theme #game .clock-ring {
+  container-type: inline-size;
+}
+body.jeopardy-theme #game #questionView #clock.expired {
+  font-size: 25cqi;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
