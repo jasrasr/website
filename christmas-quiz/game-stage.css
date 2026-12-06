@@ -541,3 +541,75 @@ body.display.jeopardy-theme #game #questionView {
     display: none;
   }
 }
+
+body.display.jeopardy-theme main:has(#waitingScreen:not([hidden])) {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+#waitingScreen {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding: 1rem;
+  text-align: center;
+}
+#waitingTitle {
+  margin: .25em 0 0;
+  color: #fff4d2;
+  font: 800 clamp(22px, 4vmin, 48px)/1.15 Georgia, serif;
+  text-shadow: 0 3px 8px #000a;
+}
+#waitingScreen > p {
+  margin: .5em 0;
+  font-size: clamp(14px, 2vmin, 22px);
+  color: #dce9ff;
+}
+.waiting-scout {
+  position: relative;
+  font-size: clamp(84px, 18vmin, 168px);
+  line-height: 1;
+}
+.scout-snowman { display: block; }
+.scout-binoculars {
+  position: absolute;
+  top: .34em;
+  left: calc(50% - .29em);
+  display: flex;
+  gap: .04em;
+  width: .58em;
+  justify-content: center;
+  transform-origin: center;
+  animation: scout-look 5.8s ease-in-out infinite;
+}
+.scout-binoculars::before {
+  content: "";
+  position: absolute;
+  top: .085em;
+  width: .16em;
+  height: .07em;
+  border-radius: .03em;
+  background: #17283b;
+}
+.scout-binoculars i {
+  z-index: 1;
+  width: .245em;
+  aspect-ratio: 1;
+  border: .032em solid #1b2737;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 31%, #e5fbff 0 9%, #75bcd7 10% 21%, #20466b 38%, #081d36 73%);
+  box-shadow: 0 .022em .035em #0009;
+}
+@keyframes scout-look {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  19%, 33% { transform: translateX(-.17em) rotate(-12deg); }
+  55%, 72% { transform: translateX(.16em) rotate(11deg); }
+  87% { transform: translateY(.035em) rotate(-3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scout-binoculars { animation: none; }
+}
+
+body.display.jeopardy-theme main:has(#waitingScreen:not([hidden])) > #status { grid-row: 2; }
+#waitingScreen { grid-row: 3; }
