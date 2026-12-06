@@ -59,7 +59,7 @@ body.jeopardy-theme #builder .panel{padding:16px;margin:0}
 body.jeopardy-theme #builder{gap:14px}
 body.jeopardy-theme #summary{justify-content:center;color:var(--gold);font-weight:700}
 body.jeopardy-theme #board{gap:clamp(5px,1vw,14px);padding:clamp(8px,1.4vw,20px);background:#081b48;border:2px solid #caa85b;border-radius:18px;box-shadow:var(--shadow)}
-body.jeopardy-theme .heading{background:linear-gradient(#243d7f,#14275b);border:1px solid #e0bb65;color:#fff3cf;font-family:Georgia,serif;min-height:clamp(64px,10vh,112px);line-height:1.15}
+body.jeopardy-theme .heading{background:linear-gradient(#243d7f,#14275b);border:1px solid #e0bb65;color:#fff3cf;font-family:Arial,Helvetica,sans-serif;min-height:clamp(64px,10vh,112px);line-height:1.15}
 body.jeopardy-theme .tile{background:linear-gradient(155deg,#2958ba,#10357f 65%,#0c255d);border:2px solid #d7b769;color:#ffe29b;text-shadow:0 3px 0 #644719,0 5px 12px #0006;box-shadow:inset 0 0 0 3px #ffffff0c,0 5px 0 #040d27;font-family:Georgia,serif}
 body.jeopardy-theme .tile.used{background:#122750;border-color:#66728b;color:#8291ae;box-shadow:none;text-shadow:none}
 body.jeopardy-theme.clue-active{background:radial-gradient(ellipse at 50% 0,#254bc3,#0d247a 60%,#091b56)}

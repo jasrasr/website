@@ -70,6 +70,7 @@ Each record has separate `category` (Christian, Secular or Minecraft Christmas) 
 
 - **Jeopardy audio:** Play chiptune Jingle Bells for the length of the Final Jeopardy countdown and a distinct tone when any clue timer expires.
 - **Jeopardy controls:** Use green for Reveal answer and light red for Back without revealing. Return to board stays green after a reveal.
+- **Jeopardy board:** Use Arial for category headers on the host and TV boards.
 - **Jeopardy clue typography:** Restore the Comic Sans-style font for clues, answers, reveal notes, and the private host answer preview.
 - **Jeopardy host:** Back out of an unrevealed text, picture, or bonus clue without using the tile. The private phone host has the back button above the clue and can preview answers before revealing them on TV.
 - **Saved Jeopardy games:** Edit column titles, clue text, accepted answers, and reveal notes from the private link. Edit before starting or through Host options between clues. Edits preserve the private and TV links and completed tiles.

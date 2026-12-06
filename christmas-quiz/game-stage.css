@@ -463,7 +463,6 @@ body.private-host :is(#questionView,#bonusView) .bar.hostonly {
 
 @media (max-width: 520px) {
   body.private-host #game #board .heading {
-    font-family: system-ui, sans-serif;
     font-size: clamp(11px, calc(12.5vw / var(--board-columns)), 16px);
   }
 }
