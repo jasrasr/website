@@ -68,6 +68,7 @@ Each record has separate `category` (Christian, Secular or Minecraft Christmas) 
 
 ### December 6, 2026
 
+- **Jeopardy clue typography:** Restore the Comic Sans-style font for clues, answers, reveal notes, and the private host answer preview.
 - **Jeopardy host:** Back out of an unrevealed text, picture, or bonus clue without using the tile. The private phone host has the back button above the clue and can preview answers before revealing them on TV.
 - **Saved Jeopardy games:** Edit column titles, clue text, accepted answers, and reveal notes from the private link. Edit before starting or through Host options between clues. Edits preserve the private and TV links and completed tiles.
 - **Save and recover:** Save or reset a private-host game from Host options. Moves sync automatically. Resume from the same private link with the timer paused. The original browser can recover moves that were still waiting to sync.

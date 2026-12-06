@@ -84,6 +84,10 @@ body.jeopardy-theme.clue-active #questionView {
   background: radial-gradient(ellipse at 50% 8%, #174394, #071842 63%, #050d2b) padding-box, var(--stage-frame) border-box;
 }
 
+body.jeopardy-theme :is(#clue,#expected,#explanation,#pictureMessage,#hostAnswer strong) {
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Segoe Print", cursive;
+}
+
 body.jeopardy-theme #response {
   border: 1px solid #dfb960;
   background: #08183be6;
