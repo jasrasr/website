@@ -2479,3 +2479,4 @@ a27cbfca7368201bf6790c629b790af12287b792,2026-12-06T00:35:38-05:00,commit,Animat
 2a9a0dd66280406f56d488cebd47bc99455b2c33,2026-12-06T00:39:13-05:00,commit,Restore the handwritten Jeopardy clue font,3,6,1,0,christmas-quiz
 37f7719e060387daa60c85d437518d7a911e5005,2026-12-06T00:41:05-05:00,commit,Separate Jeopardy reveal and cancel button colors,3,4,2,0,christmas-quiz
 5f3a387933cc71df5b04e9cd10aa177c7549119c,2026-12-06T00:44:06-05:00,commit,Play Jingle Bells and a time-up cue in Jeopardy,2,35,10,0,christmas-quiz
+a9c5699d70c63fdadaf7712c7fdfb1fbb4b931ac,2026-12-06T00:46:51-05:00,commit,Use Arial for Jeopardy column headers,4,3,3,0,christmas-quiz
