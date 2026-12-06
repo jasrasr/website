@@ -2458,3 +2458,4 @@ c69f31c717d45bd99516204fade11c15018ce12e,2026-12-05T21:52:26-05:00,commit,Fit Je
 afc310216085698fc30d654e5b719fcc7588a7a6,2026-12-05T22:27:18-05:00,commit,Add cross-device TV links for Classic and Jeopardy,6,295,9,0,christmas-quiz
 5b9b5152192cb74754e2fff91e29369e64e80089,2026-12-05T22:55:10-05:00,commit,Save quiz setups for desktop-to-phone hosting,5,232,45,0,christmas-quiz
 357c49c7fe9606b4ae3c81e5652b7e9f2718c8b5,2026-12-05T23:06:28-05:00,commit,Give both quiz modes a festive stage and keep the Jeopardy board visible,6,434,11,3,christmas-quiz
+1b764c7a0b2ecebbdd5822078f2f6e0a9ed06e2a,2026-12-05T23:09:37-05:00,commit,Prioritize touch controls on private quiz host links,4,97,7,0,christmas-quiz
