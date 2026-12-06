@@ -2442,3 +2442,8 @@ cef0e9008fc73494ccb9e7149ca91ba00de98576,2026-12-03T22:00:03-05:00,commit,Update
 7aa06a04401e4168bd6569a47ecfc8d9bae79085,2026-12-04T05:55:25-05:00,commit,Fix blank Daily Babe pages (#217),2,6,5,0,daily-babe
 47a28603c98edff82fb977530a70c4cc131ab4b2,2026-12-04T16:33:20-05:00,commit,Add function to check if a date is older than specified days,1,10,0,0,fs
 7236eb4358df1b125fefdbb83512a41055b17630,2026-12-04T16:33:43-05:00,commit,Hide snapshot history and API pull log rows older than 7 days behind a show button; keep log timestamps on one line,1,19,5,0,fs
+1072f0e0796d41b1f2fb2b3b3ed4ef3267d146c6,2026-12-05T17:40:08-05:00,commit,Add shared festive game-show theme for preview,1,76,0,0,christmas-quiz
+65d807c641e8286f0aeaa54d310deec1bf8ac806,2026-12-05T17:40:17-05:00,commit,Apply festive preview theme to index.html,1,7,7,0,christmas-quiz
+c2a3e996004906822f4793be8246ea57b7b71820,2026-12-05T17:40:20-05:00,commit,Apply festive preview theme to jeopardy.html,1,7,7,0,christmas-quiz
+2a8d6c6fd188cafeb59152a5ab1a1236d20db4c5,2026-12-05T17:40:36-05:00,commit,Document festive preview revisions and visual test checklist,1,16,3,0,christmas-quiz
+b74d6e1e1a922d61a0845e179ffeb9c838ba3a60,2026-12-05T19:54:25-05:00,merge,Merge pull request #218 from jasrasr/feature/christmas-quiz-visual-redesign,4,106,17,0,christmas-quiz
