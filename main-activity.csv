@@ -1672,3 +1672,4 @@ b74d6e1e1a922d61a0845e179ffeb9c838ba3a60,2026-12-05T19:54:25-05:00,merge,Merge p
 3b3e252bb768e2a291a185ed7a6e1193f82c53c6,2026-12-05T21:42:46-05:00,commit,Fit Classic Christmas Quiz to the TV viewport,1,70,1,0,christmas-quiz
 c69f31c717d45bd99516204fade11c15018ce12e,2026-12-05T21:52:26-05:00,commit,Fit Jeopardy boards and clues to the TV viewport,4,93,31,0,christmas-quiz
 08829a781b5e27ce52b8c28c074963cfefdcb220,2026-12-05T22:08:49-05:00,commit,Refresh cached quiz styles for TV viewport fit,2,2,2,0,christmas-quiz
+0d9287598d693a4cce4ae43c5f8dac17d9965cb5,2026-12-05T22:13:54-05:00,commit,Fit the active Jeopardy host game to the viewport,2,49,22,0,christmas-quiz
