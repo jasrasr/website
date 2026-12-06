@@ -2447,3 +2447,7 @@ cef0e9008fc73494ccb9e7149ca91ba00de98576,2026-12-03T22:00:03-05:00,commit,Update
 c2a3e996004906822f4793be8246ea57b7b71820,2026-12-05T17:40:20-05:00,commit,Apply festive preview theme to jeopardy.html,1,7,7,0,christmas-quiz
 2a8d6c6fd188cafeb59152a5ab1a1236d20db4c5,2026-12-05T17:40:36-05:00,commit,Document festive preview revisions and visual test checklist,1,16,3,0,christmas-quiz
 b74d6e1e1a922d61a0845e179ffeb9c838ba3a60,2026-12-05T19:54:25-05:00,merge,Merge pull request #218 from jasrasr/feature/christmas-quiz-visual-redesign,4,106,17,0,christmas-quiz
+996ed2f7dd2f9c731c9f1e8a91dcdfe7b2a6118b,2026-12-05T20:50:59-05:00,commit,Update jeopardy.html to 1.10.0,1,6,6,0,christmas-quiz
+6faffc3fb1337fa27656debcaf13d31fc7a7ca5d,2026-12-05T20:51:01-05:00,commit,Update index.html to 1.10.1,1,4,4,0,christmas-quiz
+b1f670942cbd89d55c8fbefc8e187ce1ec9bf2a0,2026-12-05T20:51:13-05:00,commit,Document question-first gameplay and contrast fix,1,6,4,0,christmas-quiz
+741de04f6d45c829818387fc2655b1032f3dc31d,2026-12-05T20:53:52-05:00,merge,Merge pull request #219 from jasrasr/fix/christmas-open-ended-questions,3,16,14,0,christmas-quiz
