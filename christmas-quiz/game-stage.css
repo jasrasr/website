@@ -613,3 +613,59 @@ body.display.jeopardy-theme main:has(#waitingScreen:not([hidden])) {
 
 body.display.jeopardy-theme main:has(#waitingScreen:not([hidden])) > #status { grid-row: 2; }
 #waitingScreen { grid-row: 3; }
+
+.tv-clue-idle {
+  align-self: center;
+  width: 100%;
+}
+.cookie-scene {
+  position: relative;
+  width: min(92%, 19rem);
+  height: 1.55em;
+  margin: 0 auto;
+  font: clamp(32px, 7vmin, 74px)/1 "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+}
+.cookie-scene span {
+  position: absolute;
+  top: .27em;
+  transform-origin: center bottom;
+  animation: var(--cookie-motion) 6.8s ease-in-out infinite;
+}
+.cookie-santa {
+  left: 2%;
+  --cookie-motion: cookie-reach;
+}
+.cookie-scene .cookie-snack {
+  left: 42%;
+  top: .78em;
+  font-size: .58em;
+  --cookie-motion: cookie-slide;
+}
+.cookie-rudolph {
+  right: 2%;
+  --cookie-motion: cookie-steal;
+}
+.tv-clue-idle .cookie-caption {
+  margin: .1em 0 .8em;
+  color: #ffd98a;
+  font: 600 clamp(13px, 2vmin, 24px)/1.25 system-ui, sans-serif;
+}
+@keyframes cookie-reach {
+  0%, 100% { transform: rotate(0); }
+  24%, 33% { transform: translateX(.21em) rotate(12deg); }
+  44%, 65% { transform: translateX(-.09em) rotate(-12deg); }
+}
+@keyframes cookie-slide {
+  0%, 28%, 100% { transform: translateX(0); opacity: 1; }
+  49%, 61% { transform: translateX(1.05em) rotate(34deg); opacity: 1; }
+  70%, 89% { transform: translateX(1.05em) rotate(34deg); opacity: 0; }
+  90% { transform: translateX(0); opacity: 0; }
+}
+@keyframes cookie-steal {
+  0%, 25%, 100% { transform: rotate(0); }
+  46%, 56% { transform: translateX(-.18em) rotate(-13deg); }
+  61%, 76% { transform: translateY(-.08em) rotate(5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cookie-scene span { animation: none; }
+}
