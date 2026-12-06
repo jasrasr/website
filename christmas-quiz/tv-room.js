@@ -135,6 +135,17 @@ function shareTVRoom(mode, button, getState, report) {
   };
 }
 
+function usePrivateHostLayout() {
+  if (document.body.classList.contains('private-host')) return;
+  const details = document.createElement('details');
+  details.className = 'host-options';
+  const summary = document.createElement('summary');
+  summary.textContent = 'Host options';
+  details.append(summary, document.getElementById('navigation'));
+  document.querySelector('main > footer').before(details);
+  document.body.classList.add('private-host');
+}
+
 function savedTVSetup(mode, saveButton, readSetup, startGame, sharedTV) {
   const dialog = document.createElement('dialog');
   dialog.className = 'tv-share';
@@ -201,6 +212,7 @@ function savedTVSetup(mode, saveButton, readSetup, startGame, sharedTV) {
         mode, action: 'launch', room: saved.get('savedGame'), setupKey: saved.get('setupKey')
       });
       sharedTV.adopt(session);
+      usePrivateHostLayout();
       startGame(session.setup);
       launch.close();
     } catch (error) {

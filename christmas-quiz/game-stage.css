@@ -392,3 +392,81 @@ body.display.classic-theme main > header::after,
 body.display.jeopardy-theme #questionView.revealed #clueInstruction {
   display: none;
 }
+
+/* Private controllers prioritize touch targets and keep settings below play. */
+body.private-host,
+body.jeopardy-theme.private-host:has(#game:not([hidden])) {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible;
+}
+body.jeopardy-theme.private-host:has(#game:not([hidden])) main {
+  max-width: 900px;
+  transform: none;
+}
+body.classic-theme.private-host main {
+  max-width: 900px;
+}
+body.private-host main > header,
+body.jeopardy-theme.private-host:has(#game:not([hidden])) main > header {
+  padding-block: .75rem;
+}
+body.private-host main > header h1,
+body.jeopardy-theme.private-host:has(#game:not([hidden])) main > header h1 {
+  font-size: clamp(27px, 7vw, 46px);
+}
+body.private-host .mode-title {
+  font-size: clamp(15px, 4vw, 22px);
+}
+body.private-host .host-options {
+  margin: 1rem 0 0;
+  border: 1px solid #bda66d80;
+  border-radius: 10px;
+  background: #0b1830;
+}
+body.private-host .host-options summary {
+  min-height: 48px;
+  padding: .7rem .9rem;
+  color: #fff0c6;
+  cursor: pointer;
+  font-weight: 700;
+}
+body.private-host .host-options .bar {
+  margin: 0;
+  padding: .4rem .8rem .8rem;
+}
+body.private-host:has(#game:not([hidden]),#play:not([hidden])) .host-options .switch-game {
+  display: none;
+}
+body.private-host :is(#game,#play,.host-options) :is(button,a) {
+  min-height: 52px;
+  font-size: 16px;
+}
+body.private-host #game #board .heading {
+  font-size: clamp(12px, calc(14vw / var(--board-columns)), 24px);
+  padding-inline: .2em;
+}
+body.private-host #game #board .tile {
+  min-height: clamp(56px, 8dvh, 86px);
+  font-size: clamp(19px, calc(25vw / var(--board-columns)), 42px);
+}
+body.private-host :is(#questionView,#bonusView) .bar.hostonly,
+body.private-host #host {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+body.private-host :is(#reveal,#back,#showBonus) {
+  width: 100%;
+}
+body.private-host :is(#questionView,#bonusView) .bar.hostonly {
+  margin-bottom: 0;
+}
+
+@media (max-width: 520px) {
+  body.private-host #game #board .heading {
+    font-family: system-ui, sans-serif;
+    font-size: clamp(11px, calc(12.5vw / var(--board-columns)), 16px);
+  }
+}
