@@ -9,7 +9,7 @@ Changelog: 1.10.1 - Document open-ended Jeopardy and navigation contrast fix. 1.
 -->
 # Christmas Trivia
 
-Host-operated middle-school quiz with 80 questions (40 Christian, 30 Secular, 10 Minecraft Christmas), with independent Easy, Medium, Hard and Expert difficulty levels. Intended deployment: https://jasr.me/github/christmas-quiz/ after approval and sync.
+Host-operated middle-school quiz with 82 questions (40 Christian, 32 Secular, 10 Minecraft Christmas), with independent Easy, Medium, Hard and Expert difficulty levels. Intended deployment: https://jasr.me/github/christmas-quiz/ after approval and sync.
 
 ## Visual redesign preview (2026-12-05)
 
@@ -48,7 +48,7 @@ Daily Double and Final Jeopardy are independently optional and enabled by defaul
 
 ## Category and difficulty
 
-Each record has separate `category` (Christian, Secular or Minecraft Christmas) and `difficulty` (Easy, Medium, Hard or Expert) fields. Default counts: Christian 8 easy, 12 medium, 10 hard, 10 expert; Secular 15 easy (including ten humorous factual questions), 4 medium, 1 hard, 10 expert; Minecraft Christmas 3 easy, 3 medium, 3 hard, 1 expert. Difficulty ratings are editorial estimates and can be changed in admin. Legacy runtime records and imported backups without difficulty are mapped by original category: Biblical/Secular → Medium, Advanced Biblical → Hard, Expert Biblical/Secular → Expert. Existing records are normalized on read and persisted on next successful save; IDs, content and answers remain unchanged. Previously customized banks are not replaced by new defaults.
+Each record has separate `category` (Christian, Secular or Minecraft Christmas) and `difficulty` (Easy, Medium, Hard or Expert) fields. Default counts: Christian 8 easy, 12 medium, 10 hard, 10 expert; Secular 15 easy (including ten humorous factual questions), 5 medium, 1 hard, 11 expert; Minecraft Christmas 3 easy, 3 medium, 3 hard, 1 expert. Difficulty ratings are editorial estimates and can be changed in admin. Legacy runtime records and imported backups without difficulty are mapped by original category: Biblical/Secular → Medium, Advanced Biblical → Hard, Expert Biblical/Secular → Expert. Existing records are normalized on read and persisted on next successful save; IDs, content and answers remain unchanged. Previously customized banks are not replaced by new defaults.
 
 ## Manual validation (not yet executed)
 
@@ -56,7 +56,7 @@ Each record has separate `category` (Christian, Secular or Minecraft Christmas) 
 - Jeopardy: check suggested board and all 16 unique slots; resize and verify slot preservation, point progression, duplicate rejection and rejection of decreasing difficulty; edit title and question selection; reject duplicate or missing slots; start, choose arbitrary tile, pause/resume/reset, wait for expiry without reveal, reveal, return, verify used tile disabled and TV stays synchronized. Verify answer-only clue and question reveal; complete all tiles and verify completion. Confirm classic mode remains independent.
 
 - Test individual selections, visible select/clear, category/difficulty filtering, the default limit of 20 and time estimate; verify only selected eligible IDs appear in play. Verify the ten new humorous questions each have one factual answer.
-- Verify all 80 default questions and category/difficulty counts; default selection excludes 21 expert questions. Test Minecraft-only Classic selection, editing, JSON import/export, and the four-row Minecraft Jeopardy preset; verify point progression and the six-row preset. Existing saved question banks are not overwritten: to add Minecraft questions to a customized bank, export it, append the new records from questions.json with unused IDs, then import the combined bank; choose matching IDs manually in Jeopardy if changed. Test Christian-only, Secular-only, mixed categories and individual difficulty selections. Import a legacy backup and verify migration, then edit and reload a difficulty.
+- Verify all 82 default questions and category/difficulty counts; default selection excludes 22 expert questions. Test Minecraft-only Classic selection, editing, JSON import/export, and the four-row Minecraft Jeopardy preset; verify point progression and the six-row preset. Existing saved question banks are not overwritten: to add Minecraft questions to a customized bank, export it, append the new records from questions.json with unused IDs, then import the combined bank; choose matching IDs manually in Jeopardy if changed. Test Christian-only, Secular-only, mixed categories and individual difficulty selections. Import a legacy backup and verify migration, then edit and reload a difficulty.
 - Start with 5 seconds, wait until Time, verify no reveal, then reveal and check correct answer and reference.
 - Pause/resume/reset, previous/next/finish, and randomize answers; verify correct choice follows shuffled answer.
 - Open TV window, check sync, no controls, legibility at 1080p and 720p, and full-screen behavior.

@@ -3,10 +3,11 @@
     "File Name": "questions.json",
     "Author": "Jason Lamb (with help from ChatGPT)",
     "Description": "Editable default Christmas question bank",
-    "Revision": "1.6.0",
+    "Revision": "1.7.0",
     "Created Date": "2026-12-03",
-    "Modified Date": "2026-12-03",
+    "Modified Date": "2026-12-05",
     "Changelog": [
+      "Rev 1.7.0 - Add two Die Hard 2 questions.",
       "Rev 1.6.0 - Add ten Minecraft Christmas questions.",
       "Rev 1.5.0 - Replace joke riddles with factual humorous trivia.",
       "Rev 1.4.0 - Add ten clean Christmas comedy riddles.",
@@ -1236,6 +1237,36 @@
       "explanation": "The textures appeared in snapshot 12w50a in December 2012. https://minecraft.wiki/w/Java_Edition_12w50a",
       "enabled": true,
       "style": "Comedy"
+    },
+    {
+      "id": 81,
+      "category": "Secular",
+      "difficulty": "Medium",
+      "question": "Who plays John McClane in the holiday airport thriller Die Hard 2?",
+      "answers": [
+        "Bruce Willis",
+        "Arnold Schwarzenegger",
+        "Sylvester Stallone",
+        "Harrison Ford"
+      ],
+      "correct": 0,
+      "explanation": "Bruce Willis plays John McClane. Whether it is a Christmas movie is up for debate. Source: https://catalog.afi.com/Catalog/moviedetails/67916",
+      "enabled": true
+    },
+    {
+      "id": 82,
+      "category": "Secular",
+      "difficulty": "Expert",
+      "question": "What character does Bruce Willis play in Die Hard 2?",
+      "answers": [
+        "John Rambo",
+        "John McClane",
+        "Jack Ryan",
+        "Martin Riggs"
+      ],
+      "correct": 1,
+      "explanation": "Bruce Willis returns as John McClane in Die Hard 2. The Christmas movie debate is a bonus. Source: https://catalog.afi.com/Catalog/moviedetails/67916",
+      "enabled": true
     }
   ]
 }
