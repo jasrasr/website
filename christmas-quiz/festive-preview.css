@@ -19,8 +19,9 @@ button,main>header a,.host-options a{border:1px solid #dbc17b;border-radius:10px
 button:hover:not(:disabled),main>header a:hover,.host-options a:hover{filter:brightness(1.08)}
 .host-options a{display:inline-flex;align-items:center}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff1a5;outline-offset:3px}
-#start,#next,#back,#showBonus{background:linear-gradient(#2e9566,#17613f);color:white;border-color:#89c9a2}
+#start,#next,#back,#showBonus,.jeopardy-theme #reveal{background:linear-gradient(#2e9566,#17613f);color:white;border-color:#89c9a2}
 #reveal,#beginFinal{background:linear-gradient(#ffe9ac,#d5a44a);color:#392707}
+.jeopardy-theme :is(#privateBack,#backBonus,#questionView:not(.revealed) #back){background:linear-gradient(#ffe0de,#f3aaa7);color:#561e22;border-color:#e8aaa8;box-shadow:0 2px 0 #7a30343b}
 .panel{background:linear-gradient(155deg,#194b39,#102d25);border:1px solid #a58e555e;border-radius:18px;padding:clamp(16px,2vw,28px);box-shadow:var(--shadow)}
 #setup,#editor{max-width:1250px;margin:20px auto}
 #setup h2,#editor h2{font-family:Georgia,serif;color:var(--gold);font-size:clamp(26px,3vw,40px)}
