@@ -55,12 +55,53 @@ try {
     if ($raw === false || strlen($raw) > 1000000) respond(413, ['error' => 'TV state is too large.']);
     $body = json_decode($raw, true, 64, JSON_THROW_ON_ERROR);
     $mode = $body['mode'] ?? null;
-    if (!is_array($body) || !in_array($mode, ['classic', 'jeopardy'], true) || !array_key_exists('state', $body)
-        || ($body['state'] !== null && !is_array($body['state']))) {
+    if (!is_array($body) || !in_array($mode, ['classic', 'jeopardy'], true)) {
+        respond(422, ['error' => 'Invalid game mode.']);
+    }
+    $action = $body['action'] ?? 'publish';
+    if ($action === 'launch') {
+        $room = $body['room'] ?? null;
+        $setupKey = $body['setupKey'] ?? null;
+        if (!roomId($room) || !is_string($setupKey) || !preg_match('/\A[a-f0-9]{64}\z/', $setupKey)) {
+            respond(403, ['error' => 'Invalid private host link.']);
+        }
+        $hostKey = bin2hex(random_bytes(32));
+        $rooms = JsonStore::update($path, static function (array $rooms) use ($room, $setupKey, $mode, $now, $hostKey): array {
+            $record = $rooms[$room] ?? null;
+            if (!$record || $record['expires'] <= $now || $record['mode'] !== $mode
+                || !isset($record['setupHash']) || !hash_equals($record['setupHash'], hash('sha256', $setupKey))) {
+                throw new DomainException('Private host link expired or unavailable.');
+            }
+            $record['hostHash'] = hash('sha256', $hostKey);
+            $record['state'] = null;
+            $record['revision']++;
+            $rooms[$room] = $record;
+            return $rooms;
+        });
+        respond(200, [
+            'room' => $room,
+            'hostKey' => $hostKey,
+            'revision' => $rooms[$room]['revision'],
+            'setup' => $rooms[$room]['setup'],
+        ]);
+    }
+
+    $saved = $action === 'save';
+    $setup = $body['setup'] ?? null;
+    if ($saved) {
+        if (!is_array($setup) || isset($body['room'])
+            || ($mode === 'classic' && (empty($setup['round']) || !is_int($setup['duration'] ?? null)))
+            || ($mode === 'jeopardy' && empty($setup['board']['columns']))) {
+            respond(422, ['error' => 'Invalid game setup.']);
+        }
+        $state = null;
+    } elseif ($action === 'publish' && array_key_exists('state', $body)
+        && ($body['state'] === null || is_array($body['state']))) {
+        $state = $body['state'];
+    } else {
         respond(422, ['error' => 'Invalid TV state.']);
     }
 
-    $state = $body['state'];
     if (($state['running'] ?? false) === true) {
         $remaining = $body['timerMs'] ?? null;
         if (!is_int($remaining) || $remaining < 0 || $remaining > 301000) {
@@ -72,19 +113,23 @@ try {
     if (!isset($body['room'])) {
         $room = bin2hex(random_bytes(16));
         $hostKey = bin2hex(random_bytes(32));
-        JsonStore::update($path, static function (array $rooms) use ($room, $hostKey, $now, $mode, $state): array {
+        JsonStore::update($path, static function (array $rooms) use ($room, $hostKey, $now, $mode, $state, $saved, $setup): array {
             $rooms = array_filter($rooms, static fn(array $record): bool => $record['expires'] > $now);
-            if (count($rooms) >= 32) throw new OverflowException();
+            if (count(array_filter($rooms, static fn(array $record): bool => isset($record['setupHash']) === $saved)) >= 32) throw new OverflowException();
             $rooms[$room] = [
                 'mode' => $mode,
-                'hostHash' => hash('sha256', $hostKey),
-                'expires' => $now + 86400,
+                'hostHash' => $saved ? null : hash('sha256', $hostKey),
+                'expires' => $now + ($saved ? 30 * 86400 : 86400),
                 'revision' => 0,
                 'state' => $state,
             ];
+            if ($saved) {
+                $rooms[$room]['setupHash'] = hash('sha256', $hostKey);
+                $rooms[$room]['setup'] = $setup;
+            }
             return $rooms;
         });
-        respond(201, ['room' => $room, 'hostKey' => $hostKey]);
+        respond(201, ['room' => $room, $saved ? 'setupKey' : 'hostKey' => $hostKey]);
     }
 
     $room = $body['room'];
@@ -97,7 +142,7 @@ try {
     JsonStore::update($path, static function (array $rooms) use ($room, $hostKey, $now, $mode, $state, $revision): array {
         $record = $rooms[$room] ?? null;
         if (!$record || $record['expires'] <= $now
-            || $record['mode'] !== $mode || !hash_equals($record['hostHash'], hash('sha256', $hostKey))) {
+            || $record['mode'] !== $mode || !isset($record['hostHash']) || !hash_equals($record['hostHash'], hash('sha256', $hostKey))) {
             throw new DomainException();
         }
         if ($revision > $record['revision']) {
@@ -110,8 +155,8 @@ try {
     respond(200, ['ok' => true]);
 } catch (JsonException) {
     respond(400, ['error' => 'Invalid TV request.']);
-} catch (DomainException) {
-    respond(403, ['error' => 'TV link expired or unavailable. Create a new link.']);
+} catch (DomainException $error) {
+    respond(403, ['error' => $error->getMessage() ?: 'TV host access expired or moved to another device.']);
 } catch (OverflowException) {
     respond(503, ['error' => 'Shared TV sessions are busy. Try again later.']);
 } catch (Throwable $e) {
