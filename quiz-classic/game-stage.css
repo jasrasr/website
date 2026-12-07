@@ -311,7 +311,7 @@ body.classic-theme .clock-ring::before { background: #120f2b; }
 
 body.jeopardy-theme[data-theme="christmas"] {
   background: linear-gradient(#020b2966, #07143a08 58%, #0209233d),
-              #050e2f url("assets/jeopardy-stage.webp") center / cover fixed;
+              #050e2f url("../quiz-jeopardy/assets/jeopardy-stage.webp") center / cover fixed;
 }
 body.display.jeopardy-theme #game {
   width: min(97%, 1840px);

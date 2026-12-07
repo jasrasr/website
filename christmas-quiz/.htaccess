@@ -1,0 +1,5 @@
+# Forward old public links while leaving the protected storage directory in place.
+RedirectMatch 302 "^(/(?:[^/]+/)*)christmas-quiz/(?:index\.html)?$" "$1quiz-classic/"
+RedirectMatch 302 "^(/(?:[^/]+/)*)christmas-quiz/jeopardy\.html$" "$1quiz-jeopardy/"
+RedirectMatch 302 "^(/(?:[^/]+/)*)christmas-quiz/(assets/(?:jeopardy-(?:stage\.webp|screenshot\.jpeg)|movie-clue-[0-9]{2}\.webp)|saved-board\.js)$" "$1quiz-jeopardy/$2"
+RedirectMatch 302 "^(/(?:[^/]+/)*)christmas-quiz/(assets/(?:admin-screenshot\.jpeg|classic-screenshot\.jpeg|classic-stage\.webp|snowy-stage\.webp)|(?:festive-preview|game-stage)\.css|(?:quiz-theme|tv-display|tv-room)\.js|questions\.json)$" "$1quiz-classic/$2"

@@ -1,0 +1,160 @@
+<!--
+File Name: index.html
+Author: Jason Lamb (with help from ChatGPT)
+Description: Classic trivia host, TV display, and shared question editor.
+Revision: 1.11.0
+Created Date: 2026-12-03
+Modified Date: 2026-12-07
+Changelog: 1.11.0 - Move Classic to quiz-classic. 1.10.1 - Fix Jeopardy navigation button contrast. 1.10.0 - Festive game-show visual preview and circular timer. 1.9.0 - Add Minecraft Christmas category. 1.8.2 - Discreet revision footer. 1.8.1 - Preserve rounds and guard edits. 1.8.0 - Animate questions and reveals. 1.7.0 - Link to separate Jeopardy mode. 1.6.0 - Individual question selection and timing estimate. 1.5.0 - Optional comedy questions. 1.4.0 - Independent category and difficulty filters. 1.3.0 - Add expert secular category. 1.2.0 - Add expert category. 1.1.0 - Server-backed public admin. 1.0.0 - Initial release.
+-->
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trivia Night</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#24594b,#071e1b 75%);color:#fff9e9;font:18px system-ui;min-height:100vh}main{max-width:1500px;margin:auto;padding:3vw}h1,h2{margin:.4em 0}button,input,select,textarea{font:inherit;padding:.65em;border-radius:8px;border:1px solid #98b9a9}button{background:#fff1d1;color:#123b30;cursor:pointer;font-weight:700}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffcf56}label{display:block;margin:.7em 0}input[type=checkbox]{width:20px;height:20px}input:not([type=checkbox]),textarea,select{max-width:100%;color:#172b23;background:#fff}textarea{width:100%}.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:15px 0}.panel{background:#123d34;border:1px solid #578777;padding:22px;border-radius:18px;margin:16px 0}#question{font-size:clamp(28px,4.2vw,76px);line-height:1.14;text-align:center;min-height:2em}#answers{display:grid;grid-template-columns:1fr 1fr;gap:18px}.answer{font-size:clamp(20px,2.7vw,50px);padding:24px;border-radius:14px;background:#85363a;border:3px solid transparent;overflow-wrap:anywhere}.answer:nth-child(2){background:#23587b}.answer:nth-child(3){background:#75571b}.answer:nth-child(4){background:#37634b}.answer.correct{background:#116e3b;border-color:#f9dc72}.answer.wrong{opacity:.45}#clock{font-size:clamp(42px,7vw,100px);font-weight:800;font-variant-numeric:tabular-nums;color:#ffdf83}#clock.urgent{color:#ff9c94}#explanation{font-size:clamp(18px,2vw,36px);text-align:center;min-height:1.5em}#progress{font-size:1.2em}#meter{width:100%;height:12px;accent-color:#ffd16c}footer{font-size:12px;opacity:.72;margin-top:24px;text-align:right}.entry{border-bottom:1px solid #578777;padding:10px 0} [hidden]{display:none!important}@media(max-width:650px){#answers{grid-template-columns:1fr}.answer{padding:14px}}body.display #host,body.display #setup,body.display #editor,body.display #navigation{display:none!important}body.display main{max-width:none}body.display #play{display:block!important}
+
+@keyframes classic-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes classic-correct{0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 22px #ffdf83}}
+@media(prefers-reduced-motion:no-preference){
+#question.new-question{animation:classic-enter .25s ease-out both}
+#answers.new-question .answer{animation:classic-enter .25s ease-out both;animation-delay:calc(var(--order,0)*60ms + 100ms)}
+#answers .answer{transition:opacity .25s,background-color .25s,border-color .25s}
+#answers.reveal-now .correct{animation:classic-correct .55s ease-out}
+#explanation.reveal-now{animation:classic-enter .3s ease-out both}
+}
+
+body.display footer{display:none}
+body.display main > header {
+  padding: clamp(12px, 2vmin, 24px);
+}
+body.display main > header h1 {
+  margin: 0;
+  font-size: clamp(28px, 5vmin, 64px);
+}
+body.display #play {
+  margin: 1.5vmin 0 0;
+  padding: clamp(10px, 2vmin, 28px);
+}
+body.display #play > .bar:first-child {
+  margin-bottom: 1vmin;
+}
+body.display .clock-ring {
+  width: clamp(64px, 11vmin, 120px);
+}
+body.display #clock {
+  font-size: clamp(20px, 3.8vmin, 45px);
+}
+body.display #meter {
+  margin: 0;
+}
+body.display #question {
+  font-size: clamp(24px, 5.5vmin, 70px);
+  margin: 1.5vmin 0;
+  padding: 0;
+}
+body.display #answers {
+  gap: clamp(8px, 1.5vmin, 20px);
+}
+body.display #answers .answer {
+  font-size: clamp(18px, 3.5vmin, 50px);
+  min-height: 10vmin;
+  padding: clamp(8px, 1.8vmin, 24px);
+}
+body.display #explanation {
+  font-size: clamp(16px, 2.8vmin, 36px);
+  margin: 1.5vmin 0 0;
+}
+body.display #explanation:empty {
+  display: none;
+}
+
+
+.tv-share{max-width:min(34rem,calc(100% - 24px));padding:20px;border:1px solid #bda66d;border-radius:14px;background:#102627;color:#fff8e7}
+.tv-share::backdrop{background:#061117bb}
+.tv-share input{display:block;width:100%;margin:.4em 0;color:#123b30;background:white}
+</style><link rel="stylesheet" href="festive-preview.css?v=tv-fit-1"><link rel="stylesheet" href="game-stage.css?v=quiz-split-1">
+<body class="classic-theme"><main><header><h1>Trivia Night</h1><p class="mode-title">Classic Quiz Mode</p><div id="navigation" class="bar"><button id="setupBtn">Classic game setup</button><button id="resumeGame" hidden>Return to active game</button><a class="switch-game" href="../quiz-jeopardy/">Jeopardy-style game</a><button id="editBtn">Manage questions</button><button id="tvBtn">Open TV display</button><button id="shareTV">Share TV link</button><button id="fullBtn">Full screen</button></div></header><p id="status" role="status"></p>
+<section id="setup" class="panel"><h2>Game setup</h2><div class="theme-picker"><label for="quizTheme">Theme</label><select id="quizTheme"><option value="year-round" selected>Year-round</option><option value="christmas">Christmas</option></select></div><fieldset><legend>Category</legend><div id="categories"></div></fieldset><fieldset><legend>Difficulty</legend><div id="difficulties"></div></fieldset><fieldset><legend>Choose individual questions</legend><div class="bar"><button id="selectAll">Select visible</button><button id="clearAll">Clear visible</button></div><p id="selectedCount" aria-live="polite"></p><div id="picker" style="max-height:45vh;overflow:auto"></div></fieldset><label>Seconds per question <input id="seconds" type="number" min="5" max="300" value="30"></label><label>Maximum selected questions (0 = all selected) <input id="limit" type="number" min="0" value="20"></label><label><input id="shuffleQ" type="checkbox"> Shuffle questions</label><label><input id="shuffleA" type="checkbox" checked> Shuffle answers</label><button id="start">Start game</button> <button id="saveSetup" disabled>Save game setup</button></section>
+<section id="play" hidden><div class="bar" style="justify-content:space-between"><span id="progress"></span><div class="clock-ring"><span id="clock">30</span></div></div><progress id="meter" max="30" value="30"></progress><h2 id="question">Waiting for host</h2><div id="answers"></div><p id="explanation" aria-live="polite"></p><div id="host" class="bar"><button id="prev">Previous</button><button id="pause">Pause</button><button id="reset">Reset timer</button><button id="reveal">Reveal answer</button><button id="next">Next</button></div></section>
+<section id="editor" class="panel" hidden><h2>Question bank</h2><div class="bar"><button id="add">Add question</button><button id="export">Export JSON</button><label>Import JSON <input id="import" type="file" accept=".json,application/json"></label></div><p>Changes save to the shared server question bank. This editor is public; anyone with access can modify questions. Export backups regularly.</p><div id="form" hidden><label>Category <select id="cat"><option>Christian</option><option>Secular</option><option>Minecraft Christmas</option></select></label><label>Difficulty <select id="difficulty"><option>Easy</option><option>Medium</option><option>Hard</option><option>Expert</option></select></label><label><input id="comedy" type="checkbox"> Humorous trivia</label><label>Question <textarea id="prompt"></textarea></label><div id="fields"></div><label>Correct answer <select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label><label>Explanation / Scripture <textarea id="note"></textarea></label><label><input type="checkbox" id="enabled" checked> Enabled</label><button id="save">Save question</button> <button id="cancel">Cancel</button></div><label>Search <input id="search" type="search"></label><div id="entries"></div></section><footer>Revision 1.11.0 · Modified 2026-12-07</footer></main>
+<script src="tv-display.js"></script>
+<script src="quiz-theme.js"></script>
+<script src="tv-room.js?v=quiz-split-1"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), cats=['Christian','Secular','Minecraft Christmas'], difficulties=['Easy','Medium','Hard','Expert'], stateKey='christmas-quiz.display.v1', display=new URLSearchParams(location.search).has('display');
+let chosen=new Set(), version=null, saving=false, bank=[], round=[], index=0, duration=30, deadline=0, remaining=30, running=false, revealed=false, editing=null, current=null;
+function el(tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
+function msg(s){$('status').textContent=s}
+let roundTheme='year-round';
+let tvTheme=quizTheme(new URLSearchParams(location.search).get('theme'));
+function show(section){for(const s of ['setup','play','editor'])$(s).hidden=s!==section;$('resumeGame').hidden=display||section==='play'||!round.length;if(!display)applyQuizTheme(section==='play'?roundTheme:$('quizTheme').value)}
+function valid(q){return q&&Number.isSafeInteger(q.id)&&cats.includes(q.category)&&difficulties.includes(q.difficulty)&&(q.style===undefined||q.style==='Comedy')&&typeof q.question==='string'&&q.question.trim()&&Array.isArray(q.answers)&&q.answers.length===4&&q.answers.every(a=>typeof a==='string'&&a.trim())&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4&&typeof q.explanation==='string'&&typeof q.enabled==='boolean'}
+function normalize(a){const old={Biblical:['Christian','Medium'],Secular:['Secular','Medium'],'Advanced Biblical':['Christian','Hard'],'Expert Biblical':['Christian','Expert'],'Expert Secular':['Secular','Expert']};return Array.isArray(a)?a.map(q=>q&&typeof q==='object'&&!Object.hasOwn(q,'difficulty')&&Object.hasOwn(old,q.category)?{...q,category:old[q.category][0],difficulty:old[q.category][1]}:q):a}
+function validate(a){return Array.isArray(a)&&a.every(valid)&&new Set(a.map(q=>q.id)).size===a.length}
+async function persist(a){if(saving)throw Error('Save already in progress');if(!validate(a)||version===null)throw Error('Invalid or unavailable question bank');saving=true;try{const r=await fetch('bank.php',{method:'POST',headers:{'Content-Type':'application/json','X-Quiz-Edit':'1'},body:JSON.stringify({questions:a,version})});const d=await r.json();if(!r.ok)throw Error(d.error||'Save failed');if(!validate(d.questions)||typeof d.version!=='string')throw Error('Invalid server response');bank=d.questions;version=d.version;if(editing!==null&&!bank.some(q=>q.id===editing))closeEdit();list();picker();msg('Question bank saved to server.')}finally{saving=false}}
+function eligible(){const c=[...$('categories').querySelectorAll('input:checked')].map(x=>x.value), levels=[...$('difficulties').querySelectorAll('input:checked')].map(x=>x.value);return bank.filter(q=>q.enabled&&c.includes(q.category)&&levels.includes(q.difficulty))}
+function estimate(){const n=eligible().filter(q=>chosen.has(q.id)).length, limit=Number($('limit').value), seconds=Number($('seconds').value), count=limit>0?Math.min(n,limit):n;const mins=Number.isFinite(seconds)&&seconds>0?Math.ceil(count*(seconds+10)/60):0;$('selectedCount').textContent=n+' selected · '+count+' to play · about '+mins+' minutes including 10 seconds per reveal. Target: 15 minutes.'}
+function picker(){const rows=eligible();$('picker').replaceChildren();for(const q of rows){const l=el('label','');const input=document.createElement('input');input.type='checkbox';input.checked=chosen.has(q.id);input.onchange=()=>{if(input.checked)chosen.add(q.id);else chosen.delete(q.id);estimate()};l.append(input,document.createTextNode(' '+q.id+'. '+q.question+' · '+q.category+' · '+q.difficulty));$('picker').append(l)}estimate()}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function snapshot(){return {q:round[index]||null,index,total:round.length,duration,deadline,remaining,running,revealed,theme:round.length?roundTheme:$('quizTheme').value}}
+function publish(){current=snapshot();try{localStorage.setItem(stateKey,JSON.stringify(current))}catch(e){msg('TV synchronization unavailable: '+e.message)}render(current);sharedTV?.publish(current)}
+let renderedKey=null,renderedReveal=false;
+function render(s){if(display)applyQuizTheme(s?.theme??tvTheme);if(!s||!s.q){$('question').textContent='Waiting for host';$('answers').replaceChildren();$('explanation').textContent='';$('progress').textContent='';$('clock').textContent='30';$('clock').classList.remove('urgent');$('clock').parentElement.style.removeProperty('--fraction');$('meter').max=30;$('meter').value=30;renderedKey=null;renderedReveal=false;return}const q=s.q;const nextKey=JSON.stringify([s.index,q.id,q.question,q.answers,q.correct]);const fresh=renderedKey!==nextKey;const newlyRevealed=s.revealed&&!renderedReveal;$('progress').textContent='Question '+(s.index+1)+' of '+s.total+' · '+q.category+' · '+q.difficulty;$('question').textContent=q.question;if(fresh){
+$('question').classList.remove('new-question');$('answers').classList.remove('new-question','reveal-now');$('explanation').classList.remove('reveal-now');
+$('answers').replaceChildren(...q.answers.map((a,i)=>{const n=el('div','','answer');n.append(el('span',String.fromCharCode(65+i),'answer-letter'),el('span',a,'answer-text'));n.style.setProperty('--order',i);return n}));
+if(!s.revealed){void $('question').offsetWidth;$('question').classList.add('new-question');$('answers').classList.add('new-question')}
+}
+[...$('answers').children].forEach((n,i)=>{n.classList.toggle('correct',s.revealed&&i===q.correct);n.classList.toggle('wrong',s.revealed&&i!==q.correct)});
+if(newlyRevealed){$('question').classList.remove('new-question');$('answers').classList.remove('new-question');$('answers').classList.add('reveal-now');$('explanation').classList.add('reveal-now')}else if(!s.revealed){$('answers').classList.remove('reveal-now');$('explanation').classList.remove('reveal-now')}
+renderedKey=nextKey;renderedReveal=s.revealed;$('explanation').textContent=s.revealed?'Correct: '+q.answers[q.correct]+(q.explanation?' — '+q.explanation:''):'';$('pause').textContent=s.running?'Pause':'Resume';$('reveal').disabled=s.revealed;$('prev').disabled=s.index===0;$('next').textContent=s.index===s.total-1?'Finish':'Next';tick()}
+function tick(){if(!current||!current.q)return;const s=current,t=s.running?Math.min(s.duration,Math.max(0,Math.ceil((s.deadline-Date.now())/1000))):s.remaining;$('clock').textContent=t===0?'Time!':t;$('clock').classList.toggle('urgent',t<=5);$('meter').max=s.duration;$('meter').value=t;$('clock').parentElement.style.setProperty('--fraction',Math.max(0,Math.min(100,t/s.duration*100))+'%');if(!display&&running&&t===0){running=false;remaining=0;publish()}}
+function loadQuestion(){const fresh=renderedKey!==JSON.stringify([index,round[index].id,round[index].question,round[index].answers,round[index].correct]);revealed=false;remaining=duration;deadline=Date.now()+duration*1000+(fresh&&!matchMedia('(prefers-reduced-motion: reduce)').matches?550:0);running=true;publish()}
+function stop(){if(running)remaining=Math.min(duration,Math.max(0,Math.ceil((deadline-Date.now())/1000)));running=false}
+function go(section){stop();if(round.length)publish();show(section)}
+function list(){const term=$('search').value.toLowerCase();$('entries').replaceChildren();for(const q of bank.filter(q=>[q.question,q.category,q.difficulty,...q.answers].join(' ').toLowerCase().includes(term))){const row=el('div','','entry');row.append(el('strong',q.question+' · '+q.category+' · '+q.difficulty+(q.style==='Comedy'?' · Comedy':'')+(q.enabled?'':' · Disabled')));const bar=el('div','','bar');for(const [label,fn] of [['Edit',()=>edit(q)],['Duplicate',()=>edit({...q,id:null})],[q.enabled?'Disable':'Enable',()=>saveBank(bank.map(x=>x.id===q.id?{...x,enabled:!x.enabled}:x))],['Delete',()=>{if(confirm('Delete this question?'))saveBank(bank.filter(x=>x.id!==q.id))}]]){const b=el('button',label);b.onclick=fn;bar.append(b)}row.append(bar);$('entries').append(row)}}
+async function saveBank(a){try{await persist(a)}catch(e){msg('Could not save: '+e.message)}}
+function closeEdit(){editing=null;$('form').hidden=true}
+function edit(q){editing=q?.id??null;$('form').hidden=false;$('cat').value=q?.category||cats[0];$('difficulty').value=q?.difficulty||'Medium';$('comedy').checked=q?.style==='Comedy';$('prompt').value=q?.question||'';for(let i=0;i<4;i++)$('a'+i).value=q?.answers[i]||'';$('correct').value=q?.correct??0;$('note').value=q?.explanation||'';$('enabled').checked=q?.enabled??true;$('form').scrollIntoView()}
+let sharedTV;
+async function init(){if(display){document.body.classList.add('display');applyQuizTheme(tvTheme);fitTVDisplay();show('play');const room=new URLSearchParams(location.search).get('room');if(room!==null){watchTVRoom('classic',room,(s,theme)=>{tvTheme=quizTheme(theme);current=s;render(s)},msg);return}const read=()=>{try{current=JSON.parse(localStorage.getItem(stateKey));render(current)}catch(e){msg('Display state unavailable')}};window.addEventListener('storage',e=>{if(e.key===stateKey)read()});read();return}
+sharedTV=shareTVRoom('classic',$('shareTV'),snapshot,msg);
+$('quizTheme').onchange=()=>{applyQuizTheme($('quizTheme').value);if(!round.length)publish()};
+savedTVSetup('classic',$('saveSetup'),readSetup,startRound,sharedTV);
+for(const [target,values] of [['categories',cats],['difficulties',difficulties]])for(const c of values){const l=el('label','');const input=document.createElement('input');input.type='checkbox';input.checked=c!=='Expert';input.value=c;input.onchange=picker;l.append(input,document.createTextNode(' '+c));$(target).append(l)}
+for(let i=0;i<4;i++){const l=el('label','Answer '+String.fromCharCode(65+i)+' ');const input=document.createElement('input');input.id='a'+i;input.type='text';l.append(input);$('fields').append(l)}
+try{const r=await fetch('bank.php',{cache:'no-store'});const d=await r.json();if(!r.ok||!validate(d.questions)||typeof d.version!=='string')throw Error(d.error||'Question bank unavailable');bank=d.questions;version=d.version;list();picker();$('saveSetup').disabled=false;if(new URLSearchParams(location.search).has('admin'))show('editor')}catch(e){bank=[];msg(e.message)}
+}
+$('selectAll').onclick=()=>{eligible().forEach(q=>chosen.add(q.id));picker()};$('clearAll').onclick=()=>{eligible().forEach(q=>chosen.delete(q.id));picker()};$('seconds').oninput=estimate;$('limit').oninput=estimate;
+$('resumeGame').onclick=()=>{if(!round.length)return;show('play');history.replaceState(null,'',location.pathname);msg('Round restored. Resume the timer when ready.')};
+function readSetup(){
+  const duration = Number($('seconds').value);
+  const limit = Number($('limit').value);
+  if (!Number.isInteger(duration) || duration < 5 || duration > 300 || !Number.isInteger(limit) || limit < 0) {
+    throw Error('Enter a timer of 5–300 seconds and a nonnegative question limit.');
+  }
+  let questions = eligible().filter(q => chosen.has(q.id)).map(q => {
+    if (!$('shuffleA').checked) return {...q};
+    const answers = shuffle(q.answers.map((value, index) => ({value, correct: index === q.correct})));
+    return {...q, answers: answers.map(answer => answer.value), correct: answers.findIndex(answer => answer.correct)};
+  });
+  if ($('shuffleQ').checked) questions = shuffle(questions);
+  if (limit) questions = questions.slice(0, limit);
+  if (!questions.length) throw Error('No enabled questions selected.');
+  return {round: questions, duration, theme: $('quizTheme').value};
+}
+function startRound(setup){
+  round=setup.round;duration=setup.duration;roundTheme=quizTheme(setup.theme);$('quizTheme').value=roundTheme;index=0;msg('');show('play');loadQuestion();
+}
+$('start').onclick=()=>{
+  try {
+    const setup=readSetup();
+    if(round.length&&!confirm('Replace the active round and lose its progress?'))return;
+    startRound(setup);
+  }catch(error){msg(error.message)}
+};
+
+$('prev').onclick=()=>{if(index>0){index--;loadQuestion()}};$('next').onclick=()=>{if(index+1<round.length){index++;loadQuestion()}else{stop();round=[];publish();show('setup');msg('Game complete.')}};$('pause').onclick=()=>{if(revealed)return;if(running)stop();else if(remaining>0){deadline=Date.now()+remaining*1000;running=true}publish()};$('reset').onclick=()=>{if(!revealed)loadQuestion()};$('reveal').onclick=()=>{stop();revealed=true;publish()};$('setupBtn').onclick=()=>{go('setup');history.replaceState(null,'',location.pathname)};$('editBtn').onclick=()=>{go('editor');list();history.replaceState(null,'','?admin=1')};$('tvBtn').onclick=()=>window.open(localQuizDisplayURL(),'christmasQuizTV');$('fullBtn').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(e=>msg(e.message))};
+$('add').onclick=()=>edit(null);$('cancel').onclick=closeEdit;$('search').oninput=list;$('save').onclick=async()=>{if(editing!==null&&!bank.some(x=>x.id===editing)){closeEdit();msg('This question was deleted; reopen an existing question.');return}const q={id:editing??Math.max(0,...bank.map(x=>x.id))+1,category:$('cat').value,difficulty:$('difficulty').value,...($('comedy').checked?{style:'Comedy'}:{}),question:$('prompt').value.trim(),answers:[0,1,2,3].map(i=>$('a'+i).value.trim()),correct:Number($('correct').value),explanation:$('note').value.trim(),enabled:$('enabled').checked};try{await persist(editing===null?[...bank,q]:bank.map(x=>x.id===editing?q:x));closeEdit()}catch(e){msg(e.message)}};
+$('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({questions:bank},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='christmas-questions.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('import').onchange=async()=>{try{const f=$('import').files[0];if(!f)return;if(f.size>2000000)throw Error('File too large');const a=normalize(JSON.parse(await f.text()).questions);if(!validate(a))throw Error('Invalid or duplicate question records');if(confirm('Replace the shared question bank with '+a.length+' questions?')){await persist(a);closeEdit()}}catch(e){msg('Import failed: '+e.message)}finally{$('import').value=''}};
+document.addEventListener('keydown',e=>{if(display||$('play').hidden||e.target.matches('input,textarea,select,button'))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click();if(e.key.toLowerCase()==='r')$('reveal').click();if(e.code==='Space'){e.preventDefault();$('pause').click()}});setInterval(tick,100);init();
+</script></html>

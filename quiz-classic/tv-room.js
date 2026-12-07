@@ -1,5 +1,7 @@
 'use strict';
 
+const quizRoomEndpoint = new URL('tv-room.php', document.currentScript.src);
+
 async function roomRequest(url, options) {
   const response = await fetch(url, {
     cache: 'no-store',
@@ -12,7 +14,7 @@ async function roomRequest(url, options) {
 }
 
 function postTVRoom(payload) {
-  return roomRequest('tv-room.php', {
+  return roomRequest(quizRoomEndpoint, {
     method: 'POST',
     headers: {'Content-Type': 'application/json', 'X-Quiz-TV': '1'},
     body: JSON.stringify(payload)
@@ -289,7 +291,7 @@ function savedTVSetup(mode, saveButton, readSetup, startGame, sharedTV, resumeGa
 }
 
 function watchTVRoom(mode, room, render, report) {
-  const url = new URL('tv-room.php', location.href);
+  const url = new URL(quizRoomEndpoint);
   url.searchParams.set('mode', mode);
   url.searchParams.set('room', room);
   let revision, disconnected = false;

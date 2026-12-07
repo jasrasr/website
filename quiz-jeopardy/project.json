@@ -1,0 +1,17 @@
+{
+  "_header": {
+    "File Name": "project.json",
+    "Author": "Jason Lamb (with help from ChatGPT)",
+    "Description": "Project index metadata",
+    "Revision": "1.0.0",
+    "Created Date": "2026-12-07",
+    "Modified Date": "2026-12-07",
+    "Changelog": [
+      "Rev 1.0.0 - List Jeopardy Quiz as its own project."
+    ]
+  },
+  "name": "Jeopardy Quiz",
+  "category": "games",
+  "description": "Host a customizable clue board with picture rounds, bonus clues, phone controls, and a side-by-side TV display.",
+  "navigation": true
+}
