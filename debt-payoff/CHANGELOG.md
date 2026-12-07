@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 — 1.2.0
+- Payment-first dashboard with per-account planned allocations, payoff order and strategy comparison.
+- Bulk dated balance observations, optional transaction details, history corrections and audited deletion.
+- Combined and per-account historical/forecast chart with independent time ranges, filters, custom dates and local preferences.
+- Administrative tools and full amortization tables moved behind expandable settings.
+
+
 ## 2026-12-01 — 1.1.0
 - Added CSV preview, import, export, account matching, history and pre-import snapshots.
 - Added nested installment plans with separate APR and monthly fee modeling; pending and paid plans excluded from active segments.
