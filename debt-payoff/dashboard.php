@@ -19,7 +19,7 @@ function dpHistory(array $loan): array {
 }
 function dpReconcileHistory(array $loan,array $rows): array {
     usort($rows,fn($a,$b)=>strcmp($a['date'],$b['date']));
-    $previous=null; $apr=null; $minimum=null;
+    $previous=null; $apr=$loan['history_terms_baseline']['apr']??$loan['apr']; $minimum=$loan['history_terms_baseline']['minimum']??$loan['monthly_payment'];
     foreach ($rows as &$row) {
         $activity=$row['activity']??[];
         $complete=count(array_filter($activity,fn($v)=>$v!==null))===5;
@@ -32,7 +32,12 @@ function dpReconcileHistory(array $loan,array $rows): array {
         $row['unclassified']=$previous===null || !$activity || !count(array_filter($activity,fn($v)=>$v!==null))?null:round($row['balance']-$previous-$net,2);
         $previous=$row['balance']; if (isset($row['apr'])) $apr=$row['apr']; if (isset($row['minimum'])) $minimum=$row['minimum'];
     } unset($row);
-    if (!$rows) throw new InvalidArgumentException('Keep at least one balance observation; edit it instead.');
+    if (!$rows) {
+        if (!isset($loan['undated_baseline'])) throw new InvalidArgumentException('Cannot delete the only known balance without a previous balance. Edit it instead.');
+        $baseline=$loan['undated_baseline']; $loan['current_balance']=$baseline['balance'];$loan['apr']=$baseline['apr'];$loan['monthly_payment']=$baseline['minimum'];
+        unset($loan['import_meta']['balance_date']); $loan['observations']=[];
+        $loan['flex_plans']=dpPlans($loan['flex_plans']??[],$loan['current_balance'],$loan['monthly_payment']);return $loan;
+    }
     $latest=$rows[array_key_last($rows)];
     $loan['current_balance']=$latest['balance'];
     $loan['apr']=$apr??$loan['apr']; $loan['monthly_payment']=$minimum??$loan['monthly_payment'];
@@ -42,6 +47,7 @@ function dpReconcileHistory(array $loan,array $rows): array {
     return $loan;
 }
 function dpChangeObservation(array $loan,array $input,bool $delete=false): array {
+    $loan['history_terms_baseline']??=['apr'=>$loan['apr'],'minimum'=>$loan['monthly_payment']];
     $rows=dpHistory($loan); $id=(string)($input['entry_id']??'');
     if (!$rows && $id==='') {
         // Preserve undated current principal as a recovery baseline, not invented history.
@@ -76,7 +82,7 @@ function dpSaveObservations(string $owner,string $actor,array $updates,bool $del
     replaceUserDataWithAudit($owner,$data,$actor,'balance_observation',$delete?'Deleted historical balance entry.':'Saved dated balance entries.',['count'=>$changed]);
 }
 function dpForecast(array $loans,float $extra,string $strategy): array {
-    $parts=[];$accounts=[];$budget=max(0,$extra);
+    $parts=[];$accounts=[];$budget=$strategy==='standard'?0:max(0,$extra);
     foreach ($loans as $loan) {
         $id=$loan['id']; $balance=(float)$loan['current_balance'];
         $accounts[$id]=['id'=>$id,'name'=>$loan['name'],'type'=>$loan['type'],'balance'=>$balance,'minimum'=>$balance>0?(float)$loan['monthly_payment']:0,'apr'=>(float)$loan['apr'],'due'=>$loan['import_meta']['payment_due_date']??null,'date'=>$loan['import_meta']['balance_date']??null,'history'=>dpHistory($loan),'first_payment'=>0,'payoff'=>null,'points'=>[]];
