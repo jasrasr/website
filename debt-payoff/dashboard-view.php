@@ -1,4 +1,5 @@
 <?php
+if (!isset($loans,$datasetOwner,$canEditCurrentDataset,$currentAccount)) { http_response_code(404); exit; }
 // Dashboard partial: rendered only after index.php authentication and dataset authorization.
 $forecast=dpForecast($loans,$strategyBudget,$strategy);
 $comparison=dpForecast($loans,$strategyBudget,$strategy==='snowball'?'avalanche':'snowball');
