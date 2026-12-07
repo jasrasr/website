@@ -7,20 +7,53 @@ Created Date: 2026-12-03
 Modified Date: 2026-12-05
 Changelog: 1.10.1 - Document open-ended Jeopardy and navigation contrast fix. 1.10.0 - Document festive visual preview. 1.9.0 - Document Minecraft Christmas category and presets. 1.8.0 - Consolidate Classic and Jeopardy revision histories. 1.7.0 - Separate Jeopardy mode. 1.6.0 - Manual question selection and factual comedy trivia. 1.5.0 - Comedy riddles. 1.4.0 - Independent category and difficulty. 1.3.0 - Expert secular round. 1.2.0 - Expert round. 1.1.0 - Public server-backed editor. 1.0.0 - Initial release.
 -->
-# Christmas Trivia
+<h1 align="center">Christmas Trivia</h1>
 
-Host-operated middle-school quiz with 82 questions (40 Christian, 32 Secular, 10 Minecraft Christmas), with independent Easy, Medium, Hard and Expert difficulty levels. Intended deployment: https://jasr.me/github/christmas-quiz/ after approval and sync.
+<p align="center">Host a Christmas quiz for middle schoolers and show the game on a TV.</p>
 
-## Visual redesign preview (2026-12-05)
+<p align="center">
+  <a href="https://jasr.me/github/christmas-quiz/"><strong>Play Classic</strong></a> ·
+  <a href="https://jasr.me/github/christmas-quiz/jeopardy.html"><strong>Play Jeopardy</strong></a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#changelog">Changelog</a>
+</p>
 
-The separate preview branch adds a shared festive stylesheet, red/green/gold Classic presentation, blue/gold Jeopardy board, circular countdown rings, and responsive host setup and question management styling. Existing game controls, question storage, picture clues and bonus-round logic are retained. No remote-control functionality is added. This is a design approximation of the promotional mockups, not a pixel-identical reproduction.
+<p align="center">
+  <img src="assets/jeopardy-screenshot.jpeg" width="900" alt="Jeopardy design preview with a blue-and-gold question board beside a Christmas clue">
+  <br><sub>Jeopardy design preview · The audience can see the board and the active clue together.</sub>
+</p>
 
-### Preview validation checklist (not yet executed)
+## Quick start
+
+1. Open Classic or Jeopardy and choose your questions.
+2. Select **Share TV link** and open it on the display computer. To set up now and host later, select **Save game setup** and keep both links.
+3. Start the game from the host page. If you saved a setup, open the **Private host link** on your phone and select **Start saved game**.
+
+The default bank includes 82 questions across Christian, Secular, and Minecraft Christmas categories. Use the category and difficulty filters to pick questions for your group.
+
+## Design previews
+
+These concept images show the visual direction for each view. Use the play links above to see the current interface.
+
+<p align="center">
+  <img src="assets/classic-screenshot.jpeg" width="900" alt="Classic Quiz design preview with a timed multiple-choice question on a TV and host controls on a laptop">
+  <br><sub>Classic mode · Multiple-choice questions and a countdown for the audience.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/admin-screenshot.jpeg" width="900" alt="Host dashboard concept with a question, a timer, and game controls">
+  <br><sub>Host dashboard concept · A dedicated view for managing questions and controlling play.</sub>
+</p>
+
+<details>
+<summary>Original redesign validation checklist (December 5, 2026)</summary>
 
 - Run `php -S localhost:8080` from the repository root and open `/christmas-quiz/` and `/christmas-quiz/jeopardy.html`.
 - Test host and separate TV windows at 1920×1080, 1280×720 and narrow mobile widths; check overflow, contrast, controls and readability.
 - Verify the countdown ring tracks the numeric timer through pause, resume, reset and expiry; verify question reveal, animation, picture clues and both bonus rounds.
 - Verify setup filters, question editing, keyboard controls, reduced motion, board resizing and footer revisions. Do not edit production question data during preview tests.
+
+</details>
 
 ## Usage
 
@@ -68,6 +101,7 @@ Each record has separate `category` (Christian, Secular or Minecraft Christmas) 
 
 ### December 6, 2026
 
+- **README:** Add the Jeopardy, Classic, and host design previews alongside quick links and hosting instructions.
 - **Jeopardy audio:** Play chiptune Jingle Bells for the length of the Final Jeopardy countdown and a distinct tone when any clue timer expires.
 - **Jeopardy controls:** Use green for Reveal answer and light red for Back without revealing. Return to board stays green after a reveal.
 - **Jeopardy board:** Use Arial for category headers on the host and TV boards.
