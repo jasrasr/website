@@ -2484,3 +2484,17 @@ a9c5699d70c63fdadaf7712c7fdfb1fbb4b931ac,2026-12-06T00:46:51-05:00,commit,Use Ar
 d76dbfba482d4e43f0529d4a9398609b0604b384,2026-12-06T21:59:51-05:00,commit,Show all three Christmas Quiz previews in the README,1,39,5,0,christmas-quiz
 376bae94c4e7d4bdc520534723569032789101cb,2026-12-07T06:56:46-05:00,commit,Make the Christmas quiz theme selectable,8,195,47,0,christmas-quiz
 924ac50e39b76bb7f0df6e2b5fbc20ce62e35761,2026-12-07T07:04:43-05:00,commit,Split Classic and Jeopardy into separate quiz projects,39,1342,1288,16,(root) | christmas-quiz | projects | quiz-classic | quiz-jeopardy
+7266cb843870617c1c7bbe5c5a83767d4acab25c,2026-12-07T08:52:03-05:00,commit,Add dated balance history mutations and account-level payoff forecasts,1,111,0,0,debt-payoff
+402e3dc0a75ce5a38672a01019c4c14dbf5850e9,2026-12-07T08:52:52-05:00,commit,"Build focused payment dashboard, bulk updates, history and chart controls",1,41,0,0,debt-payoff
+33e9a21f5eca05dc79ccde9fef85645df48f2242,2026-12-07T08:53:24-05:00,commit,Add interactive historical and future chart with account toggles and remembered filters,1,61,0,0,debt-payoff
+af61a05e0d38beae91720ec8b7c934c869227a7c,2026-12-07T08:53:43-05:00,commit,Prioritize payment dashboard and move administration and full loan forms behind disclosure panels,1,22,71,0,debt-payoff
+aaacfaae1dc06085d75fd016a02dbba1373c216c,2026-12-07T08:54:20-05:00,commit,Complete 1.2.0 dashboard integration: dashboard.php,1,9,3,0,debt-payoff
+90489aea65d13f506fd814dec7c9c859aa7b4676,2026-12-07T08:54:22-05:00,commit,Complete 1.2.0 dashboard integration: config.php,1,8,3,0,debt-payoff
+c7879d39a14a000f8664d29afa44145d94374516,2026-12-07T08:54:25-05:00,commit,Complete 1.2.0 dashboard integration: import.php,1,10,0,0,debt-payoff
+3492603f2208e6ff3c9f105b1210537ee9dc989b,2026-12-07T08:54:27-05:00,commit,Complete 1.2.0 dashboard integration: style.css,1,16,0,0,debt-payoff
+aca84421936a5610ff1add49dcdc938efdbf8935,2026-12-07T08:54:30-05:00,commit,Complete 1.2.0 dashboard integration: VERSION.txt,1,1,1,0,debt-payoff
+81ea735d202aefb829cd87d6df8250d23d9a8dbd,2026-12-07T08:54:34-05:00,commit,Complete 1.2.0 dashboard integration: CHANGELOG.md,1,7,0,0,debt-payoff
+a8dfedd5be2e5af46393bbcef9d1b9c36eca73f1,2026-12-07T08:54:36-05:00,commit,Complete 1.2.0 dashboard integration: README.md,1,3,0,0,debt-payoff
+0dead103a928fad368c68b618295488e1cc21efa,2026-12-07T08:54:54-05:00,commit,Reject direct requests to dashboard partial,1,1,0,0,debt-payoff
+47ad6060a68fa67d5d83cf37d3a0354e19396aa9,2026-12-07T08:54:56-05:00,commit,Add fictional regression tests for historical observations and payoff allocations,1,21,0,0,debt-payoff
+e5f19a140b0ab02f0cd2899dfa8bd3a672ac8c5e,2026-12-07T08:58:37-05:00,merge,Merge pull request #220 from jasrasr/debt-payoff-v1-2-dashboard,11,308,75,0,debt-payoff
