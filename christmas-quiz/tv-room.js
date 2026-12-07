@@ -76,7 +76,7 @@ function shareTVRoom(mode, button, getState, report) {
 
   function send(state, credentials = {}) {
     return postTVRoom({
-      mode, state, ...credentials,
+      mode, state, theme:document.body.dataset.theme, ...credentials,
       timerMs: timerMilliseconds(mode,state)
     });
   }
@@ -305,7 +305,7 @@ function watchTVRoom(mode, room, render, report) {
       }
       if (disconnected || data.revision !== revision) {
         report('');
-        render(data.state);
+        render(data.state,data.theme);
         revision = data.revision;
       }
       disconnected = false;

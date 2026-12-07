@@ -7,6 +7,8 @@ async function editSavedJeopardy(link, pictures, getCredentials, applyChanges) {
     <form>
       <h2>Edit saved board</h2>
       <p>These edits apply to this saved game. Your private and TV links stay the same.</p>
+      <label for="savedBoardTheme">Theme</label>
+      <select id="savedBoardTheme" disabled><option value="year-round">Year-round</option><option value="christmas">Christmas</option></select>
       <label for="boardEditTarget">What to edit</label>
       <select id="boardEditTarget"></select>
       <label class="board-editor-title">Column title <input type="text" maxlength="60"></label>
@@ -20,7 +22,8 @@ async function editSavedJeopardy(link, pictures, getCredentials, applyChanges) {
   document.body.append(dialog);
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});
   const form=dialog.querySelector('form');
-  const target=dialog.querySelector('select');
+  const target=dialog.querySelector('#boardEditTarget');
+  const theme=dialog.querySelector('#savedBoardTheme');
   const status=dialog.querySelector('[role="status"]');
   const save=dialog.querySelector('[type="submit"]');
   const close=dialog.querySelector('[type="button"]');
@@ -32,7 +35,7 @@ async function editSavedJeopardy(link, pictures, getCredentials, applyChanges) {
   const original=[];
   const draft=[];
   const changes=new Map();
-  let revision;
+  let revision, savedTheme;
   close.onclick=()=>dialog.close();
 
   function option(group,label,entry){
@@ -79,6 +82,14 @@ async function editSavedJeopardy(link, pictures, getCredentials, applyChanges) {
     const saved=await postTVRoom({mode:'jeopardy',action:'inspect-setup',...link});
     if(!dialog.open)return;
     revision=saved.revision;
+    savedTheme=theme.value=quizTheme(saved.setup.theme);
+    theme.disabled=false;
+    theme.onchange=()=>{
+      if(theme.value===savedTheme)changes.delete('theme');
+      else changes.set('theme',{theme:theme.value});
+      save.disabled=!changes.size;
+      status.textContent='';
+    };
     saved.setup.board.columns.forEach((column,c)=>{
       const group=document.createElement('optgroup');
       group.label=column.title;
@@ -99,7 +110,7 @@ async function editSavedJeopardy(link, pictures, getCredentials, applyChanges) {
   form.onsubmit=async event=>{
     event.preventDefault();
     if(!changes.size||save.disabled)return;
-    save.disabled=close.disabled=target.disabled=true;
+    save.disabled=close.disabled=target.disabled=theme.disabled=true;
     Object.values(fields).forEach(input=>input.disabled=true);
     status.textContent='Saving changes…';
     try{
@@ -108,7 +119,8 @@ async function editSavedJeopardy(link, pictures, getCredentials, applyChanges) {
         revision,edits:[...changes.values()]
       });
       revision=saved.revision;
-      changes.forEach((entry,index)=>{original[index]={...entry}});
+      savedTheme=theme.value;
+      changes.forEach((entry,index)=>{if(index!=='theme')original[index]={...entry}});
       changes.clear();
       applyChanges(saved);
       status.textContent='Board changes saved.';
@@ -116,7 +128,7 @@ async function editSavedJeopardy(link, pictures, getCredentials, applyChanges) {
       status.textContent=error.message;
     }finally{
       save.disabled=!changes.size;
-      close.disabled=target.disabled=false;
+      close.disabled=target.disabled=theme.disabled=false;
       Object.values(fields).forEach(input=>input.disabled=false);
     }
   };

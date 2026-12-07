@@ -25,11 +25,11 @@ Changelog: 1.10.1 - Document open-ended Jeopardy and navigation contrast fix. 1.
 
 ## Quick start
 
-1. Open Classic or Jeopardy and choose your questions.
+1. Open Classic or Jeopardy, choose a theme, and select your questions.
 2. Select **Share TV link** and open it on the display computer. To set up now and host later, select **Save game setup** and keep both links.
 3. Start the game from the host page. If you saved a setup, open the **Private host link** on your phone and select **Start saved game**.
 
-The default bank includes 82 questions across Christian, Secular, and Minecraft Christmas categories. Use the category and difficulty filters to pick questions for your group.
+The default bank includes 82 questions across Christian, Secular, and Minecraft Christmas categories. Use the category and difficulty filters to pick questions for your group. **Year-round** is the default. Choose **Christmas** for the festive backgrounds, headers, waiting animations, and Jingle Bells during Final Jeopardy. Saved games and their TV displays use the theme you selected. Setups saved before theme selection use Year-round. To switch an existing Jeopardy setup, open its private link and choose **Edit saved board**.
 
 ## Design previews
 
@@ -77,7 +77,7 @@ The suggested board includes **Deck the Blocks! — Guess the Movie**, with Home
 
 Teams name the movie from the block-built scene. The host and TV see the picture and timer first, then the title after reveal. A missing or slow picture falls back to a text description without revealing the title. Pictures are bundled with the game, separate from Classic Trivia, the editable question bank, and Final Jeopardy. For a room with two screens, use one host browser and mirror its audience output if the room hardware supports it. Two independent browser profiles will not share the host's board.
 
-Daily Double and Final Jeopardy are independently optional and enabled by default. Daily Double randomly selects one board tile each time a game starts, including when a saved setup is started again. It is worth twice its value for all teams. Final Jeopardy uses a separate unused question, default #39, with manual wagering or tiebreaker rules. Final Jeopardy has its own timer. Leave it blank to use twice the regular clue time (60 seconds by default), or enter 5–600 seconds. Both show an announcement before the question and timer. The TV display enables clue and answer-reveal cues, a time's-up tone for each clue, bonus chimes, and chiptune Jingle Bells for the full Final Jeopardy countdown by default. If the browser blocks autoplay, click the TV page or its **Enable sound** button once. Use the sound button to mute the display. The host can mute the TV chimes from the bonus announcement. The host can finish regular play early with confirmation. After the final reveal and finish, remaining tiles are locked. The default 16-clue board plus both bonus features is estimated at 12 minutes 15 seconds with a 30-second regular countdown, 10 seconds per regular transition, 5 seconds for Daily Double and 30 seconds additional final-round overhead. Actual timing varies; no overall automatic deadline.
+Daily Double and Final Jeopardy are independently optional and enabled by default. Daily Double randomly selects one board tile each time a game starts, including when a saved setup is started again. It is worth twice its value for all teams. Final Jeopardy uses a separate unused question, default #39, with manual wagering or tiebreaker rules. Final Jeopardy has its own timer. Leave it blank to use twice the regular clue time (60 seconds by default), or enter 5–600 seconds. Both show an announcement before the question and timer. The TV display enables clue and answer-reveal cues, a time's-up tone for each clue, bonus chimes, and thinking music for the full Final Jeopardy countdown by default. The Christmas theme uses chiptune Jingle Bells. If the browser blocks autoplay, click the TV page or its **Enable sound** button once. Use the sound button to mute the display. The host can mute the TV chimes from the bonus announcement. The host can finish regular play early with confirmation. After the final reveal and finish, remaining tiles are locked. The default 16-clue board plus both bonus features is estimated at 12 minutes 15 seconds with a 30-second regular countdown, 10 seconds per regular transition, 5 seconds for Daily Double and 30 seconds additional final-round overhead. Actual timing varies; no overall automatic deadline.
 
 ## Category and difficulty
 
@@ -98,6 +98,10 @@ Each record has separate `category` (Christian, Secular or Minecraft Christmas) 
 - Confirm generated project index before merging and check deployed URL after sync.
 
 ## Changelog
+
+### December 7, 2026
+
+- **Themes:** Default Classic and Jeopardy to a year-round stage. The selectable Christmas theme restores the holiday backgrounds, headers, waiting animations, and Final Jeopardy music. The theme travels with the saved setup and TV display.
 
 ### December 6, 2026
 

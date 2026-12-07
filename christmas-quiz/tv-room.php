@@ -34,6 +34,13 @@ function savedRoom(array $rooms, string $room, string $setupKey, string $mode, i
 function editedBoard(array $board, array $edits): array
 {
     foreach ($edits as $edit) {
+        if (array_key_exists('theme', $edit)) {
+            if (!in_array($edit['theme'], ['year-round', 'christmas'], true)) {
+                throw new InvalidArgumentException('Choose a valid theme.');
+            }
+            $board['theme'] = $edit['theme'];
+            continue;
+        }
         $column = $edit['column'] ?? null;
         if (array_key_exists('title', $edit)) {
             $title = $edit['title'];
@@ -90,6 +97,7 @@ try {
             'state' => $record['state'],
             'revision' => $record['revision'],
             'serverTime' => $serverTime,
+            'theme' => $record['state']['theme'] ?? $record['theme'] ?? 'year-round',
         ]);
     }
 
@@ -124,7 +132,7 @@ try {
         $edits = $body['edits'] ?? null;
         $expected = $body['revision'] ?? null;
         $hostKey = $body['hostKey'] ?? null;
-        if (!is_array($edits) || !array_is_list($edits) || !$edits || count($edits) > 43
+        if (!is_array($edits) || !array_is_list($edits) || !$edits || count($edits) > 44
             || array_filter($edits, static fn($edit) => !is_array($edit)) || !is_int($expected)) {
             respond(422, ['error' => 'Invalid board changes.']);
         }
@@ -145,6 +153,9 @@ try {
                 $record['hostHash'] = hash('sha256', $newHostKey);
             }
             $record['setup']['board'] = editedBoard($record['setup']['board'], $edits);
+            if (isset($record['setup']['board']['theme'])) {
+                $record['theme'] = $record['setup']['theme'] = $record['setup']['board']['theme'];
+            }
             $record['revision']++;
             $rooms[$room] = $record;
             return $rooms;
@@ -236,10 +247,11 @@ try {
         $state['deadline'] = $serverTime + $remaining;
     }
 
+    $theme = ($setup['theme'] ?? $body['theme'] ?? null) === 'christmas' ? 'christmas' : 'year-round';
     if (!isset($body['room'])) {
         $room = bin2hex(random_bytes(16));
         $hostKey = bin2hex(random_bytes(32));
-        JsonStore::update($path, static function (array $rooms) use ($room, $hostKey, $now, $mode, $state, $saved, $setup): array {
+        JsonStore::update($path, static function (array $rooms) use ($room, $hostKey, $now, $mode, $state, $saved, $setup, $theme): array {
             $rooms = array_filter($rooms, static fn(array $record): bool => $record['expires'] > $now);
             if (count(array_filter($rooms, static fn(array $record): bool => isset($record['setupHash']) === $saved)) >= 32) throw new OverflowException();
             $rooms[$room] = [
@@ -247,6 +259,7 @@ try {
                 'hostHash' => $saved ? null : hash('sha256', $hostKey),
                 'expires' => $now + ($saved ? 30 * 86400 : 86400),
                 'revision' => 0,
+                'theme' => $theme,
                 'state' => $state,
             ];
             if ($saved) {
@@ -265,7 +278,7 @@ try {
         || !is_int($revision) || $revision < 1) {
         respond(403, ['error' => 'Host credentials required.']);
     }
-    JsonStore::update($path, static function (array $rooms) use ($room, $hostKey, $now, $mode, $state, $revision): array {
+    JsonStore::update($path, static function (array $rooms) use ($room, $hostKey, $now, $mode, $state, $revision, $theme): array {
         $record = $rooms[$room] ?? null;
         if (!$record || $record['expires'] <= $now
             || $record['mode'] !== $mode || !isset($record['hostHash']) || !hash_equals($record['hostHash'], hash('sha256', $hostKey))) {
@@ -274,6 +287,7 @@ try {
         if ($revision > $record['revision']) {
             $record['revision'] = $revision;
             $record['state'] = $state;
+            $record['theme'] = $theme;
             $rooms[$room] = $record;
         }
         return $rooms;
