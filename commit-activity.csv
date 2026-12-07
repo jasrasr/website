@@ -2481,3 +2481,4 @@ a27cbfca7368201bf6790c629b790af12287b792,2026-12-06T00:35:38-05:00,commit,Animat
 5f3a387933cc71df5b04e9cd10aa177c7549119c,2026-12-06T00:44:06-05:00,commit,Play Jingle Bells and a time-up cue in Jeopardy,2,35,10,0,christmas-quiz
 a9c5699d70c63fdadaf7712c7fdfb1fbb4b931ac,2026-12-06T00:46:51-05:00,commit,Use Arial for Jeopardy column headers,4,3,3,0,christmas-quiz
 50aca82260d1cef06c6d0fd4aa843c5e74cb2956,2026-12-06T21:58:23-05:00,commit,"Add screenshot images for admin, classic, and jeopardy themes",3,0,0,3,christmas-quiz
+d76dbfba482d4e43f0529d4a9398609b0604b384,2026-12-06T21:59:51-05:00,commit,Show all three Christmas Quiz previews in the README,1,39,5,0,christmas-quiz
