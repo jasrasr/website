@@ -2483,3 +2483,4 @@ a9c5699d70c63fdadaf7712c7fdfb1fbb4b931ac,2026-12-06T00:46:51-05:00,commit,Use Ar
 50aca82260d1cef06c6d0fd4aa843c5e74cb2956,2026-12-06T21:58:23-05:00,commit,"Add screenshot images for admin, classic, and jeopardy themes",3,0,0,3,christmas-quiz
 d76dbfba482d4e43f0529d4a9398609b0604b384,2026-12-06T21:59:51-05:00,commit,Show all three Christmas Quiz previews in the README,1,39,5,0,christmas-quiz
 376bae94c4e7d4bdc520534723569032789101cb,2026-12-07T06:56:46-05:00,commit,Make the Christmas quiz theme selectable,8,195,47,0,christmas-quiz
+924ac50e39b76bb7f0df6e2b5fbc20ce62e35761,2026-12-07T07:04:43-05:00,commit,Split Classic and Jeopardy into separate quiz projects,39,1342,1288,16,(root) | christmas-quiz | projects | quiz-classic | quiz-jeopardy
