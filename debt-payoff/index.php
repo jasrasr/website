@@ -1,13 +1,17 @@
 <?php
 /*
     Debt Payoff Planner
-    Revision: 1.1.0
+    Revision: 1.2.0
     Description: Main dashboard with login, registration, shared viewer/editor debt access, reversible audit history, daily backup and recovery controls, per-loan amortization tables, top-nav access to the rendered readme, and a once-per-update notice.
 */
 
 declare(strict_types=1);
 
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/dashboard.php';
+header('Cache-Control: no-store');
+$strategy = $_POST['strategy'] ?? $_GET['strategy'] ?? 'avalanche';
+if (!in_array($strategy,['avalanche','snowball','standard'],true)) $strategy='avalanche';
 
 $flash = '';
 $csvPreview = null;
@@ -65,7 +69,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $username = (string)$account['username'];
         $targetDatasetOwner = resolveDatasetOwner($username, (string)($_POST['dataset_owner'] ?? $_GET['dataset'] ?? $username));
 
-        if (in_array($action, ['csv_preview','csv_commit','csv_export'], true)) {
+        if (in_array($action,['save_observations','delete_observation'],true)) {
+            try {
+                if ($targetDatasetOwner !== ($_POST['dataset_owner']??null) || !canEditDataset($username,$targetDatasetOwner)) throw new InvalidArgumentException('Edit access required.');
+                if (!$sharedIdentity && (empty($_SESSION['dp_dashboard_csrf']) || !is_string($_POST['dashboard_csrf']??null) || !hash_equals($_SESSION['dp_dashboard_csrf'],$_POST['dashboard_csrf']))) throw new InvalidArgumentException('Reload and retry.');
+                if ($action==='delete_observation' && ($_POST['confirm_delete']??'')!=='yes') throw new InvalidArgumentException('Confirm deletion first.');
+                if (!is_array($_POST['updates']??null)) throw new InvalidArgumentException('Invalid update.');
+                dpSaveObservations($targetDatasetOwner,$username,$_POST['updates'],$action==='delete_observation');
+                $flash='Balance history saved; payoff forecast recalculated.';
+            } catch (InvalidArgumentException|JsonException $ex) { $error=$ex->getMessage(); }
+        } elseif (in_array($action, ['csv_preview','csv_commit','csv_export'], true)) {
             try {
                 if (!canAccessDataset($username, $targetDatasetOwner) || $targetDatasetOwner !== (string)($_POST['dataset_owner'] ?? '')) throw new InvalidArgumentException('Dataset access denied.');
                 if (!$sharedIdentity && (!is_string($_POST['csv_csrf']??null) || empty($_SESSION['dp_csv_csrf']) || !hash_equals($_SESSION['dp_csv_csrf'],$_POST['csv_csrf']))) throw new InvalidArgumentException('Reload the page and retry.');
@@ -254,7 +267,7 @@ endif;
 
 $currentUsername = (string)$currentAccount['username'];
 $accessibleDatasets = accessibleDatasetsForUser($currentUsername);
-$datasetOwner = resolveDatasetOwner($currentUsername, (string)($_GET['dataset'] ?? $currentUsername));
+$datasetOwner = resolveDatasetOwner($currentUsername, (string)($_POST['dataset_owner'] ?? $_GET['dataset'] ?? $currentUsername));
 $datasetPermission = getSharePermission($datasetOwner, $currentUsername) ?? 'owner';
 $canEditCurrentDataset = canEditDataset($currentUsername, $datasetOwner);
 $isOwnDataset = $datasetOwner === $currentUsername;
@@ -313,11 +326,6 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
                 Viewing <strong><?= h($datasetOwner) ?></strong>'s data as <strong><?= h(ucfirst($datasetPermission)) ?></strong>.
             </p>
         </div>
-        <div class="status-box">
-            <strong>Loans:</strong> <?= count($loans) ?><br>
-            <strong>Total debt:</strong> <?= h(currency($metrics['total_debt'])) ?><br>
-            <strong>Monthly minimums:</strong> <?= h(currency($metrics['total_minimums'])) ?>
-        </div>
     </header>
 
     <?php if ($error !== ''): ?>
@@ -333,6 +341,9 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
     </section>
     <?php endif; ?>
 
+    <nav class="dp-section-nav"><a href="#payments">Payments</a><a href="#quick-update">Update balances</a><a href="#forecast">Forecast</a><a href="#history">History</a><a href="#settings">Settings</a></nav>
+    <?php require __DIR__ . '/dashboard-view.php'; ?>
+    <details class="card" id="settings" <?= $csvPreview !== null ? 'open' : '' ?>><summary>Settings — CSV, sharing, backups and audit</summary>
     <section class="card">
         <h2>CSV Import / Export</h2>
         <?php $_SESSION['dp_csv_csrf'] ??= bin2hex(random_bytes(32)); ?>
@@ -440,45 +451,6 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
         <?php endif; ?>
     </section>
 
-    <section class="stats-grid">
-        <div class="card stat-card"><strong>Total debt</strong><span><?= h(currency($metrics['total_debt'])) ?></span></div>
-        <div class="card stat-card"><strong>Total original balance</strong><span><?= h(currency($metrics['total_original_balance'])) ?></span></div>
-        <div class="card stat-card"><strong>Paid down so far</strong><span><?= h(currency($metrics['total_paid_down'])) ?></span></div>
-        <div class="card stat-card"><strong>Weighted APR</strong><span><?= h(pct($metrics['weighted_apr'])) ?></span></div>
-        <div class="card stat-card"><strong>Baseline interest</strong><span><?= h(currency($metrics['baseline_interest'])) ?></span></div>
-        <div class="card stat-card"><strong>Current accelerated interest</strong><span><?= h(currency($metrics['accelerated_interest'])) ?></span></div>
-        <div class="card stat-card"><strong>Interest savings</strong><span><?= h(currency($metrics['interest_savings'])) ?></span></div>
-        <div class="card stat-card"><strong>Latest projected payoff</strong><span><?= h(payoffDateLabel($metrics['latest_projected_date'])) ?></span></div>
-    </section>
-
-    <section class="two-column">
-        <form method="post" class="card">
-            <?= debtPayoffCsrfField() ?>
-            <h2>Strategy Budget</h2>
-            <input type="hidden" name="action" value="save_strategy">
-            <input type="hidden" name="dataset_owner" value="<?= h($datasetOwner) ?>">
-            <label>Monthly extra budget available for strategy comparison
-                <input type="number" step="0.01" min="0" name="strategy_extra_budget" value="<?= h((string)$strategyBudget) ?>">
-            </label>
-            <div class="actions">
-                <button type="submit"<?= $canEditCurrentDataset ? '' : ' disabled' ?>>Save Strategy Budget</button>
-            </div>
-            <p class="small">This compares the debt snowball method against the highest-APR avalanche method using the same extra monthly payoff budget.</p>
-        </form>
-
-        <div class="card">
-            <h2>What This Baseline Covers</h2>
-            <ul class="plain-list">
-                <li>Private user registration and login</li>
-                <li>Debt tracking across multiple loan types and categories</li>
-                <li>Per-loan payoff modeling with extra monthly, annual blue moon, and lump-sum payments</li>
-                <li>Snowball and avalanche strategy comparisons</li>
-                <li>Admin-only user management that does not reveal loan contents</li>
-                <li>Owner-controlled sharing with viewer or editor access</li>
-            </ul>
-        </div>
-    </section>
-
     <?php if ($isOwnDataset): ?>
     <section class="two-column">
         <div class="card">
@@ -569,30 +541,8 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
     </section>
     <?php endif; ?>
 
-    <section class="two-column">
-        <div class="card">
-            <h2>Snowball Plan</h2>
-            <p class="small">Smallest balance first. Good for faster account count reduction and momentum.</p>
-            <div class="summary-grid">
-                <div><strong>Debt-free</strong><span><?= h(payoffDateLabel($snowball['payoff_date'])) ?></span></div>
-                <div><strong>Months</strong><span><?= h((string)$snowball['months']) ?></span></div>
-                <div><strong>Interest</strong><span><?= h(currency($snowball['interest_total'])) ?></span></div>
-                <div><strong>Target now</strong><span><?= h($snowball['timeline'][0]['target'] ?? 'None') ?></span></div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>Avalanche Plan</h2>
-            <p class="small">Highest APR first. Good for the least interest cost.</p>
-            <div class="summary-grid">
-                <div><strong>Debt-free</strong><span><?= h(payoffDateLabel($avalanche['payoff_date'])) ?></span></div>
-                <div><strong>Months</strong><span><?= h((string)$avalanche['months']) ?></span></div>
-                <div><strong>Interest</strong><span><?= h(currency($avalanche['interest_total'])) ?></span></div>
-                <div><strong>Target now</strong><span><?= h($avalanche['timeline'][0]['target'] ?? 'None') ?></span></div>
-            </div>
-        </div>
-    </section>
-
+    </details>
+    <details class="card" id="account-details"><summary>Account setup and full amortization tables</summary>
     <?php if ($canEditCurrentDataset): ?>
     <section class="card">
         <h2>Add Loan</h2>
@@ -845,6 +795,7 @@ $auditEntries = $isOwnDataset ? array_slice(readAuditEntries($datasetOwner), 0, 
         </details>
     </section>
     <?php endforeach; ?>
+    </details>
 </main>
 </body>
 </html>
