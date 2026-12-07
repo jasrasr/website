@@ -10,8 +10,8 @@ declare(strict_types=1);
 date_default_timezone_set('America/New_York');
 
 const APP_NAME = 'Debt Payoff Planner';
-const APP_REVISION = '1.1.0';
-const APP_UPDATED = '2026-12-01';
+const APP_REVISION = '1.2.0';
+const APP_UPDATED = '2026-12-07';
 const DATA_DIR = __DIR__ . '/data';
 const USER_DATA_DIR = DATA_DIR . '/users';
 const BACKUP_DATA_DIR = DATA_DIR . '/backups';
@@ -851,7 +851,11 @@ function saveLoan(string $username, array $payload): void
 
     foreach ($data['loans'] as $index => $loan) {
         if (($loan['id'] ?? '') === $loanId && $loanId !== '') {
-            $data['loans'][$index] = normalizeLoanPayload($payload, $loan);
+            $edited = normalizeLoanPayload($payload, $loan);
+            if (isset($loan['observations']) && ((float)$loan['current_balance'] !== (float)$edited['current_balance'] || (float)$loan['apr'] !== (float)$edited['apr'] || (float)$loan['monthly_payment'] !== (float)$edited['monthly_payment'])) {
+                throw new InvalidArgumentException('Update balance, APR and minimum through dated balance history. Save account settings separately.');
+            }
+            $data['loans'][$index] = $edited;
             $updated = true;
             break;
         }
@@ -1430,6 +1434,7 @@ function humanBytes(int $bytes): string
 }
 
 require_once __DIR__ . '/import.php';
+require_once __DIR__ . '/dashboard.php';
 require_once __DIR__ . '/identity.php';
 
 if (debtPayoffIdentityConfig() === null) {

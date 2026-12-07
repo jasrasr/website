@@ -109,6 +109,16 @@ function dpImport(array $data, array $rows): array {
         $loan['import_meta']=array_replace($old['import_meta']??[],$meta);
         $loan['flex_plans']=isset($row['flex_plans_json']) && $row['flex_plans_json']!==''?$row['plans']:($old['flex_plans']??[]);
         $loan['flex_plans']=dpPlans($loan['flex_plans'],$loan['current_balance'],$loan['monthly_payment']);
+        if (isset($old['observations'])) {
+            $date=$row['balance_date']??'';
+            if ($date==='') throw new InvalidArgumentException('Dated history requires a CSV balance date.');
+            $entryId=''; foreach ($old['observations'] as $entry) if ($entry['date']===$date) { $entryId=$entry['id']; break; }
+            $unchanged=(float)$old['current_balance']===(float)$loan['current_balance'] && (float)$old['apr']===(float)$loan['apr'] && (float)$old['monthly_payment']===(float)$loan['monthly_payment'] && $date===($old['import_meta']['balance_date']??'');
+            if (!$unchanged) {
+                if ($entryId!=='') throw new InvalidArgumentException('A dated entry already exists for this CSV date; edit History instead.');
+                $loan=dpChangeObservation($loan,['date'=>$date,'balance'=>$loan['current_balance'],'apr'=>$loan['apr'],'minimum'=>$loan['monthly_payment'],'mode'=>'quick','notes'=>'CSV import']);
+            }
+        }
         if ($old !== null && json_encode($old, JSON_THROW_ON_ERROR) === json_encode($loan, JSON_THROW_ON_ERROR)) {
             $loan = $old;
         }
