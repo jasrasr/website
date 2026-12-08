@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jason Lamb · Projects &amp; Short Links</title>
+<meta name="description" content="Explore Jason Lamb’s web projects, tech tools, and short links, including browser utilities, games, and automation experiments.">
+<link rel="canonical" href="https://jasr.me/">
+<link rel="alternate" type="text/markdown" href="https://jasr.me/index.md" title="Homepage in Markdown">
+<!-- Structured data -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+/* ================= Base ================= */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #0f1115;
+  color: #e6e6e6;
+}
+
+/* ================= Header ================= */
+header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #1f2430;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+header p {
+  margin: 0.25rem 0 0;
+  color: #9aa4b2;
+}
+
+/* ================= Layout ================= */
+main {
+  display: grid;
+  grid-template-columns: 35% 65%;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+main > section {
+  min-width: 0; /* prevents overflow */
+}
+
+/* ================= Headings ================= */
+h2 {
+  margin-top: 0;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9aa4b2;
+}
+
+h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+}
+
+/* ================= Project Cards ================= */
+.card {
+  background: #151922;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card a {
+  color: #7dd3fc;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.card p {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+/* ================= Links Table ================= */
+.links-table-wrapper {
+  max-height: 70vh;
+  overflow: auto;
+}
+
+.links-table-wrapper input {
+  width: 100%;
+  padding: 0.6rem;
+  margin-bottom: 0.75rem;
+  border-radius: 6px;
+  border: none;
+  background: #1f2430;
+  color: #e6e6e6;
+}
+
+.links-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.links-table th {
+  position: sticky;
+  top: 0;
+  background: #151922;
+  padding: 0.6rem;
+  text-align: left;
+  color: #9aa4b2;
+  border-bottom: 1px solid #1f2430;
+  cursor: pointer;
+  user-select: none;
+}
+
+.links-table th:hover {
+  color: #e6e6e6;
+}
+
+.links-table td {
+  padding: 0.55rem;
+  border-bottom: 1px solid #1f2430;
+}
+
+.links-table tr:hover {
+  background: #1a1f2b;
+}
+
+.links-table a {
+  color: #7dd3fc;
+  text-decoration: none;
+}
+
+.links-table a:hover {
+  text-decoration: underline;
+}
+
+/* ================= Footer ================= */
+.site-footer {
+  border-top: 1px solid #1f2430;
+  margin-top: 3rem;
+  padding: 1.5rem 2rem;
+  background: #0f1115;
+  color: #9aa4b2;
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-right {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.footer-right a {
+  color: #7dd3fc;
+  text-decoration: none;
+}
+
+.footer-right a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>jasr.me</h1>
+  <p>Projects & Short Links</p>
+</header>
+
+<main>
+
+<!-- ================= Projects ================= -->
+<section>
+  <h2>Projects</h2>
+  <p><a href="/github/projects/">Browse the project catalogue</a></p>
+
+  <h3>Production Ready - Actively in Use</h3>
+
+  <div class="card">
+    <a href="#">YOURLS</a>
+    <p>Self-hosted URL shortener and link management. No page, you can see links to the right on this page.</p>
+  </div>
+
+  <div class="card">
+    <a href="/secure">Secure Notes</a>
+    <p>One-time secure text links that expire after X days. This is a great tool to send passwords or other confidential info. Nothing is stored on the server after expiration date. Forked from PrivateBin.</p>
+  </div>
+
+  <div class="card">
+    <a href="/password-generator">Password Generator</a>
+    <p>Cryptographically strong random password generator. Dynamic updating based on a selections. Future will be a history box.</p>
+  </div>
+
+  <h3>Final Stages - Finishing Touches</h3>
+
+    <div class="card">
+    <a href="/weather">Weather Dashboard</a>
+    <p>Custom weather dashboard using OpenWeather API.</p>
+  </div>
+
+  <div class="card">
+    <a href="/mpg">MPG Tracker</a>
+    <p>JSON-based fuel logging with charts, history, and exports.</p>
+  </div>
+
+    <div class="card">
+    <a href="/custom-directory">Custom Directory</a>
+    <p>Custom web-based directory with colors, sorting, downloading, searching (pending).</p>
+  </div>
+
+<h3>In Development - Still Working Out Bugs</h3>
+
+  <div class="card">
+    <a href="/box">QR Box Inventory</a>
+    <p>Per-user QR inventory with admin controls.</p>
+  </div>
+
+
+
+<!--
+  <div class="card">
+    <a href="/file-manager">File Manager</a>
+    <p>Custom web-based file manager with controlled access.</p>
+  </div>
+  -->
+
+<h3>Alpha Stage - Just starting</h3>
+
+  <div class="card">
+    <a href="/updates">Software Updates Tracker</a>
+    <p>Tracks current versions of apps I use on a regular basis.</p>
+  </div>
+
+
+
+
+<!--
+  <div class="card">
+    <a href="/speedtest">Speed Test</a>
+    <p>Lightweight bandwidth and latency testing.</p>
+  </div>
+  -->
+
+
+
+  <!-- <h3>Infrastructure</h3> -->
+
+</section>
+
+
+
+<!-- ================= Short Links Table ================= -->
+<section>
+  <h2>Short Links</h2>
+
+  <div class="links-table-wrapper">
+    <input type="text" placeholder="Search links…" onkeyup="filterTable(this.value)">
+
+    <table class="links-table" id="linksTable">
+      <thead>
+        <tr>
+          <th onclick="sortTable(0)">Short</th>
+          <th onclick="sortTable(1)">Description</th>
+          <th onclick="sortTable(2)">Created</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+<tbody>
+  <tr><td>1</td><td>JasonLamb.ME –MY HOME PAGE</td><td>8/30/2022</td><td><a href="/1">jasr.me/1</a></td></tr>
+  <tr><td>2</td><td>Security vs Complexity – How to set a secure password</td><td>9/22/2022</td><td><a href="/2">jasr.me/2</a></td></tr>
+  <tr><td>3</td><td>About</td><td>11/30/2023</td><td><a href="/3">jasr.me/3</a></td></tr>
+  <tr><td>5</td><td>Fake Recall Notice</td><td>2/5/2024</td><td><a href="/5">jasr.me/5</a></td></tr>
+  <tr><td>icw</td><td>Intro – icwnow.com</td><td>8/30/2022</td><td><a href="/icw">jasr.me/icw</a></td></tr>
+  <tr><td>7</td><td>Chatbot</td><td>10/3/2024</td><td><a href="/7">jasr.me/7</a></td></tr>
+  <tr><td>8</td><td>AI Questions About This Site and Me</td><td>3/22/2024</td><td><a href="/8">jasr.me/8</a></td></tr>
+  <tr><td>ofc</td><td>Office 365 Login | Microsoft Office</td><td>9/15/2022</td><td><a href="/ofc">jasr.me/ofc</a></td></tr>
+  <tr><td>fb</td><td>Jason Lamb | Facebook</td><td>9/23/2022</td><td><a href="/fb">jasr.me/fb</a></td></tr>
+  <tr><td>99</td><td>Shop – Jason Lamb .ME</td><td>10/18/2022</td><td><a href="/99">jasr.me/99</a></td></tr>
+  <tr><td>249</td><td>Boy</td><td>5/10/2024</td><td><a href="/249">jasr.me/249</a></td></tr>
+  <tr><td>4</td><td>YouTube Playlist</td><td>10/8/2022</td><td><a href="/4">jasr.me/4</a></td></tr>
+  <tr><td>498</td><td>Girl</td><td>5/10/2024</td><td><a href="/498">jasr.me/498</a></td></tr>
+  <tr><td>facebook</td><td>Facebook – Jason Lamb</td><td>10/9/2022</td><td><a href="/facebook">jasr.me/facebook</a></td></tr>
+  <tr><td>1r</td><td>GUI Hung? Revert to CLI</td><td>11/5/2025</td><td><a href="/1r">jasr.me/1r</a></td></tr>
+  <tr><td>instagram</td><td>Instagram – jasrasr</td><td>10/9/2022</td><td><a href="/instagram">jasr.me/instagram</a></td></tr>
+  <tr><td>twitter</td><td>Twitter / X – jasrasr</td><td>10/9/2022</td><td><a href="/twitter">jasr.me/twitter</a></td></tr>
+  <tr><td>4g</td><td>Jason’s IT Tech Tips #1</td><td>1/20/2026</td><td><a href="/4g">jasr.me/4g</a></td></tr>
+  <tr><td>9u</td><td>Jason’s IT Tech Tips #2</td><td>1/26/2026</td><td><a href="/9u">jasr.me/9u</a></td></tr>
+  <tr><td>algonquin</td><td>Vacation – Off the Grid</td><td>7/26/2025</td><td><a href="/algonquin">jasr.me/algonquin</a></td></tr>
+  <tr><td>b</td><td>The History of My Web Domains</td><td>10/4/2023</td><td><a href="/b">jasr.me/b</a></td></tr>
+  <tr><td>baby</td><td>Boy or Girl?</td><td>5/10/2024</td><td><a href="/baby">jasr.me/baby</a></td></tr>
+  <tr><td>byew10</td><td>Goodbye Windows 10, Hello Windows 11</td><td>5/11/2023</td><td><a href="/byew10">jasr.me/byew10</a></td></tr>
+  <tr><td>carqr</td><td>Car QR</td><td>10/10/2024</td><td><a href="/carqr">jasr.me/carqr</a></td></tr>
+  <tr><td>contact</td><td>Contact</td><td>11/24/2024</td><td><a href="/contact">jasr.me/contact</a></td></tr>
+  <tr><td>resize</td><td>Adobe Express – Resize Image</td><td>11/10/2023</td><td><a href="/resize">jasr.me/resize</a></td></tr>
+  <tr><td>x</td><td>X (Twitter) – jasrasr</td><td>11/10/2023</td><td><a href="/x">jasr.me/x</a></td></tr>
+  <tr><td>domreg</td><td>Domain Registration</td><td>2/3/2024</td><td><a href="/domreg">jasr.me/domreg</a></td></tr>
+  <tr><td>f</td><td>Privacy</td><td>11/24/2024</td><td><a href="/f">jasr.me/f</a></td></tr>
+  <tr><td>linkedin</td><td>LinkedIn – Jason Lamb</td><td>11/29/2023</td><td><a href="/linkedin">jasr.me/linkedin</a></td></tr>
+  <tr><td>fourd</td><td>The Big Four Oh</td><td>12/15/2023</td><td><a href="/fourd">jasr.me/fourd</a></td></tr>
+  <tr><td>g</td><td>Securing Your Domains</td><td>11/29/2023</td><td><a href="/g">jasr.me/g</a></td></tr>
+  <tr><td>cv</td><td>Jason Lamb – Resume (CV)</td><td>11/30/2023</td><td><a href="/cv">jasr.me/cv</a></td></tr>
+  <tr><td>neighbor-wifi</td><td>This. Is. Great!</td><td>1/19/2024</td><td><a href="/neighbor-wifi">jasr.me/neighbor-wifi</a></td></tr>
+  <tr><td>patchmypc</td><td>Patch My PC – Home Updater</td><td>4/5/2024</td><td><a href="/patchmypc">jasr.me/patchmypc</a></td></tr>
+  <tr><td>bitwarden</td><td>Bitwarden – Register</td><td>8/27/2024</td><td><a href="/bitwarden">jasr.me/bitwarden</a></td></tr>
+  <tr><td>dog</td><td>Dog Licking Full Screen</td><td>1/7/2025</td><td><a href="/dog">jasr.me/dog</a></td></tr>
+  <tr><td>pw</td><td>Secure Password Generator</td><td>2/13/2025</td><td><a href="/pw">jasr.me/pw</a></td></tr>
+  <tr><td>n</td><td>SPAM Text Message – PSA</td><td>4/10/2025</td><td><a href="/n">jasr.me/n</a></td></tr>
+  <tr><td>newsletter</td><td>Newsletter – Jason Lamb</td><td>1/22/2026</td><td><a href="/newsletter">jasr.me/newsletter</a></td></tr>
+  <tr><td>gh</td><td>GitHub – jasrasr</td><td>5/27/2025</td><td><a href="/gh">jasr.me/gh</a></td></tr>
+  <tr><td>resume</td><td>Jason Lamb – Resume</td><td>9/23/2022</td><td><a href="/resume">jasr.me/resume</a></td></tr>
+  <tr><td>sub</td><td>Subscribe</td><td>11/24/2024</td><td><a href="/sub">jasr.me/sub</a></td></tr>
+  <tr><td>w</td><td>Izzy Tech Support</td><td>12/7/2023</td><td><a href="/w">jasr.me/w</a></td></tr>
+  <tr><td>y</td><td>Random Image</td><td>3/18/2024</td><td><a href="/y">jasr.me/y</a></td></tr>
+  <tr><td>youtube</td><td>YouTube</td><td>10/9/2022</td><td><a href="/youtube">jasr.me/youtube</a></td></tr>
+  <tr><td>z</td><td>AI Says Today – Day 1</td><td>10/10/2024</td><td><a href="/z">jasr.me/z</a></td></tr>
+</tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong>Jason Lamb</strong><br>
+      IT · Automation · PowerShell · Web
+    </div>
+    <div class="footer-right">
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/terms">Terms</a>
+      <a href="https://jasonlamb.me/privacy/">Privacy</a>
+      <a href="mailto:privacy@jasonlamb.me">Privacy email</a>
+      <a href="/resume">Resume</a>
+      <a href="/gh">GitHub</a>
+      <a href="/jasr2jl">Blog</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © <span id="year"></span> Jason Lamb. All rights reserved.
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+let sortDirection = {};
+
+function sortTable(col) {
+  const tbody = document.querySelector("#linksTable tbody");
+  const rows = Array.from(tbody.rows);
+  const dir = sortDirection[col] === "asc" ? "desc" : "asc";
+  sortDirection[col] = dir;
+
+  rows.sort((a, b) => {
+    let A = a.cells[col].innerText.trim();
+    let B = b.cells[col].innerText.trim();
+
+    if (col === 2) {
+      A = Date.parse(A) || 0;
+      B = Date.parse(B) || 0;
+    }
+
+    if (!isNaN(A) && !isNaN(B)) {
+      return dir === "asc" ? A - B : B - A;
+    }
+
+    return dir === "asc"
+      ? A.localeCompare(B, undefined, { numeric: true })
+      : B.localeCompare(A, undefined, { numeric: true });
+  });
+
+  rows.forEach(r => tbody.appendChild(r));
+}
+
+function filterTable(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll("#linksTable tbody tr").forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(q) ? "" : "none";
+  });
+}
+</script>
+
+<script defer src="https://jasr.me/github/webstats/assets/js/tracker.js"></script>
+<script defer src="/jasr-webmcp.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /admin
+Disallow: /css
+Disallow: /images
+Disallow: /includes
+Disallow: /js
+Disallow: /user
+
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+Sitemap: https://jasr.me/sitemap.xml

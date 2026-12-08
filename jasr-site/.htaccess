@@ -1,0 +1,35 @@
+ # BEGIN YOURLS
+  <IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Serve the homepage representations and public discovery routes before YOURLS.
+  RewriteRule ^(?:|index\.html|index\.md|about/?|terms/?|sitemap\.xml|llms\.txt|\.well-known/(?:ai-catalog\.json|mcp/server-card\.json)|mcp(?:/server-card)?)$ jasr-discovery.php [L]
+
+  # Route moved YOURLS admin, assets, and direct PHP endpoints.
+  RewriteRule ^admin/?$ /yourls/admin/ [L]
+  RewriteRule ^admin/(.*)$ /yourls/admin/$1 [L]
+
+  RewriteRule ^(css|images|js|user)/(.*)$ /yourls/$1/$2 [L]
+
+  RewriteRule ^(yourls-api|yourls-go|yourls-infos|yourls-loader)\.php$ /yourls/$1.php [L]
+
+  # Try /github/<request> before YOURLS handles unknown shortlinks.
+  RewriteCond %{REQUEST_URI} !^/github/
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/github%{REQUEST_URI} -f [OR]
+  RewriteCond %{DOCUMENT_ROOT}/github%{REQUEST_URI} -d
+  RewriteRule ^(.+?)/?$ /github/$1 [L]
+
+  # YOURLS default handler.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^.*$ /yourls/yourls-loader.php [L]
+
+  </IfModule>
+  # END YOURLS
+
+  ErrorDocument 404 /smart-404.php
+
+  AddType text/vcard .vcf
