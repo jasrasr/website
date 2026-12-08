@@ -2498,3 +2498,4 @@ a8dfedd5be2e5af46393bbcef9d1b9c36eca73f1,2026-12-07T08:54:36-05:00,commit,Comple
 0dead103a928fad368c68b618295488e1cc21efa,2026-12-07T08:54:54-05:00,commit,Reject direct requests to dashboard partial,1,1,0,0,debt-payoff
 47ad6060a68fa67d5d83cf37d3a0354e19396aa9,2026-12-07T08:54:56-05:00,commit,Add fictional regression tests for historical observations and payoff allocations,1,21,0,0,debt-payoff
 e5f19a140b0ab02f0cd2899dfa8bd3a672ac8c5e,2026-12-07T08:58:37-05:00,merge,Merge pull request #220 from jasrasr/debt-payoff-v1-2-dashboard,11,308,75,0,debt-payoff
+fb774e1fbc730492176157868d6ce683e61fb591,2026-12-08T01:49:04-05:00,commit,Add agent discovery and read-only project tools for jasr.me,8,1002,0,0,jasr-site
