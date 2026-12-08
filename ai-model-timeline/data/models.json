@@ -2232,6 +2232,30 @@
       "source_scope": "official_model_repository",
       "category": "coding",
       "notes": "First-party official Moonshot AI model repository."
+    },
+    {
+      "id": "m196",
+      "platform": "Google DeepMind",
+      "model": "Gemini 4 Live",
+      "release_date": "2026-12-02",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio"
+    },
+    {
+      "id": "m197",
+      "platform": "Google DeepMind",
+      "model": "Gemini 4 Live Translate",
+      "release_date": "2026-12-02",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio"
     }
   ],
   "quality_note": "Initial canonical dataset: sourced model inventory, not independent primary-page verification of every exact historical date. Do not silently elevate month precision to day precision.",
