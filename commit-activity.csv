@@ -2501,3 +2501,4 @@ e5f19a140b0ab02f0cd2899dfa8bd3a672ac8c5e,2026-12-07T08:58:37-05:00,merge,Merge p
 fb774e1fbc730492176157868d6ce683e61fb591,2026-12-08T01:49:04-05:00,commit,Add agent discovery and read-only project tools for jasr.me,8,1002,0,0,jasr-site
 1fa3674562d87e9847619c019568d0bef58e4813,2026-12-08T02:28:57-05:00,commit,Add Gemini 4 Live and Gemini 4 Live Translate to model inventory,1,24,0,0,ai-model-timeline
 97cb9581d79a34bc8a749efb763ff3deb76b1624,2026-12-11T09:45:37-05:00,merge,Merge pull request #221 from jasrasr/ai-model-timeline/gemini-4-live-v2.0.7,1,24,0,0,ai-model-timeline
+c6b7188a332cac3cd1c69ab1e301a500fc470c59,2026-12-11T16:32:54-05:00,commit,Add Edit and Back buttons to box view interface,1,11,3,0,box
