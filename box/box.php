@@ -4,12 +4,13 @@
  File: box.php
  Author: Jason Lamb (with help from AI)
  Created: 2026-01-18
- Modified: 2026-01-18
- Revision: 1.1
+ Modified: 2026-12-11
+ Revision: 1.2
 
  Changes:
    Rev 1.0 - Initial public read-only box view
    Rev 1.1 - update time to EST by default
+   Rev 1.2 - Add Edit button and Back to lookup button
 ===========================================================
 */
 
@@ -33,6 +34,9 @@ $name    = $box['name']    ?? 'Unnamed Box';
 $items   = $box['items']   ?? [];
 $count   = $box['count']   ?? count($items);
 $updated = $box['updated'] ?? 'Unknown';
+
+// Base URL of this folder, so links work for both ?c= and pretty URLs.
+$base = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/box/box.php'), '/\\') . '/';
 ?>
 <!doctype html>
 <html lang="en">
@@ -60,7 +64,11 @@ $updated = $box['updated'] ?? 'Unknown';
   <div class="card shadow-sm">
     <div class="card-body">
 
-      <h3 class="card-title"><?=htmlspecialchars($name)?></h3>
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+        <h3 class="card-title mb-0 me-auto"><?=htmlspecialchars($name)?></h3>
+        <a class="btn btn-primary btn-sm" href="<?=htmlspecialchars($base . 'edit_box.php?c=' . rawurlencode($code), ENT_QUOTES)?>">Edit</a>
+        <a class="btn btn-outline-secondary btn-sm" href="<?=htmlspecialchars($base, ENT_QUOTES)?>">&larr; Back</a>
+      </div>
 
       <p class="text-muted mb-1">
         <strong>Total items:</strong> <?=intval($count)?>
