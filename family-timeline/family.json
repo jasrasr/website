@@ -1,0 +1,10 @@
+{
+  "_note": "Placeholder. Replace the names and birth dates (YYYY-MM-DD) with your family. ci is the ball color, 0 to 7. Set hidden to true to start someone off the chart.",
+  "people": [
+    { "name": "Dad", "birth": "1980-01-01", "ci": 0, "hidden": false },
+    { "name": "Mommy", "birth": "1982-01-01", "ci": 1, "hidden": false },
+    { "name": "Big sister", "birth": "2015-01-01", "ci": 2, "hidden": false },
+    { "name": "Brother", "birth": "2018-01-01", "ci": 3, "hidden": false },
+    { "name": "Little sister", "birth": "2022-01-01", "ci": 4, "hidden": false }
+  ]
+}

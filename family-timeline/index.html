@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family age in days</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1a1a1a;background:#fff;margin:0;padding:16px}
+.edit{max-width:720px;margin:0 auto}
+h1{text-align:center}
+h1{font-size:22px;font-weight:500;margin:0 0 8px}
+h2{font-size:16px;font-weight:500;margin:24px 0 8px}
+.t1{fill:#1a1a1a}.t2{fill:#666}
+#date{text-align:center;font-size:20px;font-weight:500;margin:4px 0 12px}
+.ctl2{margin-top:10px;font-size:14px}
+.ctl{display:flex;align-items:center;gap:12px}
+button,input{font:inherit;font-size:14px;color:inherit}
+button{padding:8px 16px;border:1px solid #aaa;border-radius:8px;background:#fff;cursor:pointer}
+button:hover{background:#f2f2f2}
+input[type=text],input[type=date]{padding:7px 10px;border:1px solid #bbb;border-radius:8px;background:#fff;min-width:0}
+input[type=range]{flex:1}
+.row{flex-wrap:wrap;display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.sw{width:16px;height:16px;border-radius:50%;flex:none;border:1px solid}
+.row input[type=text]{flex:1;min-width:120px}
+.btns{display:flex;gap:8px;margin-top:8px}
+.note{font-size:13px;color:#666;margin:8px 0 0}
+@media (prefers-color-scheme:dark){
+body{background:#1f1f1f;color:#eee}
+.t1{fill:#eee}.t2{fill:#aaa}
+button,input[type=text],input[type=date]{background:#2a2a2a;color:#eee;border-color:#666}
+button:hover{background:#333}
+.note{color:#aaa}
+}
+</style>
+</head>
+<body>
+<h1>Family age in days</h1>
+<svg id="svg" viewBox="0 0 680 310" width="100%" style="display:block" role="img" aria-label="Balls sized by each person's age in days"></svg>
+<div id="date"></div>
+<div class="ctl">
+<button id="play">Play</button>
+<input type="range" id="s" min="0" step="1" value="0" aria-label="Date">
+</div>
+<div class="ctl ctl2">
+<label for="spd">Speed</label>
+<input type="range" id="spd" min="0.25" max="4" step="0.25" value="1" style="max-width:220px">
+<span id="spdv" style="min-width:3em">1&times;</span>
+<label style="margin-left:auto"><input type="checkbox" id="snd" checked> Sound</label>
+</div>
+<p class="note">Ball area matches days old. Slide from the oldest birthday to today.</p>
+
+<div class="edit">
+<h2>People</h2>
+<div id="list"></div>
+<div class="btns">
+<button id="add">Add person</button>
+<button id="reset">Reset to family</button>
+<button id="exp">Export</button>
+<button id="imp">Import</button>
+<input type="file" id="file" accept=".json,application/json" hidden>
+</div>
+<p class="note" id="msg" role="status"></p>
+<p class="note">Change a name or birth date and the balls update right away. After Add person, type the name, press Tab for the birth date, and press Enter when done. Your changes are saved in this browser. Use Export and Import to move your list to another device.</p>
+
+</div>
+<script>
+var PAL=[["#B5D4F4","#185FA5"],["#F4C0D1","#993556"],["#F5C4B3","#993C1D"],["#9FE1CB","#0F6E56"],["#CECBF6","#534AB7"],["#FAC775","#854F0B"],["#C0DD97","#3B6D11"],["#D1D1D1","#5E5E5E"]];
+var DEFAULTS=[
+{name:"Dad",birth:"1980-01-01",ci:0},
+{name:"Mommy",birth:"1982-01-01",ci:1},
+{name:"Big sister",birth:"2015-01-01",ci:2},
+{name:"Brother",birth:"2018-01-01",ci:3},
+{name:"Little sister",birth:"2022-01-01",ci:4}];
+var BASELIST=DEFAULTS;
+var KEY="familyAgeBalls.v1";
+var NS="http://www.w3.org/2000/svg";
+var disp={},BASE=252,W=680,TODAY,START=0,MAXD=1,vis=[],curDay,nextId=1,people=[];
+
+function toDay(str){
+if(!/^\d{4}-\d{2}-\d{2}$/.test(str||""))return null;
+var p=str.split("-"),d=Date.UTC(+p[0],+p[1]-1,+p[2]);
+return isNaN(d)?null:Math.round(d/86400000);
+}
+function toStr(day){return new Date(day*86400000).toISOString().slice(0,10)}
+function todayDay(){var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000}
+function f(n){return n.toLocaleString()}
+
+function parsePeople(d){
+var arr=Array.isArray(d)?d:d&&d.people;
+if(!Array.isArray(arr))return null;
+var out=[];
+arr.slice(0,100).forEach(function(p){
+if(!p||typeof p.name!=="string"||toDay(p.birth)===null)return;
+out.push({id:nextId++,name:p.name.slice(0,20),birth:p.birth,ci:(Math.abs(parseInt(p.ci,10))||0)%PAL.length,hidden:p.hidden===true});
+});
+return out.length?{out:out,total:arr.length}:null;
+}
+function load(){
+var d=null,stored=false;
+try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+var r=parsePeople(d);
+if(r){people=r.out;stored=true}
+else people=DEFAULTS.map(function(p){return{id:nextId++,name:p.name,birth:p.birth,ci:p.ci,hidden:false}});
+return stored;
+}
+function loadFile(){
+if(!window.fetch)return;
+fetch("family.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("no file");return r.json()}).then(function(d){
+var r=parsePeople(d);
+if(!r)return;
+BASELIST=r.out;
+if(!hasStored){people=r.out.map(function(p){return{id:nextId++,name:p.name,birth:p.birth,ci:p.ci,hidden:p.hidden}});renderList();rebuild()}
+}).catch(function(){});
+}
+function save(){
+try{localStorage.setItem(KEY,JSON.stringify(people.map(function(p){return{name:p.name,birth:p.birth,ci:p.ci,hidden:!!p.hidden}})))}catch(e){}
+}
+
+function el(tag,attrs,text){
+var e=document.createElementNS(NS,tag);
+for(var k in attrs)e.setAttribute(k,attrs[k]);
+if(text!==undefined)e.textContent=text;
+return e;
+}
+
+function place(R,cur){
+var prevX=0,prevR=0,n=0;
+vis.forEach(function(v){
+var a=cur-v.day;
+if(a<0){v.on=false;return}
+v.on=true;v.a=a;v.r=R*Math.sqrt(a/MAXD);
+v.px=n===0?Math.max(v.r,40):Math.max(prevX+prevR+v.r+14,prevX+72);
+prevX=v.px;prevR=v.r;n++;
+});
+return n?prevX+Math.max(prevR,40):0;
+}
+
+function build(){
+TODAY=todayDay();
+vis=people.map(function(p){return{p:p,day:toDay(p.birth)}})
+.filter(function(v){return v.day!==null&&!v.p.hidden})
+.sort(function(a,b){return a.day-b.day});
+var svg=document.getElementById("svg"),s=document.getElementById("s");
+while(svg.firstChild)svg.removeChild(svg.firstChild);
+W=Math.max(320,svg.parentNode.clientWidth||680);
+var H=Math.round(Math.max(300,Math.min(window.innerHeight*0.62,W*0.6)));
+BASE=H-58;
+svg.setAttribute("viewBox","0 0 "+W+" "+H);
+if(!vis.length){
+svg.appendChild(el("text",{x:W/2,y:H/2,"text-anchor":"middle","font-size":14,"class":"t2"},people.some(function(p){return !p.hidden&&toDay(p.birth)!==null})||!people.length?"Add a person with a birth date to see the balls.":"Everyone is hidden. Click Show on someone below."));
+s.disabled=true;s.max=1;s.value=0;START=TODAY;MAXD=1;
+document.getElementById("date").textContent="";
+return;
+}
+s.disabled=false;
+START=vis[0].day;
+MAXD=Math.max(1,TODAY-START);
+var R=(BASE-16)/2;
+while(place(R,TODAY)>W-20&&R>6)R-=2;
+svg.appendChild(el("line",{x1:10,y1:BASE,x2:W-10,y2:BASE,stroke:"#999","stroke-width":0.5}));
+vis.forEach(function(v){
+var c=PAL[v.p.ci%PAL.length];
+v.scale=R;
+var d0=disp[v.p.id];if(d0){v.dx=d0.x;v.dr=d0.r}
+v.ball=el("circle",{cx:0,cy:BASE,r:0,fill:c[0],stroke:c[1],"stroke-width":1});
+svg.appendChild(v.ball);
+v.nm=el("text",{x:0,y:BASE+22,"text-anchor":"middle","font-size":14,"font-weight":500,"class":"t1"},v.p.name.slice(0,16)||"?");
+svg.appendChild(v.nm);
+v.lab=el("text",{x:0,y:BASE+40,"text-anchor":"middle","font-size":12,"class":"t2"});
+svg.appendChild(v.lab);
+});
+s.max=MAXD;
+if(curDay===undefined)curDay=TODAY;
+curDay=Math.min(TODAY,Math.max(START,curDay));
+s.value=curDay-START;
+frame();
+}
+
+function draw(v){
+v.ball.setAttribute("visibility","visible");v.nm.setAttribute("visibility","visible");v.lab.setAttribute("visibility","visible");
+v.ball.setAttribute("cx",v.dx);v.ball.setAttribute("cy",BASE-v.dr);v.ball.setAttribute("r",v.dr);
+v.nm.setAttribute("x",v.dx);v.lab.setAttribute("x",v.dx);
+disp[v.p.id]={x:v.dx,r:v.dr};
+}
+var raf=null,lastT=0;
+function kick(){if(!raf){lastT=performance.now();raf=requestAnimationFrame(tick)}}
+function tick(t){
+raf=null;
+var dt=Math.min(64,Math.max(0,t-lastT));lastT=t;
+var still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var k=still?1:1-Math.exp(-dt/110),busy=false;
+vis.forEach(function(v){
+if(!v.on||v.dx===undefined)return;
+v.dx+=(v.tx-v.dx)*k;v.dr+=(v.tr-v.dr)*k;
+if(Math.abs(v.tx-v.dx)>0.2||Math.abs(v.tr-v.dr)>0.2)busy=true;
+else{v.dx=v.tx;v.dr=v.tr}
+draw(v);
+});
+if(busy)kick();
+}
+
+function frame(){
+if(!vis.length)return;
+var s=document.getElementById("s");
+curDay=START+(+s.value);
+var width=place(vis[0].scale,curDay),off=Math.max(0,(W-width)/2);
+vis.forEach(function(v){
+if(!v.on){
+v.ball.setAttribute("visibility","hidden");v.nm.setAttribute("visibility","hidden");v.lab.setAttribute("visibility","hidden");
+v.dx=undefined;v.dr=undefined;delete disp[v.p.id];
+return;
+}
+v.tx=v.px+off;v.tr=v.r;
+if(v.dx===undefined){v.dx=v.tx;v.dr=0}
+v.lab.textContent=f(v.a)+(v.a===1?" day":" days");
+draw(v);
+});
+kick();
+var d=document.getElementById("date");
+d.textContent=new Date(curDay*86400000).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})+(curDay===TODAY?" (today)":"");
+}
+
+function rebuild(){
+build();
+
+}
+
+function renderList(){
+var list=document.getElementById("list");
+list.innerHTML="";
+people.forEach(function(p){
+var row=document.createElement("div");row.className="row";
+var sw=document.createElement("span");sw.className="sw";
+sw.style.background=PAL[p.ci%PAL.length][0];sw.style.borderColor=PAL[p.ci%PAL.length][1];
+var n=document.createElement("input");n.type="text";n.maxLength=20;n.value=p.name;n.setAttribute("aria-label","Name");
+n.addEventListener("input",function(){p.name=n.value;save();rebuild()});
+var b=document.createElement("input");b.type="date";b.value=p.birth;b.setAttribute("aria-label","Birth date");
+b.addEventListener("input",function(){p.birth=b.value;save();rebuild()});
+var h=document.createElement("button");
+function lab(){h.textContent=p.hidden?"Show":"Hide";row.style.opacity=p.hidden?"0.55":"1";h.setAttribute("aria-pressed",p.hidden?"true":"false")}
+lab();
+h.addEventListener("click",function(){p.hidden=!p.hidden;lab();save();rebuild()});
+var x=document.createElement("button");x.textContent="Remove";
+x.addEventListener("click",function(){
+people=people.filter(function(q){return q!==p});
+save();renderList();rebuild();
+});
+[n,b].forEach(function(i){i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();i.blur()}})});
+row.appendChild(sw);row.appendChild(n);row.appendChild(b);row.appendChild(h);row.appendChild(x);
+list.appendChild(row);
+});
+}
+
+document.getElementById("add").addEventListener("click",function(){
+var used={};people.forEach(function(p){used[p.ci]=1});
+var ci=0;while(used[ci]&&ci<PAL.length-1)ci++;
+if(used[ci])ci=people.length%PAL.length;
+var y=todayDay()-365;
+people.push({id:nextId++,name:"New person",birth:toStr(y),ci:ci,hidden:false});
+save();renderList();rebuild();
+var rows=document.querySelectorAll("#list .row input[type=text]");
+var last=rows[rows.length-1];
+if(last){last.focus();last.select();last.scrollIntoView({block:"nearest"})}
+});
+document.getElementById("reset").addEventListener("click",function(){
+people=BASELIST.map(function(p){return{id:nextId++,name:p.name,birth:p.birth,ci:p.ci,hidden:!!p.hidden}});
+save();renderList();rebuild();
+});
+
+var timer=null,btn=document.getElementById("play"),sl=document.getElementById("s");
+var spd=document.getElementById("spd"),snd=document.getElementById("snd"),pos=0;
+var AC=null,tone=null,toneGain=null;
+spd.addEventListener("input",function(){document.getElementById("spdv").innerHTML=(+spd.value)+"&times;"});
+function audioOn(){
+if(!snd.checked)return null;
+try{
+if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}
+if(AC.state==="suspended")AC.resume();
+return AC;
+}catch(e){return null}
+}
+function startTone(){
+var c=audioOn();if(!c||tone)return;
+tone=c.createOscillator();toneGain=c.createGain();
+tone.type="sine";tone.frequency.value=200;
+toneGain.gain.value=0;
+tone.connect(toneGain);toneGain.connect(c.destination);
+tone.start();
+toneGain.gain.linearRampToValueAtTime(0.035,c.currentTime+0.1);
+}
+function setTone(){
+if(!tone||!AC)return;
+var prog=MAXD>0?(curDay-START)/MAXD:0;
+tone.frequency.setTargetAtTime(180+prog*440,AC.currentTime,0.05);
+}
+function stopTone(){
+if(!tone||!AC){tone=null;return}
+var t=tone,g=toneGain;
+try{g.gain.cancelScheduledValues(AC.currentTime);g.gain.setTargetAtTime(0,AC.currentTime,0.05);t.stop(AC.currentTime+0.3)}catch(e){}
+tone=null;toneGain=null;
+}
+function bing(delay){
+var c=audioOn();if(!c)return;
+var t0=c.currentTime+(delay||0);
+[[880,0.16],[1318.5,0.08],[1760,0.04]].forEach(function(n){
+var o=c.createOscillator(),g=c.createGain();
+o.type="sine";o.frequency.value=n[0];
+g.gain.setValueAtTime(0.0001,t0);
+g.gain.exponentialRampToValueAtTime(n[1],t0+0.01);
+g.gain.exponentialRampToValueAtTime(0.0001,t0+1.4);
+o.connect(g);g.connect(c.destination);
+o.start(t0);o.stop(t0+1.5);
+});
+}
+snd.addEventListener("change",function(){if(!snd.checked)stopTone();else if(timer)startTone()});
+function stop(){clearInterval(timer);timer=null;btn.textContent="Play";stopTone()}
+btn.addEventListener("click",function(){
+if(timer){stop();return}
+if(+sl.value>=MAXD)sl.value=0;
+pos=+sl.value;
+btn.textContent="Pause";
+audioOn();startTone();
+timer=setInterval(function(){
+var before=vis.map(function(v){return v.on});
+pos=Math.min(MAXD,pos+Math.max(0.5,MAXD/260)*(+spd.value));
+sl.value=Math.floor(pos);
+frame();
+var born=0;
+vis.forEach(function(v,i){if(v.on&&!before[i])born++});
+for(var k=0;k<born;k++)bing(k*0.25);
+setTone();
+if(pos>=MAXD)stop();
+},40);
+});
+sl.addEventListener("input",function(){stop();frame()});
+
+function msg(t){document.getElementById("msg").textContent=t}
+document.getElementById("exp").addEventListener("click",function(){
+var data={app:"familyAgeBalls",version:1,people:people.map(function(p){return{name:p.name,birth:p.birth,ci:p.ci,hidden:!!p.hidden}})};
+var url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+var a=document.createElement("a");a.href=url;a.download="family-age-balls.json";
+document.body.appendChild(a);a.click();document.body.removeChild(a);
+setTimeout(function(){URL.revokeObjectURL(url)},1000);
+msg("Exported "+people.length+(people.length===1?" person":" people")+" to family-age-balls.json.");
+});
+var fileIn=document.getElementById("file");
+document.getElementById("imp").addEventListener("click",function(){fileIn.value="";fileIn.click()});
+fileIn.addEventListener("change",function(){
+var fl=fileIn.files&&fileIn.files[0];
+if(!fl)return;
+if(fl.size>200000){msg("That file is too big to be a family list.");return}
+var rd=new FileReader();
+rd.onload=function(){
+try{
+var d=JSON.parse(rd.result);
+var r=parsePeople(d);
+if(!r)throw new Error("bad");
+var out=r.out,arr={length:r.total};
+people=out;save();renderList();rebuild();
+msg("Imported "+out.length+(out.length===1?" person":" people")+(arr.length>out.length?" ("+(arr.length-out.length)+" skipped because of missing names or dates).":"."));
+}catch(e){msg("Couldn't read that file. Use a file saved with Export.")}
+};
+rd.readAsText(fl);
+});
+var rt=null;
+window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(rebuild,120)});
+var hasStored=load();renderList();rebuild();loadFile();
+</script>
+</body>
+</html>
