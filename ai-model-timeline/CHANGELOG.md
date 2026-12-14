@@ -1,5 +1,19 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.1.0] — 2026-12-14 (graphic release and permalink support)
+
+- Published the two already-recorded Gemini 4 Live models from project v2.0.6, bringing the latest immutable archive from **195 to 197 model capsules**.
+- Added `latest.svg` as a stable public image URL that always mirrors the most recent published versioned SVG, without relying on the project version number.
+- Updated the release command to refresh `latest.svg` on actual graphic releases, while retaining previous URL and bytes for project-only updates.
+- Added cache revalidation headers for `latest.svg` on Apache hosts.
+- Exposed a direct link for the selected historical version in the site UI; preserved all earlier version/date URLs.
+- Enforced permalink-to-archive content matching and unique historical URLs in validation and GitHub Actions.
+- No permanent PNG file is committed; PNG remains a browser-converted on-demand download.
+
+**Stable URL:** `https://jasr.me/ai-model-timeline/latest.svg`
+
+**Immutable release:** `archive/v2.1.0/ai-model-timeline-v2.1.0-2026-12-14.svg`
+
 ## [2.0.6] — 2026-12-03 (project-only; graphic unchanged)
 
 **Why:** Add Genie 4 platform milestone
