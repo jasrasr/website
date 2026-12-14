@@ -8,7 +8,7 @@
  * If rendered SVG bytes match the last archived SVG, release only project changes.
  * If any visible SVG content or renderer output differs, create a new immutable
  * graphic and matching data snapshot using the NEW project version.
- * Also refreshes latest.svg, the stable public URL, only when a graphic changes.
+ * Also refreshes latest.svg and latest.png, the stable public URL, only when a graphic changes.
  */
 'use strict';
 const {fs,path,root,readJSON,sha256,gitBlobSha,compareVersion,validVersion,baseline,validateModels,graphicSVG}=require('./release-utils.cjs');
@@ -64,11 +64,11 @@ const log=fs.readFileSync(logPath,'utf8').replace(/^(# [^\n]+\n\n)/,'$1'+header+
 const dataText=JSON.stringify(data,null,2)+'\n',manifestText=JSON.stringify(manifest,null,2)+'\n';
 if(visualChanged){
  const svg=graphicSVG(data.models,version,date);
+ require('./publish-images.cjs')(svg);
  fs.mkdirSync(target,{recursive:false});
  fs.writeFileSync(path.join(root,newGraphic.graphic),svg,'utf8');
  fs.writeFileSync(path.join(root,newGraphic.dataset),dataText,'utf8');
- // Stable public image alias, updated only for published graphic revisions.
- fs.writeFileSync(path.join(root,'latest.svg'),svg,'utf8');
+
 }
 fs.writeFileSync(dataPath,dataText,'utf8');
 fs.writeFileSync(manifestPath,manifestText,'utf8');

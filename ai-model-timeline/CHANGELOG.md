@@ -1,5 +1,13 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.2.0] — 2026-12-14 (graphic release)
+
+**Why:** Keep embedded timeline images current with the 206 recorded models.
+
+**Changes:** Publish latest.png alongside latest.svg and verify the paired images on each graphic release.
+
+**Graphic:** New archive `archive/v2.2.0/ai-model-timeline-v2.2.0-2026-12-14.svg`
+
 ## [2.1.0] — 2026-12-14 (graphic release and permalink support)
 
 - Published the two already-recorded Gemini 4 Live models from project v2.0.6, bringing the latest immutable archive from **195 to 197 model capsules**.

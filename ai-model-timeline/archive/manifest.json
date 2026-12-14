@@ -1,7 +1,19 @@
 {
   "project": "AI Model Timeline",
-  "latest": "2.1.0",
+  "latest": "2.2.0",
   "releases": [
+    {
+      "version": "2.2.0",
+      "created": "2026-12-14",
+      "reason": "Keep embedded timeline images current with the 206 recorded models.",
+      "changes": "Publish latest.png alongside latest.svg and verify the paired images on each graphic release.",
+      "models": 206,
+      "graphic": "archive/v2.2.0/ai-model-timeline-v2.2.0-2026-12-14.svg",
+      "dataset": "archive/v2.2.0/models-v2.2.0-2026-12-14.json",
+      "graphic_sha256": "84cc7e3cf0d65cb9f78e61a72a02114a7b4e3cd1d238b0e9196f6b01166759dc",
+      "png_export_filename": "ai-model-timeline-v2.2.0-2026-12-14.png",
+      "png_committed": false
+    },
     {
       "version": "2.1.0",
       "created": "2026-12-14",
@@ -95,6 +107,6 @@
       "graphic_git_blob_sha": "c7d69fd9f7833544ba0dec57f4037c2d57e5e4f3"
     }
   ],
-  "project_version": "2.1.0",
-  "latest_graphic_version": "2.1.0"
+  "project_version": "2.2.0",
+  "latest_graphic_version": "2.2.0"
 }

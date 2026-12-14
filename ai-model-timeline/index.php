@@ -16,10 +16,11 @@ $graphicCreated = (string) ($meta['graphic_created'] ?? 'unknown');
 <body><main>
 <header><h1>Frontier AI Model Release Timeline</h1><p>One dataset → a matching table and timeline.</p>
 <div class="meta">Project v<?=htmlspecialchars($version)?> · Graphic v<?=htmlspecialchars($graphicVersion)?> (<?=htmlspecialchars($graphicCreated)?>) · Updated <?=htmlspecialchars($created)?> · <span id="count">Loading…</span></div></header>
-<p class="meta">Permanent image URL: <a href="latest.svg"><code>https://jasr.me/ai-model-timeline/latest.svg</code></a> (updates with each new published graphic)</p>
+<p class="meta">Permanent image URLs<br><a href="latest.svg"><code>https://jasr.me/ai-model-timeline/latest.svg</code></a><br><a href="latest.png"><code>https://jasr.me/ai-model-timeline/latest.png</code></a> (updates with each new published graphic)</p>
 <section class="actions" aria-label="Graphic downloads">
 <button id="svgBtn" type="button" disabled>Download current SVG</button><button id="pngBtn" type="button" disabled>Download current PNG</button>
-<a href="latest.svg" target="_blank" rel="noopener noreferrer" title="Permanent URL for newest published graphic">Latest image permalink</a>
+<a href="latest.svg" target="_blank" rel="noopener noreferrer" title="Permanent URL for newest published graphic">Latest SVG permalink</a>
+<a href="latest.png" target="_blank" rel="noopener noreferrer" title="Permanent URL for newest published graphic">Latest PNG permalink</a>
 <a href="CHANGELOG.md">Graphic changelog</a>
 </section>
 <section><h2>Timeline</h2><p class="meta">Show or hide years and providers below; both controls filter the graphic and release table. Select a model capsule or gold milestone marker to open its recorded source. Scroll horizontally to inspect more release periods.</p><div id="timelineYears" class="timeline-years" role="group" aria-label="Timeline years"></div><div id="timelinePlatforms" class="timeline-platforms" role="group" aria-label="Visible model platforms"></div><div id="timeline" role="region" aria-label="Scrollable model release timeline" tabindex="0"></div></section>

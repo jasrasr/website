@@ -15,8 +15,16 @@ assert(/^archive\/v\d+\.\d+\.\d+\/ai-model-timeline-v\d+\.\d+\.\d+-\d{4}-\d{2}-\
 assert.equal(new Set(manifest.releases.map(r=>r.graphic)).size,manifest.releases.length,'Historical graphic URLs must be unique');
 for(const r of manifest.releases)assert(fs.existsSync(path.join(root,r.graphic)),'Historical SVG missing: '+r.graphic);
 const releaseScript=fs.readFileSync(path.join(root,'scripts/new-release.cjs'),'utf8');
-assert(releaseScript.includes("fs.writeFileSync(path.join(root,'latest.svg'),svg"),'Future graphic releases must refresh latest.svg');
+assert(releaseScript.includes("require('./publish-images.cjs')(svg)"));
+const png=fs.readFileSync(path.join(root,'latest.png'));
+assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+const svg=fs.readFileSync(path.join(root,'latest.svg'),'utf8');
+const [,width,height]=svg.match(/width="([0-9]+)" height="([0-9]+)"/);
+assert.equal(png.readUInt32BE(16),Number(width));
+assert.equal(png.readUInt32BE(20),Number(height));
+assert.equal(sha(Buffer.concat([Buffer.from(svg),png])),fs.readFileSync(path.join(root,'data/latest-images.sha256'),'utf8').trim(),'Regenerate both images together');
 const page=fs.readFileSync(path.join(root,'index.php'),'utf8');
+assert(page.includes('href="latest.png"'));
 assert(page.includes('href="latest.svg"'),'Page must expose canonical latest SVG');
 assert(page.includes('id="historyPermalink"'),'Page must expose unique historical SVG URL');
-console.log('PASS: stable latest.svg permalink matches newest published graphic; all historical URLs are unique; release update hook exists.');
+console.log('PASS: stable latest.png and latest.svg permalink matches newest published graphic; all historical URLs are unique; release update hook exists.');
