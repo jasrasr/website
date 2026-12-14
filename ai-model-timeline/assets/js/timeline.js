@@ -117,7 +117,12 @@ fetch('archive/manifest.json',{cache:'no-store'}).then(response=>{
   select.append(option);
  }
  const chosen=()=>releases.find(r=>r.version===select.value);
- const showDetails=()=>{const release=chosen();details.textContent=release?release.reason:'';};
+ const permalink=document.querySelector('#historyPermalink');
+ const showDetails=()=>{const release=chosen();details.textContent=release?release.reason:'';
+  if(release&&/^archive\/v\d+\.\d+\.\d+\/ai-model-timeline-v\d+\.\d+\.\d+-\d{4}-\d{2}-\d{2}\.svg$/.test(release.graphic)){
+   permalink.href=release.graphic;permalink.hidden=false;
+  }else{permalink.removeAttribute('href');permalink.hidden=true;}
+ };
  select.addEventListener('change',showDetails);
  showDetails();
  button.disabled=false;
