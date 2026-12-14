@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Official-source platform milestone preview; separate from model inventory.",
+  "description": "Verified first-party platform milestone inventory, maintained separately from foundation-model releases.",
   "milestones": [
     {
       "id": "genie-4",
@@ -73,6 +73,22 @@
       "date": "2026-12-12",
       "url": "https://developers.openai.com/api/docs/guides/decisions",
       "description": "Decisions capability using GPT-6 Luna; GitHub Copilot integration announced December 12. Recorded as an availability milestone, not a separately verified model release."
+    },
+    {
+      "id": "claude-duet-research-preview",
+      "platform": "Anthropic",
+      "title": "Claude Duet research preview",
+      "date": "2026-10-21",
+      "url": "https://claude.com/resources/articles/claude-duet",
+      "description": "Anthropic introduced Claude Duet, a proactive agent based on Claude Opus 5.5; initial research preview by waitlist for eligible U.S. subscribers."
+    },
+    {
+      "id": "claude-duet-general-availability",
+      "platform": "Anthropic",
+      "title": "Claude Duet general availability",
+      "date": "2026-12-10",
+      "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+      "description": "Claude Duet left research preview with no waitlist for eligible Pro, Max, Ultra and Team subscribers in supported countries; standalone mobile and web access."
     }
   ]
 }

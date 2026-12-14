@@ -1,5 +1,15 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.2.2] — 2026-12-14 (project-only; graphic archive unchanged)
+
+**Why:** Add missing Anthropic Claude Duet platform milestones, without counting Duet as a standalone AI model.
+
+**Changes:**
+- **October 21, 2026:** Claude Duet launched in research preview (waitlist). Official announcement: https://claude.com/resources/articles/claude-duet
+- **December 10, 2026:** Claude Duet exited research preview / broader availability. Official changelog: https://claude.com/changelog/claude-duet-out-of-research-preview
+- Added two source-linked Anthropic stars to `data/milestones.json`. The live timeline and release table already load milestones from that file.
+- Maintained **206 named model records** and did not modify the latest **v2.2.0** archived graphic, `latest.svg`, or `latest.png`.
+
 ## [2.2.1] — 2026-12-14 (project-only; graphic unchanged)
 
 **Why:** Prevent milestone titles from overlapping neighboring entries
