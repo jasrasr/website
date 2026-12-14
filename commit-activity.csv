@@ -2506,3 +2506,6 @@ c6b7188a332cac3cd1c69ab1e301a500fc470c59,2026-12-11T16:32:54-05:00,commit,Add Ed
 1b9dadbd81383e4888228d05322de159a4adcd02,2026-12-14T08:17:00-05:00,commit,Publish stable latest.svg URL and immutable historical image permalinks (#222),14,2368,12,0,.github | ai-model-timeline
 ed29a4511e490b87ae3a4b1e40cc3de94bed879d,2026-12-14T08:24:40-05:00,commit,Add six first-party verified December AI model releases,1,72,0,0,ai-model-timeline
 c6602fa482500adb656350e741363eecd5aa3821,2026-12-14T08:29:50-05:00,merge,Merge pull request #223 from jasrasr/ai-model-timeline/dec14-six-models,1,72,0,0,ai-model-timeline
+360588c08ee2f914ee68f31e31fcd7e6d3731a8b,2026-12-14T08:49:07-05:00,commit,Add three models and normalize existing Microsoft Decision 1.1 record,1,40,3,0,ai-model-timeline
+5487bcbeb7bc2095875889b555bf7db49b44e906,2026-12-14T08:50:29-05:00,commit,Add GPT-6 Luna Decisions availability milestone,1,8,0,0,ai-model-timeline
+d749b644db9332af264e2c88dba672ed00130a9a,2026-12-14T08:53:14-05:00,merge,Merge pull request #224 from jasrasr/ai-model-timeline/dec14-decision-kinome,2,48,3,0,ai-model-timeline
