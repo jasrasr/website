@@ -1242,13 +1242,14 @@
     {
       "id": "m112",
       "platform": "Microsoft AI / MAI",
-      "model": "MAI Decision 1.1",
+      "model": "Microsoft-Decision-1.1",
       "release_date": "2026-11-17",
       "status": "released",
       "access": "public",
-      "source_url": "https://microsoft.ai/news/microsoft-ignite-2026/",
+      "source_url": "https://commandline.microsoft.com/microsoft-decision-model-ga/",
       "date_precision": "day",
-      "source_scope": "model_announcement"
+      "source_scope": "model_announcement",
+      "category": "general"
     },
     {
       "id": "m113",
@@ -2328,6 +2329,42 @@
       "date_precision": "day",
       "source_scope": "model_announcement",
       "category": "reasoning"
+    },
+    {
+      "id": "m204",
+      "platform": "Microsoft AI / MAI",
+      "model": "Microsoft-Decision-1",
+      "release_date": "2026-10-09",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://commandline.microsoft.com/microsoft-decision-1-model-foundry/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "general"
+    },
+    {
+      "id": "m205",
+      "platform": "Google DeepMind",
+      "model": "AlphaFold Kinome",
+      "release_date": "2026-12-10",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "general"
+    },
+    {
+      "id": "m206",
+      "platform": "DeepSeek",
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "release_date": "2026-12-14",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "open_weight"
     }
   ],
   "quality_note": "Initial canonical dataset: sourced model inventory, not independent primary-page verification of every exact historical date. Do not silently elevate month precision to day precision.",

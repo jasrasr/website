@@ -65,6 +65,14 @@
       "date": "2026-12-02",
       "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
       "description": "Dots began rolling out to ChatGPT Plus worldwide."
+    },
+    {
+      "id": "gpt-6-luna-decisions",
+      "platform": "OpenAI",
+      "title": "GPT-6 Luna Decisions",
+      "date": "2026-12-12",
+      "url": "https://developers.openai.com/api/docs/guides/decisions",
+      "description": "Decisions capability using GPT-6 Luna; GitHub Copilot integration announced December 12. Recorded as an availability milestone, not a separately verified model release."
     }
   ]
 }
