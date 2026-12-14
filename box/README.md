@@ -2,10 +2,11 @@
 File Name: README.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: QR Box Inventory setup, shared login, storage, and verification.
-Revision: 1.0.5
+Revision: 1.0.6
 Created Date: 2026-11-19
-Modified Date: 2026-11-20
-Changelog: 1.0.5 - Document how to rename a box.
+Modified Date: 2026-12-14
+Changelog: 1.0.6 - Add visual examples, hosted application and verified blog links.
+  1.0.5 - Document how to rename a box.
   1.0.4 - Document individual item removal and undo.
   1.0.3 - Document batch box creation.
   1.0.2 - Document Create Box layout verification.
@@ -13,6 +14,42 @@ Changelog: 1.0.5 - Document how to rename a box.
   1.0.0 - Document the public lookup page login link and verification.
 -->
 # QR Box Inventory
+
+Organize physical storage boxes with reusable QR labels and a mobile-friendly contents list. Instead of opening every container to find something, scan its label to see what is inside.
+
+**[Open the hosted application](https://jasr.me/github/box/)** · **[Read the blog post on JasonLamb.me](https://jasonlamb.me/qr-box-inventory-system/)**
+
+## How it works
+
+![Illustrated workflow: storage box label, code lookup and mobile contents list](docs/workflow.svg)
+
+1. Sign in and select **Manage boxes**, then **Create Boxes**.
+2. Enter one or more box names (up to 50 at once).
+3. Edit each box to add its contents, then print and attach its QR label.
+4. Scan the label using a phone camera or enter the box code on the lookup page.
+5. Update the contents or rename the box as needed; its existing code and label remain unchanged.
+
+## Inventory dashboard and printable labels
+
+![Illustrated dashboard with example inventory and three label size options](docs/dashboard.svg)
+
+The dashboard displays your own boxes, codes, item counts and last-updated timestamps. Members can create, rename, edit, delete and regenerate QR codes for their own boxes. Viewers can access their own dashboard and print labels.
+
+| PDF label option | Labels per page |
+| --- | ---: |
+| Small | 16 |
+| Medium | 6 |
+| Large | 4 |
+
+The illustrations are simplified examples based on the application source, not live screenshots. All inventory shown is fictional, and the illustrated QR symbols are not scannable.
+
+## Example: seasonal storage
+
+A box named **Christmas Decorations** might contain LED string lights, tree ornaments and stocking holders. Its public contents page displays three items and the last-updated timestamp. The code `BOXAB12CD` illustrates the format; it is not a verified live record.
+
+## Privacy and technology
+
+Public lookup pages are accessible without login. Do not list sensitive or valuable inventory details that you would not want a person with the QR link to see. Editing requires authorized access. The application uses PHP, Bootstrap, JSON file storage and shared User Management; no database server is required.
 
 The repository directory is `box/`. It serves public QR lookup pages and a protected inventory dashboard. The live URL may have a different path; register the actual deployed path in User Management.
 
@@ -49,6 +86,8 @@ With member access, open **Create Boxes** on the dashboard. Enter one box name p
 On the dashboard, select **Edit Box** and change **Box name** to rename a box while keeping its code and QR label. Use the free-text field to edit the list or choose **Remove** beside an individual item. **Undo last removal** restores it until you edit the text again. **Save Changes** applies the draft, and **Cancel** discards it.
 
 ## Changelog
+
+- README 1.0.6 (2026-12-14) Added illustrative workflow and dashboard graphics, usage examples, and blog link. Documentation only.
 
 - Edit Box page 1.3.0 (2026-11-20) Added box renaming.
 - Edit Box page 1.2.0 (2026-11-20) Added individual draft removal and undo.
