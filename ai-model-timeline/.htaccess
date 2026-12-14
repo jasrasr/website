@@ -1,11 +1,13 @@
 # Revalidate both permanent image URLs.
 # Versioned files under archive/vX.Y.Z/ remain immutable and may be cached.
 <IfModule mod_mime.c>
-  AddCharset UTF-8 .md
   AddType image/png .png
   AddType image/svg+xml .svg
 </IfModule>
 <IfModule mod_headers.c>
+  <FilesMatch "[.]md$">
+    Header set Content-Type "text/plain; charset=UTF-8"
+  </FilesMatch>
   <FilesMatch "^latest[.](svg|png)$">
     Header always set Cache-Control "no-cache, must-revalidate"
     Header always set X-Content-Type-Options "nosniff"
