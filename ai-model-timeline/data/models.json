@@ -2256,6 +2256,78 @@
       "date_precision": "day",
       "source_scope": "model_announcement",
       "category": "audio"
+    },
+    {
+      "id": "m198",
+      "platform": "Meta",
+      "model": "Muse Ember 1.1",
+      "release_date": "2026-12-07",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "general"
+    },
+    {
+      "id": "m199",
+      "platform": "Google DeepMind",
+      "model": "Nano Banana 3",
+      "release_date": "2026-12-08",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "image"
+    },
+    {
+      "id": "m200",
+      "platform": "Google DeepMind",
+      "model": "Magenta RealTime 3",
+      "release_date": "2026-12-08",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://magenta.withgoogle.com/magenta-realtime-3",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio"
+    },
+    {
+      "id": "m201",
+      "platform": "Google DeepMind",
+      "model": "Gemini Transcribe 1",
+      "release_date": "2026-12-10",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio"
+    },
+    {
+      "id": "m202",
+      "platform": "Google DeepMind",
+      "model": "Gemini Transcribe Live 1",
+      "release_date": "2026-12-10",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio"
+    },
+    {
+      "id": "m203",
+      "platform": "OpenAI",
+      "model": "GPT-6.3 Astra",
+      "release_date": "2026-12-11",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "reasoning"
     }
   ],
   "quality_note": "Initial canonical dataset: sourced model inventory, not independent primary-page verification of every exact historical date. Do not silently elevate month precision to day precision.",
