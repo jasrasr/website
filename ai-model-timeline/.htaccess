@@ -1,0 +1,11 @@
+# The public latest.svg URL is a mutable alias; clients must revalidate it.
+# Versioned files under archive/vX.Y.Z/ remain immutable and may be cached.
+<IfModule mod_mime.c>
+  AddType image/svg+xml .svg
+</IfModule>
+<IfModule mod_headers.c>
+  <Files "latest.svg">
+    Header always set Cache-Control "no-cache, must-revalidate"
+    Header always set X-Content-Type-Options "nosniff"
+  </Files>
+</IfModule>
