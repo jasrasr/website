@@ -1,6 +1,7 @@
 # Revalidate both permanent image URLs.
 # Versioned files under archive/vX.Y.Z/ remain immutable and may be cached.
 <IfModule mod_mime.c>
+  AddCharset UTF-8 .md
   AddType image/png .png
   AddType image/svg+xml .svg
 </IfModule>
