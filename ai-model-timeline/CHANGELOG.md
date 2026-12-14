@@ -1,5 +1,13 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.2.1] — 2026-12-14 (project-only; graphic unchanged)
+
+**Why:** Prevent milestone titles from overlapping neighboring entries
+
+**Changes:** Reserve space for the star and wrap long milestone titles across two smaller lines in the interactive timeline and filtered exports.
+
+**Graphic:** Reused `archive/v2.2.0/ai-model-timeline-v2.2.0-2026-12-14.svg`; no new graphic generated
+
 ## [2.2.0] — 2026-12-14 (graphic release)
 
 **Why:** Keep embedded timeline images current with the 206 recorded models.
