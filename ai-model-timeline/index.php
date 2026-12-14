@@ -16,7 +16,7 @@ $graphicCreated = (string) ($meta['graphic_created'] ?? 'unknown');
 <body><main>
 <header><h1>Frontier AI Model Release Timeline</h1><p>One dataset → a matching table and timeline.</p>
 <div class="meta">Project v<?=htmlspecialchars($version)?> · Graphic v<?=htmlspecialchars($graphicVersion)?> (<?=htmlspecialchars($graphicCreated)?>) · Updated <?=htmlspecialchars($created)?> · <span id="count">Loading…</span></div></header>
-<p class="meta">Permanent image URLs<br><a href="latest.svg"><code>https://jasr.me/ai-model-timeline/latest.svg</code></a><br><a href="latest.png"><code>https://jasr.me/ai-model-timeline/latest.png</code></a> (updates with each new published graphic)</p>
+<p class="meta">Permanent image URLs (both update with each new published graphic)<br><a href="latest.svg"><code>https://jasr.me/ai-model-timeline/latest.svg</code></a><br><a href="latest.png"><code>https://jasr.me/ai-model-timeline/latest.png</code></a></p>
 <section class="actions" aria-label="Graphic downloads">
 <button id="svgBtn" type="button" disabled>Download current SVG</button><button id="pngBtn" type="button" disabled>Download current PNG</button>
 <a href="latest.svg" target="_blank" rel="noopener noreferrer" title="Permanent URL for newest published graphic">Latest SVG permalink</a>
