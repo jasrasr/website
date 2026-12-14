@@ -23,6 +23,23 @@ v1.0.0 (2026-11-23) is a 122-record initial inventory from nine providers. 23 re
 - `archive/manifest.json`: historical graphic release index, with separate `project_version` and `latest_graphic_version`.
 - `archive/vX.Y.Z/`: immutable release graphic and its exact matching data snapshot.
 
+## Permanent latest-image and historical permalinks
+
+The site now publishes a **stable, directly embeddable SVG image URL**:
+
+- **Always latest:** `https://jasr.me/ai-model-timeline/latest.svg`
+- **Example immutable release:** `https://jasr.me/ai-model-timeline/archive/v2.1.0/ai-model-timeline-v2.1.0-2026-12-14.svg`
+
+The first URL never changes. It contains a byte-for-byte copy of the newest published SVG identified by `archive/manifest.json`. The file is refreshed **only when a graphic release is generated** by `node scripts/new-release.cjs`, not for unrelated website changes; `scripts/validate.cjs` and `scripts/test-permalinks.cjs` fail if the alias drifts from the manifest. Hosting must deploy the updated `latest.svg` from GitHub along with the new versioned archive. An Apache `.htaccess` rule requests client cache revalidation for `latest.svg`; CDNs with overriding cache rules may still need a purge.
+
+The unique version-and-date filenames in `archive/vX.Y.Z/` are immutable: use them for historical articles, citations and reproducibility. A permalink to the selected archived graphic appears under the historical-download picker. The regular export buttons still download SVG/PNG reflecting interactive filters; these **filtered on-demand downloads are not published archive images**.
+
+At present **PNG files are not committed to the repository**, and therefore there is no permanent hosted latest PNG URL. The existing website can generate a PNG download in the browser from any archived SVG. Use the SVG permalink for automatic up-to-date embedding; do not link the `png_export_filename` manifest field as if it were a deployed file.
+
+### Publishing a new graphic
+
+Run `node scripts/new-release.cjs --version X.Y.Z --reason "..." --changes "..."`, then `node scripts/validate.cjs` and `node scripts/test-permalinks.cjs`. Commit the updated `latest.svg`, new `archive/vX.Y.Z` files, manifest and changelog **together**. Never edit an older archived SVG.
+
 ## Archive / naming
 - `ai-model-timeline-vX.Y.Z-YYYY-MM-DD.svg`
 - `ai-model-timeline-vX.Y.Z-YYYY-MM-DD.png` (PNG is available through browser export)

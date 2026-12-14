@@ -1,0 +1,22 @@
+#!/usr/bin/env node
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..');
+const sha=s=>crypto.createHash('sha256').update(s,'utf8').digest('hex');
+const manifest=JSON.parse(fs.readFileSync(path.join(root,'archive/manifest.json'),'utf8'));
+const latest=manifest.releases.find(r=>r.version===manifest.latest);
+assert(latest,'Manifest latest release must exist');
+assert.equal(latest.version,manifest.latest_graphic_version);
+assert.equal(sha(fs.readFileSync(path.join(root,'latest.svg'),'utf8')),sha(fs.readFileSync(path.join(root,latest.graphic),'utf8')),'Stable latest.svg alias must match newest archived graphic byte-for-byte');
+assert(/^archive\/v\d+\.\d+\.\d+\/ai-model-timeline-v\d+\.\d+\.\d+-\d{4}-\d{2}-\d{2}\.svg$/.test(latest.graphic),'Versioned archive URL must include version and date');
+assert.equal(new Set(manifest.releases.map(r=>r.graphic)).size,manifest.releases.length,'Historical graphic URLs must be unique');
+for(const r of manifest.releases)assert(fs.existsSync(path.join(root,r.graphic)),'Historical SVG missing: '+r.graphic);
+const releaseScript=fs.readFileSync(path.join(root,'scripts/new-release.cjs'),'utf8');
+assert(releaseScript.includes("fs.writeFileSync(path.join(root,'latest.svg'),svg"),'Future graphic releases must refresh latest.svg');
+const page=fs.readFileSync(path.join(root,'index.php'),'utf8');
+assert(page.includes('href="latest.svg"'),'Page must expose canonical latest SVG');
+assert(page.includes('id="historyPermalink"'),'Page must expose unique historical SVG URL');
+console.log('PASS: stable latest.svg permalink matches newest published graphic; all historical URLs are unique; release update hook exists.');

@@ -1,7 +1,18 @@
 {
   "project": "AI Model Timeline",
-  "latest": "2.0.5",
+  "latest": "2.1.0",
   "releases": [
+    {
+      "version": "2.1.0",
+      "created": "2026-12-14",
+      "reason": "Publish missing Gemini 4 Live models and establish permanent latest.svg permalink",
+      "changes": "Bring published archive into sync with the current 197-model inventory (Gemini 4 Live and Gemini 4 Live Translate were added in project v2.0.6); latest.svg is a mutable alias, previous archives remain immutable.",
+      "models": 197,
+      "graphic": "archive/v2.1.0/ai-model-timeline-v2.1.0-2026-12-14.svg",
+      "dataset": "archive/v2.1.0/models-v2.1.0-2026-12-14.json",
+      "png_export_filename": "ai-model-timeline-v2.1.0-2026-12-14.png",
+      "png_committed": false
+    },
     {
       "version": "2.0.5",
       "created": "2026-12-03",
@@ -84,6 +95,6 @@
       "graphic_git_blob_sha": "c7d69fd9f7833544ba0dec57f4037c2d57e5e4f3"
     }
   ],
-  "project_version": "2.0.6",
-  "latest_graphic_version": "2.0.5"
+  "project_version": "2.1.0",
+  "latest_graphic_version": "2.1.0"
 }
