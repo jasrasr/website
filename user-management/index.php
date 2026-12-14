@@ -42,6 +42,27 @@ try {
             if (field($_POST, 'password') !== field($_POST, 'confirm_password')) throw new InvalidArgumentException('Passwords do not match.');
             $directory->changePassword($user['id'], $user['version'], field($_POST, 'current_password'), field($_POST, 'password'));
             $auth->logout(); // All browsers must sign in with the new password.
+        } elseif ($action === 'project-sort' && $user && !$user['mustChangePassword']) {
+            $sort = field($_POST, 'sort');
+            if (!in_array($sort, ['most','az','za','recent'], true)) throw new InvalidArgumentException('Invalid project sort.');
+            \Jasr\Framework\JsonStore::update($config['data_path'] . '/project-usage.json', static function (array $records) use ($user, $sort): array {
+                $records[$user['id']]['sort'] = $sort;
+                return $records;
+            });
+        } elseif ($action === 'open-project' && $user && !$user['mustChangePassword']) {
+            $id = field($_POST, 'project');
+            $project = $directory->read()['projects'][$id] ?? null;
+            if (!$project || !$auth->can($id)) { http_response_code(403); throw new InvalidArgumentException('Project access denied.'); }
+            $destination = $auth->safeReturnPath($project['path'] . ($id === 'debt-payoff' ? '?shared=1' : ''));
+            if ($destination === '') throw new InvalidArgumentException('Invalid project destination.');
+            try {
+                \Jasr\Framework\JsonStore::update($config['data_path'] . '/project-usage.json', static function (array $records) use ($user, $id): array {
+                    $entry = $records[$user['id']]['projects'][$id] ?? [];
+                    $records[$user['id']]['projects'][$id] = ['count' => min(PHP_INT_MAX - 1, (int)($entry['count'] ?? 0)) + 1, 'last' => time()];
+                    return $records;
+                });
+            } catch (Throwable $exception) { error_log('Project usage write failed: ' . $exception->getMessage()); }
+            $redirectTo = $destination;
         } elseif ($action === 'profile' && $user) {
             $directory->updateProfile($user['id'], $user['version'], field($_POST, 'name'), field($_POST, 'email'));
         } elseif ($action === 'provision-requested' && $user && $user['admin'] && !$user['mustChangePassword']) {
@@ -107,7 +128,28 @@ function roleFields(array $account): void
 <?php else: ?>
 <div class="account"><p>Signed in as <strong><?= e($user['name']) ?></strong></p><?php form('logout'); ?><button class="secondary">Sign out of all connected projects in this browser</button></form></div>
 <?php if ($user['mustChangePassword']): ?><p class="notice">Change your temporary password before opening a project or managing users.</p><?php else: ?>
-<section><h2>Your projects</h2><div class="projects"><?php foreach ($state['projects'] as $id => $project): if (!$auth->can($id)) continue; ?><a class="project" href="<?= e($project['path'] . ($id === 'debt-payoff' ? '?shared=1' : '')) ?>"><strong><?= e($project['name']) ?></strong><span><?= e(\Jasr\Users\Permissions::projectRole($user, $id) ?? '') ?></span></a><?php endforeach ?></div><p class="muted">An administrator grants access here. Each project must also install the server-side integration to enforce it.</p></section>
+<section><h2>Your projects</h2>
+<?php
+$usage = [];
+try { $usage = \Jasr\Framework\JsonStore::read($config['data_path'] . '/project-usage.json')['records'][$user['id']] ?? []; }
+catch (Throwable $exception) { error_log('Project usage read failed: ' . $exception->getMessage()); }
+$sort = $usage['sort'] ?? 'most';
+$stats = $usage['projects'] ?? [];
+$visible = array_filter($state['projects'], static fn($id) => $auth->can((string)$id), ARRAY_FILTER_USE_KEY);
+uksort($visible, static function ($a, $b) use ($visible, $stats, $sort): int {
+    $alpha = strnatcasecmp($visible[$a]['name'], $visible[$b]['name']) ?: strcmp((string)$a, (string)$b);
+    return match ($sort) {
+        'za' => -$alpha,
+        'recent' => ((int)($stats[$b]['last'] ?? 0) <=> (int)($stats[$a]['last'] ?? 0)) ?: $alpha,
+        'most' => ((int)($stats[$b]['count'] ?? 0) <=> (int)($stats[$a]['count'] ?? 0)) ?: $alpha,
+        default => $alpha,
+    };
+});
+?>
+<?php form('project-sort'); ?><label>Sort projects <select name="sort"><?php foreach (['most'=>'Most used','recent'=>'Recently opened','az'=>'Name (A–Z)','za'=>'Name (Z–A)'] as $key => $label): ?><option value="<?= e($key) ?>"<?= $sort === $key ? ' selected' : '' ?>><?= e($label) ?></option><?php endforeach ?></select></label><button class="secondary">Apply sort</button></form>
+<div class="projects"><?php foreach ($visible as $id => $project): ?>
+<?php form('open-project'); ?><input type="hidden" name="project" value="<?= e((string)$id) ?>"><button class="project project-launch" type="submit"><strong><?= e($project['name']) ?></strong><span><?= e(\Jasr\Users\Permissions::projectRole($user, $id) ?? '') ?></span><span><?= (int)($stats[$id]['count'] ?? 0) ?> opens · <?= !empty($stats[$id]['last']) ? e(gmdate('Y-m-d H:i', (int)$stats[$id]['last']) . ' UTC') : 'Never opened' ?></span></button></form>
+<?php endforeach ?></div><p class="muted">Counts reflect launches from this portal only. An administrator grants access here. Each project must also install the server-side integration to enforce it.</p></section>
 <section><h2>Your shared profile</h2><p>This identity is available to every integrated project you can access. It does not automatically link existing project data.</p><?php form('profile'); ?><label>Username <input value="<?= e($user['username']) ?>" disabled></label><label>Display name <input name="name" value="<?= e($user['name']) ?>" maxlength="120" required></label><label>Contact email (optional) <input type="email" name="email" value="<?= e($user['email']) ?>" maxlength="254"></label><button>Save profile</button></form></section>
 <?php endif ?>
 <section><h2>Change password</h2><p>Changing your password signs out every browser. Use 12–72 bytes.</p><?php form('change-password'); ?><label>Current password <input type="password" name="current_password" autocomplete="current-password" required></label><?php passwordFields(); ?><button>Change password and sign out</button></form></section>
@@ -125,5 +167,5 @@ function roleFields(array $account): void
 <details><summary>Reset password</summary><?php form('reset-password'); ?><input type="hidden" name="id" value="<?= e($managed['id']) ?>"><label>Temporary password <input type="password" name="password" minlength="12" maxlength="72" autocomplete="new-password" required></label><button>Reset password and revoke sessions</button></form></details></article>
 <?php endforeach ?></section>
 <?php endif; endif ?>
-<footer>User Management · v1.4.1</footer></main></body></html>
+<footer>User Management · v1.5.0</footer></main></body></html>
 
