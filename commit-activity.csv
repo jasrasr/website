@@ -2515,3 +2515,7 @@ c883684a44f5335c4d935d650489ba605d25d44d,2026-12-14T15:13:13-05:00,commit,Declar
 33f160a53f3d9329450ab1623f37b0762478165d,2026-12-14T15:13:47-05:00,commit,Set Markdown response charset explicitly for LiteSpeed,1,3,1,0,ai-model-timeline
 a0dbf494b49e76f026b1d45841ea55a67e3e99b3,2026-12-14T15:40:29-05:00,commit,Clarify that both permanent timeline images update on publication,1,1,1,0,ai-model-timeline
 ac53835e9b9d1ec6c73662faca0006a0366a0b9e,2026-12-14T18:16:36-05:00,commit,Add Claude Duet research preview and general-availability milestones (#226),5,33,3,0,ai-model-timeline
+d945a166a7cce6c4c0c1c20597d11cc4c11e0447,2026-12-14T18:54:23-05:00,commit,docs(box): add illustrated QR lookup workflow,1,18,0,0,box
+925666c368552a1f3ddca94640569c0bdfc0e5b6,2026-12-14T18:54:40-05:00,commit,docs(box): illustrate dashboard and PDF label sizes,1,16,0,0,box
+6bfdc55dafd7c8ee336dc50d9c1ac166020234da,2026-12-14T18:54:50-05:00,commit,docs(box): expand README with visual examples and blog link,1,42,3,0,box
+1715477c13876950d1d1021ba138fc6dba8af919,2026-12-14T18:56:24-05:00,merge,Merge pull request #227 from jasrasr/docs/box-visual-readme,3,76,3,0,box
