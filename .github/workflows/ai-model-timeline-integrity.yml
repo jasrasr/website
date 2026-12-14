@@ -17,6 +17,7 @@ jobs:
         with:
           node-version: '22'
       - run: node ai-model-timeline/scripts/validate.cjs
+      - run: node ai-model-timeline/scripts/test-permalinks.cjs
       - run: node ai-model-timeline/scripts/test-change-detection.cjs
       - run: node ai-model-timeline/scripts/test-source-check.cjs
       - run: node ai-model-timeline/scripts/test-platform-filters.cjs
