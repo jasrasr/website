@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<!-- File Name: box/docs/workflow.svg | Author: Jason Lamb (with help from ChatGPT) | Description: Illustrative inventory workflow | Revision: 1.0.0 | Created Date: 2026-12-14 | Modified Date: 2026-12-14 | Changelog: Initial illustration -->
+<title>QR Box Inventory workflow — illustrative example, not a screenshot</title>
+<rect width="1000" height="560" rx="18" fill="#f1f5f9"/>
+<g font-family="Arial,sans-serif" fill="#172b4d">
+<text x="32" y="42" font-size="26" font-weight="bold">From storage box to contents list</text>
+<text x="32" y="68" font-size="15">Illustrative example • fictional records • label symbol is not scannable</text>
+<rect x="30" y="95" width="270" height="420" rx="12" fill="white" stroke="#cbd5e1"/>
+<rect x="330" y="95" width="300" height="420" rx="12" fill="white" stroke="#cbd5e1"/>
+<rect x="660" y="95" width="310" height="420" rx="12" fill="white" stroke="#cbd5e1"/>
+<g font-size="19" font-weight="bold"><text x="48" y="128">1. Attach a label</text><text x="348" y="128">2. Scan or enter code</text><text x="678" y="128">3. View contents</text></g>
+<path d="M54 250 L158 200 L276 244 L174 298 Z" fill="#e8bd80" stroke="#98652d"/><path d="M54 250 L174 298 L174 419 L54 365 Z" fill="#c89453" stroke="#98652d"/><path d="M174 298 L276 244 L276 365 L174 419 Z" fill="#af783c" stroke="#98652d"/>
+<rect x="82" y="285" width="80" height="66" rx="3" fill="white"/><g fill="#172b4d"><rect x="92" y="293" width="17" height="17"/><rect x="131" y="293" width="17" height="17"/><rect x="92" y="316" width="17" height="17"/><rect x="116" y="306" width="10" height="10"/><rect x="132" y="320" width="12" height="10"/></g><text x="88" y="344" font-size="8">BOXAB12CD</text>
+<text x="49" y="472" font-size="14">Keep the same label when</text><text x="49" y="492" font-size="14">the contents change.</text>
+<rect x="349" y="164" width="262" height="222" rx="8" fill="#f8f9fa" stroke="#d5dce5"/><text x="365" y="195" font-size="21" font-weight="bold">Box Lookup</text><text x="365" y="221" font-size="13">Find what's inside a storage box</text><rect x="365" y="244" width="230" height="39" rx="5" fill="white" stroke="#aab7c4"/><text x="378" y="269" font-size="16">BOXAB12CD</text><rect x="365" y="294" width="230" height="38" rx="5" fill="#0d6efd"/><text x="480" y="319" text-anchor="middle" fill="white" font-size="15">View box</text><text x="365" y="355" font-size="13" fill="#0d6efd">Log in  •  Manage boxes</text>
+<text x="349" y="472" font-size="14">A phone camera can open the</text><text x="349" y="492" font-size="14">public lookup page directly.</text>
+<rect x="678" y="164" width="274" height="270" rx="8" fill="#f8f9fa" stroke="#d5dce5"/><text x="692" y="194" font-size="19" font-weight="bold">Christmas Decorations</text><text x="692" y="221" font-size="14">Total items: 3</text><text x="692" y="244" font-size="12">Last updated: Dec 14, 2026</text><g font-size="15"><text x="692" y="278">LED string lights</text><text x="692" y="311">Tree ornaments</text><text x="692" y="344">Stocking holders</text></g><g stroke="#d5dce5"><path d="M692 287 H938 M692 320 H938 M692 353 H938"/></g><rect x="692" y="369" width="67" height="30" rx="4" fill="#0d6efd"/><text x="725" y="389" text-anchor="middle" fill="white" font-size="13">Edit</text><text x="778" y="389" font-size="13">← Back</text><text x="678" y="472" font-size="14">Anyone with the link can view;</text><text x="678" y="492" font-size="14">editing requires permission.</text>
+</g></svg>
