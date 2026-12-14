@@ -2510,3 +2510,4 @@ c6602fa482500adb656350e741363eecd5aa3821,2026-12-14T08:29:50-05:00,merge,Merge p
 5487bcbeb7bc2095875889b555bf7db49b44e906,2026-12-14T08:50:29-05:00,commit,Add GPT-6 Luna Decisions availability milestone,1,8,0,0,ai-model-timeline
 d749b644db9332af264e2c88dba672ed00130a9a,2026-12-14T08:53:14-05:00,merge,Merge pull request #224 from jasrasr/ai-model-timeline/dec14-decision-kinome,2,48,3,0,ai-model-timeline
 ebc90184f336d26e1200c8e1d719c3ab240f6a4b,2026-12-14T15:08:05-05:00,commit,Publish a permanent timeline PNG alongside the 206-model v2.2.0 SVG,17,2699,21,1,ai-model-timeline
+87e71dceb358e0d2d9c8d9b257b1d51587feec79,2026-12-14T15:12:28-05:00,commit,Wrap timeline milestone titles and reserve space for stars in v2.2.1,5,34,6,0,ai-model-timeline
