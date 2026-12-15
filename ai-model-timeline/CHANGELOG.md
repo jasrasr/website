@@ -1,5 +1,11 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.2.3] — 2026-12-15 (project-only; graphic archive unchanged)
+
+**Why:** Record the significant OpenAI Skydive computer-use platform launch for Mac.
+
+**Changes:** Add a clickable OpenAI platform milestone dated December 14, 2026 for Skydive's ChatGPT macOS launch. Source: https://openai.com/index/meet-skydive/ . Initial rollout to eligible Pro users outside the EEA, UK and Switzerland, and Business Premium worldwide; not a distinct foundation model. Preserve 206 model records and historic graphic v2.2.0.
+
 ## [2.2.2] — 2026-12-14 (project-only; graphic archive unchanged)
 
 **Why:** Add missing Anthropic Claude Duet platform milestones, without counting Duet as a standalone AI model.
