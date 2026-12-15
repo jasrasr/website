@@ -2519,3 +2519,4 @@ d945a166a7cce6c4c0c1c20597d11cc4c11e0447,2026-12-14T18:54:23-05:00,commit,docs(b
 925666c368552a1f3ddca94640569c0bdfc0e5b6,2026-12-14T18:54:40-05:00,commit,docs(box): illustrate dashboard and PDF label sizes,1,16,0,0,box
 6bfdc55dafd7c8ee336dc50d9c1ac166020234da,2026-12-14T18:54:50-05:00,commit,docs(box): expand README with visual examples and blog link,1,42,3,0,box
 1715477c13876950d1d1021ba138fc6dba8af919,2026-12-14T18:56:24-05:00,merge,Merge pull request #227 from jasrasr/docs/box-visual-readme,3,76,3,0,box
+3729bd12d7de94abbaee6029cba4acea6c93123d,2026-12-15T06:17:22-05:00,commit,Add OpenAI Skydive for Mac as a platform milestone (#228),4,17,3,0,ai-model-timeline
