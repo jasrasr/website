@@ -89,6 +89,14 @@
       "date": "2026-12-10",
       "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
       "description": "Claude Duet left research preview with no waitlist for eligible Pro, Max, Ultra and Team subscribers in supported countries; standalone mobile and web access."
+    },
+    {
+      "id": "openai-skydive-mac-launch",
+      "platform": "OpenAI",
+      "title": "Skydive for Mac",
+      "date": "2026-12-14",
+      "url": "https://openai.com/index/meet-skydive/",
+      "description": "OpenAI launched Skydive in the ChatGPT macOS app for real-time voice/text-guided computer use, screen guidance, and app control. Initial rollout to eligible ChatGPT Pro users outside the EEA, UK and Switzerland, and Business Premium globally; not a distinct model."
     }
   ]
 }
