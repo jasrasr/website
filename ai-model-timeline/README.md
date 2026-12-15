@@ -140,3 +140,7 @@ The **Hide/Show year** and **Hide/Show platform** controls both filter the inter
 The table is now three columns (date, provider, linked model). All records currently share `status: released`, so the Status column was removed; Access remains in the underlying data, with `restricted` and `mixed` visible as labels beside the relevant model names. Both values remain stored for future data analysis.
 
 In **Historical graphics**, choose a version and a file format (SVG, PNG, JSON), then use the single Download button. PNG conversion happens in the browser from the selected archived SVG; JSON downloads retrieve the original snapshot. Previously published archives are not rewritten. This is a project-only update, so no new versioned graphic was created.
+
+## Claude Duet milestone verification (2026-12-14)
+
+Claude Duet is an Anthropic proactive AI agent application, **not** a separate foundation-model release. It uses Claude Opus 5.5. Two distinct product milestones appear in `data/milestones.json`: research preview announced October 21, 2026 (https://claude.com/resources/articles/claude-duet), and general availability announced December 10, 2026 (https://claude.com/changelog/claude-duet-out-of-research-preview). Both are displayed as clickable platform milestones, without increasing the model count or rewriting historical graphics. Google’s older Duet AI product (2023; later rebranded Gemini for Workspace) is a different product and not part of these Anthropic entries.
