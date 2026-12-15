@@ -95,3 +95,8 @@ fake-chatbot/storage/*
 christmas-quiz/storage/*
 !christmas-quiz/storage/.htaccess
 !christmas-quiz/storage/.placeholder
+
+# Private project launch statistics
+user-management/data/project-usage.json
+user-management/data/project-usage.json.lock
+user-management/data/.json-*
