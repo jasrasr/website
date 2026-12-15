@@ -1718,3 +1718,4 @@ a0dbf494b49e76f026b1d45841ea55a67e3e99b3,2026-12-14T15:40:29-05:00,commit,Clarif
 ac53835e9b9d1ec6c73662faca0006a0366a0b9e,2026-12-14T18:16:36-05:00,commit,Add Claude Duet research preview and general-availability milestones (#226),5,33,3,0,ai-model-timeline
 1715477c13876950d1d1021ba138fc6dba8af919,2026-12-14T18:56:24-05:00,merge,Merge pull request #227 from jasrasr/docs/box-visual-readme,3,76,3,0,box
 3729bd12d7de94abbaee6029cba4acea6c93123d,2026-12-15T06:17:22-05:00,commit,Add OpenAI Skydive for Mac as a platform milestone (#228),4,17,3,0,ai-model-timeline
+84872299353f8d1921389b932a272853fb99b79e,2026-12-15T08:58:19-05:00,merge,Merge pull request #225 from jasrasr/feature/user-management-project-sorting,3,51,2,0,(root) | user-management
