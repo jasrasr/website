@@ -2531,3 +2531,7 @@ f3a9dae7fade561ced67abbb1864e6e270ebad08,2026-12-15T23:10:54-05:00,commit,Add Op
 719d249abb2686a24ca54021a0c383f216537938,2026-12-16T16:42:28-05:00,commit,Size timeline labels independently and publish compact v2.2.4 SVG and PNG,12,2442,37,1,ai-model-timeline
 50812affe5d786bb2038896153c1e059d6959266,2026-12-16T17:46:55-05:00,commit,Add embeddable NATO phonetic alphabet converter,7,295,5,0,(root) | nato-alphabet | projects
 5332653acf892b3d0e1c97bef67ebeeaf7db697a,2026-12-16T17:51:01-05:00,merge,Merge pull request #229 from jasrasr/feature/nato-alphabet-converter,7,295,5,0,(root) | nato-alphabet | projects
+95ca44231adc62f8f6a43d63dfd734a9d8df23ae,2026-12-16T18:12:27-05:00,commit,Emphasize NATO converter initials,4,53,19,0,nato-alphabet
+8af548f7cde96d38bc285463fbe0a67c7cdd6ed8,2026-12-16T18:15:00-05:00,commit,Preserve README filename casing in generated indexes,2,10,6,0,(root) | .github
+76f39cd3317d86bae13894283ebec28406febeed,2026-12-16T18:19:30-05:00,commit,Save and export NATO converter session entries,4,130,11,0,nato-alphabet
+b2033b1f51e7a63ca647fa8aa04aa9c2f05e58b2,2026-12-16T18:20:56-05:00,merge,Merge pull request #230 from jasrasr/feature/nato-bold-initials,6,186,29,0,(root) | .github | nato-alphabet
