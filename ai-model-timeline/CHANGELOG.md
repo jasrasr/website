@@ -1,5 +1,13 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.2.4] — 2026-12-16 (graphic release)
+
+**Why:** Compact model spacing across timeline formats
+
+**Changes:** Size each label independently with shared Arial Bold metrics and 6 px gaps within each quarter across HTML, SVG and PNG.
+
+**Graphic:** New archive `archive/v2.2.4/ai-model-timeline-v2.2.4-2026-12-16.svg`
+
 ## [2.2.3] — 2026-12-15 (project-only; graphic archive unchanged)
 
 **Why:** Record the significant OpenAI Skydive computer-use platform launch for Mac.

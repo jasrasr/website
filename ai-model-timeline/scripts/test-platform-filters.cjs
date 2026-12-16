@@ -18,7 +18,7 @@ const filtered=render(models,{version:release.version,created:release.created},n
 assert(!filtered.includes('class="lab">OpenAI</text>'));
 assert(!filtered.includes('class="lab">Anthropic</text>'));
 assert(filtered.includes('class="lab">Google DeepMind</text>'));
-assert.equal((filtered.match(/ rx="9" width="148"/g)||[]).length,models.filter(m=>!hidden.has(m.platform)).length);
+assert.equal((filtered.match(/ rx="9" width="\d+"/g)||[]).length,models.filter(m=>!hidden.has(m.platform)).length);
 const linked=render(models,{version:release.version,created:release.created},new Set(),undefined,new Set(),true);
 assert.equal((linked.match(/class="model-link"/g)||[]).length,models.length,'Every capsule needs a source anchor');
 assert(linked.includes('href="https://'));
@@ -40,4 +40,13 @@ assert(js.includes("m.access==='restricted'||m.access==='mixed'"),'Non-public ac
 assert(js.includes("if(choice==='json')"),'Archive selector must support JSON snapshots');
 assert(js.includes("const releases=(data.releases||[]).filter"),'Archive picker must load manifest versions');
 assert.equal((page.match(/<th scope="col"/g)||[]).length,3,'Use exactly three table columns');
-console.log('PASS: historical SVG unchanged, combined year/platform filters, compact table and archive downloader');
+
+const sample=['A','B','Microsoft-Decision-1.1'].map((model,i)=>({
+ model,platform:i===2?'Microsoft AI / MAI':'OpenAI',release_date:'2026-01-01'
+}));
+const boxes=items=>Array.from(render(items).matchAll(/<rect x="(\d+)" y="\d+" rx="9" width="(\d+)"/g),m=>m.slice(1).map(Number));
+const [first,second,long]=boxes(sample);
+assert.deepEqual(boxes(sample.slice(0,2)),[first,second]);
+assert(long[1]>first[1]);
+assert.equal(second[0]-first[0]-first[1],6);
+console.log('PASS: independent widths, spacing, filters, compact table and archive downloader');

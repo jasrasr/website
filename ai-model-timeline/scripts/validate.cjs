@@ -19,7 +19,7 @@ if(!fs.existsSync(permalink))throw Error('Missing latest.svg permanent URL image
 if(sha256(fs.readFileSync(permalink,'utf8'))!==sha256(original))throw Error('latest.svg does not match the newest published graphic in archive/manifest.json');
 const live=graphicSVG(data.models,release.version,release.created);
 if(sha256(live)!==sha256(original))throw Error('Graphic-affecting changes detected. Run scripts/new-release.cjs to generate a new graphic version.');
-const count=(original.match(/ rx="9" width="148"/g)||[]).length;
+const count=(original.match(/ rx="9" width="\d+"/g)||[]).length;
 if(count!==archived.models.length||count!==data.models.length)throw Error('SVG capsule count differs from live and archived data');
 for(const m of data.models)if(!original.includes(m.model.replaceAll('&','&amp;').replaceAll('<','&lt;')))throw Error('Missing graphic model: '+m.model);
 console.log('PASS project v'+data.project_version+', graphic v'+release.version+' ('+release.created+'), '+count+' matching models; SVG sha256 '+sha256(original).slice(0,16)+'...');

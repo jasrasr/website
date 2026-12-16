@@ -45,9 +45,6 @@ const yearControls=document.querySelector('#timelineYears');
 const platformControls=document.querySelector('#timelinePlatforms');
 const currentDownloads=[['svg',document.querySelector('#svgBtn')],['png',document.querySelector('#pngBtn')]];
 const graphicMeta={version:graphicVersion,created:graphicDate};
-const labelMetrics=document.createElement('canvas').getContext('2d');
-if(labelMetrics)labelMetrics.font='bold 12.5px Arial, Helvetica, sans-serif';
-const measureLabel=labelMetrics ? label=>labelMetrics.measureText(label).width : undefined;
 const drawTimeline=()=>{
  const allCollapsed=collapsedYears.size>0 && collapsedYears.size===yearControls.childElementCount;
  const visible=filteredModels();
@@ -55,7 +52,7 @@ const drawTimeline=()=>{
  const noGraphic=allCollapsed||allPlatformsHidden||visible.length===0;
  timeline.innerHTML=noGraphic
   ? '<p class="empty">'+(allPlatformsHidden?'All platforms are hidden. Select a platform to show its models.':'All years are collapsed. Select a year to expand it.')+'</p>'
-  : renderTimelineSvg(ms,graphicMeta,collapsedYears,measureLabel,hiddenPlatforms,true);
+  : renderTimelineSvg(ms,graphicMeta,collapsedYears,undefined,hiddenPlatforms,true);
  document.querySelector('#count').textContent=visible.length+' of '+ms.length+' named model milestones shown';
  for(const [,button] of currentDownloads)button.disabled=noGraphic||button.hasAttribute('aria-busy');
 };

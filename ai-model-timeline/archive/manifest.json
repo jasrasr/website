@@ -1,7 +1,19 @@
 {
   "project": "AI Model Timeline",
-  "latest": "2.2.0",
+  "latest": "2.2.4",
   "releases": [
+    {
+      "version": "2.2.4",
+      "created": "2026-12-16",
+      "reason": "Compact model spacing across timeline formats",
+      "changes": "Size each label independently with shared Arial Bold metrics and 6 px gaps within each quarter across HTML, SVG and PNG.",
+      "models": 206,
+      "graphic": "archive/v2.2.4/ai-model-timeline-v2.2.4-2026-12-16.svg",
+      "dataset": "archive/v2.2.4/models-v2.2.4-2026-12-16.json",
+      "graphic_sha256": "2cb93849945101c026e12289630b978101cf12b077bb0d614852b0bc45351717",
+      "png_export_filename": "ai-model-timeline-v2.2.4-2026-12-16.png",
+      "png_committed": false
+    },
     {
       "version": "2.2.0",
       "created": "2026-12-14",
@@ -107,6 +119,6 @@
       "graphic_git_blob_sha": "c7d69fd9f7833544ba0dec57f4037c2d57e5e4f3"
     }
   ],
-  "project_version": "2.2.3",
-  "latest_graphic_version": "2.2.0"
+  "project_version": "2.2.4",
+  "latest_graphic_version": "2.2.4"
 }
