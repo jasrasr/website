@@ -2,10 +2,11 @@
 File Name     : README.md
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Repository overview, development conventions, project index, and deployment guidance.
-Revision      : 1.1.1
+Revision      : 1.1.2
 Created Date  : 2025-02-14
-Modified Date : 2026-11-25
+Modified Date : 2026-12-16
 Changelog     :
+  Rev 1.1.2 - List the NATO Phonetic Alphabet Converter.
   Rev 1.1.1 - Preserve new-tab links in generated project tables.
   Rev 1.1.0 - Generate project tables from per-project metadata.
   Rev 1.0.22 - Embed the repository activity plot and link the generated commit logs.
@@ -167,6 +168,7 @@ The [repository-wide TODO list](ALL-TODOS.md) collects the TODO files kept in ea
 | **Ticketing**<br>[`ticketing/`](ticketing/) / [README](ticketing/README.md) | <a href="https://jasr.me/github/ticketing/" target="_blank" rel="noopener noreferrer">jasr.me/github/ticketing</a> | PHP/JSON requester and agent help-desk portals, categories, and CSV tools; preserve instance-local runtime data. |
 | **Shared User Management**<br>[`user-management/`](user-management/) / [README](user-management/README.md) | <a href="https://jasr.me/github/user-management/" target="_blank" rel="noopener noreferrer">jasr.me/github/user-management</a> | Central accounts, same-host sessions, project roles, and an explicit per-application migration process. |
 | **AI Model Release Timeline**<br>[`ai-model-timeline/`](ai-model-timeline/) / [README](ai-model-timeline/README.md) | [jasr.me/ai-model-timeline](https://jasr.me/ai-model-timeline/) | Source-linked, versioned model release table and deterministic SVG/PNG timeline. |
+| **NATO Phonetic Alphabet Converter**<br>[`nato-alphabet/`](nato-alphabet/) / [README](nato-alphabet/README.md) | <a href="https://jasr.me/github/nato-alphabet/" target="_blank" rel="noopener noreferrer">jasr.me/github/nato-alphabet</a> | Convert text to NATO phonetic spelling in your browser and embed the tool in a WordPress post. |
 | **Open Graph Preview**<br>[`open-graph-preview/`](open-graph-preview/) | <a href="https://jasr.me/github/open-graph-preview/" target="_blank" rel="noopener noreferrer">jasr.me/github/open-graph-preview</a> | Inspect a public URL, preview its share card, and view its Open Graph and X card metadata. |
 <!-- END GENERATED README tools -->
 

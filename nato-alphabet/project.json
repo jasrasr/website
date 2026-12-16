@@ -1,0 +1,17 @@
+{
+  "_header": {
+    "File Name": "nato-alphabet/project.json",
+    "Author": "Jason Lamb (with help from ChatGPT)",
+    "Description": "Project index metadata.",
+    "Revision": "1.0.0",
+    "Created Date": "2026-12-16",
+    "Modified Date": "2026-12-16",
+    "Changelog": [
+      "Rev 1.0.0 - Register the NATO alphabet converter."
+    ]
+  },
+  "name": "NATO Phonetic Alphabet Converter",
+  "category": "tools",
+  "description": "Convert text to NATO phonetic spelling in your browser and embed the tool in a WordPress post.",
+  "navigation": true
+}
