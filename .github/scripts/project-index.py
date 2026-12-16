@@ -1,10 +1,11 @@
 # File Name     : .github/scripts/project-index.py
 # Author        : Jason Lamb (with help from ChatGPT)
 # Description   : Generate README listings and navigation tiles from project metadata.
-# Revision      : 1.0.2
+# Revision      : 1.0.3
 # Created Date  : 2026-11-25
-# Modified Date : 2026-11-25
+# Modified Date : 2026-12-16
 # Changelog     :
+#   Rev 1.0.3 - Use the actual case of project README filenames.
 #   Rev 1.0.2 - Preserve new-tab links for hosted project URLs.
 #   Rev 1.0.1 - Read index metadata nested in existing release manifests.
 #   Rev 1.0.0 - Generate both project indexes from project.json.
@@ -79,8 +80,10 @@ def read_project(path):
         if not validate_url(item["navigation"]["href"], navigation=True):
             raise ValueError("public navigation requires a valid HTTPS URL or site path")
     item["folder"] = folder
-    item["docs"] = next((name for name in ("README.md", "readme.md")
-                         if (path.parent / name).is_file()), None)
+    readme_names = ("README.md", "readme.md")
+    readme_files = {entry.name for entry in path.parent.iterdir()
+                    if entry.name in readme_names and entry.is_file()}
+    item["docs"] = next((name for name in readme_names if name in readme_files), None)
     return item
 
 
