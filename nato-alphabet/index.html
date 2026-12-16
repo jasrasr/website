@@ -3,10 +3,11 @@
 File Name     : nato-alphabet/index.html
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Embeddable NATO phonetic alphabet converter.
-Revision      : 1.3.0
+Revision      : 1.4.0
 Created Date  : 2026-12-16
 Modified Date : 2026-12-16
 Changelog     :
+  Rev 1.4.0 - Add a first-letter style menu with Bold selected by default.
   Rev 1.3.0 - Show prior conversions automatically and label the updated date.
   Rev 1.2.0 - Add session history and a JSON download.
   Rev 1.1.0 - Show bold, underlined initials in the conversion result.
@@ -18,8 +19,8 @@ Changelog     :
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NATO Phonetic Alphabet Converter</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./style.css?v=1.3.0">
-  <script src="./converter.js?v=1.3.0" defer></script>
+  <link rel="stylesheet" href="./style.css?v=1.4.0">
+  <script src="./converter.js?v=1.4.0" defer></script>
 </head>
 <body>
   <main>
@@ -28,8 +29,18 @@ Changelog     :
     <label for="source-text">Text to convert</label>
     <textarea id="source-text" rows="3" spellcheck="false" placeholder="Type or paste text"></textarea>
 
-    <label for="converted-text">Phonetic spelling</label>
-    <output id="converted-text" for="source-text" aria-live="off" tabindex="0"></output>
+    <div class="output-heading">
+      <label for="converted-text">Phonetic spelling</label>
+      <label class="initial-style" for="initial-style">
+        First letters
+        <select id="initial-style" autocomplete="off">
+          <option value="bold" selected>Bold</option>
+          <option value="underline">Underline</option>
+          <option value="plain">Plain</option>
+        </select>
+      </label>
+    </div>
+    <output id="converted-text" for="source-text" aria-live="off" tabindex="0" data-initial-style="bold"></output>
 
     <div class="actions">
       <button type="button" id="copy-output" disabled>Copy result</button>
@@ -46,7 +57,7 @@ Changelog     :
     </section>
     <noscript><p>Enable JavaScript to use the converter.</p></noscript>
 
-    <footer>Version 1.3.0 · Updated: <time datetime="2026-12-16">Dec 16, 2026</time></footer>
+    <footer>Version 1.4.0 · Updated: <time datetime="2026-12-16">Dec 16, 2026</time></footer>
   </main>
 </body>
 </html>

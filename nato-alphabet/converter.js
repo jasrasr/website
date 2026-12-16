@@ -2,10 +2,11 @@
 File Name     : nato-alphabet/converter.js
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Client-side phonetic spelling, copy, and clear actions.
-Revision      : 1.3.0
+Revision      : 1.4.0
 Created Date  : 2026-12-16
 Modified Date : 2026-12-16
 Changelog     :
+  Rev 1.4.0 - Switch the initial style without changing conversion or history data.
   Rev 1.3.0 - Automatically save completed conversions and restore prior entries from the backend.
   Rev 1.2.0 - Record explicitly saved conversions for this tab and export JSON.
   Rev 1.1.0 - Format code word initials and preserve plain-text copying.
@@ -23,6 +24,7 @@ const codeWords = {
 
 const input = document.getElementById('source-text');
 const output = document.getElementById('converted-text');
+const initialStyle = document.getElementById('initial-style');
 const copyButton = document.getElementById('copy-output');
 const clearButton = document.getElementById('clear-input');
 const status = document.getElementById('tool-status');
@@ -201,7 +203,8 @@ function updateOutput() {
     }
     if (/^[A-Za-z]$/.test(character)) {
       const word = codeWords[character.toUpperCase()];
-      const initial = document.createElement('strong');
+      const initial = document.createElement('span');
+      initial.className = 'codeword-initial';
       initial.textContent = word[0];
       result.append(initial, word.slice(1));
     } else {
@@ -222,6 +225,9 @@ input.addEventListener('input', () => {
   saveTimer = setTimeout(saveCurrentConversion, 1000);
 });
 input.addEventListener('change', saveCurrentConversion);
+initialStyle.addEventListener('change', () => {
+  output.dataset.initialStyle = initialStyle.value;
+});
 window.addEventListener('pagehide', saveCurrentConversion);
 window.addEventListener('online', syncHistory);
 clearButton.addEventListener('click', () => {

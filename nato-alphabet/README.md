@@ -2,10 +2,11 @@
 File Name     : nato-alphabet/README.md
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Usage, WordPress embed, and validation for the converter.
-Revision      : 1.3.0
+Revision      : 1.4.0
 Created Date  : 2026-12-16
 Modified Date : 2026-12-16
 Changelog     :
+  Rev 1.4.0 - Document the first-letter style menu and its default.
   Rev 1.3.0 - Document automatic session history, backend storage, and validation.
   Rev 1.2.0 - Document session storage and the JSON download format.
   Rev 1.1.0 - Document how code word initials are shown and copied.
@@ -14,7 +15,7 @@ Changelog     :
 
 # NATO Phonetic Alphabet Converter
 
-Open [the hosted converter](https://jasr.me/github/nato-alphabet/) or run a local PHP preview from the repository root with `php -S 127.0.0.1:8080`, then open `http://127.0.0.1:8080/nato-alphabet/`. The tool converts A–Z as you type and preserves nonletters, with a space between each result. Each code word starts with a bold, underlined letter. Copy result puts plain text on the clipboard. Conversion happens entirely in the browser. The spellings match the [IT Tools converter](https://github.com/CorentinTh/it-tools/tree/main/src/tools/text-to-nato-alphabet), including “Alpha” and “Juliet.”
+Open [the hosted converter](https://jasr.me/github/nato-alphabet/) or run a local PHP preview from the repository root with `php -S 127.0.0.1:8080`, then open `http://127.0.0.1:8080/nato-alphabet/`. The tool converts A–Z as you type and preserves nonletters, with a space between each result. Use **First letters** to display code word initials in bold (the default), underlined, or plain. Copy result puts plain text on the clipboard. Conversion happens entirely in the browser. The spellings match the [IT Tools converter](https://github.com/CorentinTh/it-tools/tree/main/src/tools/text-to-nato-alphabet), including “Alpha” and “Juliet.”
 
 ## Session history
 
@@ -47,13 +48,17 @@ Preview the post after saving. If WordPress strips the iframe for your account, 
 
 ## Validate
 
-1. Enter `Hi 42!` and confirm the result is `Hotel India   4 2 !`, with only H and I bold and underlined.
+1. Enter `Hi 42!` and confirm the result is `Hotel India   4 2 !`, with only H and I bold. Then choose **Underline** and **Plain**, and check that the text stays the same while the initials change appearance.
 2. Use **Copy result** and paste into a text editor. If clipboard access is blocked, check that the tool selects the result for manual copying.
 3. Use **Clear** and confirm both fields reset and focus returns to the input.
 4. Enter two conversions and pause after each. Verify both appear automatically, persist after refresh, and are absent from a separate tab. Download the JSON and check its input, output, and timestamps.
 5. Preview the iframe at a narrow width and confirm the converter and history controls remain usable.
 
 ## Changelog
+
+### 1.4.0 · 2026-12-16
+
+- Added Bold, Underline, and Plain choices for code word initials, with Bold selected by default.
 
 ### 1.3.0 · 2026-12-16
 
