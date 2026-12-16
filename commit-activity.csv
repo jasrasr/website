@@ -2535,3 +2535,6 @@ f3a9dae7fade561ced67abbb1864e6e270ebad08,2026-12-15T23:10:54-05:00,commit,Add Op
 8af548f7cde96d38bc285463fbe0a67c7cdd6ed8,2026-12-16T18:15:00-05:00,commit,Preserve README filename casing in generated indexes,2,10,6,0,(root) | .github
 76f39cd3317d86bae13894283ebec28406febeed,2026-12-16T18:19:30-05:00,commit,Save and export NATO converter session entries,4,130,11,0,nato-alphabet
 b2033b1f51e7a63ca647fa8aa04aa9c2f05e58b2,2026-12-16T18:20:56-05:00,merge,Merge pull request #230 from jasrasr/feature/nato-bold-initials,6,186,29,0,(root) | .github | nato-alphabet
+b1363daaa6ded1be390d207e1caed75826b3a477,2026-12-16T18:30:09-05:00,commit,Automatically save NATO converter session history,8,319,45,0,nato-alphabet
+44b0a36a50617009a1dc58ed0c4b466e3839cf5a,2026-12-16T18:34:00-05:00,commit,Let readers choose NATO initial formatting,4,68,13,0,nato-alphabet
+2f633f1f0691bc2f85915d60295a34fd355adcc8,2026-12-16T18:55:30-05:00,merge,Merge pull request #231 from jasrasr/feature/nato-auto-history,8,379,50,0,nato-alphabet
