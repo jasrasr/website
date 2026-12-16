@@ -2,10 +2,11 @@
 File Name     : README.md
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Repository overview, development conventions, project index, and deployment guidance.
-Revision      : 1.1.2
+Revision      : 1.1.3
 Created Date  : 2025-02-14
 Modified Date : 2026-12-16
 Changelog     :
+  Rev 1.1.3 - Correct the Computer Heartbeat Dashboard README link.
   Rev 1.1.2 - List the NATO Phonetic Alphabet Converter.
   Rev 1.1.1 - Preserve new-tab links in generated project tables.
   Rev 1.1.0 - Generate project tables from per-project metadata.
@@ -160,7 +161,7 @@ The [repository-wide TODO list](ALL-TODOS.md) collects the TODO files kept in ea
 | **AI Writing Tool**<br>[`ai-writing-tool/`](ai-writing-tool/) / [README](ai-writing-tool/README.md) | <a href="https://jasr.me/github/ai-writing-tool/" target="_blank" rel="noopener noreferrer">jasr.me/github/ai-writing-tool</a> | Two-pane browser editor with local autosave and AI suggestions through a PHP proxy. |
 | **Secure Upload &amp; File Manager**<br>[`file-manager/`](file-manager/) / [README](file-manager/README.md) | <a href="https://jasr.me/github/file-manager/" target="_blank" rel="noopener noreferrer">jasr.me/github/file-manager</a> | Admin-only file manager with PowerShell-friendly upload API, MFA, allowlisting, and versioning. |
 | **PSNotify**<br>[`psnotify/`](psnotify/) / [README](psnotify/README.md) | <a href="https://jasr.me/github/psnotify/" target="_blank" rel="noopener noreferrer">jasr.me/github/psnotify</a> | Self-hosted notification endpoint and viewer for long-running PowerShell jobs. |
-| **Computer Heartbeat Dashboard**<br>[`computers/`](computers/) / [README](computers/README.md) | Target folder: `/computers/` | PowerShell-to-PHP heartbeat system for Windows device status tracking. |
+| **Computer Heartbeat Dashboard**<br>[`computers/`](computers/) / [README](computers/readme.md) | Target folder: `/computers/` | PowerShell-to-PHP heartbeat system for Windows device status tracking. |
 | **JSON Flat-File Blog**<br>[`blog/`](blog/) / [README](blog/README.md) | <a href="https://jasr.me/github/blog/" target="_blank" rel="noopener noreferrer">jasr.me/github/blog</a> | Static-ish JSON blog with PowerShell builder, RSS, sitemap, and admin-protected media workflow. |
 | **Visual Ping Webhook API**<br>[`visual-ping-webhook-api/`](visual-ping-webhook-api/) / [README](visual-ping-webhook-api/README.md) | <a href="https://jasr.me/github/visual-ping-webhook-api/" target="_blank" rel="noopener noreferrer">jasr.me/github/visual-ping-webhook-api</a> | Webhook API for Visual Ping. Early/placeholder. |
 | **Dell Service Tag Lookup**<br>[`dell-service-tag/`](dell-service-tag/) | <a href="https://jasr.me/github/dell-service-tag/" target="_blank" rel="noopener noreferrer">jasr.me/github/dell-service-tag</a> | Service-tag entry page that opens the matching Dell Support page. |

@@ -3,10 +3,12 @@
 File Name     : nato-alphabet/index.html
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Embeddable NATO phonetic alphabet converter.
-Revision      : 1.0.0
+Revision      : 1.2.0
 Created Date  : 2026-12-16
 Modified Date : 2026-12-16
 Changelog     :
+  Rev 1.2.0 - Add session history and a JSON download.
+  Rev 1.1.0 - Show bold, underlined initials in the conversion result.
   Rev 1.0.0 - Add the accessible, browser-based converter.
 -->
 <html lang="en">
@@ -15,8 +17,8 @@ Changelog     :
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NATO Phonetic Alphabet Converter</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./style.css">
-  <script src="./converter.js" defer></script>
+  <link rel="stylesheet" href="./style.css?v=1.2.0">
+  <script src="./converter.js?v=1.2.0" defer></script>
 </head>
 <body>
   <main>
@@ -25,16 +27,22 @@ Changelog     :
     <textarea id="source-text" rows="3" spellcheck="false" placeholder="Type or paste text"></textarea>
 
     <label for="converted-text">Phonetic spelling</label>
-    <textarea id="converted-text" rows="3" readonly spellcheck="false"></textarea>
+    <output id="converted-text" for="source-text" aria-live="off" tabindex="0"></output>
 
     <div class="actions">
       <button type="button" id="copy-output" disabled>Copy result</button>
+      <button type="button" id="save-entry" disabled>Save entry</button>
       <button type="button" id="clear-input" disabled>Clear</button>
     </div>
-    <p id="copy-status" role="status"></p>
+    <p id="tool-status" role="status"></p>
+    <details id="session-history" hidden>
+      <summary>Session history <span id="history-count"></span></summary>
+      <ol id="history-list" reversed></ol>
+      <button type="button" id="download-history">Download JSON</button>
+    </details>
     <noscript><p>Enable JavaScript to use the converter.</p></noscript>
 
-    <footer>Version 1.0.0 · <time datetime="2026-12-16">Dec 16, 2026</time></footer>
+    <footer>Version 1.2.0 · <time datetime="2026-12-16">Dec 16, 2026</time></footer>
   </main>
 </body>
 </html>

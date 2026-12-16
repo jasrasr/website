@@ -2,10 +2,12 @@
 File Name     : nato-alphabet/style.css
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Responsive styles for the standalone and embedded tool.
-Revision      : 1.0.0
+Revision      : 1.2.0
 Created Date  : 2026-12-16
 Modified Date : 2026-12-16
 Changelog     :
+  Rev 1.2.0 - Fit history controls and saved entries within the converter.
+  Rev 1.1.0 - Style the selectable output and emphasize only code word initials.
   Rev 1.0.0 - Add compact, light and dark styles.
 */
 :root {
@@ -64,7 +66,8 @@ label {
   font-weight: 650;
 }
 
-textarea {
+textarea,
+output {
   display: block;
   width: 100%;
   padding: .4rem .6rem;
@@ -81,9 +84,23 @@ textarea::placeholder {
   color: var(--muted);
 }
 
-textarea[readonly] {
+output {
+  height: calc(3lh + .8rem + 2px);
+  overflow: auto;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+@media (max-height: 480px) {
+  textarea,
+  output {
+    height: calc(2lh + .8rem + 2px);
+  }
+}
+
+output strong {
+  font-weight: 750;
+  text-decoration: underline;
 }
 
 .actions {
@@ -120,9 +137,30 @@ button:disabled {
   outline-offset: 2px;
 }
 
-#copy-status {
+#tool-status {
   min-height: 1.45em;
   margin: .25rem 0 0;
+}
+
+#session-history {
+  margin-bottom: .6rem;
+}
+
+#session-history summary {
+  padding-block: .3rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+#history-list {
+  margin-block: .35rem .6rem;
+  padding-inline-start: 1.75rem;
+}
+
+#history-list li {
+  margin-bottom: .5rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 footer {
