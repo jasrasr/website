@@ -2,10 +2,11 @@
 File Name     : nato-alphabet/style.css
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Responsive styles for the standalone and embedded tool.
-Revision      : 1.0.0
+Revision      : 1.1.0
 Created Date  : 2026-12-16
 Modified Date : 2026-12-16
 Changelog     :
+  Rev 1.1.0 - Style the selectable output and emphasize only code word initials.
   Rev 1.0.0 - Add compact, light and dark styles.
 */
 :root {
@@ -64,7 +65,8 @@ label {
   font-weight: 650;
 }
 
-textarea {
+textarea,
+output {
   display: block;
   width: 100%;
   padding: .4rem .6rem;
@@ -81,9 +83,16 @@ textarea::placeholder {
   color: var(--muted);
 }
 
-textarea[readonly] {
+output {
+  height: calc(3lh + .8rem + 2px);
+  overflow: auto;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+output strong {
+  font-weight: 750;
+  text-decoration: underline;
 }
 
 .actions {

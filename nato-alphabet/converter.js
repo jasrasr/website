@@ -2,10 +2,11 @@
 File Name     : nato-alphabet/converter.js
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Client-side phonetic spelling, copy, and clear actions.
-Revision      : 1.0.0
+Revision      : 1.1.0
 Created Date  : 2026-12-16
 Modified Date : 2026-12-16
 Changelog     :
+  Rev 1.1.0 - Format code word initials and preserve plain-text copying.
   Rev 1.0.0 - Implement live conversion and clipboard handling.
 */
 'use strict';
@@ -25,11 +26,25 @@ const clearButton = document.getElementById('clear-input');
 const status = document.getElementById('copy-status');
 
 function updateOutput() {
-  output.value = Array.from(input.value, (character) => {
-    return /^[A-Za-z]$/.test(character) ? codeWords[character.toUpperCase()] : character;
-  }).join(' ');
-  copyButton.disabled = output.value.length === 0;
-  clearButton.disabled = input.value.length === 0;
+  const result = document.createDocumentFragment();
+  for (const character of input.value) {
+    if (result.hasChildNodes()) {
+      result.append(' ');
+    }
+    if (/^[A-Za-z]$/.test(character)) {
+      const word = codeWords[character.toUpperCase()];
+      const initial = document.createElement('strong');
+      initial.textContent = word[0];
+      result.append(initial, word.slice(1));
+    } else {
+      result.append(character);
+    }
+  }
+  output.replaceChildren(result);
+
+  const isEmpty = input.value.length === 0;
+  copyButton.disabled = isEmpty;
+  clearButton.disabled = isEmpty;
   status.textContent = '';
 }
 
@@ -42,11 +57,15 @@ clearButton.addEventListener('click', () => {
 
 copyButton.addEventListener('click', async () => {
   try {
-    await navigator.clipboard.writeText(output.value);
+    await navigator.clipboard.writeText(output.textContent);
     status.textContent = 'Copied to clipboard.';
   } catch {
     output.focus();
-    output.select();
+    const range = document.createRange();
+    range.selectNodeContents(output);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
     status.textContent = 'Copy the selected text using your browser.';
   }
 });
