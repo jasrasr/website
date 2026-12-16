@@ -2,10 +2,12 @@
 File Name     : nato-alphabet/README.md
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Usage, WordPress embed, and validation for the converter.
-Revision      : 1.2.0
+Revision      : 1.4.0
 Created Date  : 2026-12-16
 Modified Date : 2026-12-16
 Changelog     :
+  Rev 1.4.0 - Document the first-letter style menu and its default.
+  Rev 1.3.0 - Document automatic session history, backend storage, and validation.
   Rev 1.2.0 - Document session storage and the JSON download format.
   Rev 1.1.0 - Document how code word initials are shown and copied.
   Rev 1.0.0 - Document the first release.
@@ -13,13 +15,19 @@ Changelog     :
 
 # NATO Phonetic Alphabet Converter
 
-Open [the hosted converter](https://jasr.me/github/nato-alphabet/) or open `index.html` locally for a preview. The tool converts A–Z as you type and preserves nonletters, with a space between each result. Each code word starts with a bold, underlined letter. Copy result puts plain text on the clipboard. Conversion happens entirely in the browser. The spellings match the [IT Tools converter](https://github.com/CorentinTh/it-tools/tree/main/src/tools/text-to-nato-alphabet), including “Alpha” and “Juliet.”
+Open [the hosted converter](https://jasr.me/github/nato-alphabet/) or run a local PHP preview from the repository root with `php -S 127.0.0.1:8080`, then open `http://127.0.0.1:8080/nato-alphabet/`. The tool converts A–Z as you type and preserves nonletters, with a space between each result. Use **First letters** to display code word initials in bold (the default), underlined, or plain. Copy result puts plain text on the clipboard. Conversion happens entirely in the browser. The spellings match the [IT Tools converter](https://github.com/CorentinTh/it-tools/tree/main/src/tools/text-to-nato-alphabet), including “Alpha” and “Juliet.”
 
-## Save your entries
+## Session history
 
-Select **Save entry** to add the current input and conversion to **Session history**. Expand the history and select **Download JSON** to save `nato-alphabet-session.json`. The file contains an array of entries in save order, with `input`, `output`, and a UTC `savedAt` timestamp for each entry.
+The converter shows prior conversions automatically. It records nonempty text after a one-second pause or when the input loses focus, and avoids duplicating consecutive identical conversions. **Clear** saves the current conversion before clearing the fields.
 
-History stays in the current browser tab and survives refresh when session storage is available. The converter keeps entries in memory until the page is reloaded if the browser blocks storage. Download the file before closing the tab to keep a copy.
+The browser saves a random session token for this tab and uses it to load and update its history on the server. A separate tab starts with its own history. Entries from version 1.2 are imported from the current tab when available. **Download JSON** exports the original input, converted output, and UTC timestamp, including entries that only exist in the browser.
+
+### Backend storage
+
+`history.php` uses the shared PHP JSON store to create `storage/history.json` and its lock file on first write. Deploy the sibling `1-Framework/` directory with the converter. The web server must allow the PHP process to write to `storage/` and enforce its `.htaccess` denial. The storage file is outside source control and should return HTTP 403 if requested directly. The PHP development server does not honor `.htaccess`; use throwaway local data for that preview.
+
+The server keeps up to 100 recent entries per session and removes history 24 hours after the last save on subsequent writes. Conversions above the server's 2,048-byte input limit stay in the tab and can still be downloaded. If storage or the server is unavailable, the page keeps the history it can retain locally and shows the save status.
 
 ## Embed in a WordPress post
 
@@ -40,13 +48,21 @@ Preview the post after saving. If WordPress strips the iframe for your account, 
 
 ## Validate
 
-1. Enter `Hi 42!` and confirm the result is `Hotel India   4 2 !`, with only H and I bold and underlined.
+1. Enter `Hi 42!` and confirm the result is `Hotel India   4 2 !`, with only H and I bold. Then choose **Underline** and **Plain**, and check that the text stays the same while the initials change appearance.
 2. Use **Copy result** and paste into a text editor. If clipboard access is blocked, check that the tool selects the result for manual copying.
 3. Use **Clear** and confirm both fields reset and focus returns to the input.
-4. Save two entries, refresh the page, and verify the history retains both. Download the JSON and confirm it contains the original text, converted text, and timestamps.
+4. Enter two conversions and pause after each. Verify both appear automatically, persist after refresh, and are absent from a separate tab. Download the JSON and check its input, output, and timestamps.
 5. Preview the iframe at a narrow width and confirm the converter and history controls remain usable.
 
 ## Changelog
+
+### 1.4.0 · 2026-12-16
+
+- Added Bold, Underline, and Plain choices for code word initials, with Bold selected by default.
+
+### 1.3.0 · 2026-12-16
+
+- Show conversion history automatically, save it to a private server JSON file, and label the footer’s updated date.
 
 ### 1.2.0 · 2026-12-16
 
