@@ -18,7 +18,7 @@ def package(project, output):
     files = {}
     for name, entry in project["files"].items():
         source = entry["source"]
-        for path in (source, name):
+        for path in (source.removeprefix(".github/demo/"), name):
             if not re.fullmatch(r"(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+(?:\.(?:html|css|js|md|txt))?", path):
                 raise ValueError("Unsafe path or extension")
             if re.search(r"(?i)(?:^|/)(?:data|config|logs|private|vendor|secrets?|uploads)(?:/|\.|$)", path):
@@ -80,4 +80,3 @@ if __name__ == "__main__":
         result = package(project, out)
         if project["enabled"] is True and "--publish" in sys.argv:
             publish(project, *result)
-
