@@ -2,10 +2,11 @@
 File Name     : nato-alphabet/README.md
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Usage, WordPress embed, and validation for the converter.
-Revision      : 1.4.1
+Revision      : 1.4.3
 Created Date  : 2026-12-16
-Modified Date : 2026-12-16
+Modified Date : 2026-12-17
 Changelog     :
+  Rev 1.4.3 - Document the local time zone in JSON exports.
   Rev 1.4.1 - Document and validate combined bold and underline.
   Rev 1.4.0 - Document the first-letter style menu and its default.
   Rev 1.3.0 - Document automatic session history, backend storage, and validation.
@@ -22,7 +23,7 @@ Open [the hosted converter](https://jasr.me/github/nato-alphabet/) or run a loca
 
 The converter shows prior conversions automatically. It records nonempty text after a one-second pause or when the input loses focus, and avoids duplicating consecutive identical conversions. **Clear** saves the current conversion before clearing the fields.
 
-The browser saves a random session token for this tab and uses it to load and update its history on the server. A separate tab starts with its own history. Entries from version 1.2 are imported from the current tab when available. **Download JSON** exports the original input, converted output, and UTC timestamp, including entries that only exist in the browser.
+The browser saves a random session token for this tab and uses it to load and update its history on the server. A separate tab starts with its own history. Entries from version 1.2 are imported from the current tab when available. **Download JSON** exports the original input, converted output, and timestamp in the browser’s local time zone (ISO 8601 with a UTC offset), including entries that only exist in the browser.
 
 ### Backend storage
 
@@ -56,6 +57,10 @@ Preview the post after saving. If WordPress strips the iframe for your account, 
 5. Preview the iframe at a narrow width and confirm the converter and history controls remain usable.
 
 ## Changelog
+
+### 1.4.3 · 2026-12-17
+
+- JSON downloads use the browser’s local time zone for `savedAt`. Server history timestamps remain in UTC.
 
 ### 1.4.1 · 2026-12-16
 
