@@ -46,6 +46,7 @@ for(const [mode,events] of Object.entries(outputs)){
   if(archived!==expectedOld)throw Error('Archive/alias mismatch '+mode);
   if(events.filter(e=>e.kind==='model').length!==active.models||events.filter(e=>e.kind==='milestone').length!==active.milestones)throw Error('Count metadata mismatch '+mode);
  }
+ if(!active.archive_png){active.archive_png=active.archive.replace(/\.svg$/,'.png');changed=true;}
  const versionedPng=active.archive_png||active.archive.replace(/\.svg$/,'.png');
  const pngPaths=[active.latest_png,versionedPng];
  if(write){
