@@ -2,10 +2,11 @@
 File Name     : nato-alphabet/converter.js
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Client-side phonetic spelling, copy, and clear actions.
-Revision      : 1.4.0
+Revision      : 1.4.3
 Created Date  : 2026-12-16
-Modified Date : 2026-12-16
+Modified Date : 2026-12-17
 Changelog     :
+  Rev 1.4.3 - Format JSON export timestamps locally without changing UTC storage.
   Rev 1.4.0 - Switch the initial style without changing conversion or history data.
   Rev 1.3.0 - Automatically save completed conversions and restore prior entries from the backend.
   Rev 1.2.0 - Record explicitly saved conversions for this tab and export JSON.
@@ -252,8 +253,23 @@ copyButton.addEventListener('click', async () => {
   }
 });
 
+function formatLocalTimestamp(value) {
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return value;
+
+  const offset = -date.getTimezoneOffset();
+  const local = new Date(date.getTime() + offset * 60_000).toISOString().slice(0, -1);
+  const minutes = Math.abs(offset);
+  const pad = (part) => String(part).padStart(2, '0');
+  return `${local}${offset < 0 ? '-' : '+'}${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
+}
+
 downloadButton.addEventListener('click', () => {
-  const entries = savedEntries.map(({ input, output, savedAt }) => ({ input, output, savedAt }));
+  const entries = savedEntries.map(({ input, output, savedAt }) => ({
+    input,
+    output,
+    savedAt: formatLocalTimestamp(savedAt),
+  }));
   const json = JSON.stringify(entries, null, 2) + '\n';
   const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
   const link = document.createElement('a');
