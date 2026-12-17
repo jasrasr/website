@@ -75,3 +75,6 @@ fs.writeFileSync(manifestPath,manifestText,'utf8');
 fs.writeFileSync(logPath,log,'utf8');
 console.log(visualChanged?'NEW GRAPHIC '+newGraphic.graphic:'NO GRAPHIC CHANGE; kept '+release.graphic);
 console.log('Project v'+version+'; graphic v'+data.graphic_version+'; model records '+data.models.length);
+// Publish derived full-year and highlights views whenever their actual content changes.
+// The view generator retains the previous image URLs when the data is unchanged.
+require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'build-views.cjs'),'--write','--version='+version,'--date='+date],{stdio:'inherit'});
