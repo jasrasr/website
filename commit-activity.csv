@@ -2540,3 +2540,5 @@ b1363daaa6ded1be390d207e1caed75826b3a477,2026-12-16T18:30:09-05:00,commit,Automa
 2f633f1f0691bc2f85915d60295a34fd355adcc8,2026-12-16T18:55:30-05:00,merge,Merge pull request #231 from jasrasr/feature/nato-auto-history,8,379,50,0,nato-alphabet
 d02914cd17069a1ee87e18fb1cabbed91dc9d960,2026-12-16T19:13:49-05:00,commit,Add combined bold and underline for NATO initials,3,19,9,0,nato-alphabet
 6cc659d4a2a1be6ec5c6a7f9077cc7ff4bd3107a,2026-12-16T19:15:39-05:00,merge,Merge pull request #232 from jasrasr/feature/nato-bold-underline,3,19,9,0,nato-alphabet
+69d11299b1a4170a8db3da23306a1181349cadd1,2026-12-17T07:05:30-05:00,commit,Add a small sensitive-information notice to the NATO converter footer,1,6,3,0,nato-alphabet
+71d91f8bfb2250a4cfdacc24a7ca6cc46f0d31d6,2026-12-17T07:06:30-05:00,merge,Merge pull request #233 from jasrasr/review/nato-sensitive-text-notice,1,6,3,0,nato-alphabet
