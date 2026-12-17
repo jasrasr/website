@@ -14,7 +14,8 @@
       "height": 3247,
       "archive": "compact/archive/v2.3.0/ai-model-timeline-compact-v2.3.0-2026-12-17.svg",
       "latest": "compact/latest.svg",
-      "latest_png": "compact/latest.png"
+      "latest_png": "compact/latest.png",
+      "archive_png": "compact/archive/v2.3.0/ai-model-timeline-compact-v2.3.0-2026-12-17.png"
     },
     "highlights": {
       "version": "2.3.0",
@@ -25,7 +26,8 @@
       "height": 2512,
       "archive": "highlights/archive/v2.3.0/ai-model-timeline-highlights-v2.3.0-2026-12-17.svg",
       "latest": "highlights/latest.svg",
-      "latest_png": "highlights/latest.png"
+      "latest_png": "highlights/latest.png",
+      "archive_png": "highlights/archive/v2.3.0/ai-model-timeline-highlights-v2.3.0-2026-12-17.png"
     }
   }
 }
