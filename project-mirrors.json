@@ -1,0 +1,24 @@
+[
+  {
+    "id": "fixture-demo",
+    "enabled": false,
+    "files": {
+      "CHANGELOG.md": {
+        "source": ".github/demo/CHANGELOG.md",
+        "sha256": "26acce33d8ca4b2d7ce2c121a6550dea3deb6507227cf4c60b74f2bdbe08de17"
+      },
+      "index.html": {
+        "source": ".github/demo/index.html",
+        "sha256": "2d50b995f821544ebc08a5342df4819295dadf4e94abea35b250b3f04a2b9e82"
+      },
+      "README.md": {
+        "source": ".github/demo/README.md",
+        "sha256": "a7a6aa43ec3aef50ca3ed143b8e1cbca3416fc720eee1a566878a0ab667a7b3b"
+      },
+      "VERSION": {
+        "source": ".github/demo/VERSION",
+        "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+      }
+    }
+  }
+]
