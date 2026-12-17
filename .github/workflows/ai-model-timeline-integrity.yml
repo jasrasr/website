@@ -29,5 +29,5 @@ jobs:
         shell: bash
         run: |
           git fetch origin "${{ github.base_ref }}" --depth=1
-          git diff --name-status "origin/${{ github.base_ref }}" HEAD -- ai-model-timeline/archive/ |
+          git diff --name-status "origin/${{ github.base_ref }}" HEAD -- ai-model-timeline/archive/ ai-model-timeline/compact/archive/ ai-model-timeline/highlights/archive/ |
           awk '$2 == "ai-model-timeline/archive/manifest.json" {next} $1 !~ /^A/ { print "Archived file must not be changed: " $0; failed=1 } END {exit failed}'
