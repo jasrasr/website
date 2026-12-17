@@ -1726,3 +1726,4 @@ f3a9dae7fade561ced67abbb1864e6e270ebad08,2026-12-15T23:10:54-05:00,commit,Add Op
 5332653acf892b3d0e1c97bef67ebeeaf7db697a,2026-12-16T17:51:01-05:00,merge,Merge pull request #229 from jasrasr/feature/nato-alphabet-converter,7,295,5,0,(root) | nato-alphabet | projects
 b2033b1f51e7a63ca647fa8aa04aa9c2f05e58b2,2026-12-16T18:20:56-05:00,merge,Merge pull request #230 from jasrasr/feature/nato-bold-initials,6,186,29,0,(root) | .github | nato-alphabet
 2f633f1f0691bc2f85915d60295a34fd355adcc8,2026-12-16T18:55:30-05:00,merge,Merge pull request #231 from jasrasr/feature/nato-auto-history,8,379,50,0,nato-alphabet
+6cc659d4a2a1be6ec5c6a7f9077cc7ff4bd3107a,2026-12-16T19:15:39-05:00,merge,Merge pull request #232 from jasrasr/feature/nato-bold-underline,3,19,9,0,nato-alphabet

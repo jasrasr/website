@@ -2538,3 +2538,5 @@ b2033b1f51e7a63ca647fa8aa04aa9c2f05e58b2,2026-12-16T18:20:56-05:00,merge,Merge p
 b1363daaa6ded1be390d207e1caed75826b3a477,2026-12-16T18:30:09-05:00,commit,Automatically save NATO converter session history,8,319,45,0,nato-alphabet
 44b0a36a50617009a1dc58ed0c4b466e3839cf5a,2026-12-16T18:34:00-05:00,commit,Let readers choose NATO initial formatting,4,68,13,0,nato-alphabet
 2f633f1f0691bc2f85915d60295a34fd355adcc8,2026-12-16T18:55:30-05:00,merge,Merge pull request #231 from jasrasr/feature/nato-auto-history,8,379,50,0,nato-alphabet
+d02914cd17069a1ee87e18fb1cabbed91dc9d960,2026-12-16T19:13:49-05:00,commit,Add combined bold and underline for NATO initials,3,19,9,0,nato-alphabet
+6cc659d4a2a1be6ec5c6a7f9077cc7ff4bd3107a,2026-12-16T19:15:39-05:00,merge,Merge pull request #232 from jasrasr/feature/nato-bold-underline,3,19,9,0,nato-alphabet
