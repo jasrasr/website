@@ -2,10 +2,11 @@
 File Name     : nato-alphabet/style.css
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Responsive styles for the standalone and embedded tool.
-Revision      : 1.4.1
+Revision      : 1.4.4
 Created Date  : 2026-12-16
-Modified Date : 2026-12-16
+Modified Date : 2026-12-17
 Changelog     :
+  Rev 1.4.4 - Add tab-only history removal and export only visible entries.
   Rev 1.4.1 - Apply both decorations for the combined choice.
   Rev 1.4.0 - Style the first-letter menu and apply only the selected decoration.
   Rev 1.3.0 - Show a readable history list in standalone and embedded views.
@@ -219,6 +220,12 @@ button:disabled {
   margin-bottom: .5rem;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+}
+
+.history-remove {
+  display: block;
+  margin-block-start: .25rem;
+  font-size: .82rem;
 }
 
 footer {

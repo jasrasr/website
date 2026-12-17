@@ -2,10 +2,11 @@
 File Name     : nato-alphabet/README.md
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Usage, WordPress embed, and validation for the converter.
-Revision      : 1.4.3
+Revision      : 1.4.4
 Created Date  : 2026-12-16
 Modified Date : 2026-12-17
 Changelog     :
+  Rev 1.4.4 - Add tab-only history removal and export only visible entries.
   Rev 1.4.3 - Document the local time zone in JSON exports.
   Rev 1.4.1 - Document and validate combined bold and underline.
   Rev 1.4.0 - Document the first-letter style menu and its default.
@@ -24,6 +25,8 @@ Open [the hosted converter](https://jasr.me/github/nato-alphabet/) or run a loca
 The converter shows prior conversions automatically. It records nonempty text after a one-second pause or when the input loses focus, and avoids duplicating consecutive identical conversions. **Clear** saves the current conversion before clearing the fields.
 
 The browser saves a random session token for this tab and uses it to load and update its history on the server. A separate tab starts with its own history. Entries from version 1.2 are imported from the current tab when available. **Download JSON** exports the original input, converted output, and timestamp in the browser’s local time zone (ISO 8601 with a UTC offset), including entries that only exist in the browser.
+
+Use **Remove from this tab** beside an entry to hide it from the list and subsequent JSON downloads. The choice survives a refresh in that tab. It does not delete or cancel an upload to the server.
 
 ### Backend storage
 
@@ -57,6 +60,10 @@ Preview the post after saving. If WordPress strips the iframe for your account, 
 5. Preview the iframe at a narrow width and confirm the converter and history controls remain usable.
 
 ## Changelog
+
+### 1.4.4 · 2026-12-17
+
+- Remove individual entries from the tab and export only the visible history. Server history is unchanged.
 
 ### 1.4.3 · 2026-12-17
 
