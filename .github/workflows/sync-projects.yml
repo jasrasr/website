@@ -18,6 +18,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+      - run: python3 -B .github/test_export.py
       - name: Verify allowlist and build deterministic ZIPs
         run: python3 .github/export.py "$RUNNER_TEMP/demos"
       - name: Deliver explicitly approved private drafts
