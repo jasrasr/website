@@ -1,0 +1,33 @@
+name: Generate AI Timeline Variant PNGs
+on:
+  push:
+    branches:
+      - feature/ai-timeline-compact-highlights-views
+    paths:
+      - 'ai-model-timeline/**'
+      - '.github/workflows/ai-timeline-generate-variants.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --prefix ai-model-timeline
+      - run: node ai-model-timeline/scripts/build-views.cjs --write
+      - name: Commit PNG preview images to the feature branch
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai-model-timeline/compact ai-model-timeline/highlights ai-model-timeline/data/view-manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate stable and versioned PNGs for compact and highlights"
+            git push origin HEAD:feature/ai-timeline-compact-highlights-views
+          fi
