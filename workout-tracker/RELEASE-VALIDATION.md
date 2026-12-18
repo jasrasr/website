@@ -13,7 +13,7 @@ This is the release gate (milestone G), not a claim that the application is depl
 
 ## Automated acceptance matrix
 
-The last feature-complete [Workout Tracker validation run](https://github.com/jasrasr/website/actions/runs/50317509429) passed on PR #241. It uses synthetic data and provider responses only. Release validation adds independent actual HTTP and Apache regressions in disposable directories; results will be recorded when CI completes.
+The last feature-complete [Workout Tracker validation run](https://github.com/jasrasr/website/actions/runs/50317509429) passed on PR #241. It uses synthetic data and provider responses only. Release validation adds independent actual HTTP and Apache regressions in disposable directories; [First G validation run 50318817867](https://github.com/jasrasr/website/actions/runs/50318817867) passed both real central-auth HTTP and isolated Apache canary tests; latest viewport/account-draft regression pending final CI.
 
 | Requirement | Automated verification / evidence | Remaining environment check |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ The last feature-complete [Workout Tracker validation run](https://github.com/ja
 | C — Planner and local adaptive coaching | planner PHP and Chromium; feedback, skip, substitution, partial/gap and history tests | Check the local coach and next-plan controls on a phone. |
 | D — Dashboard, body measurement units, safe delete/restore, export and import | dashboard PHP/Chromium; import preview/idempotency/recovery; conversions and ZIP tests | Inspect actual display; download own private JSON/ZIP to a private destination. Never replace production history just to test restore. |
 | E — Offline queue and demo | real Chromium IndexedDB/cache/reconnect/conflict and account isolation; actual PHP demo two-cookie tests | iOS Safari/home-screen and Android Chrome/PWA physical-device checks; HTTPS, storage denial, explicit demo enablement and reset. |
-| F — Optional AI | PHP credential/adapters/access/coach tests; Chromium explicit consent, cost ordering and account switch; real central auth HTTP test added in G | Confirm PHP Sodium, HTTPS, master configuration; optionally use one synthetic provider test only after owner explicitly selects a key/model and approves any charges. |
+| F — Optional AI | PHP credential/adapters/access/coach tests; Chromium explicit consent, cost ordering, account switch, 320px viewport, keyboard/touch targets, and clearing old account parser drafts; real central auth HTTP test added in G | Confirm PHP Sodium, HTTPS, master configuration; optionally use one synthetic provider test only after owner explicitly selects a key/model and approves any charges. |
 | G — Hosting and security | actual loopback PHP central account auth; Apache .htaccess canary tests added in G | Hostinger/LiteSpeed behavior is not established by Apache CI; verify actual deployed config, webhook behavior, HTTPS, denied files, device behavior, rollback readiness. |
 
 ## Repeatable automated release tests
@@ -74,7 +74,7 @@ Do not mark G complete until the actual hosting and physical-device evidence is 
 | Gate | Status |
 | --- | --- |
 | A–F feature automated validation | Passed (see linked CI) |
-| G new release HTTP / Apache CI | Pending |
+| G new release HTTP / Apache CI | Passed (run 50318817867); final accessibility/draft CI pending |
 | E/F merge and G integration | Pending |
 | Hosted environment and private preservation | Not verified |
 | Physical iOS/Android | Not verified |

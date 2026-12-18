@@ -626,7 +626,7 @@ if (isset($_GET['api'])) {
 <meta name="theme-color" content="#08141f">
 <title>Workout Tracker · Keep moving</title>
 <?php if (!$demoMode): ?><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><?php endif; ?>
-<link rel="stylesheet" href="app.css?v=2.4.0">
+<link rel="stylesheet" href="app.css?v=2.6.0">
 <script src="units.js?v=1.0.0" defer></script>
 <script src="advanced.js?v=2.4.0" defer></script>
 <script src="attendance.js?v=2.1.0" defer></script>
@@ -644,7 +644,7 @@ if (isset($_GET['api'])) {
 <script src="offline-context.js" defer></script>
 <script src="offline-connect.js" defer></script>
 <script src="ai-ui.js?v=1.1.0" defer></script>
-<script src="app.js?v=2.6.0" defer></script>
+<script src="app.js?v=2.6.0.1" defer></script>
 </head>
 <body<?= $demoMode?' data-demo="true"':'' ?>><main>
 <header class="hero">

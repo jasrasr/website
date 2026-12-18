@@ -61,9 +61,19 @@ const blank=()=>({revision:0,selection:null,providers:{openai:{configured:false}
   page.once('dialog',d=>d.accept());await page.locator('#aiCoachSend').click();await page.locator('#aiCoachAnswer').waitFor({state:'visible'});
   assert.match(await page.locator('#aiCoachAnswer').textContent(),/<img/);assert.equal(await page.locator('#aiCoachAnswer img').count(),0);
   assert.equal(await page.evaluate(k=>JSON.stringify({...localStorage,...sessionStorage}).includes(k),key),false);
+  await page.locator('#entryTag').fill('private draft tag');
   account=other;await page.locator('#aiReload').click();await page.waitForFunction(()=>document.querySelector('#aiSelection').textContent.startsWith('Disabled'));
   assert.equal(await page.locator('#aiCoachQuestion').inputValue(),'');assert.equal(await page.locator('#aiCoachAnswer').isVisible(),false);
-  assert.equal(await page.locator('#aiParseBtn').isDisabled(),true);assert.deepEqual(errors,[]);
+  assert.equal(await page.locator('#note').inputValue(),'');assert.equal(await page.locator('#entryTag').inputValue(),'');assert.equal(await page.locator('#review').isVisible(),false);assert.equal(await page.locator('#reviewList').count(),1);assert.equal(await page.locator('#reviewList .review-card').count(),0);
+  assert.equal(await page.locator('#aiParseBtn').isDisabled(),true);
+  await page.setViewportSize({width:320,height:700});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal overflow on narrow phone');
+  for(const id of ['#aiSettings > summary','#aiProvider','#aiKey','#aiSaveKey','#aiListModels','#aiSelectPersonal','#aiCoachPreview','#aiCoachSend','#aiParseBtn']){
+   const box=await page.locator(id).boundingBox();assert.ok(box&&box.height>=47.5,id+' 48px touch target');
+  }
+  await page.keyboard.press('Tab');await page.locator('#aiSaveKey').focus();
+  assert.equal(await page.locator('#aiSaveKey').evaluate(n=>getComputedStyle(n).outlineStyle),'solid','Visible keyboard focus');
+  assert.deepEqual(errors,[]);
   console.log('Mobile AI settings, cost ranking and explicit preview/consent passed.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
