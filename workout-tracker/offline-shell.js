@@ -52,11 +52,11 @@ Revision: 1.0.0 | Created/modified 2026-12-18 */
     if(distance.source)source_units.distance_miles=distance.source;if(speed.source)source_units.speed_mph=speed.source;
     const entry={date:active.visit.date,duration_minutes:minutes,duration_seconds:seconds,distance_miles:distance.value,speed_mph:speed.value,
      incline_percent:field('offlineIncline'),calories_kcal:field('offlineCalories'),heart_rate_bpm:field('offlineHeart'),notes:note,source_units};
-    record={kind:'log_offline_exercise',request:{...shared,entry},autoRest:false};
+    record={kind:'log_offline_exercise',request:{...shared,entry},autoRest:false,visitDate:active.visit.date};
    }else{
     const weight=WorkoutUnits.read(el('offlineWeight'));
     const set={reps,weight_lb:weight.value,note,...(weight.source?{source_weight:weight.source}:{})};
-    record={kind:'log_live_set',request:{...shared,set},autoRest:false};
+    record={kind:'log_live_set',request:{...shared,set},autoRest:false,visitDate:active.visit.date};
    }
   }catch(e){status(e.message);return;}
   busy=true;el('offlineSave').disabled=true;

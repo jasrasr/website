@@ -8,7 +8,7 @@ const root=path.join(__dirname,'..'),source=fs.readFileSync(path.join(root,'inde
 const html='<!doctype html>'+source.slice(source.indexOf('<html')).replace(/<\?=[\s\S]*?\?>/g,'#');
 (async()=>{
  const scope='a'.repeat(64),visitId='b'.repeat(24),entryId='c'.repeat(24),today='2026-12-18',now=Math.floor(Date.now()/1000);
- let account=scope;const records=[],receipts=[],errors=[];
+ let account=scope,rejectPending=false;const records=[],receipts=[],errors=[];
  const visit={id:visitId,revision:1,date:today,home_workout:false,status:'active',started_at:now-300,last_activity:now-30,activity_at:now-30,running_since:now-300,elapsed_seconds:0,ended_at:null,server_now:now,stale:false,idle_seconds:7200,history:[]};
  const server=http.createServer(async(req,res)=>{
   try{
@@ -21,6 +21,7 @@ const html='<!doctype html>'+source.slice(source.indexOf('<html')).replace(/<\?=
     assert.equal(account,scope);assert.equal(form.get('account_scope'),scope);assert.ok(['log_live_set','log_offline_exercise'].includes(form.get('action')));
     const input=JSON.parse(form.get('set'));assert.equal(input.visit_id,visitId);
     const timed=form.get('action')==='log_offline_exercise';
+    if(rejectPending){res.statusCode=409;return res.end(JSON.stringify({error:'Visit changed elsewhere. Review before retrying.'}));}
     if(timed){assert.equal(input.entry.source_units.distance_miles.unit,'km');assert.ok(Math.abs(input.entry.distance_miles*1.609344-5)<1e-8);assert.equal(input.entry.duration_seconds,18);}
     else {assert.equal(input.set.source_weight.unit,'kg');assert.ok(Math.abs(input.set.weight_lb*0.45359237-input.set.source_weight.value)<1e-8);}
     const duplicate=receipts.some(r=>r.operation_id===input.operation_id);
@@ -82,9 +83,20 @@ const html='<!doctype html>'+source.slice(source.indexOf('<html')).replace(/<\?=
   await context.setOffline(true);await reopened.reload();
   await reopened.waitForFunction(()=>document.querySelector('#offlineStatus').textContent.includes('disabled or has expired'));
   assert.equal(await reopened.locator('#offlineEntry').isVisible(),false);
-  account=scope;await context.setOffline(false);
+  account=scope;rejectPending=true;await context.setOffline(false);
   if(await reopened.locator('#offlineReturn').isVisible())await reopened.locator('#offlineReturn').click().catch(()=>{});
   await reopened.locator('#liveSetSave').waitFor({state:'visible'});
+  await reopened.waitForFunction(()=>document.querySelector('#liveSetStatus').textContent.includes('Visit changed elsewhere'));
+  assert.equal(receipts.length,0,'Conflict stops the queue without acknowledging or deleting items');
+  await reopened.locator('#liveQueueReview summary').click();
+  assert.equal(await reopened.locator('#liveQueueRows li').count(),3);
+  assert.match(await reopened.locator('#liveQueueRows').innerText(),/treadmill · 33m 18s · 5 km/);
+  const downloadPromise=reopened.waitForEvent('download');
+  await reopened.locator('#liveQueueDownload').click();
+  const download=await downloadPromise,copy=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
+  assert.equal(copy.format,'workout-tracker-pending-recovery');assert.equal(copy.operations.length,3);assert.equal(copy.operations[0].visit_date,today);assert.equal(copy.operations[2].request.entry.duration_seconds,18);
+  assert.equal(receipts.length,0,'Recovery copy is read-only');
+  rejectPending=false;await reopened.locator('#liveSetSave').click();
   await reopened.waitForFunction(()=>document.querySelector('#liveSetStatus').textContent==='Workout saved.'&&document.querySelector('#liveQueueCount').textContent==='');
   assert.deepEqual(receipts.slice(0,2).map(r=>r.set.source_weight.value),[40,42]);assert.equal(new Set(receipts.map(r=>r.operation_id)).size,3);assert.equal(receipts[2].entry.duration_minutes,33);
   assert.equal(records[0].sets_detail.length,2);assert.deepEqual(errors,[]);

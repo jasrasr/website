@@ -852,6 +852,11 @@ if (isset($_GET['api'])) {
     <p id="liveSetStatus" role="status" aria-live="polite"></p>
     <p id="liveQueueCount" class="footnote" role="status"></p>
     <p id="liveQueueHead" class="footnote"></p>
+    <details id="liveQueueReview" hidden><summary>Review pending workouts</summary>
+     <p class="footnote">Compare pending details with saved history. Retry the original operation first. If it cannot be saved, keep a private recovery copy before manually entering or discarding it. The file is a reference, not an import or replay file.</p>
+     <ol id="liveQueueRows" class="live-set-summary"></ol>
+     <button id="liveQueueDownload" type="button" class="secondary-action">Download pending recovery copy</button>
+    </details>
     <ul id="liveSetSummary" class="live-set-summary" aria-label="Saved live strength exercises"></ul>
     <details id="liveSetCorrections"><summary>Correct saved sets (autosaves on change)</summary><div id="liveSetEditRows"></div></details>
    </section>
