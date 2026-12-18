@@ -6,10 +6,13 @@ const cleanName = (name, fallback) => typeof name === 'string' ? (name.replace(/
 function createGame() {
   let players = [], serial = 0, phase = 'ready', mode = 'live', settings = { ...defaults }, message = '';
   let id = null;
-  const fresh = (id = null) => ({ id, pending: false, estimate: null, peakG: null, landing: null, qualified: 0, streak: 0, total: 0, out: false, last: null, seen: null, flight: null, sampleTime: -1 });
+  const fresh = (id = null) => ({ id, pending: false, estimate: null, peakG: null, landing: null, attempts: 0, measured: 0, measuredTotal: 0, lastHeight: null, qualified: 0, streak: 0, total: 0, out: false, last: null, seen: null, flight: null, sampleTime: -1 });
   function state() {
     const shown = players.slice(0, settings.players).map(({ seen, flight, landing, sampleTime, ...p }) => p);
     const height = round(shown.reduce((sum,p) => sum+p.total, 0));
+    const throws = shown.reduce((sum,p)=>sum+p.attempts,0);
+    const measured = shown.reduce((sum,p)=>sum+p.measured,0);
+    const measuredTotal = round(shown.reduce((sum,p)=>sum+p.measuredTotal,0));
     const scoreRows = [];
     if (phase === 'finished' && mode === 'live' && settings.saveScores && shown.some(p => p.qualified)) {
       const convert = factor[settings.unit], team = settings.players === 2 && settings.mode === 'together';
@@ -23,7 +26,7 @@ function createGame() {
         }
       }
     }
-    return { id, phase, mode, settings, message, players: shown, height, scoreRows };
+    return { id, phase, mode, settings, message, players: shown, height, throws, measured, measuredTotal, scoreRows };
   }
   function start(simulate, options = {}) {
     if (phase === 'playing') return false;
@@ -60,8 +63,9 @@ function createGame() {
     }
     if (!p || p.out) return false;
     if (event.eventType === 'toss') {
-      if (event.time === p.seen) return false;
-      if (!p.pending) { p.estimate = null; p.peakG = null; p.landing = null; }
+      if (p.seen !== null && event.time <= p.seen) return false;
+      p.estimate = null; p.peakG = null; p.landing = null;
+      p.attempts++;
       p.seen = event.time; p.pending = true; return true;
     }
     if (!Array.isArray(event.samples) || !Array.isArray(event.modes)) return false;
@@ -104,6 +108,13 @@ function createGame() {
     if (phase !== 'playing' || !p || p.out || (mode === 'live' && outcome === 'catch' && !p.pending)) return false;
     if (outcome === 'catch' && (!Number.isFinite(height) || height <= 0)) return false;
     if (!['catch','drop'].includes(outcome)) return false;
+    if (mode === 'practice' || !p.pending) p.attempts++;
+    const measuredHeight = outcome === 'catch' ? height : p.pending ? p.estimate : null;
+    p.lastHeight = measuredHeight;
+    if (measuredHeight !== null) {
+      p.measured++;
+      p.measuredTotal = round(p.measuredTotal + measuredHeight);
+    }
     p.pending = false; p.estimate = null; p.landing = null;
     const shared = settings.players === 2 && settings.mode === 'together';
     function bust(reason) {

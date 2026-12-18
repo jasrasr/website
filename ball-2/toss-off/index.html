@@ -29,7 +29,7 @@
 <p id="launchHint">Connecting to the local game…</p>
 <div class="buttons"><button id="play" type="submit" disabled>Play</button></div></form></section>
 <section id="scoreboard" aria-labelledby="scoreTitle" hidden>
-<h2 id="scoreTitle" tabindex="-1">Scoreboard</h2><h2 id="total" hidden></h2>
+<h2 id="scoreTitle" tabindex="-1">Scoreboard</h2><h2 id="total" hidden></h2><p id="teamStats" hidden></p>
 <div class="grid" id="boards"></div>
 <div class="buttons"><button id="finish" type="button">End round</button><button id="restart" type="button">Restart round</button><button id="reset" type="button">Back to setup</button></div>
 </section>
@@ -39,7 +39,7 @@
 <label>Results<select id="resultsGroup"><option value="all">Teams and players</option><option value="team">Teams</option><option value="player">Players</option></select></label><label>Period<select id="period"><option value="all">All time</option><option value="today">Today</option></select></label></div>
 <ol id="leaders"></ol><button id="clear" type="button">Clear local scores</button>
 </details>
-<template id="card"><section class="card"><h2></h2><strong></strong><small></small>
+<template id="card"><section class="card"><h2></h2><strong></strong><p class="throw-stats"></p><small></small>
 <label>Toss height <input type="number" min="0.001" step="any" value="2"></label>
 <div class="buttons"><button type="button" class="catch">Clean catch</button><button type="button" class="drop">Drop</button></div></section></template>
 <script src="/score.js" defer></script></main></body></html>

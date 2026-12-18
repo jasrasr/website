@@ -30,6 +30,12 @@ function rank() {
   }));
 }
 function store() { try { localStorage.setItem(storage,JSON.stringify(scores)); } catch {} }
+function throwStats(attempts, measured, total, unit) {
+  const average = measured ? fmt(total / measured) + ' ' + unit : '—';
+  return attempts + (attempts === 1 ? ' throw' : ' throws') + ' · Measured total: ' +
+    (measured ? fmt(total) + ' ' + unit : '—') + ' · Average: ' + average +
+    (measured < attempts ? ' (' + measured + ' measured)' : '');
+}
 function draw(s) {
   const active = s.phase === 'playing', inSetup = s.phase === 'ready';
   const setupChanged = $('setup').hidden === inSetup;
@@ -45,6 +51,8 @@ function draw(s) {
   const foot = s.settings.unit === 'feet', unit = foot ? 'ft' : 'm';
   $('total').hidden = s.phase === 'ready' || s.settings.players !== 2 || s.settings.mode !== 'together';
   set($('total'), (s.settings.teamName || 'Together') + ': ' + fmt(s.height) + ' / ' + fmt(s.settings.goal) + ' ' + unit);
+  $('teamStats').hidden = $('total').hidden;
+  set($('teamStats'), throwStats(s.throws, s.measured, s.measuredTotal, unit));
   keys.forEach(k => { $(k).disabled = active; });
   if (!active) nameFields();
   $('finish').disabled=!active;
@@ -56,6 +64,9 @@ function draw(s) {
     if (!p) return;
     set(card.querySelector('h2'), s.settings['player' + (i+1)] || 'Player ' + (i+1));
     set(card.querySelector('strong'), (s.settings.count ? p.streak + ' in a row · ' : '') + fmt(p.total) + ' ' + unit);
+    const lastHeight = p.pending ? p.estimate : p.lastHeight;
+    const last = lastHeight === null ? '—' : fmt(lastHeight) + ' ' + unit + (p.pending ? ' estimated' : '');
+    set(card.querySelector('.throw-stats'), throwStats(p.attempts, p.measured, p.measuredTotal, unit) + ' · Last: ' + last);
     set(card.querySelector('small'), [
       p.out ? 'Busted' : p.pending ? 'Toss detected' : p.id ? 'Ball ready' : 'Waiting for ball',
       p.last,

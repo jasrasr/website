@@ -128,3 +128,20 @@ test('Against saves results under player names and practice never saves',()=>{
   g.start(true,{mode:'together',teamName:'Practice'});g.record(0,'catch',2);g.finish();
   assert.deepEqual(g.state().scoreRows,[]);
 });
+
+test('throw statistics include measured short throws without increasing the scoring total',()=>{
+  const g=createGame();g.start(true,{mode:'together'});
+  g.record(0,'catch',0.5);g.record(0,'catch',2);g.record(1,'catch',3);
+  const s=g.state();assert.equal(s.throws,3);assert.equal(s.measured,3);
+  assert.equal(s.height,5);assert.equal(s.measuredTotal,5.5);
+  assert.equal(s.players[0].measuredTotal/s.players[0].measured,1.25);
+  assert.equal(s.players[0].lastHeight,2);
+  g.record(1,'drop');assert.equal(g.state().throws,4);assert.equal(g.state().measured,3);
+});
+test('live attempts count once and unmeasured tosses do not enter the average',()=>{
+  const g=createGame();g.start(false,{players:1});
+  g.sensor(toss('blue',1));g.sensor(toss('blue',1));assert.equal(g.state().throws,1);
+  g.record(0,'catch',2);g.sensor(toss('blue',2));g.sensor(toss('blue',1));
+  assert.equal(g.state().throws,2);assert.equal(g.state().measured,1);
+  assert.equal(g.state().measuredTotal,2);
+});

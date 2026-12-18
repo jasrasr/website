@@ -38,6 +38,10 @@ Install Node.js 22 or newer, then in the `ball-2/toss-off` directory run `npm ci
 - Together combines heights. Against tracks each player separately and awards the other player the win on the first bust (default) or let the other player continue. Solo uses one ball.
 - Optional spoken catch counts and celebration milestones. Name players or, in Together mode, choose a previously saved team name or type a new one. Turn off **Save live results** if you don’t want this round kept. Completed live rounds with qualifying catches can appear on browser-local leaders for longest streak, total height, and average catch height, with Today or All time filters. Practice does not write leaderboard entries.
 
+## Scoreboard statistics
+
+The scoreboard counts throws and shows the last height, measured total, and average height. Together also shows combined throw statistics. Only measured throws go into the average; the scoreboard indicates when a throw has no reading. The round's scoring total counts only qualifying clean catches, so a short throw can affect the measured average without moving the score toward the goal. A detected live toss should be confirmed before the next toss from that ball.
+
 ## Live sensor limits and calibration
 
 The public stream documents a toss and a generic impact, not a distinct catch/drop classification. Raw IMU samples provide acceleration in m/s². This game estimates height from the duration of free fall, assuming the release and landing are at the same height; enter or correct the height manually when necessary. It uses the largest acceleration magnitude around landing, displayed in g, and ignores streams with large sampling gaps while estimating. That peak depends on the surface, orientation, and sensor behavior; a hard catch can still look like a drop.
