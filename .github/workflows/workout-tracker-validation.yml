@@ -65,6 +65,10 @@ jobs:
           php -l workout-tracker/tests/measurements.test.php
           php -l workout-tracker/parse.php
           php -l workout-tracker/ai-limits.php
+          php -l workout-tracker/ai-credentials.php
+          php -l workout-tracker/ai-adapters.php
+          php -l workout-tracker/tests/ai-adapters.test.php
+          php -l workout-tracker/tests/ai-credentials.test.php
           php -l workout-tracker/tests/ai-limits.test.php
           php -l workout-tracker/tests/duration.test.php
           php -l workout-tracker/tests/edit.test.php
@@ -88,6 +92,8 @@ jobs:
           php workout-tracker/tests/photo-upload.test.php
           php workout-tracker/tests/heart-rate.test.php
           php workout-tracker/tests/ai-limits.test.php
+          php workout-tracker/tests/ai-credentials.test.php
+          php workout-tracker/tests/ai-adapters.test.php
       - name: Verify JavaScript syntax and Edit button behavior
         run: |
           node workout-tracker/tests/demo-http.cjs
