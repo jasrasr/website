@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ball 2 Toss-Off</title>
+<style>
+:root{color-scheme:dark;font:1.1rem system-ui;background:#101723;color:#f4f8ff}body{margin:0}main{max-width:54rem;margin:auto;padding:clamp(1rem,5vw,3rem)}h1{font-size:clamp(2.8rem,8vw,5rem);letter-spacing:-.07em;margin:.1em 0}.eyebrow{color:#b3c5da;letter-spacing:.18em;font-size:.77rem}#clock{font-variant-numeric:tabular-nums;font-size:3rem;margin:.3rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:1rem 0}.card{padding:clamp(.6rem,3vw,1.3rem);border-radius:1rem;background:#182639;border-top:5px solid #72b8ff}.card+div{border-color:#ff7c91}.card strong{display:block;font-size:clamp(2.6rem,10vw,5rem)}small{color:#c1cfdf}.buttons{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}button{border:1px solid #8194ac;border-radius:.55rem;background:#22354c;color:inherit;padding:.65rem .9rem;font:inherit;min-height:44px;cursor:pointer}button:focus-visible{outline:3px solid #ffd87b;outline-offset:3px}button:disabled{opacity:.6;cursor:default}#message{min-height:2.8em}
+</style></head><body><main>
+<div class="eyebrow">LOCAL TWO-PLAYER ARCADE</div><h1>Toss-Off</h1>
+<p>One point per toss. Most tosses in 30 seconds wins.</p>
+<div id="clock" aria-label="Seconds remaining">30 s</div>
+<div class="grid"><div class="card"><span>Player 1</span><strong id="p1">0</strong><small id="b1">Ball not seen</small></div><div class="card"><span>Player 2</span><strong id="p2">0</strong><small id="b2">Ball not seen</small></div></div>
+<p id="message" role="status">Connecting to the local scoreboard…</p>
+<div class="buttons"><button type="button" id="start">Start live round</button><button type="button" id="practice">Start practice round</button><button type="button" id="reset">Reset</button></div>
+<div class="buttons" id="sim" hidden style="display:none"><button type="button" id="toss1">Simulate Player 1 toss</button><button type="button" id="toss2">Simulate Player 2 toss</button></div>
+<script src="/score.js" defer></script></main></body></html>
