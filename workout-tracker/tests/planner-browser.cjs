@@ -22,7 +22,7 @@ const base='http://localhost:8766/';
   const card={id:'c'.repeat(24),template:'b',name:'Upper body + cardio',not_before:null,carry:[],preview:{items:[item],omitted:[],estimated_minutes:7}};
   const catalog={'chest press':{kind:'weighted',group:'push',equipment:'chest press machine'},'wall push up':{kind:'bodyweight',group:'push',equipment:'none'}};
   const planner={revision:0,settings,queue:[card],active:null,can_start:true,open_visit:visitId,agenda:[{date:day,template:'b',name:card.name,card_id:card.id}],catalog,history:[],history_count:0};
-  let account=scope,writes=0,showActual=false;const records=[];
+  let account=scope,writes=0;const records=[];
   await page.route(base+'**',async route=>{
    const req=route.request(),url=new URL(req.url());
    if(url.searchParams.has('api')){
@@ -55,6 +55,9 @@ const base='http://localhost:8766/';
    return route.fulfill({contentType:filename.endsWith('.js')?'application/javascript':'text/css',body:fs.readFileSync(path.join(root,filename),'utf8')});
   });
   await page.goto(base);await page.locator('#plannerPanel').waitFor({state:'visible'});
+  assert.deepEqual(errors,[],'No initial rendering errors');
+  assert.match(await page.locator('#plannerBody').innerText(),/Next recommended workout/);
+  console.log('Initial planner panel rendered.');
   await page.getByLabel('Visit time budget',{exact:true}).selectOption('15');
   await page.getByRole('button',{name:'Start this plan',exact:true}).click();
   await page.locator('.planner-active').waitFor({state:'visible'});
@@ -63,7 +66,7 @@ const base='http://localhost:8766/';
   assert.equal(await page.locator('#liveSetExercise').inputValue(),'chest press');
   assert.equal(await page.locator('#liveSetReps').inputValue(),'','Planned reps never recorded as actual');
   assert.equal(await page.locator('#liveSetWeight').inputValue(),'','Planned weight never recorded as actual');
-  planner.active.items[0].actual={entry_ids:['x'],sets:2,seconds:0};showActual=true;
+  planner.active.items[0].actual={entry_ids:['x'],sets:2,seconds:0};
   await page.locator('#plannerReload').click();
   await page.waitForFunction(()=>document.querySelector('.planner-active').textContent.includes('Recorded: 2 sets'));
   await page.getByLabel('Outcome for chest press').selectOption('done');

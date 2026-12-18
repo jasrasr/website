@@ -14,7 +14,7 @@ const WorkoutPlannerUI=(()=>{
  let state=null,scope=null,post=null,refresh=null,busy=false,dirty=false,queued=null,signature='';
  function select(opts,value,aria){const s=node('select');for(const [v,l] of opts){const o=node('option',l);o.value=v;s.append(o);}s.value=String(value??'');if(aria)s.setAttribute('aria-label',aria);return s;}
  function input(type,value='',max){const n=node('input');n.type=type;n.value=value;if(max)n.maxLength=max;return n;}
- function field(label,control){const l=node('label',null,'field');l.append(node('span',label),control);return l;}
+ function field(label,control){const l=node('label',null,'field');l.append(node('span',label),control);if(!control.hasAttribute('aria-label'))control.setAttribute('aria-label',label);return l;}
  function button(label,fn,primary=false){const b=node('button',label,primary?'primary':'secondary-action');b.type='button';b.disabled=busy;b.addEventListener('click',fn);return b;}
  function detail(title,content){const d=node('details');d.append(node('summary',title),content);return d;}
  function paragraph(text,cls='footnote'){return node('p',text,cls);}

@@ -203,8 +203,8 @@ function workout_planner_transition(array $s,array $input,array $records,array $
             $endReason=workout_planner_reason($input['reason']??'');
             foreach ($a['items'] as &$i) {
                 $actual=workout_planner_actual($records,$a['visit_id'],$i['exercise']);
-                if ($i['status']==='done'&&!$actual['entry_ids']) $i['status']='pending';
-                if ($i['status']==='pending'&&$actual['entry_ids']) $i['status']='partial';
+                if (in_array($i['status'],['done','partial'],true)&&!$actual['entry_ids']) $i['status']='pending';
+                if (in_array($i['status'],['pending','skipped'],true)&&$actual['entry_ids']) $i['status']='partial';
                 if ($i['status']==='partial'&&$i['reason']===''&&in_array($endReason,['time','equipment','exhaustion'],true)) $i['reason']=$endReason;
                 if ($i['status']!=='done') $carry[]=$i['exercise'];
                 $i['actual']=$actual;
@@ -305,7 +305,8 @@ function workout_planner_view(array $s,array $records,array $visits,string $toda
         foreach ($active['items'] as &$i) {
             $i['actual']=workout_planner_actual($records,$active['visit_id'],$i['exercise']);
             $i['alternatives']=workout_planner_alternatives($i['exercise'],$s['settings'],$active['home']);
-            if ($i['status']==='done'&&!$i['actual']['entry_ids']) $i['status']='pending';
+            if (in_array($i['status'],['done','partial'],true)&&!$i['actual']['entry_ids']) $i['status']='pending';
+            if ($i['status']==='skipped'&&$i['actual']['entry_ids']) $i['status']='partial';
         }
         unset($i);
     }
