@@ -2639,4 +2639,11 @@ ab99ae8825c0f59a785230a422c8fc24edf96a5c,2026-12-18T07:24:35-05:00,commit,Fix mo
 3a4bc728b9d2650f021bc985c1bfdcb7721ae1f6,2026-12-18T08:58:23-05:00,commit,Add offline conflict review and private recovery copy; record merged milestone D,9,115,36,0,workout-tracker
 eb2ae8f8239076fdbdabb91c6987c8bd495dcdaf,2026-12-18T09:02:07-05:00,commit,Complete Workout Tracker PWA manifest and launcher icons,11,37,11,4,workout-tracker
 38dc0004a603b224092e39bf8bb3d90ee6960f52,2026-12-18T09:04:15-05:00,commit,Record milestone E functional validation and review status,3,8,8,0,workout-tracker
+ade5912d99078570c75b4b24cc72e90bd7004b17,2026-12-18T09:13:06-05:00,commit,Start Workout Tracker AI milestone with encrypted credentials and provider adapters,8,391,2,0,.github | workout-tracker
+26081fe941effe5faa6fee7d1ea576b4209e3926,2026-12-18T09:16:52-05:00,commit,Record AI foundation validation and draft PR in Workout Tracker roadmap,3,7,7,0,workout-tracker
+e21c46941868ddef46c8d66b4e8b3a71356d5aa7,2026-12-18T09:32:56-05:00,commit,Gate optional workout AI behind explicit account selection and shared approval,15,594,102,0,.github | workout-tracker
+52168d6963875e300ba9de6079b20a4026a12ae8,2026-12-18T09:38:37-05:00,commit,Add previewed manual AI workout coaching and dated model cost ranking,12,291,17,0,.github | workout-tracker
+c12c049e66eaaa495b5010847e3027fec9b265b9,2026-12-18T09:40:48-05:00,commit,Record passing milestone F tests and production release gates,3,13,8,0,workout-tracker
 141b95e8e94cd9cb458329cb661537bc83e2e1ea,2026-12-18T13:47:37-05:00,merge,Merge pull request #240 from jasrasr/feature/workout-tracker-offline-demo,32,1579,75,4,.github | workout-tracker
+0ef149bf322a0e90c8544b54c765e604bde20df2,2026-12-18T13:48:03-05:00,merge,Merge branch 'main' into feature/workout-tracker-ai-coach,0,0,0,0,
+b32385ad249a3b1bd22c6951e298896570eb488e,2026-12-18T13:48:11-05:00,merge,Merge pull request #241 from jasrasr/feature/workout-tracker-ai-coach,22,1256,96,0,.github | workout-tracker
