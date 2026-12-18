@@ -1,0 +1,33 @@
+'use strict';
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { createGame } = require('./game');
+const sample = (id, time) => ({ eventType: 'toss', ballId: id, time });
+test('warm-up assigns players without scoring; a third ball and duplicate events do not score', () => {
+  const game = createGame(() => 0);
+  assert.equal(game.toss(sample('blue', 0)), false);
+  game.toss(sample('red', 0));
+  assert.deepEqual(game.state().players, [{ id: 'blue', score: 0 }, { id: 'red', score: 0 }]);
+  assert.equal(game.start(false), true);
+  assert.equal(game.start(true), false);
+  assert.equal(game.toss(sample('blue', 1)), true);
+  assert.equal(game.toss(sample('blue', 1)), false);
+  assert.equal(game.toss(sample('red', 1)), true);
+  assert.equal(game.toss(sample('extra', 1)), false);
+  assert.deepEqual(game.state().players.map(p => p.score), [1, 1]);
+});
+test('practice and live are separate, round closes on time, reset clears players', () => {
+  let time = 0;
+  const game = createGame(() => time);
+  game.start(true);
+  assert.equal(game.toss(sample('practice-1', 0), true), true);
+  assert.equal(game.toss(sample('real', 1)), false);
+  time = 29_999;
+  assert.equal(game.state().seconds, 1);
+  time++;
+  assert.equal(game.state().phase, 'finished');
+  assert.equal(game.toss(sample('practice-1', 0), true), false);
+  game.reset();
+  assert.equal(game.state().phase, 'ready');
+  assert.deepEqual(game.state().players, []);
+});
