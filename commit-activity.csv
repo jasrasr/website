@@ -2626,8 +2626,17 @@ ab99ae8825c0f59a785230a422c8fc24edf96a5c,2026-12-18T07:24:35-05:00,commit,Fix mo
 5453790648f830182359205d927d5957dea3013a,2026-12-18T07:44:20-05:00,commit,feat(workout-tracker): preserve original metric measurements across logging and trends,19,315,77,0,.github | workout-tracker
 60df2c6cca9aeb5183b858c06dfe7c900f30b994,2026-12-18T08:27:55-05:00,commit,feat(workout-tracker): preview and restore private JSON backups with rollback,10,578,7,0,.github | workout-tracker
 9644cb99ffa47e5e12ab05e998d8777c040b9a68,2026-12-18T08:29:58-05:00,commit,fix(workout-tracker): retain invalid-unit input warning and document D validation,5,15,11,0,workout-tracker
+48a032cd7972ff9737faa38bf46b41ab61d28a93,2026-12-18T08:33:59-05:00,commit,feat(workout-tracker): queue multiple offline live sets in account-isolated FIFO,8,135,43,0,workout-tracker
+47581b2fe67e2f32d0a06599ac9a4da7a721abc7,2026-12-18T08:38:55-05:00,commit,feat(workout-tracker): opt-in static offline shell and authenticated reconnect,16,346,8,0,.github | workout-tracker
+0ea4ca6ff6192698591e4efa3927eb1ad48cf7c2,2026-12-18T08:42:36-05:00,commit,feat(workout-tracker): queue timed offline exercises with original units and reconnect controls,14,180,41,0,.github | workout-tracker
+9ff9de37b76344fd0c421f8affb52c75e3a6b288,2026-12-18T08:53:01-05:00,commit,Implement isolated synthetic Workout Tracker demo and verification,12,851,21,0,.github | workout-tracker
 6229756f4f9632bfb681d8bbc9d3deac4722fff9,2026-12-18T07:32:14-05:00,merge,Merge pull request #237 from jasrasr/feature/workout-tracker-foundation,34,2517,92,0,.github | workout-tracker
 2f8a66eac34e7b98e6e945542cf2d1983ddb2214,2026-12-18T07:32:39-05:00,merge,Merge branch 'main' into feature/workout-tracker-planner,0,0,0,0,
 09ef9afa513684bcf15f1b546475d7a034feaa32,2026-12-18T07:32:47-05:00,merge,Merge pull request #238 from jasrasr/feature/workout-tracker-planner,16,1056,29,0,.github | workout-tracker
 5270576aba8648f1a572e0ac4b6b20eb68937814,2026-12-18T08:54:30-05:00,merge,Merge branch 'main' into feature/workout-tracker-dashboard,0,0,0,0,
 0b2ca9866b2859febebe6fd8292255eb981ec254,2026-12-18T08:54:47-05:00,merge,Merge pull request #239 from jasrasr/feature/workout-tracker-dashboard,32,1708,115,0,.github | workout-tracker
+8122fa887c7339e3c4ea0ffba02075007cf8fbb0,2026-12-18T08:56:30-05:00,merge,Merge main into Workout Tracker offline and demo branch after PR #239,0,0,0,0,
+3a4bc728b9d2650f021bc985c1bfdcb7721ae1f6,2026-12-18T08:58:23-05:00,commit,Add offline conflict review and private recovery copy; record merged milestone D,9,115,36,0,workout-tracker
+eb2ae8f8239076fdbdabb91c6987c8bd495dcdaf,2026-12-18T09:02:07-05:00,commit,Complete Workout Tracker PWA manifest and launcher icons,11,37,11,4,workout-tracker
+38dc0004a603b224092e39bf8bb3d90ee6960f52,2026-12-18T09:04:15-05:00,commit,Record milestone E functional validation and review status,3,8,8,0,workout-tracker
+141b95e8e94cd9cb458329cb661537bc83e2e1ea,2026-12-18T13:47:37-05:00,merge,Merge pull request #240 from jasrasr/feature/workout-tracker-offline-demo,32,1579,75,4,.github | workout-tracker
