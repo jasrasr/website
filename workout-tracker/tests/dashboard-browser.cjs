@@ -12,7 +12,7 @@ const defaults=()=>({schema:1,revision:0,layout:['planner','recap','stats','atte
  try{
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:2,hasTouch:true});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  const scope='c'.repeat(64);let account=scope,dashboard=defaults(),writes=0;
+  const scope='c'.repeat(64);let account=scope,dashboard=defaults(),writes=0,importWrites=0,importPreviews=0;
   const today=new Date().toISOString().slice(0,10);
   const data=[{id:'a'.repeat(24),_revision:'d'.repeat(64),date:today,exercise:'bike',duration_minutes:20,distance_miles:2/1.609344,source_units:{distance_miles:{value:2,unit:'km'}},session_id:'b'.repeat(24)}];
   await page.route(base+'**',async route=>{
@@ -23,6 +23,14 @@ const defaults=()=>({schema:1,revision:0,layout:['planner','recap','stats','atte
     const form=await new Request(req.url(),{method:'POST',headers:req.headers(),body:req.postDataBuffer()}).formData();
     assert.equal(form.get('account_scope'),scope);
     const action=form.get('action');
+    if(action==='preview_import'){
+     importPreviews++;assert.equal(form.get('mode'),'merge');assert.deepEqual(JSON.parse(form.get('document')),{schemaVersion:1,records:[]});
+     return route.fulfill({json:{can_commit:true,token:'preview-token',summary:{workouts:{existing:1,incoming:0,new:0,duplicates:0,conflicts:0,removed:0,final:1,conflict_ids:[]}}}});
+    }
+    if(action==='commit_import'){
+     importWrites++;assert.equal(form.get('mode'),'merge');assert.equal(form.get('confirmation'),'MERGE');assert.equal(form.get('preview_token'),'preview-token');
+     return route.fulfill({json:{saved:true,unchanged:true,backup_id:null}});
+    }
     if(action==='delete_entry'||action==='restore_entry'){
      assert.equal(form.get('entry_id'),data[0].id);assert.equal(form.get('expected_revision'),data[0]._revision);
      if(action==='delete_entry')data[0].deleted_at=new Date().toISOString();else data[0].deleted_at=null;
@@ -55,8 +63,8 @@ const defaults=()=>({schema:1,revision:0,layout:['planner','recap','stats','atte
   assert.equal(await page.locator('#visitStart').isVisible(),true);
   assert.equal(await page.locator('#milesLabel').innerText(),'Total kilometers');
   assert.equal(await page.locator('#miles').innerText(),'2.00');
-  assert.equal(await page.locator('#manualForm [name="distance_miles"]').locator('..').locator('span').innerText(),'Distance (km)');
-  assert.equal(await page.locator('#liveSetWeight').locator('..').locator('span').innerText(),'Weight (kg)');
+  assert.equal(await page.locator('#manualForm [name="distance_miles"]').locator('..').locator('span').textContent(),'Distance (km)');
+  assert.equal(await page.locator('#liveSetWeight').locator('..').locator('span').textContent(),'Weight (kg)');
   await page.getByText('Private profile',{exact:true}).click();
   await page.getByLabel('Date of birth',{exact:true}).fill('1980-01-01');
   await page.getByLabel('Height',{exact:true}).fill('178');
@@ -84,6 +92,19 @@ const defaults=()=>({schema:1,revision:0,layout:['planner','recap','stats','atte
   await page.waitForFunction(()=>document.querySelector('#historyVisibilityStatus').textContent==='Exercise restored.');
   assert.equal(await page.locator('#count').innerText(),'1');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'No horizontal mobile scrolling');
+  await page.locator('#importPanel summary').click();
+  await page.locator('#importFile').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from('{"schemaVersion":1,"records":[]}')});
+  await page.locator('#importPreview').click();
+  await page.waitForFunction(()=>document.querySelector('#importStatus').textContent.includes('No data has changed'));
+  assert.equal(importPreviews,1);assert.equal(importWrites,0);assert.equal(await page.locator('#importCommit').isDisabled(),true);
+  await page.locator('#importConfirmation').fill('MERGE');
+  await page.locator('#importMode').selectOption('replace');
+  assert.equal(await page.locator('#importCommitForm').isVisible(),false,'Changing mode invalidates preview');
+  await page.locator('#importMode').selectOption('merge');await page.locator('#importPreview').click();
+  await page.waitForFunction(()=>document.querySelector('#importStatus').textContent.includes('No data has changed'));
+  await page.locator('#importConfirmation').fill('MERGE');await page.locator('#importCommit').click();
+  await page.waitForFunction(()=>document.querySelector('#importStatus').textContent.includes('Nothing changed'));
+  assert.equal(importWrites,1);assert.equal(importPreviews,2);
   account='d'.repeat(64);await page.reload();await page.locator('#dashboardControls').waitFor({state:'visible'});
   assert.equal(await page.locator('#workoutTotals').isVisible(),true);
   assert.equal(await page.locator('.measurement-chart').count(),0);

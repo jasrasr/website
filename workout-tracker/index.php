@@ -21,6 +21,7 @@ require_once __DIR__ . '/live-sets.php';
 require_once __DIR__ . '/planner.php';
 require_once __DIR__ . '/dashboard.php';
 require_once __DIR__ . '/portability.php';
+require_once __DIR__ . '/import.php';
 $auth = \Jasr\Framework\SharedIdentity::connect();
 $user = $auth->requireProject('workout-tracker', $_SERVER['REQUEST_METHOD'] === 'POST' ? 'member' : 'viewer', isset($_GET['api']));
 $uid = (string)$user['id'];
@@ -32,6 +33,9 @@ $membershipPath = $root . '/' . hash('sha256', $uid) . '.membership.json';
 $visitsPath = $root . '/' . hash('sha256', $uid) . '.visits.json';
 $plannerPath = $root . '/' . hash('sha256', $uid) . '.planner.json';
 $dashboardPath = $root . '/' . hash('sha256', $uid) . '.dashboard.json';
+$importPaths=['workouts'=>$path,'membership'=>$membershipPath,'visits'=>$visitsPath,'planner'=>$plannerPath,'dashboard'=>$dashboardPath];
+$importJournal=$path.'.import-journal.json';
+$importBackupPrefix=$path.'.import-backup-';
 function reply(int $status, array $body): never { http_response_code($status); header('Content-Type: application/json'); header('Cache-Control: no-store'); echo json_encode($body, JSON_THROW_ON_ERROR); exit; }
 function store(string $path, ?array $new = null): array {
     if ($new !== null) {
@@ -60,6 +64,16 @@ function workoutAiConfig(): ?array {
     try { $limits=workout_ai_limits($cfg); }
     catch (RuntimeException $e) { return null; }
     return ['endpoint'=>$endpoint,'model'=>$model,'api_key'=>$key,'request_limits'=>$limits];
+}
+
+// All account data routes share the import transaction guard. Recovery runs
+// before any route reads or changes a partially restored account.
+if (isset($_GET['api'])||isset($_GET['photo'])) {
+    try {
+        $accountLock=workout_import_lock($path);
+        register_shutdown_function(static function() use ($accountLock):void {flock($accountLock,LOCK_UN);fclose($accountLock);});
+        workout_import_recover($importJournal,$importPaths);
+    } catch (Throwable $e) {reply(503,['error'=>'Account data recovery is unavailable. Try again later.']);}
 }
 
 // Private photo stream. The client supplies only an entry ID; never a path.
@@ -241,6 +255,59 @@ if (isset($_GET['api'])) {
             catch (InvalidArgumentException $e) { reply(422,['error'=>$e->getMessage()]); }
             catch (WorkoutEditConflict $e) { reply(409,['error'=>$e->getMessage()]); }
             reply(200,['membership'=>$membership,'membership_revision'=>workout_membership_revision($membership)]);
+        }
+
+        if (in_array($action,['export_json','export_recovery','preview_import','commit_import'],true)) {
+            if (!is_string($_POST['account_scope']??null)||!hash_equals($accountScope,$_POST['account_scope'])) reply(409,['error'=>'Reload the original account before exporting or importing.']);
+            if ($action==='export_json'||$action==='export_recovery') {
+                if ($action==='export_json') $document=workout_import_export(workout_import_snapshot($importPaths));
+                else {
+                    $id=$_POST['backup_id']??'';
+                    if ($id==='') {
+                        $files=glob($importBackupPrefix.'*.json')?:[];
+                        usort($files,static fn($a,$b)=>filemtime($b)<=>filemtime($a)?:strcmp($b,$a));
+                        $file=$files[0]??null;
+                    } else {
+                        try {workout_import_id($id,32);} catch (InvalidArgumentException $e) {reply(422,['error'=>'Invalid recovery backup ID.']);}
+                        $file=$importBackupPrefix.$id.'.json';
+                    }
+                    if ($file===null||!is_file($file)) reply(404,['error'=>'No previous import recovery backup was found.']);
+                    $document=\Jasr\Framework\JsonStore::read($file)['records'][0]['snapshot']??null;
+                    if (!is_array($document)) reply(503,['error'=>'Recovery backup unavailable.']);
+                }
+                $json=json_encode($document,JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES);
+                header('Content-Type: application/json; charset=utf-8');
+                header('Cache-Control: private, no-store, max-age=0');
+                header('X-Content-Type-Options: nosniff');
+                header('Content-Disposition: attachment; filename="workout-'.($action==='export_recovery'?'recovery-':'data-').gmdate('Ymd-His').'.json"');
+                echo $json;exit;
+            }
+            try {
+                $raw=$_POST['document']??null;$mode=$_POST['mode']??null;
+                if (!is_string($raw)||!is_string($mode)) throw new InvalidArgumentException('Choose a backup file and import mode.');
+                $today=gmdate('Y-m-d',time()+86400); // accept any valid local today across time zones
+                $incoming=workout_import_decode($raw,$today);
+                $before=workout_import_snapshot($importPaths);
+                $preview=workout_import_plan($before,$incoming,$mode,$accountScope);
+                if ($preview['can_commit']) {
+                    foreach ($incoming as $key=>$unused) workout_import_validate($key,$preview['after'][$key],$today);
+                    if (isset($incoming['workouts'])) {
+                        try {workout_owned_photo_manifest($preview['after']['workouts'],$root,$uid);}
+                        catch (RuntimeException $e) {throw new InvalidArgumentException('Referenced photos are missing, duplicated or invalid. Restore the private photo files from your ZIP first. No records were changed.');}
+                    }
+                }
+                if ($action==='preview_import') {
+                    unset($preview['after']);reply(200,$preview);
+                }
+                $token=$_POST['preview_token']??null;
+                if (!$preview['can_commit']||!is_string($token)||!hash_equals($preview['token'],$token))
+                    throw new WorkoutEditConflict('Import conflicts or account data changed. Preview the file again.');
+                if (($_POST['confirmation']??null)!==strtoupper($mode)) throw new InvalidArgumentException('Type the exact import confirmation.');
+                $backup=workout_import_apply($importPaths,$before,$preview['after'],$importJournal,$importBackupPrefix);
+                reply(200,['saved'=>true,'backup_id'=>$backup,'unchanged'=>$backup===null]);
+            } catch (WorkoutEditConflict $e) {reply(409,['error'=>$e->getMessage()]);}
+            catch (InvalidArgumentException $e) {reply(422,['error'=>$e->getMessage()]);}
+            catch (Throwable $e) {reply(503,['error'=>'Import could not complete. Account data is protected by the recovery journal. Refresh before retrying.']);}
         }
 
         if ($action === 'export_csv') {
@@ -568,6 +635,7 @@ if (isset($_GET['api'])) {
 <script src="planner-ui.js?v=2.4.0" defer></script>
 <script src="dashboard-analytics.js?v=1.0.0" defer></script>
 <script src="dashboard-ui.js?v=2.4.0" defer></script>
+<script src="import-ui.js?v=1.0.0" defer></script>
 <script src="app.js?v=2.4.0" defer></script>
 </head>
 <body><main>
@@ -914,6 +982,29 @@ if (isset($_GET['api'])) {
     <button id="backupBtn" class="secondary-action" type="submit" disabled>Download my workout backup</button>
     <p class="footnote" id="backupStatus">Checking secure backup availability…</p>
    </form>
+   <details class="backup-form" id="importPanel">
+    <summary>JSON export and restore</summary>
+    <p class="footnote">JSON includes workouts, visits, membership, planner, preferences and body measurements. It does not contain photo files; keep the separate ZIP backup. Finish any open visit and plan before restoring.</p>
+    <form id="jsonExportForm" action="?api=1" method="post">
+     <input type="hidden" name="action" value="export_json"><input type="hidden" name="csrf"><input type="hidden" name="account_scope">
+     <button class="secondary-action" type="submit" disabled>Download my JSON data</button>
+    </form>
+    <form id="importForm">
+     <label class="field"><span>Workout JSON backup (up to 8 MiB)</span><input id="importFile" type="file" accept=".json,application/json" required></label>
+     <label class="field"><span>Import mode</span><select id="importMode"><option value="merge">Merge — keep existing records</option><option value="replace">Replace — replace supplied sections</option></select></label>
+     <button id="importPreview" class="secondary-action" type="submit" disabled>Preview import</button>
+    </form>
+    <div id="importResults" hidden></div>
+    <form id="importCommitForm" hidden>
+     <label class="field"><span id="importConfirmLabel">Confirm import</span><input id="importConfirmation" type="text" autocomplete="off" required></label>
+     <button type="submit" class="secondary-action" id="importCommit" disabled>Confirm import</button>
+    </form>
+    <p id="importStatus" role="status" aria-live="polite"></p>
+    <form id="importRecoveryForm" action="?api=1" method="post">
+     <input type="hidden" name="action" value="export_recovery"><input type="hidden" name="csrf"><input type="hidden" name="account_scope"><input type="hidden" name="backup_id">
+     <button type="submit" class="secondary-action" disabled>Download previous import recovery JSON</button>
+    </form>
+   </details>
    <form action="?api=1" method="post" class="backup-form">
     <input type="hidden" name="action" value="export_csv">
     <input type="hidden" id="csvCsrf" name="csrf" value="">

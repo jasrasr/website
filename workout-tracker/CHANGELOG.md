@@ -18,7 +18,8 @@ See the [implementation plan](IMPLEMENTATION-PLAN.md) for the canonical A–G mi
 - Read-only authenticated exercise CSV with formula-neutralized text and structured measurement columns; private dashboard sidecar included in ZIP.
 - Recoverable exercise deletion/restore, including audit and photo/receipt retention; active visit protection, recalculation and independent explicit visit identity.
 - Exercise-wide US/metric preference for manual/quick entry, edit, live sets, trends and planner display. Preserve canonical values and original metric units on new measurements; validate metadata; CSV retains source-unit JSON. Explicit metric parser uses exact conversion.
-- Remaining D: validated JSON merge/replace preview with rollback and CI validation of the unit changes. Not a production release.
+- Versioned private JSON export/restore across five components; strict schema and stable-ID duplicate/conflict preview, explicitly confirmed merge/replace, account-scoped stale-preview checks, before-image recovery JSON and durable multi-file rollback journal. JSON keeps existing photo references but does not embed photos.
+- Pending: full CI and deployment acceptance, including mobile restore smoke checks. Not a production release.
 
 ## v2.3.0 — 2026-12-18 (PR #238 merged into main)
 - Conservative starter routines, persistent endless rotation, push/skip/out-of-order selection, per-visit duration/intensity, 28-day agenda with recovery and availability.
