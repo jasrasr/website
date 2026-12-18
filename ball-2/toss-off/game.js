@@ -1,5 +1,5 @@
 'use strict';
-const defaults = { players: 2, mode: 'against', min: 1.1, goal: 100, tolerance: 1, bust: 'end-round', unit: 'feet', count: true, speak: false, milestone: 0, impactThreshold: 0, autoImpact: false };
+const defaults = { players: 2, mode: 'against', min: 1, goal: 100, tolerance: 1, bust: 'end-round', unit: 'feet', count: true, speak: false, milestone: 0, impactThreshold: 0, autoImpact: false };
 const factor = { feet: 0.3048, meters: 1 };
 const round = n => Math.round(n * 1e6) / 1e6;
 function createGame() {
@@ -17,7 +17,7 @@ function createGame() {
     settings = {
       players: options.players === 1 ? 1 : 2, mode: options.mode === 'together' ? 'together' : 'against',
       unit: options.unit === 'meters' ? 'meters' : 'feet',
-      min: read('min', 1.1, 0, 100), goal: read('goal', 100, 0.01, 10000),
+      min: read('min', options.unit === 'meters' ? 0.3048 : 1, 0, Infinity), goal: read('goal', 100, 0.01, 10000),
       bust: options.bust === 'player-out' ? 'player-out' : 'end-round', count: options.count !== false,
       impactThreshold: read('impactThreshold', 0, 0, 200), autoImpact: options.autoImpact === true,
       speak: options.speak === true, milestone: Math.floor(read('milestone', 0, 0, 10000)),
@@ -83,7 +83,7 @@ function createGame() {
   function record(index, outcome, height) {
     const p = players[index];
     if (phase !== 'playing' || !p || p.out || (mode === 'live' && outcome === 'catch' && !p.pending)) return false;
-    if (outcome === 'catch' && (!Number.isFinite(height) || height <= 0 || height * factor[settings.unit] > 100)) return false;
+    if (outcome === 'catch' && (!Number.isFinite(height) || height <= 0)) return false;
     if (!['catch','drop'].includes(outcome)) return false;
     p.pending = false; p.estimate = null; p.landing = null;
     const shared = settings.players === 2 && settings.mode === 'together';

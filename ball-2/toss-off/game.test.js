@@ -8,7 +8,7 @@ const stream=(ballId,rows)=>({eventType:'stream',ballId,time:rows.at(-1)[0],
 const landing=peak=>[[1,'FreeFalling',0],[1.1,'FreeFalling',0],[1.2,'FreeFalling',0],[1.3,'FreeFalling',0],[1.4,'GeneralMotion',peak],[1.5,'GeneralMotion',1],[1.6,'GeneralMotion',1]];
 test('minimum, qualifying streak, exact shared goal and shared overshoot',()=>{
   const g=createGame();g.start(true,{mode:'together',goal:10});
-  g.record(0,'catch',1);assert.equal(g.state().height,0);
+  g.record(0,'catch',0.9);assert.equal(g.state().height,0);
   g.record(0,'catch',6);g.record(1,'catch',4);
   assert.equal(g.state().phase,'finished');assert.equal(g.state().height,10);
   assert.deepEqual(g.state().players.map(p=>p.streak),[1,1]);
@@ -82,4 +82,15 @@ test('99–100 feet wins by default, tolerance is adjustable, and overshoot alwa
   g.start(true,{mode:'against',tolerance:2});
   for(let i=0;i<9;i++) g.record(1,'catch',10);
   g.record(1,'catch',8);assert.match(g.state().message,/Player 2 wins/);
+});
+
+test('one foot is the default minimum; zero removes it and tall throws use the normal bust rule',()=>{
+  const g=createGame();g.start(true,{players:1});
+  assert.equal(g.state().settings.min,1);
+  g.record(0,'catch',1);assert.equal(g.state().players[0].streak,1);
+  g.reset();g.start(true,{players:1,min:0});
+  g.record(0,'catch',0.05);assert.equal(g.state().players[0].streak,1);
+  g.record(0,'catch',400);assert.equal(g.state().phase,'finished');
+  assert.match(g.state().message,/Over the height goal/);
+  g.start(true,{players:1,unit:'meters',min:123});assert.equal(g.state().settings.min,123);
 });
