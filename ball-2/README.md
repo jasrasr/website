@@ -14,6 +14,6 @@ cd .\website-ball2\ball-2\toss-off
 .\Start-Ball2.ps1
 ```
 
-Open **http://127.0.0.1:8787** and select **Start practice round**. To use your physical balls, stop the server with Ctrl+C and run `.\Start-Ball2.ps1 -Live` from the same folder. Follow the [phone setup instructions](toss-off/README.md#play-with-your-two-ball-2s).
+The PowerShell launcher opens **http://127.0.0.1:8787** in your default browser when the server is ready. Select **Start practice round**. To use your physical balls, stop the server with Ctrl+C and run `.\Start-Ball2.ps1 -Live` from the same folder. Follow the [phone setup instructions](toss-off/README.md#play-with-your-two-ball-2s).
 
 The Windows launcher checks Node.js, installs Node LTS via WinGet if needed, and installs the game dependency. The receiver is included in the game folder. Nothing needs to be installed on Hostinger.

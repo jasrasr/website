@@ -1,5 +1,6 @@
 'use strict';
 const http = require('node:http');
+const { execFile } = require('node:child_process');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { randomBytes } = require('node:crypto');
@@ -53,7 +54,21 @@ const ui = http.createServer(async (req, res) => {
   }
   res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(game.state()));
 });
-ui.listen(port, '127.0.0.1', () => console.log('Scoreboard: ' + uiOrigin));
+let uiReady = false, receiverReady = !lan, browserRequested = false;
+function openBrowserWhenReady() {
+  if (!uiReady || !receiverReady || browserRequested ||
+      process.platform !== 'win32' || process.env.BALL2_OPEN_BROWSER !== '1') return;
+  browserRequested = true;
+  // Use the Windows URL handler, without shell interpolation of external input.
+  execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',
+    "Start-Process -FilePath '" + uiOrigin + "'"], { windowsHide: true, timeout: 10000 },
+    error => { if (error) console.warn('Open the scoreboard manually: ' + uiOrigin); });
+}
+ui.listen(port, '127.0.0.1', () => {
+  console.log('Scoreboard: ' + uiOrigin);
+  uiReady = true;
+  openBrowserWhenReady();
+});
 if (lan) {
   const receiver = http.createServer((req, res) => res.writeHead(404).end());
   const sockets = new WebSocketServer({ noServer: true, maxPayload: 65536, perMessageDeflate: false });
@@ -70,6 +85,9 @@ if (lan) {
       catch (error) { if (!(error instanceof SyntaxError)) throw error; }
     });
   });
-  receiver.listen(streamPort, '0.0.0.0', () =>
-    console.log('Sensor Lab address: ws://<your-computer-LAN-IP>:' + streamPort + streamPath));
+  receiver.listen(streamPort, '0.0.0.0', () => {
+    console.log('Sensor Lab address: ws://<your-computer-LAN-IP>:' + streamPort + streamPath);
+    receiverReady = true;
+    openBrowserWhenReady();
+  });
 }

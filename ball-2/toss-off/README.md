@@ -15,9 +15,10 @@ The launcher checks for Node.js 22 or newer and npm. If Node is missing or too o
 
 - `-SetupOnly`: install prerequisites and dependencies without starting the game.
 - `-NoInstall`: check prerequisites and use the dependencies already installed; do not run installers.
+- `-NoBrowser`: print the scoreboard address without opening a browser.
 - `-Live`: also start the phone receiver on the local network.
 
-Open the Scoreboard address printed in the terminal (default **http://127.0.0.1:8787**). Choose **Start practice round** and enter a toss height, then press **Clean catch** or **Drop**. Press Ctrl+C in the terminal to stop. You don't need the balls or phone for practice.
+The launcher opens the scoreboard in your default browser once the server is listening (default **http://127.0.0.1:8787**). If it doesn't open, use the address printed in PowerShell. Choose **Start practice round** and enter a toss height, then press **Clean catch** or **Drop**. Press Ctrl+C in the terminal to stop. You don't need the balls or phone for practice.
 
 ### Manual setup (Windows, macOS or Linux)
 

@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([switch]$Live, [switch]$SetupOnly, [switch]$NoInstall)
+param([switch]$Live, [switch]$SetupOnly, [switch]$NoInstall, [switch]$NoBrowser)
 $ErrorActionPreference = 'Stop'
 function Test-NodeVersion {
     $node = Get-Command node.exe -ErrorAction SilentlyContinue
@@ -25,6 +25,7 @@ if (-not (Test-NodeVersion)) {
 if (-not (Get-Command npm.cmd -ErrorAction SilentlyContinue)) { throw 'npm is missing. Repair or reinstall Node.js LTS.' }
 Push-Location -LiteralPath $PSScriptRoot
 $previousLan = $env:BALL2_LAN
+$previousOpenBrowser = $env:BALL2_OPEN_BROWSER
 try {
     if ($NoInstall -and -not (Test-Path -LiteralPath 'node_modules/ws/package.json')) {
         throw 'Dependencies are missing. Run npm ci in the ball-2 folder first.'
@@ -35,9 +36,11 @@ try {
     }
     if ($SetupOnly) { return }
     $env:BALL2_LAN = if ($Live) { '1' } else { '0' }
+    $env:BALL2_OPEN_BROWSER = if ($NoBrowser) { '0' } else { '1' }
     node.exe server.js
     if ($LASTEXITCODE -ne 0) { throw 'The game server did not start or exited with an error.' }
 } finally {
     $env:BALL2_LAN = $previousLan
+    $env:BALL2_OPEN_BROWSER = $previousOpenBrowser
     Pop-Location
 }
