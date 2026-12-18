@@ -95,7 +95,7 @@ This is the authoritative design, not a claim that the release is implemented. D
 - First-pass scope excludes custom routine authoring/import, specialized fitness goals, email, smart-scale sync, advanced equipment availability; maintain the deferred backlog above.
 
 ### Current implementation status
-Milestone A is implemented in the feature branch. Milestone B feature implementation is complete for the active-visit slice as of v2.2.4; review and release gates remain. Milestone C feature implementation is in the stacked planner branch (v2.3.0 proposed); validation and review gates remain. D–G are planned. Do not confuse a branch or passing unit tests with deployment.
+Milestone A is implemented in the feature branch. Milestone B feature implementation is complete for the active-visit slice as of v2.2.4; review and release gates remain. Milestone C feature implementation is complete in stacked PR #238 (v2.3.0 proposed), with backend and mobile Chromium validation passed; review and production release gates remain. Milestone D is in progress (v2.4.0 proposed); E–G remain planned. Do not confuse a branch or passing unit tests with deployment.
 
 
 
@@ -122,3 +122,8 @@ Implemented in PR #237: inline audited set corrections on field change with revi
 ### Milestone C implementation checkpoint — 2026-12-18 (proposed v2.3.0)
 
 Starter rotation and 28-day agenda, push/skip/choose later, 15-minute time increments, recovery days/availability, gym/home alternatives, per-user preferences with per-exercise/visit intensity, active-plan linkage to a saved visit, separate actual entries, explicit outcomes/effort/reasons, carry-forward/advance, conservative local progression/hold/reduction and explanation, independent optimistic revision and private ZIP included. Targets stay snapshots; corrected current records guide future targets. Automatically increasing weight without a reliable equipment increment is deliberately not implemented; the coach will hold or reduce volume and progress reps/time conservatively. Private health notes are user reference only. Weekly goal counts workout days, with a recovery-day preference; deliberate extra visits remain allowed. Custom routine authoring, full offline and optional paid coach remain later scope. Review and production release validation remain open. 
+
+
+### Milestone D checkpoint — 2026-12-18 (proposed v2.4.0, in progress)
+
+Private card order/visibility/reset, weekly recap, comparable records/quiet achievements, neutral body-measurement/profile history with original units, adult BMI, period-filtered weight/BMI graphs, measurement corrections/soft deletion/restore, authenticated read-only exercise CSV and ZIP inclusion of the private dashboard sidecar. Exercise-wide metric input and chart conversion, soft deletion/restore of actual exercise records and previewed JSON merge/replace/rollback are still outstanding; keep D draft. Visit and quick entry remain fixed, and active plans remain accessible. Do not confuse an incremental branch with production release.

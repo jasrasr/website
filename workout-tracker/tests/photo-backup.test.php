@@ -81,13 +81,16 @@ try {
         $membershipPath=$root.'/'.hash('sha256',$user).'.membership.json';
         $visitsPath=$root.'/'.hash('sha256',$user).'.visits.json';
         $plannerPath=$root.'/'.hash('sha256',$user).'.planner.json';
+        $dashboardPath=$root.'/'.hash('sha256',$user).'.dashboard.json';
         JsonStore::update($membershipPath,static fn(array $old):array=>[['monthly_cents'=>3000]]);
         JsonStore::update($visitsPath,static fn(array $old):array=>[['id'=>'demo-visit']]);
         JsonStore::update($plannerPath,static fn(array $old):array=>[['schema'=>1,'revision'=>1,'queue'=>[]]]);
+        JsonStore::update($dashboardPath,static fn(array $old):array=>[['schema'=>1,'revision'=>1,'profile'=>[]]]);
+        $beforeDashboard=file_get_contents($dashboardPath);
         $beforePlanner=file_get_contents($plannerPath);
         $beforeMembership=file_get_contents($membershipPath);
         $beforeVisits=file_get_contents($visitsPath);
-        $archive=workout_prepare_backup($jsonPath,$root,$user,['membership.json'=>$membershipPath,'visits.json'=>$visitsPath,'planner.json'=>$plannerPath]);
+        $archive=workout_prepare_backup($jsonPath,$root,$user,['membership.json'=>$membershipPath,'visits.json'=>$visitsPath,'planner.json'=>$plannerPath,'dashboard.json'=>$dashboardPath]);
         try {
             test_assert(is_file($archive),'a temporary backup ZIP is produced');
             test_assert(strpos(realpath($archive), realpath($root).DIRECTORY_SEPARATOR)!==0,
@@ -106,6 +109,8 @@ try {
             test_assert(file_get_contents($membershipPath)===$beforeMembership&&file_get_contents($visitsPath)===$beforeVisits,'backup never rewrites sidecars');
             test_assert(json_decode((string)$zip->getFromName('planner.json'),true)===JsonStore::read($plannerPath),'planner included');
             test_assert(file_get_contents($plannerPath)===$beforePlanner,'backup never rewrites planner');
+            test_assert(json_decode((string)$zip->getFromName('dashboard.json'),true)===JsonStore::read($dashboardPath),'dashboard included');
+            test_assert(file_get_contents($dashboardPath)===$beforeDashboard,'backup never rewrites dashboard');
             $zip->close();
         } finally { if (is_file($archive)) unlink($archive); }
     } else {

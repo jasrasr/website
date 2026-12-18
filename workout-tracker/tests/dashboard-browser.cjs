@@ -1,0 +1,74 @@
+/* File Name: dashboard-browser.cjs
+Author: Jason Lamb (with help from ChatGPT)
+Description: Real mobile Chromium dashboard layout and measurement workflow with synthetic data.
+Revision: 1.0.0 | Created 2026-12-18 | Modified 2026-12-18 */
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
+const root=path.join(__dirname,'..'),source=fs.readFileSync(path.join(root,'index.php'),'utf8');
+const html=source.slice(source.indexOf('<html')).replace(/<\?=[\s\S]*?\?>/g,'#'),base='http://localhost:8767/';
+const defaults=()=>({schema:1,revision:0,layout:['planner','recap','stats','attendance','membership','measurements','progress'].map(id=>({id,visible:true})),units:'us',profile:{birth_date:null,height:null},measurements:[]});
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:2,hasTouch:true});
+  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const scope='c'.repeat(64);let account=scope,dashboard=defaults(),writes=0;
+  const today=new Date().toISOString().slice(0,10);
+  const data=[{id:'a'.repeat(24),_revision:'d'.repeat(64),date:today,exercise:'bike',duration_minutes:20,session_id:'b'.repeat(24)}];
+  await page.route(base+'**',async route=>{
+   const req=route.request(),url=new URL(req.url());
+   if(url.searchParams.has('api')){
+    if(req.method()==='GET')return route.fulfill({json:{account_scope:account,csrf:'synthetic',entries:account===scope?data:[],visits:[],
+     dashboard:account===scope?dashboard:defaults(),membership:null,ai_available:false,backup_available:true}});
+    const form=await new Request(req.url(),{method:'POST',headers:req.headers(),body:req.postDataBuffer()}).formData();
+    assert.equal(form.get('action'),'dashboard_action');assert.equal(form.get('account_scope'),scope);
+    const i=JSON.parse(form.get('dashboard'));assert.equal(i.revision,dashboard.revision);writes++;
+    if(i.transition==='layout'){dashboard.layout=i.layout;dashboard.units=i.units;}
+    else if(i.transition==='profile'){dashboard.profile=i.profile;}
+    else if(i.transition==='add_measurement'){dashboard.measurements.push({id:'f'.repeat(24),created_at:new Date().toISOString(),deleted_at:null,history:[],...i.measurement});}
+    else if(i.transition==='delete_measurement'){dashboard.measurements[0].deleted_at=new Date().toISOString();}
+    else if(i.transition==='restore_measurement'){dashboard.measurements[0].deleted_at=null;}
+    else assert.fail('Unexpected action '+i.transition);
+    dashboard.revision++;return route.fulfill({json:{saved:true}});
+   }
+   if(url.pathname==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html>'+html});
+   const file=path.basename(url.pathname);if(!/^[a-z-]+\.(js|css)$/.test(file))return route.fulfill({status:404,body:''});
+   return route.fulfill({contentType:file.endsWith('.js')?'application/javascript':'text/css',body:fs.readFileSync(path.join(root,file),'utf8')});
+  });
+  await page.goto(base);await page.locator('#dashboardControls').waitFor({state:'visible'});
+  await page.locator('#recapPanel').waitFor({state:'visible'});assert.match(await page.locator('#recapBody').innerText(),/Recorded minutes/);
+  await page.getByText('Customize dashboard',{exact:true}).click();
+  await page.getByLabel('Move Weekly recap up',{exact:true}).click();
+  await page.getByLabel('Show Workout totals',{exact:true}).uncheck();
+  await page.getByLabel('Dashboard display units',{exact:true}).selectOption('metric');
+  await page.getByRole('button',{name:'Save layout and units',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('#dashboardMessage').textContent==='Dashboard saved.');
+  assert.equal(await page.locator('#workoutTotals').isVisible(),false);
+  assert.equal(await page.locator('#dashboardCards').evaluate(n=>n.firstElementChild.id),'recapPanel');
+  assert.equal(await page.locator('#visitStart').isVisible(),true);
+  await page.getByText('Private profile',{exact:true}).click();
+  await page.getByLabel('Date of birth',{exact:true}).fill('1980-01-01');
+  await page.getByLabel('Height',{exact:true}).fill('178');
+  await page.getByRole('button',{name:'Save profile',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('#measurementStatus').textContent==='Dashboard saved.');
+  await page.getByLabel('Body weight',{exact:true}).fill('90');
+  await page.getByRole('button',{name:'Save measurement',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('#measurementStatus').textContent==='Dashboard saved.');
+  assert.match(await page.locator('#measurementBody').innerText(),/90 kg/);
+  assert.equal(await page.locator('.measurement-chart canvas').count(),2);
+  await page.getByText('Measurement history',{exact:true}).click();
+  page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Delete',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('#measurementStatus').textContent==='Dashboard saved.');
+  assert.equal(await page.locator('.measurement-chart canvas').count(),0);
+  await page.getByText('Recoverable deleted measurements',{exact:true}).click();
+  await page.getByRole('button',{name:/Restore /}).click();
+  await page.waitForFunction(()=>document.querySelector('#measurementStatus').textContent==='Dashboard saved.');
+  assert.equal(await page.locator('.measurement-chart canvas').count(),2);assert.equal(writes,5);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'No horizontal mobile scrolling');
+  account='d'.repeat(64);await page.reload();await page.locator('#dashboardControls').waitFor({state:'visible'});
+  assert.equal(await page.locator('#workoutTotals').isVisible(),true);
+  assert.equal(await page.locator('.measurement-chart').count(),0);
+  assert.deepEqual(errors,[]);
+  console.log('Passed real mobile Chromium dashboard ordering, hiding, units, private measurement add/delete/restore, account switch and layout.');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
