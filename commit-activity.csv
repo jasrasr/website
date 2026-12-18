@@ -2620,6 +2620,14 @@ ab541d6c9e2080ad5044f037bc4026ea8021fcc9,2026-12-18T05:53:23-05:00,commit,Workou
 77c6cce12565666f80d1d1122ad90d4c3893cfa6,2026-12-18T06:56:11-05:00,commit,"Workout Tracker v2.2.4: complete visit editing, inline logging and recovery workflow",22,773,87,0,.github | workout-tracker
 f4e318360757ddd9f7314ed9cf3caf086e09cdf6,2026-12-18T07:14:24-05:00,commit,Workout Tracker v2.3.0: private workout rotation and adaptive local coach,16,1052,29,0,.github | workout-tracker
 25a30da6ebc27a06823d047ed324e76c889e4eee,2026-12-18T07:16:47-05:00,commit,Clarify accessible planner field labels and reconcile corrected outcomes,3,10,6,0,workout-tracker
+aa69202b0307e1917b5f040479b0e6b3f06b9b70,2026-12-18T07:22:28-05:00,commit,"Workout Tracker v2.4.0: private dashboard, weekly recap, body measurements and CSV preview",18,683,28,0,.github | workout-tracker
+ab99ae8825c0f59a785230a422c8fc24edf96a5c,2026-12-18T07:24:35-05:00,commit,Fix mobile dashboard sizing and add audited recoverable exercise deletion,10,133,22,0,workout-tracker
+62ea574fd415cd87aa80bdb77cfb073414b5f3a8,2026-12-18T07:38:55-05:00,commit,docs(workout-tracker): reconcile milestone roadmap with merged PRs,3,28,14,0,workout-tracker
+5453790648f830182359205d927d5957dea3013a,2026-12-18T07:44:20-05:00,commit,feat(workout-tracker): preserve original metric measurements across logging and trends,19,315,77,0,.github | workout-tracker
+60df2c6cca9aeb5183b858c06dfe7c900f30b994,2026-12-18T08:27:55-05:00,commit,feat(workout-tracker): preview and restore private JSON backups with rollback,10,578,7,0,.github | workout-tracker
+9644cb99ffa47e5e12ab05e998d8777c040b9a68,2026-12-18T08:29:58-05:00,commit,fix(workout-tracker): retain invalid-unit input warning and document D validation,5,15,11,0,workout-tracker
 6229756f4f9632bfb681d8bbc9d3deac4722fff9,2026-12-18T07:32:14-05:00,merge,Merge pull request #237 from jasrasr/feature/workout-tracker-foundation,34,2517,92,0,.github | workout-tracker
 2f8a66eac34e7b98e6e945542cf2d1983ddb2214,2026-12-18T07:32:39-05:00,merge,Merge branch 'main' into feature/workout-tracker-planner,0,0,0,0,
 09ef9afa513684bcf15f1b546475d7a034feaa32,2026-12-18T07:32:47-05:00,merge,Merge pull request #238 from jasrasr/feature/workout-tracker-planner,16,1056,29,0,.github | workout-tracker
+5270576aba8648f1a572e0ac4b6b20eb68937814,2026-12-18T08:54:30-05:00,merge,Merge branch 'main' into feature/workout-tracker-dashboard,0,0,0,0,
+0b2ca9866b2859febebe6fd8292255eb981ec254,2026-12-18T08:54:47-05:00,merge,Merge pull request #239 from jasrasr/feature/workout-tracker-dashboard,32,1708,115,0,.github | workout-tracker
