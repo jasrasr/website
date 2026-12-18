@@ -2,10 +2,10 @@
 /* File Name: index.php
 Author: Jason Lamb (with help from ChatGPT)
 Description: Authenticated workout dashboard and JSON API.
-Revision: 2.4.0
+Revision: 2.5.0
 Created Date: 2026-10-21
 Modified Date: 2026-12-18
-Changelog: 2.4.0 - Dashboard layout, weekly recap and private measurements. 2.3.0 - Add private planner and local adaptive coach. 2.2.4 - Complete visit workflow, inline set edits and persistent failed-save recovery. 2.2.3 - Past visit corrections, attachments and configurable visit inactivity. 2.2.2 - Immediate duplicate-safe live set logging and optional automatic rest. 2.2.1 - Silent rest countdown. 2.2.0 - Persistent visit lifecycle and exercise attachment. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Add independently filtered all-exercise workout minutes and cumulative time graph. 1.9.0 - Show more actual workout dates and keep chart axes clear of data markers. 1.8.1 - Guard paid AI with configurable request quotas without interrupting free workout entry. 1.8.0 - Parse MM:SS accurately, add a seconds field and show per-workout and running totals. 1.7.0 - Multiple photos on saved workouts, secure User Management navigation and shared sign-out. 1.6.0 - Add rolling and since-first attendance with weekday-only rates and workout streaks. 1.5.1 - Add optional heart rate (BPM) to parsing, manual entry, editing, AI fallback and trends. 1.5.0 - Authenticated workout detail/photo viewing and read-only user backup ZIP. 1.4.0 - Backward-compatible calories, configurable metrics and detailed weightlifting sets; closes #128. 1.3.2 - Mobile input layout and context-sensitive exercise measurements (display only, no storage changes). 1.3.1 - Bust cached JavaScript and mark Edit button UI repair. 1.3.0 - Edit prior entries safely, optional tracking tags, treadmill incline and retained edit history. 1.2.0 - Add explicit optional AI retry with private config and multi-exercise validation. 1.1.0 - No-key text parsing and atomic multi-exercise logging. 1.0.1 - Use framework JsonStore for private entries. 1.0.0 - Initial release. */
+Changelog: 2.5.0 - Ordered offline set queue foundation. 2.4.0 - Dashboard layout, weekly recap and private measurements. 2.3.0 - Add private planner and local adaptive coach. 2.2.4 - Complete visit workflow, inline set edits and persistent failed-save recovery. 2.2.3 - Past visit corrections, attachments and configurable visit inactivity. 2.2.2 - Immediate duplicate-safe live set logging and optional automatic rest. 2.2.1 - Silent rest countdown. 2.2.0 - Persistent visit lifecycle and exercise attachment. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Add independently filtered all-exercise workout minutes and cumulative time graph. 1.9.0 - Show more actual workout dates and keep chart axes clear of data markers. 1.8.1 - Guard paid AI with configurable request quotas without interrupting free workout entry. 1.8.0 - Parse MM:SS accurately, add a seconds field and show per-workout and running totals. 1.7.0 - Multiple photos on saved workouts, secure User Management navigation and shared sign-out. 1.6.0 - Add rolling and since-first attendance with weekday-only rates and workout streaks. 1.5.1 - Add optional heart rate (BPM) to parsing, manual entry, editing, AI fallback and trends. 1.5.0 - Authenticated workout detail/photo viewing and read-only user backup ZIP. 1.4.0 - Backward-compatible calories, configurable metrics and detailed weightlifting sets; closes #128. 1.3.2 - Mobile input layout and context-sensitive exercise measurements (display only, no storage changes). 1.3.1 - Bust cached JavaScript and mark Edit button UI repair. 1.3.0 - Edit prior entries safely, optional tracking tags, treadmill incline and retained edit history. 1.2.0 - Add explicit optional AI retry with private config and multi-exercise validation. 1.1.0 - No-key text parsing and atomic multi-exercise logging. 1.0.1 - Use framework JsonStore for private entries. 1.0.0 - Initial release. */
 declare(strict_types=1);
 require_once dirname(__DIR__) . '/1-Framework/bootstrap.php';
 require_once __DIR__ . '/parse.php';
@@ -630,8 +630,8 @@ if (isset($_GET['api'])) {
 <script src="membership-ui.js?v=1.1.0" defer></script>
 <script src="rest-timer.js?v=1.2.0" defer></script>
 <script src="visits.js?v=1.3.0" defer></script>
-<script src="live-outbox.js?v=1.0.0" defer></script>
-<script src="live-sets.js?v=2.4.0" defer></script>
+<script src="live-outbox.js?v=1.1.0" defer></script>
+<script src="live-sets.js?v=2.5.0" defer></script>
 <script src="planner-ui.js?v=2.4.0" defer></script>
 <script src="dashboard-analytics.js?v=1.0.0" defer></script>
 <script src="dashboard-ui.js?v=2.4.0" defer></script>
@@ -643,7 +643,7 @@ if (isset($_GET['api'])) {
  <div><div class="eyebrow">Personal fitness · Your pace</div>
   <h1>Keep moving.</h1>
   <p class="subtitle">Every session counts. Progress happens one workout at a time.</p>
-  <p class="version">Workout Tracker v2.4.0 · Updated December 18, 2026</p>
+  <p class="version">Workout Tracker v2.5.0 · Updated December 18, 2026</p>
  </div>
  <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 25h9l6-11 9 22 7-14h11"/></svg></div>
  <nav class="account-nav" aria-label="Account navigation">
@@ -814,10 +814,13 @@ if (isset($_GET['api'])) {
      <label class="membership-home"><input type="checkbox" id="liveSetAutoRest"> Start rest countdown after each saved set</label>
      <div class="visit-buttons">
       <button id="liveSetSave" type="submit" class="primary">Log set</button>
-      <button id="liveSetDiscard" type="button" class="secondary-action" hidden>Discard retry</button>
+      <button id="liveSetDiscard" type="button" class="secondary-action" hidden>Discard first retry</button>
+      <button id="liveQueueToggle" type="button" class="secondary-action" hidden>Queue another set</button>
+      <button id="liveQueueAdd" type="button" class="primary" hidden>Save to offline queue</button>
      </div>
     </form>
     <p id="liveSetStatus" role="status" aria-live="polite"></p>
+    <p id="liveQueueCount" class="footnote" role="status"></p>
     <ul id="liveSetSummary" class="live-set-summary" aria-label="Saved live strength exercises"></ul>
     <details id="liveSetCorrections"><summary>Correct saved sets (autosaves on change)</summary><div id="liveSetEditRows"></div></details>
    </section>
