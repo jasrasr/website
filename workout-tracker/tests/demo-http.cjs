@@ -35,7 +35,7 @@ function getCookie(response){const values=response.headers.getSetCookie();const 
   assert.equal((await post(a,other.csrf,'save',{exercise:'walking',date:'2026-12-17'})).status,403);
   const saved=await post(a,before.csrf,'save',{exercise:'walking',date:'2026-12-17',duration_minutes:'12',notes:'Isolated synthetic change'});assert.equal(saved.status,201,await saved.text());
   assert.equal((await data(a)).entries.length,267);assert.equal((await data(b)).entries.length,266);
-  for(const action of ['parse_ai','parse','append_photos','preview_import','commit_import','export_backup','export_recovery','log_offline_exercise','unknown'])assert.equal((await post(a,before.csrf,action)).status,403,action);
+  for(const action of ['parse_ai','parse','ai_settings','ai_shared','ai_models','ai_test','ai_coach_preview','ai_coach','append_photos','preview_import','commit_import','export_backup','export_recovery','log_offline_exercise','unknown'])assert.equal((await post(a,before.csrf,action)).status,403,action);
   assert.equal((await request(base+'?photo='+before.entries[0].id,a)).status,404);
   assert.equal((await request(base,a,{action:'demo_reset',csrf:other.csrf})).status,403);
   const reset=await request(base,a,{action:'demo_reset',csrf:before.csrf});assert.equal(reset.status,303,await reset.text());const fresh=getCookie(reset);assert.notEqual(fresh,a);

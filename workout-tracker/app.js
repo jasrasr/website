@@ -1,10 +1,10 @@
 /* File Name: app.js
 Author: Jason Lamb (with help from ChatGPT)
 Description: Workout quick entry, editable review, and per-exercise trends.
-Revision: 2.4.0
+Revision: 2.6.0
 Created Date: 2026-10-21
 Modified Date: 2026-12-18
-Changelog: 2.4.0 - Load private dashboard and measurement settings. 2.3.0 - Integrate private planner and local coach. 2.2.4 - Visit-grouped history and foreground refresh; account-scoped set replay. 2.2.2 - Initialize immediate live set logging. 2.2.0 - Server-backed visit timer and attachment. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Render independent all-exercises time chart with each workout and cumulative duration. 1.9.0 - Use real mobile canvas sizing, readable X-axis workout dates and inset data markers. 1.8.0 - Keep MM:SS precise and overlay cumulative totals on each-workout charts. 1.7.0 - Multi-photo galleries and upload-after-save controls while keeping earlier uploads. 1.6.0 - Read-only workout attendance, weekday percentages and calendar/weekday streaks. 1.5.1 - Display and edit heart rate BPM with cardio-focused fields and separate trends. 1.5.0 - Add authenticated workout details/photo viewer and private backup download UI. 1.4.0 - Editable set-by-set weight/reps, custom measurements, calories and exercise-specific progress. 1.3.2 - Optimize mobile exercise fields, retain hidden measurements, and keep optional metrics near the measurements. 1.3.1 - Fix Edit button crash caused by adding an empty CSS class during form creation. 1.3.0 - Add safe entry editing, tags, incline and history filtering. 1.2.0 - Add opt-in AI retry and private config status. 1.1.0 - Local parsing without API key and multi-exercise saving. */
+Changelog: 2.6.0 - Explicit authorized AI settings and parser consent. 2.4.0 - Load private dashboard and measurement settings. 2.3.0 - Integrate private planner and local coach. 2.2.4 - Visit-grouped history and foreground refresh; account-scoped set replay. 2.2.2 - Initialize immediate live set logging. 2.2.0 - Server-backed visit timer and attachment. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Render independent all-exercises time chart with each workout and cumulative duration. 1.9.0 - Use real mobile canvas sizing, readable X-axis workout dates and inset data markers. 1.8.0 - Keep MM:SS precise and overlay cumulative totals on each-workout charts. 1.7.0 - Multi-photo galleries and upload-after-save controls while keeping earlier uploads. 1.6.0 - Read-only workout attendance, weekday percentages and calendar/weekday streaks. 1.5.1 - Display and edit heart rate BPM with cardio-focused fields and separate trends. 1.5.0 - Add authenticated workout details/photo viewer and private backup download UI. 1.4.0 - Editable set-by-set weight/reps, custom measurements, calories and exercise-specific progress. 1.3.2 - Optimize mobile exercise fields, retain hidden measurements, and keep optional metrics near the measurements. 1.3.1 - Fix Edit button crash caused by adding an empty CSS class during form creation. 1.3.0 - Add safe entry editing, tags, incline and history filtering. 1.2.0 - Add opt-in AI retry and private config status. 1.1.0 - Local parsing without API key and multi-exercise saving. */
 'use strict';
 const $=selector=>document.querySelector(selector);
 const measures=[['distance_miles','Miles'],['duration_minutes','Minutes'],['duration_seconds','Seconds (0–59)'],['speed_mph','Speed (mph)'],['incline_percent','Treadmill incline (%)'],['calories_kcal','Calories (kcal)'],['heart_rate_bpm','Heart rate (BPM)'],['reps','Reps'],['sets','Sets'],['weight_lb','Weight (lb)']];
@@ -23,8 +23,8 @@ function titleCase(name){return name.replace(/\b\w/g,c=>c.toUpperCase());}
 function message(text,error=false){$('#message').textContent=text;$('#message').classList.toggle('error',error);}
 async function api(body){
  const response=await fetch('?api=1'+(body?'':'&today='+encodeURIComponent(localDate())),body?{method:'POST',body,credentials:'same-origin'}:{credentials:'same-origin'});
- if((response.status===401||response.status===403)&&typeof WorkoutOffline!=='undefined')WorkoutOffline.revoke();
- let data;try{data=await response.json();}catch(_){throw Error('Unable to reach workout service.');}
+ let data;try{data=await response.json();}catch(_){if((response.status===401||response.status===403)&&typeof WorkoutOffline!=='undefined')WorkoutOffline.revoke();throw Error('Unable to reach workout service.');}
+ if((response.status===401||(response.status===403&&!data.ai_denied))&&typeof WorkoutOffline!=='undefined')WorkoutOffline.revoke();
  if(!response.ok)throw Error(data.error||data.message||'Workout request failed.');return data;
 }
 function payload(action){const data=new FormData();data.set('csrf',$('#csrf').value);data.set('action',action);return data;}
@@ -203,13 +203,17 @@ async function review(){
 async function retryWithAi(){
  const note=$('#note').value.trim();
  if(!note){message('Describe your workout first.',true);$('#note').focus();return;}
+ const ctx=typeof WorkoutAiUI!=='undefined'?WorkoutAiUI.context():null,account=currentAccountScope;
+ if(!ctx||!account){message('Select an available AI provider in settings first.',true);return;}
+ if(!window.confirm('Send this workout description and local date to '+WorkoutAiUI.info()+'? Provider charges may apply.'))return;
  const button=$('#aiParseBtn');button.disabled=true;button.textContent='Asking AI to interpret…';
  try{
-  const data=payload('parse_ai');data.set('note',note);data.set('today',localDate());
+  const data=payload('parse_ai');data.set('note',note);data.set('today',localDate());data.set('account_scope',account);data.set('ai_context',JSON.stringify(ctx));
   const result=await api(data);
+  if(currentAccountScope!==account)return;
   renderReview(result.suggestions);
   message('AI suggested these details. Confirm each value before saving.');
- }catch(e){message(e.message,true);}
+ }catch(e){if(currentAccountScope===account)message(e.message,true);}
  finally{button.textContent='Try AI interpretation instead (optional)';button.disabled=!button.dataset.enabled;}
 }
 async function save(rows,photo=null){
@@ -741,7 +745,8 @@ async function load(){const sequence=++loadSequence;try{const data=await api();i
  retry.disabled=!data.ai_available;
  $('#aiHint').textContent=data.demo_mode?'AI is not available in demo sessions.':data.ai_available
   ?'AI fallback is configured. Select it only when the local interpretation needs another try. Your description will be sent to your configured AI provider.'
-  :'AI fallback is optional and disabled until config.local.example.php is copied to config.local.php on Hostinger with a private API key.';
+  :'AI fallback is optional and disabled. Select an available provider in AI settings.';
+ if(typeof WorkoutAiUI!=='undefined')WorkoutAiUI.load(data);
  $('#backupCsrf').value=data.csrf;
  if($('#csvCsrf'))$('#csvCsrf').value=data.csrf;
  $('#backupBtn').disabled=!data.backup_available;
@@ -754,6 +759,9 @@ async function load(){const sequence=++loadSequence;try{const data=await api();i
  renderDeletedHistory();
  return true;
  }catch(e){if(sequence===loadSequence)message(e.message,true);return false;}}
+if(typeof WorkoutAiUI!=='undefined')WorkoutAiUI.init((route,input,account)=>{
+ const body=payload(route);body.set('account_scope',account);body.set('ai_input',JSON.stringify(input));return api(body);
+},load);
 $('#dateLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
 $('#parseBtn').addEventListener('click',review);
 $('#aiParseBtn').addEventListener('click',retryWithAi);

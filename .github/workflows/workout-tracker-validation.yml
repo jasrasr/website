@@ -65,6 +65,16 @@ jobs:
           php -l workout-tracker/tests/measurements.test.php
           php -l workout-tracker/parse.php
           php -l workout-tracker/ai-limits.php
+          php -l workout-tracker/ai-credentials.php
+          php -l workout-tracker/ai-adapters.php
+          php -l workout-tracker/ai-access.php
+          php -l workout-tracker/ai-controller.php
+          php -l workout-tracker/ai-coach.php
+          php -l workout-tracker/ai-pricing.php
+          php -l workout-tracker/tests/ai-coach.test.php
+          php -l workout-tracker/tests/ai-access.test.php
+          php -l workout-tracker/tests/ai-adapters.test.php
+          php -l workout-tracker/tests/ai-credentials.test.php
           php -l workout-tracker/tests/ai-limits.test.php
           php -l workout-tracker/tests/duration.test.php
           php -l workout-tracker/tests/edit.test.php
@@ -88,6 +98,10 @@ jobs:
           php workout-tracker/tests/photo-upload.test.php
           php workout-tracker/tests/heart-rate.test.php
           php workout-tracker/tests/ai-limits.test.php
+          php workout-tracker/tests/ai-credentials.test.php
+          php workout-tracker/tests/ai-adapters.test.php
+          php workout-tracker/tests/ai-access.test.php
+          php workout-tracker/tests/ai-coach.test.php
       - name: Verify JavaScript syntax and Edit button behavior
         run: |
           node workout-tracker/tests/demo-http.cjs
@@ -99,6 +113,7 @@ jobs:
           node --check workout-tracker/units.js
           node workout-tracker/tests/units.test.cjs
           node --check workout-tracker/app.js
+          node --check workout-tracker/ai-ui.js
           node --check workout-tracker/dashboard-ui.js
           node --check workout-tracker/dashboard-analytics.js
           node workout-tracker/tests/dashboard.test.cjs
@@ -149,3 +164,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node workout-tracker/tests/planner-browser.cjs
           NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node workout-tracker/tests/dashboard-browser.cjs
           NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node workout-tracker/tests/offline-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node workout-tracker/tests/ai-browser.cjs
