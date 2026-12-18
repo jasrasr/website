@@ -1,6 +1,6 @@
-# Ball 2 Toss-Off
+# Ball 2 Toss Count
 
-A local, 30-second two-player contest. Each toss earns one point. The Ball 2 phone app relays events; this project runs the scoreboard on your computer. It is not an app upload or a Hostinger deployment.
+A local clean-catch streak and height game for one or two players. The Ball 2 phone app relays events; this project runs the scoreboard on your computer. It is not an app upload or a Hostinger deployment.
 
 ## Windows setup and launch
 
@@ -17,7 +17,7 @@ The launcher checks for Node.js 22 or newer and npm. If Node is missing or too o
 - `-NoInstall`: check prerequisites and use the dependencies already installed; do not run installers.
 - `-Live`: also start the phone receiver on the local network.
 
-Open the Scoreboard address printed in the terminal (default **http://127.0.0.1:8787**). Choose **Start practice round** and use the simulation buttons. Press Ctrl+C in the terminal to stop. You don't need the balls or phone for practice.
+Open the Scoreboard address printed in the terminal (default **http://127.0.0.1:8787**). Choose **Start practice round** and enter a toss height, then press **Clean catch** or **Drop**. Press Ctrl+C in the terminal to stop. You don't need the balls or phone for practice.
 
 ### Manual setup (Windows, macOS or Linux)
 
@@ -27,7 +27,20 @@ Install Node.js 22 or newer, then in the `ball-2/toss-off` directory run `npm ci
 
 1. Run `.\Start-Ball2.ps1 -Live` on Windows, or use the manual live command above. Put the phone and computer on the same trusted Wi-Fi network.
 2. Find the computer's Wi-Fi IPv4 address (`ipconfig` on Windows). Keep the complete Sensor Lab address printed in the terminal, replacing only `<your-computer-LAN-IP>` with that IP. Keep the random suffix; it changes on restart.
-3. On the phone, open Ball 2 **Sensor Lab** → stream icon. Enter that address, select **Toss**, turn on **Stream all connected balls**, and tap **Connect**. Leave Sensor Lab open. See Ball 2's [official stream setup](https://shop.ball2.ai/pages/socket-stream).
-4. Toss one ball at a time before starting: the first is Player 1, the second is Player 2. Warm-up tosses don't score. Choose **Start live round**, then toss to score. **Reset** clears the player assignments.
+3. On the phone, open Ball 2 **Sensor Lab** → stream icon. Enter that address, select **Toss** and **Raw IMU stream** (raw data is optional for manual heights), turn on **Stream all connected balls** if using two balls, and tap **Connect**. Leave Sensor Lab open. See Ball 2's [official stream setup](https://shop.ball2.ai/pages/socket-stream).
+4. Choose round settings and select **Start live round**. The first two balls that report a toss are assigned in order. The scoreboard marks tosses pending. Confirm **Clean catch** with a height or press **Drop**. Keep the phone on Sensor Lab.
 
-The scoreboard only listens on this computer. Live mode opens TCP 8080 for the phone; only allow it on a trusted private network, never port-forward it to the internet. Windows Firewall may prompt; allow on **Private networks** only if needed. No raw sensor data or scores are stored. This prototype counts the app's `toss` events, not toss height. It consumes the documented `eventType`, `ballId` and `time` fields. Use `npm test` to run the checks. A real Ball 2 / iPhone test remains to be done.
+## Rules
+
+- Minimum 1.1 feet and goal 100 feet by default. Zero disables the minimum; a short catch earns no score and does not bust.
+- A qualifying clean catch adds its height and extends the streak. Exactly reaching the goal finishes Solo or Together successfully. Exactly reaching it in Against is safe, but the round continues. Going over or dropping the ball busts.
+- Together combines heights. Against tracks each player separately and awards the other player the win on the first bust (default) or let the other player continue. Solo uses one ball.
+- Optional spoken catch counts and celebration milestones. Completed live rounds can appear on browser-local leaders for longest streak, total height, and average catch height, with Today or All time filters. Practice does not write leaderboard entries.
+
+## Live sensor limits and calibration
+
+The public stream documents a toss and a generic impact, not a distinct catch/drop classification. Raw IMU samples provide acceleration in m/s². This game estimates height from the duration of free fall, assuming the release and landing are at the same height; enter or correct the height manually when necessary. It uses the largest acceleration magnitude around landing, displayed in g, and ignores streams with large sampling gaps while estimating. That peak depends on the surface, orientation, and sensor behavior; a hard catch can still look like a drop.
+
+Start with manual confirmation. Compare the peak on a few ordinary catches and safe drops during a live test. You can set a threshold to flag hard impacts, then separately enable experimental auto-bust after calibration. A lower impact is **not** assumed to be a catch. If a peak or height estimate is missing, use manual controls. Physical iPhone/Ball 2 validation is still required.
+
+The scoreboard binds to loopback. Live mode opens the receiver on TCP 8080; allow access only on a trusted private network and never port-forward it. No raw sensor data is saved. Run `npm test` for scoring and synthetic HTTP/WebSocket tests.

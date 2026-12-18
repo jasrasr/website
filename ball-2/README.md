@@ -2,9 +2,9 @@
 
 Each game has its own folder with its source, launcher, and instructions.
 
-- [Toss-Off](toss-off/): a 30-second contest for two Ball 2s, including a practice simulator.
+- [Toss Count](toss-off/): a clean-catch streak and height game for one or two Ball 2s, including a practice simulator.
 
-## Clone and start Toss-Off in PowerShell
+## Clone and start Toss Count in PowerShell
 
 While [PR #244](https://github.com/jasrasr/website/pull/244) is under review, clone its branch into a separate folder:
 

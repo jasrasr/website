@@ -12,7 +12,7 @@ async function freePort() {
   await new Promise(resolve => server.close(resolve));
   return port;
 }
-test('real scoreboard and sensor receiver: practice, live tosses, CSRF check', { timeout: 8000 }, async t => {
+test('real scoreboard and sensor receiver: practice, live confirmation, CSRF check', { timeout: 8000 }, async t => {
   const ui = await freePort(), sensor = await freePort();
   const origin = 'http://127.0.0.1:' + ui;
   const p = spawn(process.execPath, ['server.js'], { cwd: __dirname,
@@ -28,15 +28,15 @@ test('real scoreboard and sensor receiver: practice, live tosses, CSRF check', {
       if (match && output.includes('Scoreboard: ')) resolve('ws://127.0.0.1:' + match[1]);
     });
   });
-  const api = async (path, post = false) => {
-    const r = await fetch(origin + path, post ? { method: 'POST', headers: { Origin: origin } } : {});
+  const api = async (path, post = false, data = {}) => {
+    const r = await fetch(origin + path, post ? { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify(data) } : {});
     assert.equal(r.status, 200);
     return r.json();
   };
-  assert.match(await (await fetch(origin)).text(), /Toss-Off/);
+  assert.match(await (await fetch(origin)).text(), /Toss Count/);
   assert.equal((await fetch(origin + '/reset', { method: 'POST', headers: { Origin: 'http://other.test' } })).status, 403);
   await api('/practice', true);
-  assert.equal((await api('/simulate/2', true)).players[1].score, 1);
+  assert.equal((await api('/record', true, {player:1,outcome:'catch',height:2})).players[1].streak, 1);
   await api('/reset', true);
   await api('/start', true);
   const ws = new WebSocket(address);
@@ -47,8 +47,10 @@ test('real scoreboard and sensor receiver: practice, live tosses, CSRF check', {
   let answer;
   for (let n = 0; n < 40; n++) {
     answer = await api('/state');
-    if (answer.players.length === 2) break;
+    if (answer.players.every(p => p.pending)) break;
     await new Promise(resolve => setTimeout(resolve, 25));
   }
-  assert.deepEqual(answer.players, [{ id:'blue', score:1 }, { id:'red', score:1 }]);
+  assert.deepEqual(answer.players.map(p=>[p.id,p.streak,p.pending]), [['blue',0,true],['red',0,true]]);
+  assert.equal((await api('/record',true,{player:0,outcome:'catch',height:2})).players[0].streak,1);
+  assert.equal((await api('/record',true,{player:1,outcome:'drop'})).phase,'finished');
 });

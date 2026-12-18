@@ -1,43 +1,116 @@
 'use strict';
-function createGame(now = () => performance.now()) {
-  let players = [], end = 0, mode = 'live';
+const defaults = { players: 2, mode: 'against', min: 1.1, goal: 100, bust: 'end-round', unit: 'feet', count: true, speak: false, milestone: 0, impactThreshold: 0, autoImpact: false };
+const factor = { feet: 0.3048, meters: 1 };
+const round = n => Math.round(n * 1e6) / 1e6;
+function createGame() {
+  let players = [], serial = 0, phase = 'ready', mode = 'live', settings = { ...defaults }, message = '';
+  let id = null;
+  const fresh = (id = null) => ({ id, pending: false, estimate: null, peakG: null, landing: null, qualified: 0, streak: 0, total: 0, out: false, last: null, seen: null, flight: null, sampleTime: -1 });
   function state() {
-    const remaining = Math.max(0, end - now());
-    return { mode, phase: !end ? 'ready' : remaining ? 'playing' : 'finished',
-      seconds: end ? Math.ceil(remaining / 1000) : 30,
-      players: players.map(({ id, score }) => ({ id, score })) };
+    const shown = players.slice(0, settings.players).map(({ seen, flight, landing, sampleTime, ...p }) => p);
+    return { id, phase, mode, settings, message, players: shown, height: round(shown.reduce((sum,p) => sum+p.total, 0)) };
   }
-  function start(simulate) {
-    if (state().phase === 'playing') return false;
-    const next = simulate ? 'practice' : 'live';
-    if (next !== mode) players = [];
-    mode = next;
-    if (simulate) players = ['practice-1', 'practice-2'].map(id => ({ id, score: 0 }));
-    for (const player of players) player.score = 0;
-    end = now() + 30_000;
+  function start(simulate, options = {}) {
+    if (phase === 'playing') return false;
+    const read = (key, fallback, min, max) =>
+      Number.isFinite(options[key]) && options[key] >= min && options[key] <= max ? options[key] : fallback;
+    settings = {
+      players: options.players === 1 ? 1 : 2, mode: options.mode === 'together' ? 'together' : 'against',
+      unit: options.unit === 'meters' ? 'meters' : 'feet',
+      min: read('min', 1.1, 0, 100), goal: read('goal', 100, 0.01, 10000),
+      bust: options.bust === 'player-out' ? 'player-out' : 'end-round', count: options.count !== false,
+      impactThreshold: read('impactThreshold', 0, 0, 200), autoImpact: options.autoImpact === true,
+      speak: options.speak === true, milestone: Math.floor(read('milestone', 0, 0, 10000)),
+    };
+    mode = simulate ? 'practice' : 'live';
+    players = Array.from({length: settings.players}, (_, i) => fresh(simulate ? 'practice-' + (i+1) : null));
+    phase = 'playing';
+    id = Date.now() + '-' + ++serial;
+    message = simulate ? 'Enter a height, then simulate a catch or drop.' : 'Toss each ball in player order. Confirm catches and drops on the scoreboard.';
     return true;
   }
-  function toss(event, simulated = false) {
-    if (!event || event.eventType !== 'toss' ||
+  function sensor(event) {
+    if (phase !== 'playing' || mode !== 'live' || !event || !['toss','stream'].includes(event.eventType) ||
         typeof event.ballId !== 'string' || !event.ballId || event.ballId.length > 100 ||
-        !Number.isFinite(event.time) || event.time < 0 ||
-        simulated !== (mode === 'practice')) return false;
-    const phase = state().phase;
-    if (phase === 'finished') return false;
-    let player = players.find(p => p.id === event.ballId);
-    if (!player && !simulated && players.length < 2) {
-      player = { id: event.ballId, score: 0, seen: new Set() };
-      players.push(player);
+        !Number.isFinite(event.time) || event.time < 0) return false;
+    let p = players.find(p => p.id === event.ballId);
+    if (!p && event.eventType === 'toss') {
+      p = players.find(p => !p.id);
+      if (p) p.id = event.ballId;
     }
-    if (!player || phase !== 'playing') return false;
-    if (!simulated) {
-      if (player.seen.has(event.time)) return false;
-      if (player.seen.size >= 512) player.seen.delete(player.seen.values().next().value);
-      player.seen.add(event.time);
+    if (!p || p.out) return false;
+    if (event.eventType === 'toss') {
+      if (event.time === p.seen) return false;
+      if (!p.pending) { p.estimate = null; p.peakG = null; p.landing = null; }
+      p.seen = event.time; p.pending = true; return true;
     }
-    player.score++;
+    if (!Array.isArray(event.samples) || !Array.isArray(event.modes)) return false;
+    for (let i=0;i<Math.min(event.samples.length,event.modes.length);i++) {
+      const ts = event.samples[i]?.timestamp;
+      if (!Number.isFinite(ts) || ts <= p.sampleTime) continue;
+      const gap = ts - p.sampleTime;
+      p.sampleTime = ts;
+      if (gap > 0.12) { p.flight = null; p.landing = null; }
+      if (p.landing && ts > p.landing.end) {
+        const peak = p.landing.peak;
+        p.landing = null; p.peakG = peak === null ? null : round(peak);
+        if (p.peakG !== null && settings.autoImpact && settings.impactThreshold > 0 &&
+            p.peakG >= settings.impactThreshold && p.pending) {
+          record(players.indexOf(p), 'drop'); break;
+        }
+      }
+      if (event.modes[i] === 'FreeFalling') {
+        p.flight ??= ts;
+      } else if (p.flight !== null) {
+        const seconds = ts - p.flight;
+        p.flight = null;
+        if (p.pending && seconds >= 0.12 && seconds <= 2.5) {
+          p.estimate = round(9.80665 * seconds ** 2 / 8 / factor[settings.unit]);
+          p.landing = { end: ts + 0.12, peak: null };
+        }
+      }
+      const a = event.samples[i]?.accel;
+      if (p.landing && Array.isArray(a) && a.length === 3 && a.every(Number.isFinite)) {
+        p.landing.peak = Math.max(p.landing.peak ?? 0, Math.hypot(...a) / 9.80665);
+      }
+    }
     return true;
   }
-  return { state, start, toss, reset() { players = []; end = 0; mode = 'live'; } };
+  function resetStream() {
+    for (const p of players) { p.seen = null; p.flight = null; p.sampleTime = -1; p.estimate=null; p.landing=null; p.peakG=null; }
+  }
+  function record(index, outcome, height) {
+    const p = players[index];
+    if (phase !== 'playing' || !p || p.out || (mode === 'live' && outcome === 'catch' && !p.pending)) return false;
+    if (outcome === 'catch' && (!Number.isFinite(height) || height <= 0 || height * factor[settings.unit] > 100)) return false;
+    if (!['catch','drop'].includes(outcome)) return false;
+    p.pending = false; p.estimate = null; p.landing = null;
+    const shared = settings.players === 2 && settings.mode === 'together';
+    function bust(reason) {
+      p.out = true; p.last = reason;
+      message = 'Player ' + (index+1) + ' bust: ' + reason;
+      if (shared || settings.bust === 'end-round' || players.every(p => p.out)) {
+        phase = 'finished';
+        if (settings.players === 2 && !shared && settings.bust === 'end-round') message += '. Player ' + (2-index) + ' wins!';
+      }
+    }
+    if (outcome === 'drop') { bust('Dropped ball'); return true; }
+    if (height + 1e-6 < settings.min) { p.last = 'Below minimum'; message = 'Below the minimum. No score.'; return true; }
+    const total = shared ? state().height : p.total;
+    if (round(total + height) > settings.goal) { bust('Over the height goal'); return true; }
+    p.total = round(p.total + height); p.qualified++;
+    if (settings.count) p.streak++;
+    p.last = 'Clean catch';
+    message = 'Player ' + (index+1) + ': clean catch.';
+    if (round(total + height) === settings.goal) {
+      if (shared || settings.players === 1) { phase = 'finished'; message = 'Height goal reached exactly!'; }
+      else message = 'Player ' + (index+1) + ' is exactly at the limit. No bust.';
+    }
+    else if (settings.count && settings.milestone && p.streak % settings.milestone === 0) message += ' Milestone: ' + p.streak + ' catches!';
+    return true;
+  }
+  return { state, start, sensor, resetStream, record,
+    finish() { if (phase === 'playing') { phase = 'finished'; message = 'Round finished.'; } },
+    reset() { players = []; phase = 'ready'; id = null; message = ''; } };
 }
-module.exports = { createGame };
+module.exports = { createGame, defaults };

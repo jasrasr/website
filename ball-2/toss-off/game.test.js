@@ -1,33 +1,66 @@
 'use strict';
-const { test } = require('node:test');
-const assert = require('node:assert/strict');
-const { createGame } = require('./game');
-const sample = (id, time) => ({ eventType: 'toss', ballId: id, time });
-test('warm-up assigns players without scoring; a third ball and duplicate events do not score', () => {
-  const game = createGame(() => 0);
-  assert.equal(game.toss(sample('blue', 0)), false);
-  game.toss(sample('red', 0));
-  assert.deepEqual(game.state().players, [{ id: 'blue', score: 0 }, { id: 'red', score: 0 }]);
-  assert.equal(game.start(false), true);
-  assert.equal(game.start(true), false);
-  assert.equal(game.toss(sample('blue', 1)), true);
-  assert.equal(game.toss(sample('blue', 1)), false);
-  assert.equal(game.toss(sample('red', 1)), true);
-  assert.equal(game.toss(sample('extra', 1)), false);
-  assert.deepEqual(game.state().players.map(p => p.score), [1, 1]);
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {createGame}=require('./game');
+const toss=(ballId,time=1)=>({eventType:'toss',ballId,time});
+const stream=(ballId,rows)=>({eventType:'stream',ballId,time:rows.at(-1)[0],
+  modes: rows.map(x=>x[1]),samples: rows.map(([timestamp,,g])=>({timestamp,accel:[g*9.80665,0,0]}))});
+const landing=peak=>[[1,'FreeFalling',0],[1.1,'FreeFalling',0],[1.2,'FreeFalling',0],[1.3,'FreeFalling',0],[1.4,'GeneralMotion',peak],[1.5,'GeneralMotion',1],[1.6,'GeneralMotion',1]];
+test('minimum, qualifying streak, exact shared goal and shared overshoot',()=>{
+  const g=createGame();g.start(true,{mode:'together',goal:10});
+  g.record(0,'catch',1);assert.equal(g.state().height,0);
+  g.record(0,'catch',6);g.record(1,'catch',4);
+  assert.equal(g.state().phase,'finished');assert.equal(g.state().height,10);
+  assert.deepEqual(g.state().players.map(p=>p.streak),[1,1]);
+  g.start(true,{mode:'together',goal:10});
+  g.record(0,'catch',6);g.record(1,'catch',5);
+  assert.equal(g.state().phase,'finished');assert.equal(g.state().height,6);
+  assert.equal(g.state().players[1].out,true);
 });
-test('practice and live are separate, round closes on time, reset clears players', () => {
-  let time = 0;
-  const game = createGame(() => time);
-  game.start(true);
-  assert.equal(game.toss(sample('practice-1', 0), true), true);
-  assert.equal(game.toss(sample('real', 1)), false);
-  time = 29_999;
-  assert.equal(game.state().seconds, 1);
-  time++;
-  assert.equal(game.state().phase, 'finished');
-  assert.equal(game.toss(sample('practice-1', 0), true), false);
-  game.reset();
-  assert.equal(game.state().phase, 'ready');
-  assert.deepEqual(game.state().players, []);
+test('Against keeps separate totals and honors both bust policies; solo goal works',()=>{
+  const g=createGame();g.start(true,{goal:10,bust:'player-out'});
+  g.record(0,'catch',6);g.record(1,'catch',6);
+  assert.equal(g.state().phase,'playing');
+  g.record(0,'drop');assert.equal(g.state().phase,'playing');
+  assert.equal(g.record(0,'catch',2),false);
+  g.record(1,'catch',4);assert.equal(g.state().phase,'playing');
+  g.record(1,'catch',2);assert.equal(g.state().phase,'finished');
+  g.start(true,{});g.record(0,'drop');assert.equal(g.state().phase,'finished');
+  g.start(true,{players:1,goal:2,count:false});g.record(0,'catch',2);
+  assert.equal(g.state().players.length,1);assert.equal(g.state().players[0].streak,0);
+  assert.equal(g.state().players[0].total,2);
+});
+test('live: generic impact does not score, estimate and raw peak are computed, manual confirmation works',()=>{
+  const g=createGame();g.start(false,{players:1});
+  assert.equal(g.record(0,'catch',3),false);
+  g.sensor(toss('blue'));g.sensor({eventType:'hit',ballId:'blue',time:1.4});
+  assert.equal(g.state().players[0].streak,0);
+  g.sensor(stream('blue',landing(9)));
+  assert.equal(g.state().players[0].peakG,9);
+  assert.ok(g.state().players[0].estimate>0.6);
+  assert.equal(g.state().phase,'playing');
+  assert.equal(g.record(0,'catch',2),true);
+  assert.equal(g.record(0,'catch',2),false);
+  assert.equal(g.state().players[0].streak,1);
+});
+test('opt-in calibrated hard impact can bust but soft landing and partial stream do not',()=>{
+  const g=createGame();g.start(false,{impactThreshold:8,autoImpact:true});
+  g.sensor(toss('blue'));g.sensor(stream('blue',landing(4)));
+  assert.equal(g.state().phase,'playing');assert.equal(g.state().players[0].peakG,4);
+  g.record(0,'catch',3);
+  g.sensor(toss('red'));g.sensor(stream('red',[[1,'FreeFalling',0],[2,'GeneralMotion',20]]));
+  assert.equal(g.state().phase,'playing');
+  g.reset();g.start(false,{impactThreshold:8,autoImpact:true});
+  g.sensor(toss('red'));g.sensor(stream('red',landing(9)));
+  assert.equal(g.state().phase,'finished');assert.equal(g.state().players[0].out,true);
+});
+
+test('Against: 100 is safe and the first player over loses',()=>{
+  const g=createGame();g.start(true,{min:0});
+  g.record(0,'catch',99);g.record(0,'catch',1);g.record(1,'catch',80);
+  assert.equal(g.state().phase,'playing');
+  g.record(0,'catch',1);
+  assert.equal(g.state().phase,'finished');
+  assert.match(g.state().message,/Player 1 bust.*Player 2 wins/);
+  assert.deepEqual(g.state().players.map(p=>p.total),[100,80]);
 });
