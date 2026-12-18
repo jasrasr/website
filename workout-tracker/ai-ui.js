@@ -1,11 +1,11 @@
 /* File Name: ai-ui.js
 Author: Jason Lamb (with help from ChatGPT)
 Description: Explicit AI settings, model discovery/testing, shared-key approvals and usage.
-Revision: 1.0.0 | Created/modified 2026-12-18 */
+Revision: 1.1.0 | Created/modified 2026-12-18 */
 'use strict';
 const WorkoutAiUI=(()=>{
  const el=id=>document.getElementById(id),names={openai:'OpenAI',anthropic:'Anthropic',gemini:'Google Gemini'};
- let state=null,scope=null,post=null,busy=false,modelRows=[],cursor=null,listedProvider=null;
+ let state=null,scope=null,post=null,busy=false,modelRows=[],cursor=null,listedProvider=null,coachPreview=null,accountEpoch=0;
  const label=s=>s?names[s]||s:'Unknown';
  const stamp=t=>Number.isFinite(t)?new Date(t*1000).toLocaleString():'';
  function context(){return state?.available&&state.selection?{revision:state.revision,selection:{...state.selection},consent:true}:null;}
@@ -18,10 +18,11 @@ const WorkoutAiUI=(()=>{
   b.dataset.enabled=state?.available?'yes':'';b.disabled=!state?.available||busy;
   text.textContent=state?.available?'Explicit retry sends only your workout description and local date to '+info()+'. Review all suggestions before saving.':'Local parsing and coaching remain free. AI is disabled until you explicitly select an available provider and model.';
  }
+ function clearPreview(){coachPreview=null;el('aiCoachData').hidden=true;el('aiCoachData').textContent='';el('aiCoachSend').disabled=true;}
  function renderModels(){
   const select=el('aiDiscoveredModels');select.replaceChildren();
   const empty=document.createElement('option');empty.value='';empty.textContent=modelRows.length?'Choose a discovered model':'No models listed yet';select.append(empty);
-  for(const m of modelRows){const option=document.createElement('option');option.value=m.id;option.textContent=m.id+(m.cost_label?' · '+m.cost_label:'');select.append(option);}
+  for(const m of [...modelRows].sort((a,b)=>(a.estimated_usd??Infinity)-(b.estimated_usd??Infinity)||a.id.localeCompare(b.id))){const option=document.createElement('option');option.value=m.id;option.textContent=m.id+(m.cost_label?' · '+m.cost_label:'');select.append(option);}
   select.disabled=busy||modelRows.length===0;
   el('aiMoreModels').hidden=!cursor;el('aiMoreModels').disabled=busy;
  }
@@ -40,6 +41,9 @@ const WorkoutAiUI=(()=>{
   el('aiSelectPersonal').disabled=busy||!secure||!item.configured||!state.encrypted_storage_available;
   el('aiDisable').disabled=busy||!secure||!state.selection;
   el('aiTest').disabled=busy||!secure||!state.available;
+  el('aiCoachPreview').disabled=busy||!secure||!state.available;
+  el('aiCoachSend').disabled=busy||!secure||!state.available||!coachPreview;
+  el('aiCoachQuestion').disabled=busy;
   el('aiProvider').disabled=busy;
   el('aiModel').disabled=busy;
   renderModels();updateParser();
@@ -71,26 +75,29 @@ const WorkoutAiUI=(()=>{
   if(!el('aiPanel'))return;
   const next=data.account_scope||null,changed=scope!==next;
   if(changed){
-   scope=next;busy=false;state=null;modelRows=[];cursor=null;listedProvider=null;el('aiKey').value='';el('aiModel').value='';el('aiProvider').value='openai';status('');
+   scope=next;++accountEpoch;busy=false;state=null;clearPreview();el('aiCoachQuestion').value='';el('aiCoachAnswer').hidden=true;el('aiCoachAnswer').textContent='';modelRows=[];cursor=null;listedProvider=null;el('aiKey').value='';el('aiModel').value='';el('aiProvider').value='openai';status('');
   }
-  state=data.demo_mode?null:data.ai||null;
+  const previous=state;state=data.demo_mode?null:data.ai||null;
+  if(previous?.revision!==state?.revision)clearPreview();
   if(changed&&state?.selection){el('aiProvider').value=state.selection.provider;el('aiModel').value=state.selection.model;}
   render();
  }
  async function run(route,input){
   if(busy||!scope||!state||!post)return;
-  const account=scope;busy=true;render();status('Working…');
+  const account=scope,epoch=accountEpoch;busy=true;render();status('Working…');
   try{
-   const result=await post(route,input,account);if(account!==scope)return;
-   if(result.ai)state=result.ai;
-   if(route==='ai_models'){
+   const result=await post(route,input,account);if(account!==scope||epoch!==accountEpoch)return;
+   if(result.ai){if(state.revision!==result.ai.revision)clearPreview();state=result.ai;}
+   if(route==='ai_coach_preview'){coachPreview={...input,preview_hash:result.preview_hash};el('aiCoachData').textContent=JSON.stringify(result.preview,null,2);el('aiCoachData').hidden=false;status('Preview ready. Review the exact data before sending.');}
+   else if(route==='ai_coach'){clearPreview();el('aiCoachAnswer').textContent=result.answer;el('aiCoachAnswer').hidden=false;status('AI review received. Your plan and history are unchanged.');}
+   else if(route==='ai_models'){
     if(!input.cursor||listedProvider!==input.provider)modelRows=[];
     const found=new Map(modelRows.map(m=>[m.id,m]));for(const m of result.models||[])found.set(m.id,m);modelRows=[...found.values()];cursor=result.next_cursor||null;listedProvider=input.provider;
     status('Models listed. Availability does not guarantee inference or billing access; select a model and test it.');
    }else if(route==='ai_test')status('Connection test succeeded. No workout data was sent.');
    else status('AI settings updated.');
-  }catch(e){if(account===scope){status(e.message+' Refresh settings before retrying if they changed.',true);}}
-  finally{if(account===scope){busy=false;render();}}
+  }catch(e){if(account===scope&&epoch===accountEpoch){if(route==='ai_coach')clearPreview();status(e.message+' Refresh settings before retrying if they changed.',true);}}
+  finally{if(account===scope&&epoch===accountEpoch){busy=false;render();}}
  }
  function init(send,reload){
   if(!el('aiPanel'))return;post=send;
@@ -103,6 +110,9 @@ const WorkoutAiUI=(()=>{
   el('aiSelectPersonal').addEventListener('click',()=>{const model=el('aiModel').value.trim();if(!model){status('Choose or enter a model.',true);return;}run('ai_settings',{action:'select_personal',revision:state.revision,provider:el('aiProvider').value,model});});
   el('aiDisable').addEventListener('click',()=>run('ai_settings',{action:'disable',revision:state.revision}));
   el('aiTest').addEventListener('click',()=>{const ctx=context();if(ctx&&confirm('Run a small, potentially paid test on '+info()+'? No workout data is sent.'))run('ai_test',ctx);});
+  el('aiCoachQuestion').addEventListener('input',clearPreview);
+  el('aiCoachPreview').addEventListener('click',()=>{const ctx=context();if(!ctx)return;clearPreview();el('aiCoachAnswer').hidden=true;const now=new Date(),today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');run('ai_coach_preview',{...ctx,today,question:el('aiCoachQuestion').value});});
+  el('aiCoachSend').addEventListener('click',()=>{if(coachPreview&&confirm('Send the previewed workout summary and question to '+info()+'? Provider charges and data handling terms apply.'))run('ai_coach',coachPreview);});
   el('aiReload').addEventListener('click',()=>reload());
  }
  return {init,load,context,info};

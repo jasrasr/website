@@ -5,6 +5,7 @@ Description: Authenticated AI settings/discovery/test controller and explicit re
 Revision: 1.0.0 | Created/modified 2026-12-18 */
 declare(strict_types=1);
 require_once __DIR__.'/ai-access.php';
+require_once __DIR__.'/ai-pricing.php';
 
 function workout_ai_json_input(mixed $raw,int $max=4096): array {
     if (!is_string($raw)||strlen($raw)>$max) throw new InvalidArgumentException('Invalid AI request.');
@@ -45,7 +46,7 @@ function workout_ai_manage(string $route,array $input,string $root,array $user,a
         try {$result=workout_ai_call($root,$user,$config,$access,'models',$request,$transport,$now);}
         catch (WorkoutAiProviderFailure $e) {workout_ai_vault_validation($path,$access['revision'],$provider,'failed',$now);throw $e;}
         workout_ai_vault_validation($path,$access['revision'],$provider,'listed',$now);
-        return ['ai'=>workout_ai_status($root,$user,$config,$master,$https),'models'=>$result['models'],'next_cursor'=>$result['next_cursor']];
+        return ['ai'=>workout_ai_status($root,$user,$config,$master,$https),'models'=>workout_ai_rank_models($provider,$result['models']),'next_cursor'=>$result['next_cursor']];
     } elseif ($route==='ai_test') {
         $ctx=workout_ai_explicit_context($input);
         $access=workout_ai_resolve($root,$user,$config,$master,$https,$ctx['revision'],$ctx['selection']);

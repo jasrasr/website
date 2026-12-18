@@ -102,7 +102,7 @@ This is the authoritative design, not a claim that the release is implemented. D
 | C — Planner and coach | Implemented and merged; backend and mobile Chromium validation passed | [#238](https://github.com/jasrasr/website/pull/238), v2.3.0 |
 | D — Dashboard and portability | Implemented, CI-tested and merged | [#239](https://github.com/jasrasr/website/pull/239), v2.4.0 |
 | E — Offline and demo | Implemented and CI-tested; pending review/merge | [#240](https://github.com/jasrasr/website/pull/240), v2.5.0 |
-| F — Optional multi-provider AI | In progress; vault/adapter CI passed; authorization and settings integrated; CI pending | [#241](https://github.com/jasrasr/website/pull/241), v2.6.0 draft |
+| F — Optional multi-provider AI | In progress; vault/adapters and authorization CI passed; coach/cost implemented; final UI CI pending | [#241](https://github.com/jasrasr/website/pull/241), v2.6.0 draft |
 | G — Release validation | Planned; actual phone and hosting acceptance not yet verified | — |
 
 The A–G names and exit criteria in this plan are the canonical roadmap. A merged PR means the code is in main, not that the production deployment or every original acceptance criterion is verified. Update this table, the detailed checkpoints, README and CHANGELOG with implementation slices and merge/validation evidence; retain historical checkpoints for accountability.
@@ -159,3 +159,8 @@ Stacked separate development branch on validated review-ready E; no runtime rout
 ### Milestone F authorization checkpoint — 2026-12-18 (v2.6.0 draft, PR #241)
 
 Integrate authenticated, CSRF-protected account-scope routes and HTTPS-only personal key settings, discovery, selection and synthetic model test. No page-load inference. Individual shared request, central super-admin approval/revocation and provider/model/key rotation invalidation; every paid parser alias now verifies explicit consent, scope, exact selection and revision. Existing host config does not authorize shared AI unless explicitly enabled and approved. All provider attempts share per-account rolling quotas; shared access adds a non-exempt global quota. Audit contains bounded provider/model/attempt/token metadata, not credentials or workout descriptions. The local parser and adaptive coach continue independently. Synthetic security tests and demo denial added; local JS unit tests pass, PHP/Chromium integration CI pending. Remaining F: data-minimized manual coaching plus model cost catalog, UI verification and final CI.
+
+
+### Milestone F manual review checkpoint — 2026-12-18 (v2.6.0 draft, PR #241)
+
+[Authorization integration validation](https://github.com/jasrasr/website/actions/runs/50316466874) passed. Manual AI coach now builds a bounded 84-day aggregate from non-deleted workouts, up to 12 exercise names and relative weekly buckets, active days, duration/distance, sets/reps and heaviest logged load with reps. Explicit question is optional. No raw notes, tags, exact dates, account identifiers, body/heart-rate measurements, membership or photos. Local preview never contacts the provider; paid send verifies exact preview hash and current selection/revision, revalidates approval and reserves quota. Suggestions are rendered as plain text, never auto-applied. Dated standard-token price examples use a partial catalog of exact model IDs, low-to-high estimate and unknown last; no actual billing claim or automatic fallback. Synthetic preview/consent/privacy/price tests and mobile AI workflow are added; final CI and live provider/hosting checks remain distinct.

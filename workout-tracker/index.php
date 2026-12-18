@@ -15,6 +15,7 @@ require_once __DIR__ . '/photo.php';
 require_once __DIR__ . '/backup.php';
 require_once __DIR__ . '/photo-upload.php';
 require_once __DIR__ . '/ai-controller.php';
+require_once __DIR__ . '/ai-coach.php';
 require_once __DIR__ . '/membership.php';
 require_once __DIR__ . '/visits.php';
 require_once __DIR__ . '/live-sets.php';
@@ -142,6 +143,15 @@ if (isset($_GET['api'])) {
             if (!workout_demo_reserve($workoutDemoSession,time())) reply(429,['error'=>'Demo request or storage limit reached. Wait a minute or reset the demo.']);
         }
 
+
+        if (in_array($action,['ai_coach_preview','ai_coach'],true)) {
+            if ($demoMode||!empty($user['demo'])) reply(403,['error'=>'AI is unavailable for demo accounts.']);
+            if (!is_string($_POST['account_scope']??null)||!hash_equals($accountScope,$_POST['account_scope'])) reply(409,['error'=>'Reload the original account before requesting AI.']);
+            try {
+                $input=workout_ai_json_input($_POST['ai_input']??null);
+                reply(200,workout_ai_coach_route($action,$input,store($path)['entries'],$root,$user,workoutAiConfig(),workout_ai_master(),workout_ai_https($_SERVER)));
+            } catch (Throwable $e) {workoutAiError($e);}
+        }
 
         if (in_array($action,['ai_settings','ai_shared','ai_models','ai_test'],true)) {
             if ($demoMode||!empty($user['demo'])) reply(403,['error'=>'AI is unavailable for demo accounts.']);
@@ -633,7 +643,7 @@ if (isset($_GET['api'])) {
 <script src="import-ui.js?v=1.0.0" defer></script>
 <script src="offline-context.js" defer></script>
 <script src="offline-connect.js" defer></script>
-<script src="ai-ui.js?v=1.0.0" defer></script>
+<script src="ai-ui.js?v=1.1.0" defer></script>
 <script src="app.js?v=2.6.0" defer></script>
 </head>
 <body<?= $demoMode?' data-demo="true"':'' ?>><main>
@@ -768,8 +778,16 @@ if (isset($_GET['api'])) {
     <label class="field"><span>Discovered models</span><select id="aiDiscoveredModels" disabled></select></label>
     <label class="field"><span>Model identifier</span><input id="aiModel" maxlength="200" placeholder="Select or type exact model ID"></label>
    </div>
+   <p class="footnote">Estimated standard text cost for 2,000 input and 500 billed output tokens (USD, rates checked December 18, 2026). Known prices sorted low to high; unknown prices last. Actual charges, thinking tokens and provider access vary.</p>
    <button type="button" id="aiMoreModels" class="secondary-action" hidden>Load next model page</button>
    <div class="visit-buttons"><button type="button" id="aiSelectPersonal" class="primary">Select personal model</button><button type="button" id="aiTest" class="secondary-action">Test selected model</button><button type="button" id="aiDisable" class="secondary-action">Turn AI off</button><button type="button" id="aiReload" class="secondary-action">Refresh settings</button></div>
+   <h3>Manual AI workout review</h3>
+   <p class="footnote">Review up to 12 weeks of aggregate workout activity. No notes, photos, body measurements, exact dates, membership, or account identifiers are included. Exercise names and your optional question are sent as shown; do not include sensitive details. Provider terms and charges apply (some free tiers may use submitted data for improvement).</p>
+   <label class="field"><span>Optional fitness question</span><textarea id="aiCoachQuestion" rows="2" maxlength="400" placeholder="What pattern do you see in my workouts?"></textarea></label>
+   <div class="visit-buttons"><button type="button" id="aiCoachPreview" class="secondary-action">Preview data to send</button><button type="button" id="aiCoachSend" class="primary" disabled>Send to selected model</button></div>
+   <pre id="aiCoachData" hidden style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:16rem;overflow:auto"></pre>
+   <p id="aiCoachAnswer" hidden style="white-space:pre-wrap;overflow-wrap:anywhere" role="status" aria-live="polite"></p>
+   <p class="footnote">AI suggestions are informational; nothing changes your plan or recorded workouts unless you manually make an edit.</p>
    <h3>Shared AI access</h3><div id="aiSharedBody"></div>
    <details id="aiAdminPanel" hidden><summary>Shared approval requests (central super admin)</summary><div id="aiApprovalRows"></div></details>
    <details><summary>Recent AI usage</summary><div id="aiUsageRows"></div></details>

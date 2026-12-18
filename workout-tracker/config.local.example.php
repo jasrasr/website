@@ -10,7 +10,7 @@ declare(strict_types=1);
 return [
     'shared_enabled' => false,
     'provider' => 'openai', // openai, anthropic, gemini; fixed official HTTPS endpoints.
-    'model' => 'gpt-4o-mini',
+    'model' => 'gpt-6-luna', // Illustrative; confirm availability on your provider account.
     'api_key' => 'REPLACE_WITH_PRIVATE_KEY',
     'request_limits' => [
         'per_minute' => 5,
