@@ -95,7 +95,7 @@ This is the authoritative design, not a claim that the release is implemented. D
 - First-pass scope excludes custom routine authoring/import, specialized fitness goals, email, smart-scale sync, advanced equipment availability; maintain the deferred backlog above.
 
 ### Current implementation status
-Milestone A and the first active-visit slice of B are in the feature branch. Remaining B and milestones C–G are planned. Do not confuse a branch or passing unit tests with deployment.
+Milestone A is implemented in the feature branch. Milestone B remains in progress; see the latest checkpoint below. Milestone C is next; D–G are planned. Do not confuse a branch or passing unit tests with deployment.
 
 
 
@@ -107,3 +107,8 @@ Implemented in the foundation branch: per-user server-backed start/pause/resume/
 ### Milestone B checkpoint — 2026-12-18 (proposed v2.2.2)
 
 The live strength logger now immediately persists each explicitly completed set in the current visit, with ordered sets, operation-ID replay protection inside the existing guarded JsonStore write, updated inactivity evidence, and optional silent automatic rest restart after server confirmation. Same-exercise live entries are distinct from existing manual exercise entries. The existing revision-checked entry editor supports corrections; retry receipts survive history edits. Pending retries are held only in the current tab memory. Remaining B: inline per-set edit autosave, persistent pending-write recovery, broader past-visit editing/grouping/restore, timestamp corrections, configurable inactivity, per-exercise rest defaults and richer cross-device refresh. Milestone B is still open; deployment and mobile/backup acceptance remain unverified.
+
+
+### Milestone B checkpoint — 2026-12-18 (proposed v2.2.3)
+
+Implemented: per-visit configurable inactivity (15–480 minutes, 120 default for legacy rows; change on start/resume; latest choice preselected), arbitrary finished server-backed visit selection, revision-checked date/start/end/elapsed/location correction, audited undo of the latest correction, and explicit late exercise batch attachment to finished visits. Editing the visit anchor updates membership calculations without rewriting associated exercise records. No new storage file is needed; existing private visit backup includes the new fields and audit. Remaining B: inline per-set corrections/autosave, persistent pending-write recovery, manual/backdated visit creation and reassignment of previously saved exercises (including legacy/standalone grouping), per-exercise rest defaults, cross-device refresh. Recoverable deletion and full backup/restore acceptance remain required under the overall implementation contract. Milestone B is still open; deployment and mobile QA remain unverified.

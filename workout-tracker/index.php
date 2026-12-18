@@ -2,10 +2,10 @@
 /* File Name: index.php
 Author: Jason Lamb (with help from ChatGPT)
 Description: Authenticated workout dashboard and JSON API.
-Revision: 2.2.2
+Revision: 2.2.3
 Created Date: 2026-10-21
 Modified Date: 2026-12-18
-Changelog: 2.2.2 - Immediate duplicate-safe live set logging and optional automatic rest. 2.2.1 - Silent rest countdown. 2.2.0 - Persistent visit lifecycle and exercise attachment. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Add independently filtered all-exercise workout minutes and cumulative time graph. 1.9.0 - Show more actual workout dates and keep chart axes clear of data markers. 1.8.1 - Guard paid AI with configurable request quotas without interrupting free workout entry. 1.8.0 - Parse MM:SS accurately, add a seconds field and show per-workout and running totals. 1.7.0 - Multiple photos on saved workouts, secure User Management navigation and shared sign-out. 1.6.0 - Add rolling and since-first attendance with weekday-only rates and workout streaks. 1.5.1 - Add optional heart rate (BPM) to parsing, manual entry, editing, AI fallback and trends. 1.5.0 - Authenticated workout detail/photo viewing and read-only user backup ZIP. 1.4.0 - Backward-compatible calories, configurable metrics and detailed weightlifting sets; closes #128. 1.3.2 - Mobile input layout and context-sensitive exercise measurements (display only, no storage changes). 1.3.1 - Bust cached JavaScript and mark Edit button UI repair. 1.3.0 - Edit prior entries safely, optional tracking tags, treadmill incline and retained edit history. 1.2.0 - Add explicit optional AI retry with private config and multi-exercise validation. 1.1.0 - No-key text parsing and atomic multi-exercise logging. 1.0.1 - Use framework JsonStore for private entries. 1.0.0 - Initial release. */
+Changelog: 2.2.3 - Past visit corrections, attachments and configurable visit inactivity. 2.2.2 - Immediate duplicate-safe live set logging and optional automatic rest. 2.2.1 - Silent rest countdown. 2.2.0 - Persistent visit lifecycle and exercise attachment. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Add independently filtered all-exercise workout minutes and cumulative time graph. 1.9.0 - Show more actual workout dates and keep chart axes clear of data markers. 1.8.1 - Guard paid AI with configurable request quotas without interrupting free workout entry. 1.8.0 - Parse MM:SS accurately, add a seconds field and show per-workout and running totals. 1.7.0 - Multiple photos on saved workouts, secure User Management navigation and shared sign-out. 1.6.0 - Add rolling and since-first attendance with weekday-only rates and workout streaks. 1.5.1 - Add optional heart rate (BPM) to parsing, manual entry, editing, AI fallback and trends. 1.5.0 - Authenticated workout detail/photo viewing and read-only user backup ZIP. 1.4.0 - Backward-compatible calories, configurable metrics and detailed weightlifting sets; closes #128. 1.3.2 - Mobile input layout and context-sensitive exercise measurements (display only, no storage changes). 1.3.1 - Bust cached JavaScript and mark Edit button UI repair. 1.3.0 - Edit prior entries safely, optional tracking tags, treadmill incline and retained edit history. 1.2.0 - Add explicit optional AI retry with private config and multi-exercise validation. 1.1.0 - No-key text parsing and atomic multi-exercise logging. 1.0.1 - Use framework JsonStore for private entries. 1.0.0 - Initial release. */
 declare(strict_types=1);
 require_once dirname(__DIR__) . '/1-Framework/bootstrap.php';
 require_once __DIR__ . '/parse.php';
@@ -280,8 +280,14 @@ if (isset($_GET['api'])) {
             $session=bin2hex(random_bytes(12));
             $selectedVisit=$_POST['visit_id']??'';
             $separate=$_POST['visit_scope']??'';
-            if (!in_array($separate,['','separate'],true)) reply(422,['error'=>'Invalid visit scope.']);
+            if (!in_array($separate,['','separate','finished'],true)) reply(422,['error'=>'Invalid visit scope.']);
             if (!is_string($selectedVisit)||($selectedVisit!==''&&!preg_match('/^[a-f0-9]{24}$/D',$selectedVisit))) reply(422,['error'=>'Invalid visit selection.']);
+            $finishedRevision=null;
+            if ($separate==='finished') {
+                $rawRevision=$_POST['visit_revision']??null;
+                if ($selectedVisit===''||!is_string($rawRevision)||!preg_match('/^[1-9][0-9]{0,8}$/D',$rawRevision)) reply(422,['error'=>'Choose a finished visit and its current revision.']);
+                $finishedRevision=(int)$rawRevision;
+            } elseif ($separate==='separate'&&$selectedVisit!=='') reply(422,['error'=>'Choose either an existing or a separate visit.']);
             $home=$_POST['home_workout']??'0';
             if (!in_array($home,['0','1'],true)) reply(422,['error'=>'Invalid workout location.']);
             $saved=[];
@@ -322,11 +328,11 @@ if (isset($_GET['api'])) {
                 $saved[0]['photo']=$filename;
             }
             try {
-                $saved=workout_visit_guard($visitsPath,static function() use ($path,$visitsPath,$selectedVisit,$separate,$saved):array {
+                $saved=workout_visit_guard($visitsPath,static function() use ($path,$visitsPath,$selectedVisit,$separate,$saved,$finishedRevision):array {
                     $visits=workout_visit_read($visitsPath);
                     if ($selectedVisit!=='') {
                         $existing=\Jasr\Framework\JsonStore::read($path)['records'];
-                        $saved=workout_visit_attach($visits,$selectedVisit,$saved,$existing,time());
+                        $saved=workout_visit_attach($visits,$selectedVisit,$saved,$existing,time(),$finishedRevision);
                     } elseif ($separate!=='separate'&&workout_visit_current($visits)!==null) {
                         throw new WorkoutEditConflict('A visit is open on another device. Reload and choose the current or separate visit.');
                     }
@@ -449,14 +455,14 @@ if (isset($_GET['api'])) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08141f">
 <title>Workout Tracker · Keep moving</title>
-<link rel="stylesheet" href="app.css?v=2.2.2">
+<link rel="stylesheet" href="app.css?v=2.2.3">
 <script src="advanced.js?v=1.4.0" defer></script>
 <script src="attendance.js?v=2.1.0" defer></script>
 <script src="duration-trends.js?v=2.0.0" defer></script>
 <script src="membership.js?v=1.1.0" defer></script>
 <script src="membership-ui.js?v=1.1.0" defer></script>
 <script src="rest-timer.js?v=1.1.0" defer></script>
-<script src="visits.js?v=1.1.0" defer></script>
+<script src="visits.js?v=1.2.0" defer></script>
 <script src="live-sets.js?v=1.0.0" defer></script>
 <script src="app.js?v=2.2.2" defer></script>
 </head>
@@ -465,7 +471,7 @@ if (isset($_GET['api'])) {
  <div><div class="eyebrow">Personal fitness · Your pace</div>
   <h1>Keep moving.</h1>
   <p class="subtitle">Every session counts. Progress happens one workout at a time.</p>
-  <p class="version">Workout Tracker v2.2.2 · Updated December 18, 2026</p>
+  <p class="version">Workout Tracker v2.2.3 · Updated December 18, 2026</p>
  </div>
  <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 25h9l6-11 9 22 7-14h11"/></svg></div>
  <nav class="account-nav" aria-label="Account navigation">
@@ -575,9 +581,19 @@ if (isset($_GET['api'])) {
     <button type="button" id="visitFinish" class="secondary-action" hidden>Finish visit</button>
    </div>
    <label id="visitHomeLabel" class="membership-home"><input type="checkbox" id="visitHome"> Home workout (excluded from gym cost)</label>
-   <details id="visitCorrection" hidden><summary>Correct visit duration</summary>
-    <label class="field"><span>Elapsed minutes (excluding pauses)</span><input id="visitDuration" type="number" min="0" max="1440" step="any" inputmode="decimal"></label>
-    <button type="button" id="visitCorrect" class="secondary-action">Save corrected duration</button>
+   <label id="visitIdleLabel" class="field"><span>Inactivity timeout (minutes)</span><input id="visitIdle" type="number" min="15" max="480" step="1" value="120" inputmode="numeric"></label>
+   <p id="visitIdleHint" class="footnote">Applies when starting or resuming a visit. The timer stops at the last recorded activity.</p>
+   <details id="visitCorrection" hidden><summary>Past visits — correct or restore</summary>
+    <label class="field"><span>Finished visit</span><select id="visitHistorySelect"></select></label>
+    <p id="visitHistoryDetail" class="footnote"></p>
+    <div class="field-grid">
+     <label class="field full"><span>Start (your device's local time)</span><input id="visitHistoryStart" type="datetime-local" step="1"></label>
+     <label class="field full"><span>End (your device's local time)</span><input id="visitHistoryEnd" type="datetime-local" step="1"></label>
+     <label class="field full"><span>Elapsed minutes (excluding pauses)</span><input id="visitDuration" type="number" min="0" max="1440" step="any" inputmode="decimal"></label>
+    </div>
+    <label class="membership-home"><input type="checkbox" id="visitHistoryHome"> Home workout (excluded from gym cost)</label>
+    <p class="footnote">Correcting the start updates the visit's membership date; attached exercises keep their original dates and measurements. Elapsed time is independent of start/end to account for pauses.</p>
+    <div class="visit-buttons"><button type="button" id="visitCorrect" class="primary">Save visit correction</button><button type="button" id="visitRestore" class="secondary-action" hidden>Undo last correction</button><button type="button" id="visitReloadHistory" class="secondary-action">Reload selected visit</button></div>
    </details>
    <p id="visitFeedback" role="status" aria-live="polite"></p>
    <section id="liveSetsPanel" class="rest-panel" hidden aria-labelledby="liveSetsTitle">
