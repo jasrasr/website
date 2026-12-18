@@ -2,10 +2,10 @@
 /* File Name: parse.php
 Author: Jason Lamb (with help from ChatGPT)
 Description: API-key-free natural-language extraction for workout tracking.
-Revision: 1.5.0
+Revision: 1.6.0
 Created Date: 2026-10-21
-Modified Date: 2026-10-27
-Changelog: 1.5.0 - Parse precise mm:ss treadmill duration instead of interpreting seconds as minutes. 1.4.0 - Extract explicit BPM/heart-rate/HR values without mistaking pulse for treadmill speed. 1.3.0 - Recognize explicit calories and ordered varying weight-rep pairs. 1.2.0 - Extract optional tracking tags and treadmill incline percentage. 1.1.0 - Extract workout activities, dates, and metrics without external services. */
+Modified Date: 2026-12-18
+Changelog: 1.6.0 - Exact explicit metric conversion and original values. 1.5.0 - Parse precise mm:ss treadmill duration instead of interpreting seconds as minutes. 1.4.0 - Extract explicit BPM/heart-rate/HR values without mistaking pulse for treadmill speed. 1.3.0 - Recognize explicit calories and ordered varying weight-rep pairs. 1.2.0 - Extract optional tracking tags and treadmill incline percentage. 1.1.0 - Extract workout activities, dates, and metrics without external services. */
 declare(strict_types=1);
 
 /** Recognize common exercise descriptions conservatively; never invent missing measurements. */
@@ -104,8 +104,10 @@ function workout_parse_segment(string $segment, string $exercise, string $date):
     $strength = in_array($exercise, ['push-ups','sit-ups','squats','lunges','crunches','plank','bench press','deadlift','jumping jacks','weight training'], true);
     $out = ['exercise' => $exercise, 'date' => $date, 'distance_miles'=>null, 'duration_minutes'=>null, 'duration_seconds'=>null,
         'speed_mph'=>null, 'reps'=>null, 'sets'=>null, 'weight_lb'=>null, 'incline_percent'=>null, 'calories_kcal'=>null, 'heart_rate_bpm'=>null, 'tag'=>'', 'notes'=>$segment];
-    if (preg_match('~\b(\d+(?:\.\d+)?)\s*(miles?|mi|kilomet(?:er|re)s?|km)\b~i', $segment, $m)) {
-        $out['distance_miles'] = round((float)$m[1] * (str_starts_with(strtolower($m[2]), 'k') ? 0.621371 : 1), 3);
+    if (preg_match('~\b(\d+(?:\.\d+)?)\s*(miles?|mi|kilomet(?:er|re)s?|km)\b(?!\s*/)~i', $segment, $m)) {
+        $metric=str_starts_with(strtolower($m[2]),'k');
+        $out['distance_miles']=(float)$m[1]/($metric?1.609344:1);
+        if ($metric) $out['source_units']['distance_miles']=['value'=>(float)$m[1],'unit'=>'km'];
     }
     // Parse "33:18 min:sec" as 33 minutes + 18 seconds. Never let the
     // "18 min" substring become the whole duration. Without a stated unit,
@@ -151,7 +153,9 @@ function workout_parse_segment(string $segment, string $exercise, string $date):
         }
     }
     if (preg_match('~\b(\d+(?:\.\d+)?)\s*(mph|km/h|kph)\b~i', $segment, $m)) {
-        $out['speed_mph']=round((float)$m[1]*(strtolower($m[2]) === 'mph'?1:0.621371),3);
+        $metric=strtolower($m[2])!=='mph';
+        $out['speed_mph']=(float)$m[1]/($metric?1.609344:1);
+        if ($metric) $out['source_units']['speed_mph']=['value'=>(float)$m[1],'unit'=>'km/h'];
     } elseif ($cardio && preg_match('~\b(?:at|speed(?:\s+of)?|set(?:\s+to)?)\s*(\d+(?:\.\d+)?)\b(?!\s*(?:mi|mile|km|h|hour|min|sec|lb|kg|bpm|beats?\s+per\s+min|calor))~i', $segment, $m)) {
         $out['speed_mph']=(float)$m[1];
     }
@@ -164,7 +168,10 @@ function workout_parse_segment(string $segment, string $exercise, string $date):
             elseif (preg_match('~\b(\d+)\s*(?:push[\s-]?ups?|sit[\s-]?ups?|squats?|lunges?|crunches?|jumping\s+jacks?)\b~i', $segment, $m)) $out['reps']=(float)$m[1];
         }
         if (preg_match('~\b(\d+(?:\.\d+)?)\s*(?:lb|lbs|pounds?)\b~i', $segment, $m)) $out['weight_lb']=(float)$m[1];
-        elseif (preg_match('~\b(\d+(?:\.\d+)?)\s*(?:kg|kilograms?)\b~i', $segment, $m)) $out['weight_lb']=round((float)$m[1]*2.20462,2);
+        elseif (preg_match('~\b(\d+(?:\.\d+)?)\s*(?:kg|kilograms?)\b~i', $segment, $m)) {
+            $out['weight_lb']=(float)$m[1]/0.45359237;
+            $out['source_units']['weight_lb']=['value'=>(float)$m[1],'unit'=>'kg'];
+        }
     }
     if (preg_match('~\b(\d+(?:\.\d+)?)\s*(?:calories?|kcals?|kcal)\b~i', $segment, $m)
         || preg_match('~\b(?:calories?|kcals?|kcal)\s*(?:burned|of|:)?\s*(\d+(?:\.\d+)?)\b~i', $segment, $m)) {
@@ -193,10 +200,15 @@ function workout_parse_segment(string $segment, string $exercise, string $date):
         preg_match_all('~\b(\d+(?:\.\d+)?)\s*(lb|lbs|pounds?|kg)\s*(?:[x×]\s*|for\s*)(\d{1,3})\s*(?:reps?)?\b~i', $segment, $pairs, PREG_SET_ORDER);
         foreach ($pairs as $pair) {
             $load=(float)$pair[1];
-            if (strtolower($pair[2])==='kg') $load*=2.20462;
-            if ((int)$pair[3]>0 && $load<=10000) $detail[]=[
-                'reps'=>(int)$pair[3], 'weight_lb'=>round($load,3), 'note'=>''
-            ];
+            if ((int)$pair[3]>0) {
+                $metric=strtolower($pair[2])==='kg';
+                $canonical=$load/($metric?0.45359237:1);
+                if ($canonical<=10000) {
+                    $set=['reps'=>(int)$pair[3],'weight_lb'=>$canonical,'note'=>''];
+                    if ($metric) $set['source_weight']=['value'=>$load,'unit'=>'kg'];
+                    $detail[]=$set;
+                }
+            }
         }
         if ($detail === []) {
             preg_match_all('~\b(\d{2,4}(?:\.\d+)?)\s*[x×]\s*(\d{1,3})\b~i', $segment, $pairs, PREG_SET_ORDER);
@@ -212,6 +224,8 @@ function workout_parse_segment(string $segment, string $exercise, string $date):
             $out['sets']=null;
             $out['reps']=null;
             $out['weight_lb']=null;
+            unset($out['source_units']['weight_lb']);
+            if (empty($out['source_units'])) unset($out['source_units']);
         }
     }
     if ($exercise === 'treadmill') {
@@ -230,3 +244,4 @@ function workout_parse_segment(string $segment, string $exercise, string $date):
     }
     return $out;
 }
+

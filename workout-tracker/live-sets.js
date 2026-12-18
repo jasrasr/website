@@ -52,13 +52,16 @@ const WorkoutLiveSetsUI=(()=>{
    const caption=document.createElement('span');caption.textContent=label;
    const input=document.createElement('input');input.type=type;input.value=String(value??'');input.disabled=busy||!!pending||recovering;
    if(type==='number'){input.min=String(min);input.max=String(max);input.step=String(step);input.inputMode=step===1?'numeric':'decimal';}else input.maxLength=120;
+   if(controls.length===1&&typeof WorkoutUnits!=='undefined')WorkoutUnits.bind(input,'weight_lb',caption,set.weight_lb,set.source_weight,10000);
    controls.push(input);wrap.append(caption,input);box.append(wrap);
   }
   for(const control of controls)control.addEventListener('change',()=>{
    if(busy||pending||recovering)return;
    try{
-    const request=WorkoutLiveSets.correction(entry,index,op(),...controls.map(input=>input.value));
-    const old={reps:Number(set.reps),weight_lb:set.weight_lb==null?null:Number(set.weight_lb),note:set.note??''};
+    const weight=typeof WorkoutUnits!=='undefined'?WorkoutUnits.read(controls[1]):null;
+    const request=WorkoutLiveSets.correction(entry,index,op(),controls[0].value,weight?String(weight.value??''):controls[1].value,controls[2].value);
+    if(weight?.source)request.set.source_weight=weight.source;
+    const old={reps:Number(set.reps),weight_lb:set.weight_lb==null?null:Number(set.weight_lb),note:set.note??'',...(set.source_weight?{source_weight:set.source_weight}:{})};
     if(JSON.stringify(request.set)===JSON.stringify(old))return;
     submit({kind:'correct_live_set',request,autoRest:false});
    }catch(e){el('liveSetStatus').textContent=e.message;render();}
@@ -109,8 +112,10 @@ const WorkoutLiveSetsUI=(()=>{
    else {
     if(current.stale){el('liveSetStatus').textContent='Resume the forgotten visit first.';return;}
     try{
+     const weight=typeof WorkoutUnits!=='undefined'?WorkoutUnits.read(el('liveSetWeight')):null;
      const request=WorkoutLiveSets.request(current.id,op(),el('liveSetExercise').value,el('liveSetReps').value,
-      el('liveSetWeight').value,el('liveSetNote').value,localTime(),offset(),el('liveSetRest').value||'90');
+      weight?String(weight.value??''):el('liveSetWeight').value,el('liveSetNote').value,localTime(),offset(),el('liveSetRest').value||'90');
+     if(weight?.source)request.set.source_weight=weight.source;
      pending={kind:'log_live_set',request,autoRest:el('liveSetAutoRest').checked};
     }catch(e){el('liveSetStatus').textContent=e.message;return;}
    }
@@ -144,6 +149,7 @@ const WorkoutLiveSetsUI=(()=>{
  }
  function init(post,reload){
   send=post;refresh=reload;
+  if(typeof WorkoutUnits!=='undefined'){const weight=el('liveSetWeight');WorkoutUnits.bind(weight,'weight_lb',weight.closest('label').querySelector('span'),null,null,10000);}
   el('liveSetForm').addEventListener('submit',event=>{event.preventDefault();submit();});
   el('liveSetExercise').addEventListener('change',restPreset);
   el('liveSetCorrections').addEventListener('toggle',render);

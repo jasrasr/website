@@ -2,10 +2,10 @@
 /* File Name: entries.php
 Author: Jason Lamb (with help from ChatGPT)
 Description: Validated per-entry edits preserving all existing workout records and prior values.
-Revision: 1.3.0
+Revision: 1.5.0
 Created Date: 2026-10-22
-Modified Date: 2026-10-27
-Changelog: 1.3.0 - Preserve and validate optional duration seconds in audited edits. 1.2.0 - Permit validated optional heart_rate_bpm on individual audited edits. 1.1.0 - Preserve/validate optional calories, custom metrics and individual set arrays in revision-locked edits. 1.0.0 - Add optimistic-lock edits, tags, incline, and reversible edit history. */
+Modified Date: 2026-12-18
+Changelog: 1.5.0 - Retain source units on edited measurements. 1.4.0 - Recoverable workout deletion and restore. 1.3.0 - Preserve and validate optional duration seconds in audited edits. 1.2.0 - Permit validated optional heart_rate_bpm on individual audited edits. 1.1.0 - Preserve/validate optional calories, custom metrics and individual set arrays in revision-locked edits. 1.0.0 - Add optimistic-lock edits, tags, incline, and reversible edit history. */
 declare(strict_types=1);
 require_once __DIR__ . '/measurements.php';
 
@@ -90,6 +90,7 @@ function workout_apply_entry_edit(array $records, string $id, string $expectedRe
         if (!hash_equals(workout_record_revision($record), $expectedRevision)) {
             throw new WorkoutEditConflict('This workout changed elsewhere. Reload before editing.');
         }
+        if (!empty($record['deleted_at'])) throw new InvalidArgumentException('Restore this exercise before editing.');
         $previous = $record;
         unset($previous['edit_history']);
         $history = $record['edit_history'] ?? [];
@@ -97,10 +98,14 @@ function workout_apply_entry_edit(array $records, string $id, string $expectedRe
         $changed = false;
         foreach ($changes as $key => $value) {
             if ($key === 'performed_at' || in_array($key, ['exercise','date','notes','tag','incline_percent',
-                'distance_miles','duration_minutes','duration_seconds','speed_mph','reps','sets','weight_lb','calories_kcal','heart_rate_bpm','custom_metrics','sets_detail'], true)) {
+                'distance_miles','duration_minutes','duration_seconds','speed_mph','reps','sets','weight_lb','calories_kcal','heart_rate_bpm','custom_metrics','sets_detail','source_units'], true)) {
                 if (($record[$key] ?? null) !== $value && !($value === '' && !isset($record[$key]))) $changed = true;
                 $record[$key] = $value;
             }
+        }
+        if (!array_key_exists('source_units',$changes)&&is_array($record['source_units']??null)) {
+            foreach (workout_units_map() as $key=>$unused) if (array_key_exists($key,$changes)&&isset($record['source_units'][$key])&&
+                ($previous[$key]??null)!=$changes[$key]) {unset($record['source_units'][$key]);$changed=true;}
         }
         if (!$changed) { $records[$i] = $record; continue; }
         // Retain the original entry in a local audit history instead of destroying it.
@@ -115,5 +120,33 @@ function workout_apply_entry_edit(array $records, string $id, string $expectedRe
         $records[$i] = $record;
     }
     if (!$found) throw new WorkoutEntryNotFound('Workout entry not found.');
+    return $records;
+}
+
+
+/** Recoverable exercise removal: retain IDs, photos, receipt hashes and every
+ * previous value. Explicit tracked visits remain attendance/membership events.
+ * Open-visit entries are protected until finish, so pending set receipt replay
+ * cannot create a second live-strength record or resurrect deleted activity.
+ */
+function workout_apply_entry_visibility(array $records,array $visits,string $id,string $revision,bool $deleted): array {
+    if (!preg_match('/^[a-f0-9]{24}$/D',$id)||!preg_match('/^[a-f0-9]{64}$/D',$revision))
+        throw new InvalidArgumentException('Invalid exercise revision.');
+    $matches=0;
+    foreach ($records as $i=>$r) {
+        if (!is_array($r)||($r['id']??null)!==$id) continue;
+        if (++$matches!==1) throw new RuntimeException('Duplicate workout entry IDs.');
+        if (!hash_equals(workout_record_revision($r),$revision)) throw new WorkoutEditConflict('This exercise changed elsewhere. Refresh before retrying.');
+        if ((!empty($r['deleted_at']))===$deleted) throw new InvalidArgumentException($deleted?'Exercise already deleted.':'Exercise is not deleted.');
+        foreach ($visits as $v) if (($v['id']??null)===($r['visit_id']??null)&&$v['status']!=='finished')
+            throw new InvalidArgumentException('Finish the open visit before deleting or restoring this exercise.');
+        $previous=$r;unset($previous['edit_history']);
+        $history=$r['edit_history']??[];
+        if (!is_array($history)) throw new RuntimeException('Invalid exercise edit history.');
+        $history[]=['action'=>$deleted?'delete_entry':'restore_entry','edited_at'=>gmdate('c'),'previous'=>$previous];
+        $r['deleted_at']=$deleted?gmdate('c'):null;$r['updated_at']=gmdate('c');$r['edit_history']=$history;
+        $records[$i]=$r;
+    }
+    if (!$matches) throw new WorkoutEntryNotFound('Exercise not found.');
     return $records;
 }

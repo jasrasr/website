@@ -2,7 +2,7 @@
 /* File Name: backup.php
 Author: Jason Lamb (with help from ChatGPT)
 Description: Read-only, authenticated per-user ZIP export of original JSON and owned photos.
-Revision: 1.2.0
+Revision: 1.3.0
 Created Date: 2026-10-27
 Modified Date: 2026-12-18
 Changelog: 1.0.0 - Create verified temporary user-only backup without touching live storage. */
@@ -27,7 +27,7 @@ function workout_prepare_backup(string $jsonPath, string $storageRoot, string $u
 
     $extra=[];
     foreach ($sidecars as $name=>$path) {
-        if (!in_array($name,['membership.json','visits.json','planner.json'],true)) throw new RuntimeException('Invalid backup component.');
+        if (!in_array($name,['membership.json','visits.json','planner.json','dashboard.json'],true)) throw new RuntimeException('Invalid backup component.');
         if (is_file($path)) $extra[$name]=json_encode(\Jasr\Framework\JsonStore::read($path),JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n";
     }
     $tmp = tempnam(sys_get_temp_dir(), 'workout-export-');
@@ -47,7 +47,7 @@ function workout_prepare_backup(string $jsonPath, string $storageRoot, string $u
             . "Source: Your authenticated workout account only.\n\n"
             . "workouts.json is a copy of the original data, including edit history.\n"
             . "Photos are preserved under photos/.\n"
-            . "Membership, visit and planner files are included when present.\n"
+            . "Membership, visit, planner and dashboard files are included when present.\n"
             . "Store this ZIP securely. It contains sensitive personal information.\n"
             . "Restoration is a deliberate administrator action, never automatic.\n"
             . "Before restoring, save a separate backup of current live storage.\n";

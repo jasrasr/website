@@ -28,7 +28,7 @@ class Element {
  scrollIntoView(){this.scrolled=true;}
 }
 
-const ids=['#detailTitle','#detailDate','#detailSummary','#detailImage','#detailPanel'];
+const ids=['#detailTitle','#detailDate','#detailSummary','#detailImage','#detailPanel','#deleteFromDetail'];
 const elements=new Map(ids.map(id=>[id,new Element()]));
 elements.get('#detailPanel').hidden=true;
 const id='aaaaaaaaaaaaaaaaaaaaaaaa';
@@ -44,7 +44,7 @@ const first={
 const second={id:old,exercise:'treadmill',date:'2026-10-21',distance_miles:1.16,notes:'Original',photo:null};
 const before=JSON.stringify([first,second]);
 const ctx={
- entries:[first,second],document:{createElement:tag=>new Element(tag)},
+ entries:[first,second],historyVisits:[],document:{createElement:tag=>new Element(tag)},
  $:selector=>{assert.ok(elements.has(selector),'known element '+selector);return elements.get(selector);},
  WorkoutAdvanced:{stats:record=>{
   if(!Array.isArray(record.sets_detail))return null;
@@ -99,3 +99,4 @@ assert.match(css,/history-actions/,'history must have accessible details/edit co
 assert.match(css,/min-height:44px/,'tap targets must be at least 44px');
 assert.match(css,/max-height:min\(70vh/,'attached photos must fit mobile screens');
 console.log('Passed: details, notes, sets, indexed private gallery, legacy records and mobile layout.');
+
