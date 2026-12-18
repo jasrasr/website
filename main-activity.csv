@@ -1732,3 +1732,4 @@ b2033b1f51e7a63ca647fa8aa04aa9c2f05e58b2,2026-12-16T18:20:56-05:00,merge,Merge p
 ed859ab20a64dccc6de2551a81f5e1143c9ab9c4,2026-12-17T07:52:19-05:00,merge,Merge pull request #235 from jasrasr/review/nato-remove-local-history,4,62,12,0,nato-alphabet
 a92ccbc50e361fee3c3a2b2756929e378ae8d4ad,2026-12-17T16:46:57-05:00,merge,Merge pull request #236 from jasrasr/feature/ai-timeline-compact-highlights-views,23,485,5,4,.github | ai-model-timeline
 e89cc17f6affa349a9704b72e45f944eadb72d2e,2026-12-17T19:33:14-05:00,commit,Document workout tracker expansion requirements and acceptance tests,1,71,0,0,workout-tracker
+6229756f4f9632bfb681d8bbc9d3deac4722fff9,2026-12-18T07:32:14-05:00,merge,Merge pull request #237 from jasrasr/feature/workout-tracker-foundation,34,2517,92,0,.github | workout-tracker

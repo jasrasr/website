@@ -2570,3 +2570,52 @@ ffb59f29207b22a4d55d6535d145d85817d9af87,2026-12-17T11:13:23-05:00,commit,Add na
 8dbe8d18953a7750f2028fa14898a95894be4e1f,2026-12-17T11:15:50-05:00,commit,Protect historical compact and highlights SVG/PNG archives against future edits or deletion,1,1,1,0,.github
 a92ccbc50e361fee3c3a2b2756929e378ae8d4ad,2026-12-17T16:46:57-05:00,merge,Merge pull request #236 from jasrasr/feature/ai-timeline-compact-highlights-views,23,485,5,4,.github | ai-model-timeline
 e89cc17f6affa349a9704b72e45f944eadb72d2e,2026-12-17T19:33:14-05:00,commit,Document workout tracker expansion requirements and acceptance tests,1,71,0,0,workout-tracker
+5ddb7bf5ba0255199f8b3a7b734c7ecf3e7e3fa6,2026-12-17T19:36:00-05:00,commit,Finalize workout tracker implementation contract and milestone gates,1,27,0,0,workout-tracker
+d75bd0ee31d2593832e5e45068d4a76c0aaba217,2026-12-17T19:41:21-05:00,commit,Workout Tracker foundation: membership.php,1,98,0,0,workout-tracker
+3effa624a1bb38e0a4fef7a7d49033b202ef0f98,2026-12-17T19:41:22-05:00,commit,Workout Tracker foundation: membership.js,1,68,0,0,workout-tracker
+82b0537d4e3e989e46062c689f8f6fc43d7b2499,2026-12-17T19:41:23-05:00,commit,Workout Tracker foundation: membership-ui.js,1,106,0,0,workout-tracker
+3310d93be93570af5954e676cbb362f01320cce4,2026-12-17T19:41:24-05:00,commit,Workout Tracker foundation: index.php,1,71,22,0,workout-tracker
+908959ff34a9bbb5f4db897c7b88bbdf29dd4de0,2026-12-17T19:41:25-05:00,commit,Workout Tracker foundation: app.js,1,7,10,0,workout-tracker
+9bac10ff894396b40bdceccb7f374255ac335c57,2026-12-17T19:41:27-05:00,commit,Workout Tracker foundation: app.css,1,27,3,0,workout-tracker
+0505c97b672f4de99530f02b3f0ecab830861753,2026-12-17T19:41:28-05:00,commit,Workout Tracker foundation: attendance.js,1,6,24,0,workout-tracker
+d19470d67707a3f1660156cf23664c5c7b8ff199,2026-12-17T19:41:29-05:00,commit,Workout Tracker foundation: README.md,1,13,3,0,workout-tracker
+3e83699138c3e81f9033917b41ee7d965f581a34,2026-12-17T19:41:30-05:00,commit,Workout Tracker foundation: CHANGELOG.md,1,10,3,0,workout-tracker
+6af5f51bdaf502e3ae2e0c24a19f6a473894211f,2026-12-17T19:41:31-05:00,commit,Workout Tracker foundation: demo-workouts.example.json,1,138,0,0,workout-tracker
+f42da346eb0f9cfe702aeab77f225efa00e7f550,2026-12-17T19:41:33-05:00,commit,Workout Tracker foundation: demo-membership.example.json,1,22,0,0,workout-tracker
+79fca2aa66f188fd21d28369db179231efa4395f,2026-12-17T19:41:34-05:00,commit,Workout Tracker foundation: README.md,1,5,0,0,workout-tracker
+51ea4fa9f86fa0996b79e27a6d162a8a5d472859,2026-12-17T19:41:35-05:00,commit,Workout Tracker foundation: membership.test.cjs,1,46,0,0,workout-tracker
+81069c99851a6ceaab16180dcae2cda28db2f073,2026-12-17T19:41:36-05:00,commit,Workout Tracker foundation: membership.test.php,1,34,0,0,workout-tracker
+a646fe042b647f734657ce13658b420469fb58b3,2026-12-17T19:41:37-05:00,commit,Workout Tracker foundation: attendance-ui.test.cjs,1,0,5,0,workout-tracker
+3f849a4d3a5f25ff06486e3c48045c1a7baf1e0e,2026-12-17T19:41:39-05:00,commit,Workout Tracker foundation: all-duration.test.cjs,1,1,1,0,workout-tracker
+e8a10424231f2c29e985327959ee6533a56d8462,2026-12-17T19:41:40-05:00,commit,Workout Tracker foundation: chart-axis.test.cjs,1,1,1,0,workout-tracker
+5d077c3a44216a568ec9652d3a884388a4095a88,2026-12-17T19:41:41-05:00,commit,Workout Tracker foundation: workout-tracker-validation.yml,1,9,3,0,.github
+6b4c7cc1783c34ccf2716a860e828818bc73773d,2026-12-17T23:59:45-05:00,commit,Implement private revision-checked visit lifecycle,1,130,0,0,workout-tracker
+9c31f4abbdaa64fc58442a2e6c318719c895b2ee,2026-12-17T23:59:46-05:00,commit,Add server-backed visit timer and controls,1,109,0,0,workout-tracker
+fc6447ccbe9125630382a9442e6b0849beb43eb9,2026-12-17T23:59:47-05:00,commit,Include private membership and visit files in backup,1,13,3,0,workout-tracker
+379847de4e6b27e34bf7f9d4e2d5bcae42af929e,2026-12-17T23:59:48-05:00,commit,Deduplicate tracked visits in membership calculations,1,14,6,0,workout-tracker
+e54a1ad690dbfc0c2a7f7617671e2f230fa8acd6,2026-12-17T23:59:49-05:00,commit,Connect membership dashboard to actual visit records,1,6,5,0,workout-tracker
+346d61c81fa76181880c888833709856e6c7f5f4,2026-12-17T23:59:50-05:00,commit,Style large mobile visit controls,1,10,2,0,workout-tracker
+ec50bf8689eac04f55a65f098db265fc097f50c3,2026-12-17T23:59:51-05:00,commit,Integrate live visit attachment into exercise logging,1,9,5,0,workout-tracker
+19e8dc8264e028c5f4cd12f10d9c158bb4da6e91,2026-12-17T23:59:53-05:00,commit,"Wire visit API, membership and timer into tracker",1,75,12,0,workout-tracker
+8f11103bf62b95cc23b44a979fc33a24bc40d129,2026-12-17T23:59:54-05:00,commit,"Verify lifecycle, stale guard and storage isolation",1,42,0,0,workout-tracker
+665bd0094b400dc811f3f83a062a23d40bcbb917,2026-12-17T23:59:55-05:00,commit,Verify visit clock and membership counting,1,13,0,0,workout-tracker
+b8003799c87f36aa962800b646c0dd3b84703f1b,2026-12-17T23:59:56-05:00,commit,Verify private sidecar ZIP content,1,11,1,0,workout-tracker
+5780b0a1278de11ea1543b5790e7d0be8b910111,2026-12-17T23:59:57-05:00,commit,Update version assertion for visit controls,1,2,1,0,workout-tracker
+d2cc9dcd50432e5937302c5e77fd108def047d9b,2026-12-17T23:59:58-05:00,commit,Update chart cache version assertion,1,2,1,0,workout-tracker
+f051c5fd230a66775ada283a2846e671a81d14f8,2026-12-18T00:00:00-05:00,commit,Document live gym visits and timer limitations,1,14,5,0,workout-tracker
+2ed1dc613e6f77ac1a8f41ac696e0235e72fbc45,2026-12-18T00:00:01-05:00,commit,Record proposed v2.2.0 visit slice,1,10,2,0,workout-tracker
+61c08602cd3b18b5d27ad583a524e470a6eb3602,2026-12-18T00:00:02-05:00,commit,Record active-visit milestone checkpoint,1,9,3,0,workout-tracker
+e4522aa0af3c57b9f0d499375cf450823d08931c,2026-12-18T00:00:03-05:00,commit,Run new visit lifecycle regressions in CI,1,7,1,0,.github
+c8342232d63d7ac385a4de25186caa53769fe89c,2026-12-18T00:02:12-05:00,commit,Add silent independent rest countdown,1,82,0,0,workout-tracker
+8d61c17221da1dbc03b84e4110f3901c906a6f32,2026-12-18T00:02:13-05:00,commit,"Test rest timer pause, resume and timestamp behavior",1,11,0,0,workout-tracker
+9d0b5c226272581db74923c668fb9ae91b96dc56,2026-12-18T00:02:14-05:00,commit,Connect same-tab rest timer to live visit,1,6,5,0,workout-tracker
+c8dad87d27d52904e7f3999c5715cd5e5f33c4e5,2026-12-18T00:02:16-05:00,commit,Style touch-friendly rest countdown,1,5,1,0,workout-tracker
+f7e8308ab80eaf5b7cf1ed679468f2ec7a64e2cf,2026-12-18T00:02:17-05:00,commit,Expose silent rest countdown in visit panel,1,18,5,0,workout-tracker
+6b26c2a2f139adb0c3043e75b1b41a62cd33229a,2026-12-18T00:02:18-05:00,commit,Document manual rest countdown and recovery limitations,1,3,3,0,workout-tracker
+87115e76422ac436df30afabcbc2b89fd9379220,2026-12-18T00:02:19-05:00,commit,Record proposed v2.2.1 rest timer,1,5,1,0,workout-tracker
+4b211259d894e700c84c5ff3a77c3fbdbcd12225,2026-12-18T00:02:20-05:00,commit,Mark manual rest countdown implementation status,1,1,1,0,workout-tracker
+b1cfbd196cc329e69f070342db3a9a19601dae01,2026-12-18T00:02:21-05:00,commit,Run silent rest timer tests in CI,1,3,1,0,.github
+ab541d6c9e2080ad5044f037bc4026ea8021fcc9,2026-12-18T05:53:23-05:00,commit,Workout Tracker v2.2.2: log completed strength sets with replay protection,15,353,28,0,.github | workout-tracker
+4f35667277d7a98139f47e63b35babe02b213781,2026-12-18T06:03:09-05:00,commit,Workout Tracker v2.2.3: correct past visits and configure inactivity guard,10,323,69,0,.github | workout-tracker
+77c6cce12565666f80d1d1122ad90d4c3893cfa6,2026-12-18T06:56:11-05:00,commit,"Workout Tracker v2.2.4: complete visit editing, inline logging and recovery workflow",22,773,87,0,.github | workout-tracker
+6229756f4f9632bfb681d8bbc9d3deac4722fff9,2026-12-18T07:32:14-05:00,merge,Merge pull request #237 from jasrasr/feature/workout-tracker-foundation,34,2517,92,0,.github | workout-tracker
