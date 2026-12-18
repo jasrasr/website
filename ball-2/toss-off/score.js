@@ -14,7 +14,7 @@ const cards = [0,1].map(i => {
   };
   $('boards').append(c); return c;
 });
-let busy = false, next, spoken = '', shownRound = null;
+let busy = false, next, spoken = '', shownRound = null, initialized = false;
 const fmt = (v, places = 2) => Number(v).toLocaleString(undefined,{maximumFractionDigits:places});
 function set(el, value) { if(el.textContent !== String(value)) el.textContent=value; }
 function rank() {
@@ -30,13 +30,23 @@ function rank() {
 }
 function store() { try { localStorage.setItem(storage,JSON.stringify(scores)); } catch {} }
 function draw(s) {
-  const active = s.phase === 'playing', foot = s.settings.unit === 'feet', unit = foot ? 'ft' : 'm';
+  const active = s.phase === 'playing', inSetup = s.phase === 'ready';
+  const setupChanged = $('setup').hidden === inSetup;
+  $('setup').hidden = !inSetup;
+  $('scoreboard').hidden = inSetup;
+  if (setupChanged) $(inSetup ? 'setupTitle' : 'scoreTitle').focus();
+  const style = $('playStyle');
+  style.options[1].disabled = !s.liveAvailable;
+  if (!initialized) { style.value = s.liveAvailable ? 'live' : 'practice'; initialized = true; }
+  if (!s.liveAvailable && style.value === 'live') style.value = 'practice';
+  set($('launchHint'), s.liveAvailable ? 'Live receiver is ready. You can also choose Practice.' : 'Practice mode is available. Restart PowerShell with -Live to enable the phone receiver.');
+  $('play').disabled = !inSetup;
+  const foot = s.settings.unit === 'feet', unit = foot ? 'ft' : 'm';
   $('total').hidden = s.phase === 'ready' || s.settings.players !== 2 || s.settings.mode !== 'together';
   set($('total'), 'Together: ' + fmt(s.height) + ' / ' + fmt(s.settings.goal) + ' ' + unit);
   keys.forEach(k => { $(k).disabled = active; });
-  for(const id of ['start','practice']) $(id).disabled=active;
   $('finish').disabled=!active;
-  set($('message'), s.message || 'Choose settings, then start a round.');
+  set($('message'), s.message || '');
   cards.forEach((card,i) => {
     const p=s.players[i], input=card.querySelector('input');
     card.hidden=!p;
@@ -108,8 +118,16 @@ $('unit').onchange=()=>{
   if (unit!==previousUnit) for(const key of ['goal','min','tolerance']) if(Number.isFinite($(key).valueAsNumber)) $(key).value=String(Math.round($(key).valueAsNumber*ratio*1e6)/1e6);
   previousUnit=unit;
 };
-for(const id of ['start','practice']) $(id).onclick=()=>{const s=settings();if(s)action('/'+id,s);};
-for(const id of ['finish','reset']) $(id).onclick=()=>action('/'+id);
+$('setupForm').onsubmit=event=>{
+  event.preventDefault();
+  const s=settings();
+  if(s) action($('playStyle').value==='live' ? '/start' : '/practice',s);
+};
+$('finish').onclick=()=>action('/finish');
+$('reset').onclick=()=>{
+  if (!$('finish').disabled && !confirm('Leave this round and return to setup?')) return;
+  action('/reset');
+};
 $('metric').onchange=$('period').onchange=rank;
 $('clear').onclick=()=>{if(confirm('Clear saved scores in this browser?')){scores=[];store();rank();}};
 rank();poll();

@@ -4,8 +4,9 @@
 </style></head><body><main>
 <div class="eyebrow">BALL 2 · LOCAL STREAK GAME</div><h1>Toss Count</h1>
 <p>Build a clean-catch streak. A drop or going over the height goal busts.</p>
-<details open><summary>Round settings</summary>
-<div class="settings">
+<section id="setup" aria-labelledby="setupTitle"><h2 id="setupTitle" tabindex="-1">Game setup</h2><p>Choose your rules, then select Play to open the scoreboard.</p>
+<form id="setupForm"><div class="settings">
+<label>Play style<select id="playStyle"><option value="practice">Practice</option><option value="live" disabled>Live balls</option></select></label>
 <label>Players<select id="players"><option value="1">One player</option><option value="2" selected>Two players</option></select></label>
 <label>Two-ball mode<select id="mode"><option value="against">Against</option><option value="together">Together</option></select></label>
 <label>Height unit<select id="unit"><option value="feet">Feet</option><option value="meters">Meters</option></select></label>
@@ -20,10 +21,14 @@
 <label><input type="checkbox" id="autoImpact"> Auto-bust at threshold (experimental)</label>
 </div>
 <small>Confirm catches and drops manually by default. Calibrate the hard-impact threshold on your own surface before enabling auto-bust.</small>
-</details>
-<div class="buttons"><button id="start" type="button">Start live round</button><button id="practice" type="button">Start practice round</button><button id="finish" type="button">Finish</button><button id="reset" type="button">Reset</button></div>
-<p id="message" role="status">Connecting to the local scoreboard…</p><h2 id="total" hidden></h2>
+<p id="launchHint">Connecting to the local game…</p>
+<div class="buttons"><button id="play" type="submit" disabled>Play</button></div></form></section>
+<section id="scoreboard" aria-labelledby="scoreTitle" hidden>
+<h2 id="scoreTitle" tabindex="-1">Scoreboard</h2><h2 id="total" hidden></h2>
 <div class="grid" id="boards"></div>
+<div class="buttons"><button id="finish" type="button">Finish round</button><button id="reset" type="button">Back to setup</button></div>
+</section>
+<p id="message" role="status"></p>
 <details><summary>Local leaders</summary>
 <div class="settings"><label>Rank by<select id="metric"><option value="streak">Longest streak</option><option value="total">Session total height</option><option value="average">Average catch height</option></select></label>
 <label>Period<select id="period"><option value="all">All time</option><option value="today">Today</option></select></label></div>

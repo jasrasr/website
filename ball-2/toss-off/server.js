@@ -45,14 +45,14 @@ const ui = http.createServer(async (req, res) => {
     else if (req.url === '/finish') game.finish();
     else if (req.url === '/record') {
       if (![0, 1].includes(data.player) || !game.record(data.player, data.outcome, data.height)) {
-        res.writeHead(422, { 'Content-Type': 'application/json' }).end(JSON.stringify(game.state()));
+        res.writeHead(422, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ...game.state(), liveAvailable: lan }));
         return;
       }
     } else { res.writeHead(404).end(); return; }
   } else if (req.method !== 'GET' || req.url !== '/state') {
     res.writeHead(404).end(); return;
   }
-  res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(game.state()));
+  res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ...game.state(), liveAvailable: lan }));
 });
 let uiReady = false, receiverReady = !lan, browserRequested = false;
 function openBrowserWhenReady() {

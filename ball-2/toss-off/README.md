@@ -18,7 +18,7 @@ The launcher checks for Node.js 22 or newer and npm. If Node is missing or too o
 - `-NoBrowser`: print the scoreboard address without opening a browser.
 - `-Live`: also start the phone receiver on the local network.
 
-The launcher opens the scoreboard in your default browser once the server is listening (default **http://127.0.0.1:8787**). If it doesn't open, use the address printed in PowerShell. Choose **Start practice round** and enter a toss height, then press **Clean catch** or **Drop**. Press Ctrl+C in the terminal to stop. You don't need the balls or phone for practice.
+The launcher opens the scoreboard in your default browser once the server is listening (default **http://127.0.0.1:8787**). If it doesn't open, use the address printed in PowerShell. Choose **Practice** on the Setup screen, then select **Play** and enter a toss height, then press **Clean catch** or **Drop**. Press Ctrl+C in the terminal to stop. You don't need the balls or phone for practice.
 
 ### Manual setup (Windows, macOS or Linux)
 
@@ -29,7 +29,7 @@ Install Node.js 22 or newer, then in the `ball-2/toss-off` directory run `npm ci
 1. Run `.\Start-Ball2.ps1 -Live` on Windows, or use the manual live command above. Put the phone and computer on the same trusted Wi-Fi network.
 2. Find the computer's Wi-Fi IPv4 address (`ipconfig` on Windows). Keep the complete Sensor Lab address printed in the terminal, replacing only `<your-computer-LAN-IP>` with that IP. Keep the random suffix; it changes on restart.
 3. On the phone, open Ball 2 **Sensor Lab** → stream icon. Enter that address, select **Toss** and **Raw IMU stream** (raw data is optional for manual heights), turn on **Stream all connected balls** if using two balls, and tap **Connect**. Leave Sensor Lab open. See Ball 2's [official stream setup](https://shop.ball2.ai/pages/socket-stream).
-4. Choose round settings and select **Start live round**. The first two balls that report a toss are assigned in order. The scoreboard marks tosses pending. Confirm **Clean catch** with a height or press **Drop**. Keep the phone on Sensor Lab.
+4. Choose round settings and **Live balls** on the Setup screen, then select **Play**. Use **Back to setup** between rounds to change settings. The first two balls that report a toss are assigned in order. The scoreboard marks tosses pending. Confirm **Clean catch** with a height or press **Drop**. Keep the phone on Sensor Lab.
 
 ## Rules
 
