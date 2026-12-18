@@ -2,12 +2,18 @@
 File Name: CHANGELOG.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: Cumulative release history for private Workout Tracker.
-Revision: 2.2.4
+Revision: 2.3.0
 Created Date: 2026-10-21
 Modified Date: 2026-12-18
-Changelog: 2.2.0 - Persistent gym visit lifecycle. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Record all-exercise duration graph and accurate overall minutes totals. 1.9.0 - Document date-axis density and unclipped mobile plot markers. 1.8.0 - Document v1.8.1 AI request quotas and private configuration filename denial. 1.7.0 - Record v1.8.0 precise duration and dual-session/cumulative charts. 1.6.0 - Record v1.7.0 photo attachments, account links, and remembered login. 1.5.0 - Record v1.6.0 attendance dates, weekend-excluded percentages, and streaks. 1.4.1 - Document optional heart-rate BPM field and local parser in v1.5.1. 1.4.0 - Document v1.5.0 authenticated photos, workout details and ZIP backups. 1.3.0 - Document v1.4.0 calories, custom numeric metrics and per-set strength logging. 1.2.2 - Document workout-specific fields and iPhone-safe date/time layout in v1.3.2. 1.2.1 - Document v1.3.1 Edit button DOMException repair and regression. 1.2.0 - Document v1.3.0 non-destructive edits, tags, incline and regression coverage. 1.1.0 - Document v1.2.0 AI fallback, prepared screenshots and secrets convention. 1.0.0 - Initial release history including v1.0.0 and v1.1.0.
+Changelog: 2.3.0 - Add private rotation and adaptive coach. 2.2.0 - Persistent gym visit lifecycle. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Record all-exercise duration graph and accurate overall minutes totals. 1.9.0 - Document date-axis density and unclipped mobile plot markers. 1.8.0 - Document v1.8.1 AI request quotas and private configuration filename denial. 1.7.0 - Record v1.8.0 precise duration and dual-session/cumulative charts. 1.6.0 - Record v1.7.0 photo attachments, account links, and remembered login. 1.5.0 - Record v1.6.0 attendance dates, weekend-excluded percentages, and streaks. 1.4.1 - Document optional heart-rate BPM field and local parser in v1.5.1. 1.4.0 - Document v1.5.0 authenticated photos, workout details and ZIP backups. 1.3.0 - Document v1.4.0 calories, custom numeric metrics and per-set strength logging. 1.2.2 - Document workout-specific fields and iPhone-safe date/time layout in v1.3.2. 1.2.1 - Document v1.3.1 Edit button DOMException repair and regression. 1.2.0 - Document v1.3.0 non-destructive edits, tags, incline and regression coverage. 1.1.0 - Document v1.2.0 AI fallback, prepared screenshots and secrets convention. 1.0.0 - Initial release history including v1.0.0 and v1.1.0.
 -->
 # Workout Tracker changelog
+
+## v2.3.0 — 2026-12-18 (proposed)
+- Conservative starter routines, persistent endless rotation, push/skip/out-of-order selection, per-visit duration/intensity, 28-day agenda with recovery and availability.
+- Separate active planned targets and actual exercise records, movement alternatives, added exercises, optional effort/reasons, partial carry or advance, immutable historical snapshots.
+- Local adaptive targets use corrected comparable measurements, maintain/hold/reduce rules, modest bounded reps/time progression, discomfort caution and explanations; no external AI requests.
+- Private revision-checked planner sidecar, account-scoped writes and ZIP backup coverage; PHP and mobile browser validation. No automatic deployment.
 
 ## v2.2.4 — 2026-12-18 (proposed)
 - Inline revision-checked set correction with audit and exact-operation replay; server-backed exercise rest defaults and skip rest.
