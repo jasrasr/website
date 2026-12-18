@@ -2,10 +2,10 @@
 /* File Name: index.php
 Author: Jason Lamb (with help from ChatGPT)
 Description: Authenticated workout dashboard and JSON API.
-Revision: 2.0.0
+Revision: 2.1.0
 Created Date: 2026-10-21
-Modified Date: 2026-10-27
-Changelog: 2.0.0 - Add independently filtered all-exercise workout minutes and cumulative time graph. 1.9.0 - Show more actual workout dates and keep chart axes clear of data markers. 1.8.1 - Guard paid AI with configurable request quotas without interrupting free workout entry. 1.8.0 - Parse MM:SS accurately, add a seconds field and show per-workout and running totals. 1.7.0 - Multiple photos on saved workouts, secure User Management navigation and shared sign-out. 1.6.0 - Add rolling and since-first attendance with weekday-only rates and workout streaks. 1.5.1 - Add optional heart rate (BPM) to parsing, manual entry, editing, AI fallback and trends. 1.5.0 - Authenticated workout detail/photo viewing and read-only user backup ZIP. 1.4.0 - Backward-compatible calories, configurable metrics and detailed weightlifting sets; closes #128. 1.3.2 - Mobile input layout and context-sensitive exercise measurements (display only, no storage changes). 1.3.1 - Bust cached JavaScript and mark Edit button UI repair. 1.3.0 - Edit prior entries safely, optional tracking tags, treadmill incline and retained edit history. 1.2.0 - Add explicit optional AI retry with private config and multi-exercise validation. 1.1.0 - No-key text parsing and atomic multi-exercise logging. 1.0.1 - Use framework JsonStore for private entries. 1.0.0 - Initial release. */
+Modified Date: 2026-12-17
+Changelog: 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Add independently filtered all-exercise workout minutes and cumulative time graph. 1.9.0 - Show more actual workout dates and keep chart axes clear of data markers. 1.8.1 - Guard paid AI with configurable request quotas without interrupting free workout entry. 1.8.0 - Parse MM:SS accurately, add a seconds field and show per-workout and running totals. 1.7.0 - Multiple photos on saved workouts, secure User Management navigation and shared sign-out. 1.6.0 - Add rolling and since-first attendance with weekday-only rates and workout streaks. 1.5.1 - Add optional heart rate (BPM) to parsing, manual entry, editing, AI fallback and trends. 1.5.0 - Authenticated workout detail/photo viewing and read-only user backup ZIP. 1.4.0 - Backward-compatible calories, configurable metrics and detailed weightlifting sets; closes #128. 1.3.2 - Mobile input layout and context-sensitive exercise measurements (display only, no storage changes). 1.3.1 - Bust cached JavaScript and mark Edit button UI repair. 1.3.0 - Edit prior entries safely, optional tracking tags, treadmill incline and retained edit history. 1.2.0 - Add explicit optional AI retry with private config and multi-exercise validation. 1.1.0 - No-key text parsing and atomic multi-exercise logging. 1.0.1 - Use framework JsonStore for private entries. 1.0.0 - Initial release. */
 declare(strict_types=1);
 require_once dirname(__DIR__) . '/1-Framework/bootstrap.php';
 require_once __DIR__ . '/parse.php';
@@ -15,12 +15,14 @@ require_once __DIR__ . '/photo.php';
 require_once __DIR__ . '/backup.php';
 require_once __DIR__ . '/photo-upload.php';
 require_once __DIR__ . '/ai-limits.php';
+require_once __DIR__ . '/membership.php';
 $auth = \Jasr\Framework\SharedIdentity::connect();
 $user = $auth->requireProject('workout-tracker', $_SERVER['REQUEST_METHOD'] === 'POST' ? 'member' : 'viewer', isset($_GET['api']));
 $uid = (string)$user['id'];
 $root = __DIR__ . '/storage';
 if (!is_dir($root) && !mkdir($root, 0700, true) && !is_dir($root)) { http_response_code(500); exit('Storage unavailable'); }
 $path = $root . '/' . hash('sha256', $uid) . '.json';
+$membershipPath = $root . '/' . hash('sha256', $uid) . '.membership.json';
 function reply(int $status, array $body): never { http_response_code($status); header('Content-Type: application/json'); header('Cache-Control: no-store'); echo json_encode($body, JSON_THROW_ON_ERROR); exit; }
 function store(string $path, ?array $new = null): array {
     if ($new !== null) {
@@ -79,13 +81,32 @@ if (isset($_GET['api'])) {
                 if (is_array($record)) $record['_revision']=workout_record_revision($record);
             }
             unset($record);
-            reply(200,['entries'=>$records,'csrf'=>$auth->csrf(),'ai_available'=>workoutAiConfig()!==null,'backup_available'=>class_exists(ZipArchive::class)]);
+            $membershipData=[];
+            try {
+                $membership=workout_membership_read($membershipPath);
+                $membershipData=['membership'=>$membership,'membership_revision'=>workout_membership_revision($membership)];
+            } catch (Throwable $e) {
+                $membershipData=['membership_error'=>'Membership settings unavailable. Workout history is unaffected.'];
+            }
+            reply(200,['entries'=>$records,'csrf'=>$auth->csrf(),'ai_available'=>workoutAiConfig()!==null,'backup_available'=>class_exists(ZipArchive::class)]+$membershipData);
         }
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') reply(405, ['error'=>'Method not allowed']);
         $csrf = $_POST['csrf'] ?? '';
         if (!$auth->validCsrf(is_string($csrf) ? $csrf : null)) reply(403, ['error'=>'Invalid CSRF']);
         $action = $_POST['action'] ?? 'save';
 
+
+        if ($action === 'save_membership') {
+            $encoded=$_POST['settings']??null;
+            $revision=$_POST['expected_revision']??null;
+            if (!is_string($encoded)||strlen($encoded)>250000||!is_string($revision)||!preg_match('/^[a-f0-9]{64}$/D',$revision)) reply(422,['error'=>'Invalid membership settings request.']);
+            $settings=json_decode($encoded,true);
+            if (!is_array($settings)||array_is_list($settings)) reply(422,['error'=>'Invalid membership fields.']);
+            try { $membership=workout_membership_save($membershipPath,$settings,$revision); }
+            catch (InvalidArgumentException $e) { reply(422,['error'=>$e->getMessage()]); }
+            catch (WorkoutEditConflict $e) { reply(409,['error'=>$e->getMessage()]); }
+            reply(200,['membership'=>$membership,'membership_revision'=>workout_membership_revision($membership)]);
+        }
 
         if ($action === 'export_backup') {
             if (!class_exists(ZipArchive::class)) reply(503, ['error'=>'ZIP backup is unavailable on this server.']);
@@ -207,6 +228,8 @@ if (isset($_GET['api'])) {
             if (!is_string($time) || !preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/D',$time)) reply(422,['error'=>'Invalid local time.']);
             if (!is_string($offset) || !preg_match('/^[+-](?:0\d|1[0-4]):[0-5]\d$/D',$offset)) reply(422,['error'=>'Invalid timezone offset.']);
             $session=bin2hex(random_bytes(12));
+            $home=$_POST['home_workout']??'0';
+            if (!in_array($home,['0','1'],true)) reply(422,['error'=>'Invalid workout location.']);
             $saved=[];
             foreach ($rows as $row) {
                 if (!is_array($row)) reply(422,['error'=>'Invalid exercise details.']);
@@ -218,7 +241,7 @@ if (isset($_GET['api'])) {
                 if (!$dt || $dt->format('Y-m-d')!==$day) reply(422,['error'=>'Check the workout date.']);
                 $notes=$row['notes']??'';
                 if (!is_string($notes) || strlen($notes)>2000) reply(422,['error'=>'Notes must be under 2,000 characters.']);
-                $entry=['id'=>bin2hex(random_bytes(12)),'session_id'=>$session,'date'=>$day,'performed_at'=>$day.'T'.$time.':00'.$offset,
+                $entry=['id'=>bin2hex(random_bytes(12)),'session_id'=>$session,'visit_id'=>$session,'home_workout'=>$home==='1','date'=>$day,'performed_at'=>$day.'T'.$time.':00'.$offset,
                     'exercise'=>$exercise,'notes'=>$notes,'created_at'=>gmdate('c'),'photo'=>null];
                 try { $entry+=workout_optional_fields($row)+workout_advanced_fields($row); }
                 catch (InvalidArgumentException $e) { reply(422,['error'=>$e->getMessage()]); }
@@ -362,18 +385,20 @@ if (isset($_GET['api'])) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08141f">
 <title>Workout Tracker · Keep moving</title>
-<link rel="stylesheet" href="app.css?v=2.0.0">
+<link rel="stylesheet" href="app.css?v=2.1.0">
 <script src="advanced.js?v=1.4.0" defer></script>
-<script src="attendance.js?v=1.6.0" defer></script>
+<script src="attendance.js?v=2.1.0" defer></script>
 <script src="duration-trends.js?v=2.0.0" defer></script>
-<script src="app.js?v=2.0.0" defer></script>
+<script src="membership.js?v=1.0.0" defer></script>
+<script src="membership-ui.js?v=1.0.0" defer></script>
+<script src="app.js?v=2.1.0" defer></script>
 </head>
 <body><main>
 <header class="hero">
  <div><div class="eyebrow">Personal fitness · Your pace</div>
   <h1>Keep moving.</h1>
   <p class="subtitle">Every session counts. Progress happens one workout at a time.</p>
-  <p class="version">Workout Tracker v2.0.0 · Updated November 17, 2026</p>
+  <p class="version">Workout Tracker v2.1.0 · Updated December 17, 2026</p>
  </div>
  <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 25h9l6-11 9 22 7-14h11"/></svg></div>
  <nav class="account-nav" aria-label="Account navigation">
@@ -407,18 +432,6 @@ if (isset($_GET['api'])) {
    <div class="attendance-count" id="attendance7Count">—</div>
    <div class="attendance-card-caption">Calendar days</div>
   </article>
-  <article class="attendance-card attendance-overall">
-   <div class="attendance-card-label">Overall cost per visit</div>
-   <strong id="attendanceCostOverall" class="attendance-percent" aria-live="polite">—</strong>
-   <div class="attendance-count" id="attendanceCostOverallCount">—</div>
-   <div class="attendance-card-caption">$0.35 registration + monthly fees</div>
-  </article>
-  <article class="attendance-card attendance-overall">
-   <div class="attendance-card-label">This month’s cost per visit</div>
-   <strong id="attendanceCostMonth" class="attendance-percent" aria-live="polite">—</strong>
-   <div class="attendance-count" id="attendanceCostMonthCount">—</div>
-   <div class="attendance-card-caption">Monthly fee divided by visits this month</div>
-  </article>
   <article class="attendance-card">
    <div class="attendance-card-label">Last 7 days</div>
    <strong id="attendanceWeek7Percentage" class="attendance-percent" aria-live="polite">—</strong>
@@ -446,7 +459,41 @@ if (isset($_GET['api'])) {
  </div>
  <h3 class="attendance-strip-label">Last 7 calendar days</h3>
  <div id="attendanceStrip" class="attendance-strip" aria-label="Workout attendance for the last seven days"></div>
- <p class="footnote attendance-note">Streaks allow today to remain unfinished. Weekend days are skipped in weekday streaks. Attendance currently counts saved workouts as gym visits.</p>
+ <p class="footnote attendance-note">Streaks allow today to remain unfinished. Weekend days are skipped in weekday streaks. Attendance counts workout days; membership separately counts gym visits.</p>
+</section>
+<section class="panel membership-panel" aria-labelledby="membershipHeading">
+ <h2 id="membershipHeading">Gym membership value</h2>
+ <div id="membershipResults" hidden>
+  <div class="attendance-grid">
+   <article class="attendance-card"><div class="attendance-card-label">Current cost per visit</div><strong id="membershipCurrent" class="attendance-percent">—</strong><div id="membershipCurrentDetail" class="attendance-count"></div></article>
+   <article class="attendance-card"><div class="attendance-card-label">Lifetime cost per visit</div><strong id="membershipLifetime" class="attendance-percent">—</strong><div id="membershipLifetimeDetail" class="attendance-count"></div></article>
+   <article class="attendance-card"><div class="attendance-card-label">After your next visit (current)</div><strong id="membershipNext" class="attendance-percent">—</strong></article>
+   <article class="attendance-card"><div class="attendance-card-label">After your next visit (lifetime)</div><strong id="membershipNextLifetime" class="attendance-percent">—</strong></article>
+  </div>
+  <p id="membershipCycle" class="footnote"></p>
+  <details><summary>Billing history</summary>
+   <div class="membership-table-wrap"><table class="membership-table"><thead><tr><th>Debit date</th><th>Status</th><th>Cost</th><th>Visits</th><th>Per visit</th><th>Lifetime</th></tr></thead><tbody id="membershipHistory"></tbody></table></div>
+  </details>
+ </div>
+ <details><summary>Membership settings</summary>
+  <p class="footnote">Recurring charges are assumed unless you enter a correction. Each actual debit date starts its billing period. Personal amounts are stored privately.</p>
+  <form id="membershipForm">
+   <div class="field-grid">
+    <label class="field"><span>Registration date</span><input id="membershipStart" type="date" required></label>
+    <label class="field"><span>Initial payment ($)</span><input id="membershipInitial" type="number" min="0" step="0.01" required inputmode="decimal"></label>
+    <label class="field"><span>Monthly fee ($)</span><input id="membershipMonthly" type="number" min="0" step="0.01" required inputmode="decimal"></label>
+    <label class="field"><span>Default debit day</span><input id="membershipDay" type="number" min="1" max="31" step="1" required inputmode="numeric"></label>
+    <label class="field"><span>Membership end date (optional)</span><input id="membershipEnd" type="date"></label>
+    <label class="field"><span>Older workout visits</span><select id="membershipGrouping"><option value="session">Use original session IDs</option><option value="date">One gym visit per historical date</option></select></label>
+   </div>
+   <h3>Payment corrections</h3>
+   <p class="footnote">Enter the scheduled month, actual debit date and amount. Future months retain the default schedule. A zero-visit cycle shows no average.</p>
+   <div id="membershipCorrections"></div>
+   <button type="button" id="membershipAddCorrection" class="secondary-action">Add payment correction</button>
+   <button type="submit" id="membershipSave" class="primary">Save membership settings</button>
+  </form>
+ </details>
+ <p id="membershipMessage" role="status" aria-live="polite"></p>
 </section>
 <div class="content">
  <section class="panel" aria-labelledby="logTitle">
@@ -459,6 +506,8 @@ if (isset($_GET['api'])) {
   <button class="secondary-action" id="aiParseBtn" type="button" disabled title="Optional AI requires a private Hostinger API key">Try AI interpretation instead (optional)</button>
   <p class="footnote" id="aiHint">Local parsing is always free. Add a private AI API key on Hostinger to enable AI retry for ambiguous descriptions.</p>
   <p class="footnote">Today and your current time are automatic. Say “yesterday” or enter a date to backdate.</p>
+  <label class="membership-home"><input id="homeWorkout" type="checkbox"> Home workout (not a gym visit)</label>
+  <p class="footnote">Save all exercises from one trip together. Each new saved batch counts as a separate visit.</p>
   <p id="message" role="status" aria-live="polite"></p>
   <input type="hidden" id="csrf" value="">
   <section class="review" id="review" hidden aria-label="Review exercise entries">
