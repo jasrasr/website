@@ -11,10 +11,10 @@ Changelog: 2.5.0 - Offline queue and shell; isolated synthetic demo. 2.4.0 - Das
 
 See the [implementation plan](IMPLEMENTATION-PLAN.md) for the canonical A–G milestone roadmap and acceptance gates. Merge status records repository integration, not confirmed production deployment. Earlier proposed headings are historical development checkpoints consolidated in their respective merged PRs.
 
-## v2.6.0 — 2026-12-18 (draft; milestone F foundation)
+## v2.6.0 — 2026-12-18 (draft PR #241; milestone F foundation)
 - Add a private per-account Sodium XChaCha20-Poly1305 credential vault, random nonce and account/provider-bound authenticated data, masked public status, optimistic revisions and separate explicit personal/shared preference; key save does not enable AI. Server-only master; never commit real keys.
 - Add bounded fixed-origin OpenAI, Anthropic and Gemini request/response adapters, header-only authentication, discovery filtering/pagination and normalized text/token usage. No automatic fallback or provider calls in synthetic regression tests.
-- Foundation only: not wired into application paid routes/UI; existing tracker remains unchanged. Remaining F: provider discovery/test UI, explicit paid-route selection/approval, shared-key request and revocation, cost ranking, data-minimized coaching, quotas/audit and all legacy parser gating. PHP CI pending.
+- Foundation only: not wired into application paid routes/UI; existing tracker remains unchanged. Remaining F: provider discovery/test UI, explicit paid-route selection/approval, shared-key request and revocation, cost ranking, data-minimized coaching, quotas/audit and all legacy parser gating. GitHub validation run 84 (#50312836544) passed the new synthetic credential and adapter tests plus the full tracker regression suite.
 
 ## v2.5.0 — 2026-12-18 (PR #240; milestone E implemented)
 - Upgrade existing pending receipt storage to a bounded account-scoped FIFO queue with backward-compatible read of the earlier single pending receipt.
