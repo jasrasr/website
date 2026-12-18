@@ -2,14 +2,24 @@
 
 A local clean-catch streak and height game for one or two players. The Ball 2 phone app relays events; this project runs the scoreboard on your computer. It is not an app upload or a Hostinger deployment.
 
-## Windows setup and launch
+## Windows quick start from the PR branch
 
-From the root of your website clone ([clone instructions](../README.md)):
+Run these in PowerShell from the folder where you want a separate clone. This won't change your existing website checkout.
 
 ```powershell
-cd ball-2/toss-off
+git clone --branch feature/ball-2-toss-game --single-branch https://github.com/jasrasr/website.git website-ball2
+cd .\website-ball2\ball-2\toss-off
 .\Start-Ball2.ps1
 ```
+
+Already using this branch? From inside that clone, stop any running game with **Ctrl+C** and run:
+
+```powershell
+git status --short --branch
+git pull --ff-only origin feature/ball-2-toss-game
+```
+
+Check that the status shows `feature/ball-2-toss-game` before pulling. From `ball-2/toss-off`, run `.\Start-Ball2.ps1` again. To test the physical balls, stop practice with **Ctrl+C** and run `.\Start-Ball2.ps1 -Live` instead.
 
 The launcher checks for Node.js 22 or newer and npm. If Node is missing or too old, it offers the normal Windows installer flow via WinGet (Node.js LTS), then installs the locked npm dependency with `npm ci`. It does not download Ball 2's separate demo: the compatible receiver is already included here. If WinGet is unavailable, install [Node.js LTS](https://nodejs.org/), reopen PowerShell and retry. If PowerShell blocks the script, use the manual steps below rather than changing system execution policy.
 
