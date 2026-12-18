@@ -1,7 +1,7 @@
 /* File Name: visits.js
 Author: Jason Lamb (with help from ChatGPT)
 Description: Server-backed visit controls and timestamp-based timer.
-Revision: 1.0.0 | Created/modified 2026-12-17 */
+Revision: 1.1.0 | Created/modified 2026-12-17 */
 'use strict';
 const WorkoutVisitClock=(()=>{
  function snapshot(v,now){
@@ -32,9 +32,10 @@ const WorkoutVisitUI=(()=>{
   if(!ready)return;
   const view=WorkoutVisitClock.snapshot(current,now());
   el('visitState').textContent=current?(view.stale?'Check timer':current.status==='paused'?'Paused':'In progress'):'Ready';
-  el('visitSummary').textContent=current?(view.stale?'Timer stopped at the last recorded activity. Resume, or finish and correct the elapsed time.':
+  const summary=current?(view.stale?'Timer stopped at the last recorded activity. Resume, or finish and correct the elapsed time.':
    (current.home_workout?'Home workout':'Gym visit')+' · '+current.date+' · '+(current.status==='paused'?'Paused; you can still log exercises.':'Add exercises below as you go.')):
    latest?'Last visit: '+latest.date+' · '+WorkoutVisitClock.format(latest.elapsed_seconds):'Start a visit when you arrive; finish when you leave.';
+  if(el('visitSummary').textContent!==summary)el('visitSummary').textContent=summary;
   el('visitClock').textContent=WorkoutVisitClock.format(current?view.elapsed:0);
   el('visitStart').hidden=!!current;
   el('visitHomeLabel').hidden=!!current;
@@ -50,7 +51,7 @@ const WorkoutVisitUI=(()=>{
   if(!ready){
    current=null;latest=null;el('visitState').textContent='Unavailable';
    el('visitSummary').textContent=data.visits_error||'Visit data is unavailable.';
-   el('visitAttachLabel').hidden=true;el('homeWorkout').disabled=false;return;
+   el('visitAttachLabel').hidden=true;el('homeWorkout').disabled=false;if(typeof WorkoutRestUI!=='undefined')WorkoutRestUI.setVisit(null);return;
   }
   const visits=data.visits;
   current=visits.find(v=>v.status!=='finished')||null;
@@ -61,7 +62,7 @@ const WorkoutVisitUI=(()=>{
    if(!current){el('homeWorkout').checked=false;el('manualDate').value=localDate();}
   }
   if(latest)el('visitDuration').value=String(Math.round(latest.elapsed_seconds/60*100)/100);
-  syncAttachment();render();
+  syncAttachment();render();if(typeof WorkoutRestUI!=='undefined')WorkoutRestUI.setVisit(current?.id??null);
  }
  function attach(rows,body){
   if(!current||el('visitAttach').value!=='active'){
@@ -96,7 +97,7 @@ const WorkoutVisitUI=(()=>{
   }finally{busy=false;render();}
  }
  function init(send,refresh){
-  submit=send;reload=refresh;
+  submit=send;reload=refresh;if(typeof WorkoutRestUI!=='undefined')WorkoutRestUI.init();
   for(const [id,action] of [['visitStart','start'],['visitPause','pause'],['visitResume','resume'],['visitFinish','finish'],['visitCorrect','correct_duration']])
    el(id).addEventListener('click',()=>transition(action));
   el('visitAttach').addEventListener('change',()=>{
