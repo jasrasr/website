@@ -13,7 +13,7 @@ This is the release gate (milestone G), not a claim that the application is depl
 
 ## Automated acceptance matrix
 
-The last feature-complete [Workout Tracker validation run](https://github.com/jasrasr/website/actions/runs/50317509429) passed on PR #241. It uses synthetic data and provider responses only. Release validation adds independent actual HTTP and Apache regressions in disposable directories; [First G validation run 50318817867](https://github.com/jasrasr/website/actions/runs/50318817867) passed both real central-auth HTTP and isolated Apache canary tests; latest viewport/account-draft regression pending final CI.
+The last feature-complete [Workout Tracker validation run](https://github.com/jasrasr/website/actions/runs/50317509429) passed on PR #241. It uses synthetic data and provider responses only. Release validation adds independent actual HTTP and Apache regressions in disposable directories; [First G validation run 50318817867](https://github.com/jasrasr/website/actions/runs/50318817867) passed both real central-auth HTTP and isolated Apache canary tests; [Final functional run 50319427371](https://github.com/jasrasr/website/actions/runs/50319427371) also passed the entire suite, including 320px viewport, 48px AI touch targets, keyboard focus and prior-account transient draft clearing. Copilot review was unavailable due to reviewer quota; no independent Copilot approval is claimed.
 
 | Requirement | Automated verification / evidence | Remaining environment check |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ Do not mark G complete until the actual hosting and physical-device evidence is 
 | Gate | Status |
 | --- | --- |
 | A–F feature automated validation | Passed (see linked CI) |
-| G new release HTTP / Apache CI | Passed (run 50318817867); final accessibility/draft CI pending |
+| G release HTTP / Apache and accessibility/draft CI | Passed (runs 50318817867, 50319427371) |
 | E/F merge and G integration | Pending |
 | Hosted environment and private preservation | Not verified |
 | Physical iOS/Android | Not verified |
