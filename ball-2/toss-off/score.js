@@ -46,6 +46,7 @@ function draw(s) {
   set($('total'), 'Together: ' + fmt(s.height) + ' / ' + fmt(s.settings.goal) + ' ' + unit);
   keys.forEach(k => { $(k).disabled = active; });
   $('finish').disabled=!active;
+  $('restart').disabled=inSetup;
   set($('message'), s.message || '');
   cards.forEach((card,i) => {
     const p=s.players[i], input=card.querySelector('input');
@@ -124,6 +125,10 @@ $('setupForm').onsubmit=event=>{
   if(s) action($('playStyle').value==='live' ? '/start' : '/practice',s);
 };
 $('finish').onclick=()=>action('/finish');
+$('restart').onclick=()=>{
+  if (!$('finish').disabled && !confirm('Restart this round and clear its score?')) return;
+  action('/restart');
+};
 $('reset').onclick=()=>{
   if (!$('finish').disabled && !confirm('Leave this round and return to setup?')) return;
   action('/reset');

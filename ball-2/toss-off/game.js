@@ -110,7 +110,16 @@ function createGame() {
     else if (settings.count && settings.milestone && p.streak % settings.milestone === 0) message += ' Milestone: ' + p.streak + ' catches!';
     return true;
   }
-  return { state, start, sensor, resetStream, record,
+  function restart() {
+    if (phase === 'ready') return false;
+    const ids = players.map(p => p.id);
+    phase = 'ready';
+    start(mode === 'practice', settings);
+    for (const [i, player] of players.entries()) player.id = ids[i] ?? player.id;
+    message = 'Round restarted. Scores cleared; same settings.';
+    return true;
+  }
+  return { state, start, sensor, resetStream, record, restart,
     finish() { if (phase === 'playing') { phase = 'finished'; message = 'Round finished.'; } },
     reset() { players = []; phase = 'ready'; id = null; message = ''; } };
 }

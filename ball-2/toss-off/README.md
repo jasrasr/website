@@ -29,7 +29,7 @@ Install Node.js 22 or newer, then in the `ball-2/toss-off` directory run `npm ci
 1. Run `.\Start-Ball2.ps1 -Live` on Windows, or use the manual live command above. Put the phone and computer on the same trusted Wi-Fi network.
 2. Find the computer's Wi-Fi IPv4 address (`ipconfig` on Windows). Keep the complete Sensor Lab address printed in the terminal, replacing only `<your-computer-LAN-IP>` with that IP. Keep the random suffix; it changes on restart.
 3. On the phone, open Ball 2 **Sensor Lab** → stream icon. Enter that address, select **Toss** and **Raw IMU stream** (raw data is optional for manual heights), turn on **Stream all connected balls** if using two balls, and tap **Connect**. Leave Sensor Lab open. See Ball 2's [official stream setup](https://shop.ball2.ai/pages/socket-stream).
-4. Choose round settings and **Live balls** on the Setup screen, then select **Play**. Use **Back to setup** between rounds to change settings. The first two balls that report a toss are assigned in order. The scoreboard marks tosses pending. Confirm **Clean catch** with a height or press **Drop**. Keep the phone on Sensor Lab.
+4. Choose round settings and **Live balls** on the Setup screen, then select **Play**. Use **End round** to stop scoring and keep the result. **Restart round** clears the scores but keeps your settings and ball assignments. **Back to setup** lets you change the rules; it asks before leaving an active round. The first two balls that report a toss are assigned in order. The scoreboard marks tosses pending. Confirm **Clean catch** with a height or press **Drop**. Keep the phone on Sensor Lab.
 
 ## Rules
 

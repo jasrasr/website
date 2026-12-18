@@ -43,6 +43,7 @@ const ui = http.createServer(async (req, res) => {
     else if (req.url === '/practice') game.start(true, data);
     else if (req.url === '/reset') game.reset();
     else if (req.url === '/finish') game.finish();
+    else if (req.url === '/restart') game.restart();
     else if (req.url === '/record') {
       if (![0, 1].includes(data.player) || !game.record(data.player, data.outcome, data.height)) {
         res.writeHead(422, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ...game.state(), liveAvailable: lan }));

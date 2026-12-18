@@ -94,3 +94,18 @@ test('one foot is the default minimum; zero removes it and tall throws use the n
   assert.match(g.state().message,/Over the height goal/);
   g.start(true,{players:1,unit:'meters',min:123});assert.equal(g.state().settings.min,123);
 });
+
+test('restart clears scores and preserves settings and assigned balls; end freezes scoring',()=>{
+  const g=createGame();
+  assert.equal(g.restart(),false);
+  g.start(false,{players:1,goal:75,min:0,tolerance:2});
+  g.sensor(toss('blue'));g.record(0,'catch',3);const old=g.state().id;
+  g.finish();assert.equal(g.state().phase,'finished');
+  assert.equal(g.state().players[0].total,3);
+  assert.equal(g.record(0,'drop'),false);
+  assert.equal(g.restart(),true);
+  const next=g.state();assert.equal(next.phase,'playing');
+  assert.ok(next.id!==old);assert.equal(next.players[0].id,'blue');
+  assert.equal(next.players[0].total,0);assert.equal(next.settings.goal,75);assert.equal(next.settings.tolerance,2);
+  g.restart();assert.equal(g.state().players[0].id,'blue');
+});
