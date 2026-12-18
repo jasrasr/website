@@ -1,10 +1,10 @@
 /* File Name: app.js
 Author: Jason Lamb (with help from ChatGPT)
 Description: Workout quick entry, editable review, and per-exercise trends.
-Revision: 2.0.0
+Revision: 2.1.0
 Created Date: 2026-10-21
-Modified Date: 2026-10-27
-Changelog: 2.0.0 - Render independent all-exercises time chart with each workout and cumulative duration. 1.9.0 - Use real mobile canvas sizing, readable X-axis workout dates and inset data markers. 1.8.0 - Keep MM:SS precise and overlay cumulative totals on each-workout charts. 1.7.0 - Multi-photo galleries and upload-after-save controls while keeping earlier uploads. 1.6.0 - Read-only workout attendance, weekday percentages and calendar/weekday streaks. 1.5.1 - Display and edit heart rate BPM with cardio-focused fields and separate trends. 1.5.0 - Add authenticated workout details/photo viewer and private backup download UI. 1.4.0 - Editable set-by-set weight/reps, custom measurements, calories and exercise-specific progress. 1.3.2 - Optimize mobile exercise fields, retain hidden measurements, and keep optional metrics near the measurements. 1.3.1 - Fix Edit button crash caused by adding an empty CSS class during form creation. 1.3.0 - Add safe entry editing, tags, incline and history filtering. 1.2.0 - Add opt-in AI retry and private config status. 1.1.0 - Local parsing without API key and multi-exercise saving. */
+Modified Date: 2026-12-17
+Changelog: 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Render independent all-exercises time chart with each workout and cumulative duration. 1.9.0 - Use real mobile canvas sizing, readable X-axis workout dates and inset data markers. 1.8.0 - Keep MM:SS precise and overlay cumulative totals on each-workout charts. 1.7.0 - Multi-photo galleries and upload-after-save controls while keeping earlier uploads. 1.6.0 - Read-only workout attendance, weekday percentages and calendar/weekday streaks. 1.5.1 - Display and edit heart rate BPM with cardio-focused fields and separate trends. 1.5.0 - Add authenticated workout details/photo viewer and private backup download UI. 1.4.0 - Editable set-by-set weight/reps, custom measurements, calories and exercise-specific progress. 1.3.2 - Optimize mobile exercise fields, retain hidden measurements, and keep optional metrics near the measurements. 1.3.1 - Fix Edit button crash caused by adding an empty CSS class during form creation. 1.3.0 - Add safe entry editing, tags, incline and history filtering. 1.2.0 - Add opt-in AI retry and private config status. 1.1.0 - Local parsing without API key and multi-exercise saving. */
 'use strict';
 const $=selector=>document.querySelector(selector);
 const measures=[['distance_miles','Miles'],['duration_minutes','Minutes'],['duration_seconds','Seconds (0–59)'],['speed_mph','Speed (mph)'],['incline_percent','Treadmill incline (%)'],['calories_kcal','Calories (kcal)'],['heart_rate_bpm','Heart rate (BPM)'],['reps','Reps'],['sets','Sets'],['weight_lb','Weight (lb)']];
@@ -212,8 +212,9 @@ async function retryWithAi(){
 async function save(rows,photo=null){
  const button=$('#saveBtn');button.disabled=true;button.textContent='Saving…';
  try{const data=payload('save_batch');data.set('entries',JSON.stringify(rows));
+  data.set('home_workout',$('#homeWorkout')?.checked?'1':'0');
   data.set('time_local',$('#sessionTime').value||localTime());data.set('utc_offset',offset());if(photo)data.set('photo',photo);
-  const result=await api(data);$('#note').value='';$('#photo').value='';$('#entryTag').value='';$('#review').hidden=true;
+  const result=await api(data);if($('#homeWorkout'))$('#homeWorkout').checked=false;$('#note').value='';$('#photo').value='';$('#entryTag').value='';$('#review').hidden=true;
   message('Saved '+result.entries.length+' exercise'+(result.entries.length===1?'':'s')+'. Every session counts.');
   await load();window.scrollTo({top:0,behavior:'smooth'});
   return true;
@@ -402,11 +403,6 @@ function refreshAttendance(){
   ['attendanceLongestWeekStreak',stats.weekdayStreak.longest]
  ];
  streaks.forEach(([id,value])=>{$('#'+id).textContent=value+' day'+(value===1?'':'s');});
- const costs=stats.costs;
- $('#attendanceCostOverall').textContent='$'+costs.overallPerVisit.toFixed(2);
- $('#attendanceCostOverallCount').textContent='$'+costs.overallCost.toFixed(2)+' / '+costs.overallVisits+' visit'+(costs.overallVisits===1?'':'s');
- $('#attendanceCostMonth').textContent='$'+costs.monthPerVisit.toFixed(2);
- $('#attendanceCostMonthCount').textContent='$'+costs.monthCost.toFixed(2)+' / '+costs.monthVisits+' visit'+(costs.monthVisits===1?'':'s');
  const strip=$('#attendanceStrip');
  strip.replaceChildren(...stats.lastSeven.map(item=>{
   const el=document.createElement('div');el.className='attendance-day';
@@ -666,6 +662,7 @@ function drawWorkoutChart(allDurations){
    (available?' · Running total '+pretty(data.total)+unit:'');
 }
 async function load(){try{const data=await api();entries=data.entries;$('#csrf').value=data.csrf;
+ if(typeof WorkoutMembershipUI!=='undefined')WorkoutMembershipUI.load(data,localDate());
  const retry=$('#aiParseBtn');retry.dataset.enabled=data.ai_available?'yes':'';
  retry.disabled=!data.ai_available;
  $('#aiHint').textContent=data.ai_available
@@ -702,7 +699,7 @@ $('#savedPhotos').addEventListener('change',()=>{
  const files=$('#savedPhotos').files||[];
  $('#addPhotosButton').disabled=!files.length||!current||workoutPhotoCount(current)+files.length>12;
 });
-document.addEventListener('visibilitychange',()=>{if(!document.hidden && entries.length)refreshAttendance();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(entries.length)refreshAttendance();if(typeof WorkoutMembershipUI!=='undefined')WorkoutMembershipUI.refresh(localDate());}});
 $('#closeDetail').addEventListener('click',closeWorkoutDetails);
 $('#editFromDetail').addEventListener('click',()=>{if(detailEntryId)beginEdit(detailEntryId);});
 $('#backupForm').addEventListener('submit',()=>{$('#backupStatus').textContent='Preparing your private backup download…';});
