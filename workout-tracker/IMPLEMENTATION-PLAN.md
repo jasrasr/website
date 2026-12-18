@@ -1,0 +1,71 @@
+# Workout Tracker — implementation plan
+December 17, 2026 | Requirements baseline; implementation pending
+
+## Scope and compatibility
+Expand the existing PHP/JS/JSON tracker, not a separate app. Preserve authentication, per-user hashed JSON storage, shared JsonStore locking/atomic writes, CSRF, existing quick-entry parser, optional AI, private photos, backups, exercise IDs, session IDs and revisions. Inspect current code before migration. Back up data, version schemas, make migration idempotent and reversible. Never commit real user health, financial or credential data. Separate per-user history, visits/plans, membership, preferences, body measurements and encrypted credentials where practical; confirm exact layout during implementation.
+
+## Visits and logging
+A gym trip is a visit, containing multiple exercises and ordered sets. Multiple trips on one date count separately for membership; attendance days remain distinct. Historical records for the initial migration may be grouped by date where confirmed to represent one trip; preserve original IDs and do not silently assume this for ambiguous users. Support manual/backdated visits, quick natural-language logging, adding exercises to existing visits, and unplanned workouts. Home checkbox defaults unchecked (gym); home workouts count toward exercise statistics but not gym membership visits. Group history by visit, optionally filter location.
+Start/pause/resume/finish visit; separate exercise duration and rest countdown. Editable start/end/duration during or after visit; preserve revisions. Timestamp-based timers survive phone locks. Configurable inactivity safeguard, proposed default two hours; provisionally stop at last recorded activity, prompt finish/resume/correct, exclude unconfirmed durations from averages while retaining exercises. Visual-only rest timer, optional auto-start after set, exercise-specific defaults, skip/extend/restart, large controls.
+Autosave each set/change immediately, show saved/pending/failed. Resume unfinished server-saved visit from another device, including correcting forgotten end time. No complex live multi-device sync; revision checks prevent stale overwrites, preserve conflicting versions for review.
+
+## Minimal offline logging
+HTTPS PWA, scoped service worker caches application shell, IndexedDB queues unsent workout changes and minimum necessary account-scoped active workout data. No full offline dashboard or AI. After initial authenticated online load, support airplane-mode logging and reopening where storage persists. Automatically retry on reconnect/reopen, unique operation IDs and idempotent server writes; retain pending changes across expired login, require same-account reauthentication. Never leak cached data across accounts; protect logout with pending-data warning. Simple retry on failure. Browser storage eviction remains a limitation. Test iOS Safari and Android; do not rely on background sync.
+
+## Membership analytics
+Per-user recurring amount and billing day, initial payment, actual payment history, corrections, price changes and membership status. Generate assumed recurring payments on dashboard load, clearly distinguish from verified/entered payments; no cron required. Actual payment dates define cycle boundaries (start inclusive, next payment exclusive); one-off date corrections affect adjacent cycles but not recurring schedule. Monthly cost per gym visit = cycle expense / gym visits; lifetime = total payments / total gym visits, including initial fees and zero-visit periods. Zero denominator displays unavailable, not zero. Show total spend, projected cost after next visit, historical trends, optional cost target and visits needed (ceiling of cost/target). Handle pause/cancel; exact refund/annual-fee treatment to be finalized. Recalculate on edits/deletes/restores.
+
+## Planner
+First release automatically supplies conservative beginner general-fitness routines, no manual template setup required. Reusable endless rotation queue plus calendar/agenda; not tied to weekdays. Next recommendation prominent, choose any later card now without disturbing relative order of others; completed templates cycle back. Push retains next position, skip advances instance without deleting template; missed dates do not silently skip. Planned versus actual separate; add/skip/replace exercises. Lightweight manual alternatives targeting similar movement/muscles; separate progression histories, no equipment availability tracking. Substitutions count toward completion; unattempted work not failure.
+Standard gym equipment assumed except user exclusions; temporary unavailable equipment not permanent exclusion. Per-user preferred duration in 15-minute increments starting at 15, override per visit; estimate rest/exercise time and prioritize. Weekly visit goal, all seven days available by default, recurring weekday exclusions and temporary date exclusions; manual logging always allowed. Respect recovery and avoid rigid scheduling. Mobile agenda rather than cramped calendar.
+Partial workout saves actual work; offer carry unfinished items forward or advance, per-user default or ask. Optional skip/end reason: time, equipment, exhaustion, attempted but unable, discomfort, other/unspecified, optional note. Time/equipment/unattempted do not count as performance failure; exhaustion may reduce volume, inability informs target, discomfort warrants caution. Both coaches use reasons.
+
+## Local adaptive coach
+Rule-based PHP, independent of AI. Exercise-specific conservative progression using actual comparable history: weighted exercises weight/reps/sets; bodyweight reps/sets; cardio duration/speed/distance/incline/resistance. Change one variable at a time; e.g. increase reps at same weight, then modest weight increase and lower reps after consistent comfortable success. Hold/reduce on difficulty, account for gaps and gradual return. Known exercise baseline from history; unknown conservative introductory targets, no max testing. Future targets adapt to actual performance even on another card; completed plans/history remain historical.
+Intensity 0 maintain, 1 light default, 2 moderate, 3 aggressive within safety bounds; global per-user preference and per-exercise/workout override; distinguish preferred/effective intensity. Compare last three comparable sessions by default (per-user configurable), adjust bidirectionally, conservative with insufficient data. Optional effort easy/appropriate/hard; missing is unknown. Explain adjustments, show prior weights/reps/sets and records. Exact exercise thresholds/increments and recovery rules require testing; avoid medical claims, breath holding or unsafe escalation.
+
+## Optional AI coach
+Off by default, explicit manual request only; no API calls on page load, logging or routine planning. Provider adapters OpenAI, Anthropic, Google Gemini, extensible; shared data preparation/coaching logic, model discovery, errors and usage. Longer-term trends, plateaus, explanations and questions; proposed changes require user approval, never silently apply. Local coach remains functional on outage, quota or missing key.
+Per-user personal provider keys/configurations, preferred provider/model. Validate key, discover/filter supported models where API permits, select and test inference; model listing does not guarantee billing/access. Simple relative cost tiers/ranking based on estimated typical request cost, dated pricing catalog if needed, unknown last; no silent fallback to pricier model or shared key. Shared admin key requires explicit user request and individual approval, revocable immediately for subsequent requests, usage limits/audit; personal keys unaffected.
+HTTPS, authenticated CSRF-protected masked key input, PHP Sodium authenticated encryption at rest, master key outside webroot/repo, restricted permissions, decrypt server-side only, no secrets in browser/logs/errors/exports, show last four/status/last validation, replace/remove, no admin reveal UI. Server operator can decrypt; not zero knowledge. Verify Sodium, prevent SSRF and credential leakage. Minimize personal data sent to providers and disclose transfer.
+
+## Dashboard and achievements
+Mobile-first, large touch targets (at least 48 CSS px for key controls), readable at arm's length, no horizontal scrolling, prominent Start/Resume and quick entry. Per-user show/hide/reorder cards, persist layout, reset default. Prioritize next workout, attendance, achievements and membership value. Weekly local recap compares attendance, duration, exercise improvements, records and membership value; no AI tokens. Celebrate small wins with subtle silent visual badges/progress, no interruptions or negative messaging. Track comparable exercise records (weight, reps, cardio duration/pace), consistency and cost milestones. In-app reminders only in first release.
+US customary default, optional metric per user; retain original units and normalize calculations without cumulative rounding.
+Optional private profile date of birth (derive age), height; body measurements weight, calculated adult BMI, optional scale estimates body fat, muscle mass, water and other supported fields. Manual entry; label estimates, no diagnostic claims. Separate history; optional compact weight and BMI trend graphs, current value/change, 30/90 days, six months, year, all time. Neutral gain/loss presentation.
+
+## Corrections and portability
+Edited values authoritative for all affected charts, records, summaries, membership and future targets; subtle revision-history icon, preserve originals. Soft delete and restore, exclude deleted records from calculations, recompute on restore; define empty visit handling explicitly. JSON backup/restore and CSV exercise export; include history, membership, plans, preferences, body measurements; exclude passwords/API keys. Import mutually exclusive merge or replace modes, preview duplicates/new/conflicts, stable IDs and schema validation, no silent overwrite, automatic safety backup and explicit confirmation before replace. Enforce user isolation and transactional/rollback-safe writes.
+
+## Public demo
+Username Demo (D E M O), password demo, intentionally public and restricted. Seed six months of entirely synthetic history June 17–December 17 2026, $30 monthly membership, roughly 2–4 visits/week, strength/cardio, home visits, partial workouts, gaps, plateaus, setbacks, effort ratings, body measurements and records. Use schema-compatible reusable JSON fixture, no real personal data. Isolate each visitor's mutable demo session from other visitors and canonical seed; resettable, no admin or AI access, rate/resource limits, no real account access. Do not enable public credentials until isolation is tested.
+
+## Delivery sequence
+1. Inspect existing schema/auth/UI, backup and migration tests.
+2. Visit model, autosave, timers, edits/deletion, membership analytics.
+3. Planner, local coach, substitutions and partial workouts.
+4. Dashboard, achievements, measurements, units and portability.
+5. Minimal offline queue and cross-device recovery.
+6. Optional AI adapters and shared-key controls.
+7. Demo seed/isolation, mobile QA, documentation, version bump and deployment verification.
+Sequence is proposed; all above are first-release scope unless explicitly deferred. Use incremental reviewable changes, preserve production data, update README/changelog and version with releases.
+
+## Acceptance tests
+- Existing records, revisions, photos, auth and quick entry survive migration; repeat migration safely.
+- Multi-exercise visit counts once; two same-day trips count twice but one attendance day; home excluded from membership.
+- Zero visits, initial fees, assumed versus actual payments, corrected dates and price changes produce correct cycle/lifetime results.
+- Queue push/skip/out-of-order choice, substitutions, partial carry-forward, blocked days and duration limits behave as specified.
+- Coach adapts upward/downward, handles missing effort and gaps, does not penalize unattempted work, never needs AI.
+- Timer survives lock/reopen, pause and manual correction; stale visit prompts, phone-start/computer-finish after sync.
+- Airplane mode after caching, offline reopen, expired login, reconnect/retry, duplicate protection and conflicting edits; account isolation.
+- Edit/delete/restore recalculate all derived data; import preview, merge idempotence, replace backup and rollback.
+- Metric conversions preserve original values; BMI and trend ranges correct; dashboard preferences persist.
+- AI disabled by default; explicit requests only, key encryption/redaction, provider failure, shared approval/revocation, cost sorting.
+- Public demo isolation/reset, six-month seed and $30 billing; no access to real data or AI.
+- Mobile touch targets, accessibility, visual-only timers/celebrations, no horizontal scrolling.
+
+## Deferred enhancements
+Custom routine creation/duplication and advanced template editing/imports; goal-specific coaching (strength/endurance/weight management); advanced substitution/equipment logic; optional email notifications for reminders, weekly summaries, achievements and attendance with frequency preferences; smart-scale/Apple Health/other fitness platform integrations; broader offline dashboard/AI not in initial scope.
+
+## Open technical details
+Confirm exact storage schema, legacy grouping rules, progression thresholds, membership exceptions, provider compatibility/pricing maintenance, offline cache retention and conflict UX during implementation. This document records requirements, not completed features.
