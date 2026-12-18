@@ -19,7 +19,8 @@ See the [implementation plan](IMPLEMENTATION-PLAN.md) for the canonical A–G mi
 - Mixed strength/timed airplane-mode reopen, same-account reconnect and account isolation passed GitHub validation run 77 (#50307519552).
 - Add a six-month reusable synthetic JSON seed (70 visits, 266 exercises, 70 plan outcomes, 14 measurements; $30 monthly membership), independent randomized demo cookie/data directories, reset/logout, expiry, capped allocation/storage and API request limits, and allowlist denying AI, photo upload, offline and restore. Public route is host-opt-in and remains disabled until isolation/hosting gates pass.
 - Demo fixture/schema and actual two-cookie PHP HTTP isolation, CSRF, reset/logout, restricted endpoints and real-route separation passed GitHub validation run 78 (#50309282337). Demo live-set retries stay in the current tab instead of persistent IndexedDB.
-- Add complete FIFO conflict review, original visit date and time/offset, original units, current versus pending set correction comparison, and a private read-only recovery reference download. No automatic reattachment or overwrite; pending operations remain intact. New browser conflict/download regression pending CI.
+- Add complete FIFO conflict review, original visit date and time/offset, original units, current versus pending set correction comparison, and a private read-only recovery reference download. No automatic reattachment or overwrite; pending operations remain intact. Full conflict/download/exact retry browser regression passed GitHub run 81 (#50310192133).
+- Add purpose-specific standard/maskable PWA icons and Apple touch icon; verify manifest and image dimensions in Chromium.
 - Physical-device/PWA install and hosting checks belong to G. No production deployment.
 
 ## v2.4.0 — 2026-12-18 (PR #239 merged; milestone D implemented)

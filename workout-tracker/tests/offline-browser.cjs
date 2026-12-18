@@ -36,8 +36,8 @@ const html='<!doctype html>'+source.slice(source.indexOf('<html')).replace(/<\?=
     return res.end(JSON.stringify({entry:timed?records[1]:records[0],duplicate}));
    }
    if(url.pathname==='/workout-tracker/'||url.pathname==='/workout-tracker/index.php'){res.setHeader('Content-Type','text/html');res.setHeader('Cache-Control','no-store');return res.end(html);}
-   const file=path.basename(url.pathname);if(!/^[a-z-]+\.(js|css|html|webmanifest)$/.test(file)||!fs.existsSync(path.join(root,file))){res.statusCode=404;return res.end();}
-   res.setHeader('Content-Type',file.endsWith('.js')?'application/javascript':file.endsWith('.css')?'text/css':file.endsWith('.html')?'text/html':'application/manifest+json');
+   const file=path.basename(url.pathname);if(!/^[a-z0-9-]+\.(js|css|html|webmanifest|png)$/.test(file)||!fs.existsSync(path.join(root,file))){res.statusCode=404;return res.end();}
+   res.setHeader('Content-Type',file.endsWith('.js')?'application/javascript':file.endsWith('.css')?'text/css':file.endsWith('.html')?'text/html':file.endsWith('.png')?'image/png':'application/manifest+json');
    return res.end(fs.readFileSync(path.join(root,file)));
   }catch(e){errors.push(e.message);res.statusCode=500;res.end('{}');}
  });
@@ -53,7 +53,11 @@ const html='<!doctype html>'+source.slice(source.indexOf('<html')).replace(/<\?=
   await page.locator('#offlineDisableOnline').waitFor({state:'visible'});
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
   const cached=await page.evaluate(async()=>{const all=[];for(const key of await caches.keys())for(const req of await (await caches.open(key)).keys())all.push(req.url);return all;});
-  assert.equal(cached.length,7);assert.ok(cached.every(u=>/\/(offline\.html|offline\.css|offline-context\.js|offline-shell\.js|live-outbox\.js|units\.js|manifest\.webmanifest)$/.test(u)),'Only explicit neutral static assets cached');
+  assert.equal(cached.length,11);assert.ok(cached.every(u=>/\/(offline\.html|offline\.css|offline-context\.js|offline-shell\.js|live-outbox\.js|units\.js|manifest\.webmanifest|icon-192\.png|icon-512\.png|icon-maskable-512\.png|apple-touch-icon\.png)$/.test(u)),'Only explicit neutral static assets cached');
+  const manifest=await page.evaluate(async()=>await (await fetch('manifest.webmanifest')).json());
+  assert.equal(manifest.start_url,'./');assert.equal(manifest.scope,'./');assert.equal(manifest.display,'standalone');
+  assert.deepEqual(manifest.icons.map(i=>[i.sizes,i.purpose]),[['192x192','any'],['512x512','any'],['512x512','maskable']]);
+  for(const i of manifest.icons){const dimensions=await page.evaluate(async src=>{const bitmap=await createImageBitmap(await (await fetch(src)).blob());const size=[bitmap.width,bitmap.height];bitmap.close();return size;},i.src);assert.equal(dimensions.join('x'),i.sizes);}
   await context.setOffline(true);await page.reload();
   await page.locator('#offlineEntry').waitFor({state:'visible'});
   assert.equal(await page.locator('#offlineWeightLabel').innerText(),'Weight (kg)');

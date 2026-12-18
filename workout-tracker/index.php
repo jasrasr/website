@@ -633,7 +633,7 @@ if (isset($_GET['api'])) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08141f">
 <title>Workout Tracker · Keep moving</title>
-<?php if (!$demoMode): ?><link rel="manifest" href="manifest.webmanifest"><?php endif; ?>
+<?php if (!$demoMode): ?><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><?php endif; ?>
 <link rel="stylesheet" href="app.css?v=2.4.0">
 <script src="units.js?v=1.0.0" defer></script>
 <script src="advanced.js?v=2.4.0" defer></script>

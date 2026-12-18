@@ -5,8 +5,8 @@ Revision: 1.0.0 | Created/modified 2026-12-18 */
 'use strict';
 const scope=self.registration.scope;
 const prefix='jasr-workout-offline-shell:'+scope+':';
-const cacheName=prefix+'3';
-const files=['offline.html','offline.css','offline-context.js','offline-shell.js','live-outbox.js','units.js','manifest.webmanifest'];
+const cacheName=prefix+'4';
+const files=['offline.html','offline.css','offline-context.js','offline-shell.js','live-outbox.js','units.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
 const urls=new Set(files.map(file=>new URL(file,scope).href));
 const offlineURL=new URL('offline.html',scope).href;
 const entryURLs=new Set([scope,new URL('index.php',scope).href]);
