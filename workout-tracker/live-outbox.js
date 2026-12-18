@@ -1,7 +1,7 @@
 /* File Name: live-outbox.js
 Author: Jason Lamb (with help from ChatGPT)
-Description: Account-scoped, compare-and-set IndexedDB recovery for a pending set write.
-Revision: 1.0.0 | Created/modified 2026-12-18 */
+Description: Account-scoped FIFO IndexedDB recovery for a bounded queue of pending set writes.
+Revision: 1.1.0 | Created/modified 2026-12-18 */
 'use strict';
 const WorkoutOutbox=(()=>{
  let opening=null;
@@ -35,13 +35,35 @@ const WorkoutOutbox=(()=>{
    };
   });
  }
+ // An older v2.2.4 single record is interpreted as a one-item queue.
  const operation=record=>record?.request?.operation_id;
- const read=scope=>transaction(scope,'readonly',old=>({result:old}));
+ const queue=old=>Array.isArray(old)?old:old?[old]:[];
+ const list=scope=>transaction(scope,'readonly',old=>({result:queue(old)}));
+ const read=scope=>transaction(scope,'readonly',old=>({result:queue(old)[0]??null}));
  const claim=(scope,record)=>transaction(scope,'readwrite',old=>{
-  if(old&&operation(old)!==operation(record))return {result:old};
-  return {result:record,value:record};
+  const items=queue(old),head=items[0];
+  if(head)return {result:head}; // even an ID match must retain the exact saved payload
+  return {result:record,value:[record]};
  });
- const clear=(scope,id)=>transaction(scope,'readwrite',old=>({result:operation(old)===id,remove:operation(old)===id}));
- return {read,claim,clear};
+ const enqueue=(scope,record)=>transaction(scope,'readwrite',old=>{
+  const items=queue(old),id=operation(record);
+  if(!['log_live_set','log_offline_exercise'].includes(record?.kind)||typeof id!=='string'||!id)throw Error('Only new completed workouts can be queued.');
+  const existing=items.find(item=>operation(item)===id);
+  if(existing){
+   if(JSON.stringify(existing)!==JSON.stringify(record))throw Error('This operation ID already has different details.');
+   return {result:items};
+  }
+  if(items.length>=100)throw Error('Offline queue is full. Sync or review pending sets before adding more.');
+  const next=[...items,record];
+  return {result:next,value:next};
+ });
+ const clear=(scope,id)=>transaction(scope,'readwrite',old=>{
+  const items=queue(old);
+  if(operation(items[0])!==id)return {result:false};
+  const remaining=items.slice(1);
+  return remaining.length?{result:true,value:remaining}:{result:true,remove:true};
+ });
+ return {read,list,claim,enqueue,clear};
+
 })();
 if(typeof module==='object'&&module.exports)module.exports=WorkoutOutbox;

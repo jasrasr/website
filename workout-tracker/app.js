@@ -23,6 +23,7 @@ function titleCase(name){return name.replace(/\b\w/g,c=>c.toUpperCase());}
 function message(text,error=false){$('#message').textContent=text;$('#message').classList.toggle('error',error);}
 async function api(body){
  const response=await fetch('?api=1'+(body?'':'&today='+encodeURIComponent(localDate())),body?{method:'POST',body,credentials:'same-origin'}:{credentials:'same-origin'});
+ if((response.status===401||response.status===403)&&typeof WorkoutOffline!=='undefined')WorkoutOffline.revoke();
  let data;try{data=await response.json();}catch(_){throw Error('Unable to reach workout service.');}
  if(!response.ok)throw Error(data.error||data.message||'Workout request failed.');return data;
 }
@@ -730,6 +731,7 @@ async function load(){const sequence=++loadSequence;try{const data=await api();i
    }
   }
  }
+ if(typeof WorkoutOffline!=='undefined')WorkoutOffline.load(data);
  if(typeof WorkoutImportUI!=='undefined')WorkoutImportUI.load(data);
  if(typeof WorkoutMembershipUI!=='undefined')WorkoutMembershipUI.load(data,localDate());
  if(typeof WorkoutVisitUI!=='undefined')WorkoutVisitUI.load(data);
@@ -737,7 +739,7 @@ async function load(){const sequence=++loadSequence;try{const data=await api();i
  if(typeof WorkoutPlannerUI!=='undefined')WorkoutPlannerUI.load(data);
  const retry=$('#aiParseBtn');retry.dataset.enabled=data.ai_available?'yes':'';
  retry.disabled=!data.ai_available;
- $('#aiHint').textContent=data.ai_available
+ $('#aiHint').textContent=data.demo_mode?'AI is not available in demo sessions.':data.ai_available
   ?'AI fallback is configured. Select it only when the local interpretation needs another try. Your description will be sent to your configured AI provider.'
   :'AI fallback is optional and disabled until config.local.example.php is copied to config.local.php on Hostinger with a private API key.';
  $('#backupCsrf').value=data.csrf;
@@ -812,6 +814,7 @@ manualAdvanced=WorkoutAdvanced.attach($('#manualForm .field-grid'),{},$('#manual
 if(typeof WorkoutVisitUI!=='undefined')WorkoutVisitUI.init(input=>{const data=payload(input.transition==='reassign_entries'?'reassign_visit_entries':'visit_transition');data.set('visit',JSON.stringify(input));return api(data);},load);
 if(typeof WorkoutLiveSetsUI!=='undefined')WorkoutLiveSetsUI.init((input,kind='log_live_set',scope=null)=>{const data=payload(kind);data.set('set',JSON.stringify(input));if(scope)data.set('account_scope',scope);return api(data);},load);
 if(typeof WorkoutPlannerUI!=='undefined')WorkoutPlannerUI.init((input,scope)=>{const data=payload('planner_action');data.set('planner',JSON.stringify({...input,today:localDate()}));data.set('account_scope',scope);return api(data);},load);
+if(typeof WorkoutOffline!=='undefined')WorkoutOffline.init();
 if(typeof WorkoutImportUI!=='undefined')WorkoutImportUI.init((action,input,scope)=>{const data=payload(action);data.set('account_scope',scope);for(const [key,value] of Object.entries(input))data.set(key,value);return api(data);},load);
 if(typeof WorkoutDashboardUI!=='undefined')WorkoutDashboardUI.init((input,scope)=>{const data=payload('dashboard_action');data.set('dashboard',JSON.stringify({...input,today:localDate()}));data.set('account_scope',scope);return api(data);},load);
 load();

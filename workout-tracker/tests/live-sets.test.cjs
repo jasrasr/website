@@ -58,3 +58,11 @@ assert.equal(live.request(id,op,'press','10','75','','10:01','-05:00','120').res
 assert.throws(()=>live.request(id,op,'press','10','75','','10:01','-05:00','601'));
 assert.deepEqual(live.correction({id:'one',visit_id:id,_revision:'rev'},0,op,'11','75','fixed'),{visit_id:id,entry_id:'one',expected_revision:'rev',set_index:0,operation_id:op,set:{reps:11,weight_lb:75,note:'fixed'}});
 console.log('Passed per-exercise rest defaults and exact correction requests.');
+
+const pendingCorrection={kind:'correct_live_set',visitDate:'2026-12-17',exercise:'bench press',request:{...live.correction({id:'one',visit_id:id,_revision:'before'},0,op,'11','75','fixed')}};
+const result=live.pendingDetails(pendingCorrection,[{id,date:'2026-12-17',status:'finished'}],[{id:'one',exercise:'bench press',_revision:'after',sets_detail:[{reps:10,weight_lb:70,note:'original'}],live_set_operations:{[op]:'receipt'}}],(key,value)=>value+' lb');
+assert.match(result.summary,/Pending: 11 reps · 75 lb/);assert.match(result.summary,/2026-12-17 · Finished visit/);assert.match(result.comparison,/Current saved: 10 reps · 70 lb/);assert.match(result.comparison,/Saved revision changed/);assert.match(result.comparison,/Matching server operation ID/);
+const timed={kind:'log_offline_exercise',visitDate:'2026-12-17',request:{visit_id:id,operation_id:op,exercise:'walking',time_local:'09:15',utc_offset:'-05:00',entry:{date:'2026-12-17',duration_minutes:33,duration_seconds:18,distance_miles:3.1,source_units:{distance_miles:{value:5,unit:'km'}},heart_rate_bpm:110,notes:'synthetic'}}};
+assert.match(live.pendingDetails(timed,[],[]).summary,/33m 18s · 5 km · 110 bpm · synthetic · 2026-12-17 09:15 -05:00 · Original visit unavailable/);
+const recovery=live.recoveryDocument([pendingCorrection,timed]);assert.equal(recovery.format,'workout-tracker-pending-recovery');assert.deepEqual(recovery.operations.map(o=>o.request),[pendingCorrection.request,timed.request]);assert.equal(recovery.operations[0].visit_date,'2026-12-17');assert.equal(Object.hasOwn(recovery,'account_scope'),false);
+console.log('Passed recovery detail comparison and exact local export reference.');
