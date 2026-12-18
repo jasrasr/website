@@ -1,0 +1,43 @@
+[CmdletBinding()]
+param([switch]$Live, [switch]$SetupOnly, [switch]$NoInstall)
+$ErrorActionPreference = 'Stop'
+function Test-NodeVersion {
+    $node = Get-Command node.exe -ErrorAction SilentlyContinue
+    if (-not $node) { return $false }
+    $version = & $node.Source -p 'process.versions.node'
+    return ($LASTEXITCODE -eq 0 -and $version -match '^(\d+)\.' -and [int]$Matches[1] -ge 22)
+}
+if (-not (Test-NodeVersion)) {
+    if ($NoInstall) { throw 'Node.js 22 or newer is required. Install Node LTS, then rerun this script.' }
+    if (-not (Get-Command winget.exe -ErrorAction SilentlyContinue)) {
+        throw 'winget is unavailable. Install Node LTS from https://nodejs.org/ then reopen PowerShell and rerun.'
+    }
+    Write-Host 'Installing Node.js LTS with winget…'
+    winget install --id OpenJS.NodeJS.LTS --exact --source winget
+    if ($LASTEXITCODE -ne 0) { throw 'winget could not install Node. Install Node LTS from https://nodejs.org/ and rerun.' }
+    $env:Path = @(
+        [Environment]::GetEnvironmentVariable('Path', 'Machine')
+        [Environment]::GetEnvironmentVariable('Path', 'User')
+        $env:Path
+    ) -join ';'
+    if (-not (Test-NodeVersion)) { throw 'Node installed but was not found. Open a fresh PowerShell window and rerun.' }
+}
+if (-not (Get-Command npm.cmd -ErrorAction SilentlyContinue)) { throw 'npm is missing. Repair or reinstall Node.js LTS.' }
+Push-Location -LiteralPath $PSScriptRoot
+$previousLan = $env:BALL2_LAN
+try {
+    if ($NoInstall -and -not (Test-Path -LiteralPath 'node_modules/ws/package.json')) {
+        throw 'Dependencies are missing. Run npm ci in the ball-2 folder first.'
+    }
+    if (-not $NoInstall) {
+        npm.cmd ci --no-audit --no-fund
+        if ($LASTEXITCODE -ne 0) { throw 'npm could not install the game dependency.' }
+    }
+    if ($SetupOnly) { return }
+    $env:BALL2_LAN = if ($Live) { '1' } else { '0' }
+    node.exe server.js
+    if ($LASTEXITCODE -ne 0) { throw 'The game server did not start or exited with an error.' }
+} finally {
+    $env:BALL2_LAN = $previousLan
+    Pop-Location
+}
