@@ -70,8 +70,9 @@ function workout_ai_vault_state(array $rows): array {
             throw new RuntimeException('AI credential settings unavailable.');
         if ($p['last_validation']!==null) {
             $v=$p['last_validation'];
-            if (!is_array($v)||array_diff(array_keys($v),['status','at'])||!in_array($v['status']??null,['listed','tested','failed'],true)||!is_int($v['at']??null)||$v['at']<0)
+            if (!is_array($v)||array_diff(array_keys($v),['status','at','model'])||!in_array($v['status']??null,['listed','tested','failed'],true)||!is_int($v['at']??null)||$v['at']<0)
                 throw new RuntimeException('AI credential settings unavailable.');
+            if (isset($v['model'])) workout_ai_model($v['model']);
         }
     }
     if ($s['selection']!==null) {
@@ -127,13 +128,14 @@ function workout_ai_vault_personal(array $state,string $provider,string $uid,?st
     if ($master===null||!isset($state['providers'][$provider])) return null;
     return workout_ai_unseal($master,$uid,$provider,$state['providers'][workout_ai_provider($provider)]['sealed']);
 }
-function workout_ai_vault_validation(string $path,int $expected,string $provider,string $status,int $now): array {
+function workout_ai_vault_validation(string $path,int $expected,string $provider,string $status,int $now,?string $model=null): array {
     $provider=workout_ai_provider($provider);
+    if ($model!==null) workout_ai_model($model);
     if (!in_array($status,['listed','tested','failed'],true)||$now<0) throw new InvalidArgumentException('Invalid validation result.');
-    $rows=JsonStore::update($path,static function(array $old) use ($expected,$provider,$status,$now):array {
+    $rows=JsonStore::update($path,static function(array $old) use ($expected,$provider,$status,$now,$model):array {
         $s=workout_ai_vault_state($old);
         if ($s['revision']!==$expected||!isset($s['providers'][$provider])) throw new WorkoutEditConflict('AI credential changed during validation. Reload.');
-        $s['providers'][$provider]['last_validation']=['status'=>$status,'at'=>$now];++$s['revision'];return [$s];
+        $s['providers'][$provider]['last_validation']=['status'=>$status,'at'=>$now]+($model!==null?['model'=>$model]:[]);++$s['revision'];return [$s];
     });
     return $rows[0];
 }

@@ -120,7 +120,7 @@ assert.match(html,/id="allDurationPanel"/);
 assert.match(html,/id="allDurationChart"/);
 assert.match(html,/id="allDurationMode"/);
 assert.match(html,/id="allDurationSummary"/);
-assert.match(html,/app\.js\?v=2\.5\.0/,'cache bust updated for mobile browsers');
+assert.match(html,/app\.js\?v=2\.6\.0/,'cache bust updated for mobile browsers');
 assert.match(css,/#chart,#allDurationChart\{display:block;width:100%/,'both charts fill their phone containers');
 assert.match(app,/\$\('#allDurationPanel'\)\.hidden=timed\.points\.length===0/,'hide global chart when no durations are logged');
 assert.match(app,/\$\('#allDurationMode'\)\.addEventListener\('change',drawAllDuration\)/,'own graph mode listener');
