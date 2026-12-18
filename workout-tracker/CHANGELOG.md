@@ -11,13 +11,13 @@ Changelog: 2.6.0 - Optional provider AI authorization. 2.5.0 - Offline queue and
 
 See the [implementation plan](IMPLEMENTATION-PLAN.md) for the canonical A–G milestone roadmap and acceptance gates. Merge status records repository integration, not confirmed production deployment. Earlier proposed headings are historical development checkpoints consolidated in their respective merged PRs.
 
-## v2.6.0 — 2026-12-18 (draft PR #241; milestone F in progress)
+## v2.6.0 — 2026-12-18 (PR #241; milestone F implemented)
 - Add a private per-account Sodium XChaCha20-Poly1305 credential vault, random nonce and account/provider-bound authenticated data, masked public status, optimistic revisions and separate explicit personal/shared preference; key save does not enable AI. Server-only master; never commit real keys.
 - Add bounded fixed-origin OpenAI, Anthropic and Gemini request/response adapters, header-only authentication, discovery filtering/pagination and normalized text/token usage. No automatic fallback or provider calls in synthetic regression tests.
 - Integrate HTTPS/account-scoped, CSRF-protected AI settings; explicit personal key discovery/model selection/test/disable, individual shared approval/revocation by a central super admin, independent shared global request limit, bounded metadata-only audit. Old server-wide keys no longer authorize AI by themselves. All paid parser aliases enforce exact provider/model/revision and consent; local tools are unchanged.
 - Add manual aggregate-only 84-day workout coaching preview, explicit exact-summary confirmation, no raw notes/identity/photos/body measurements/membership, no plan or history writes; show informational feedback in plain text.
 - Add dated illustrative standard token-price tiers/ranking for known exact model IDs; unknown prices last, no automatic selection.
-- GitHub validation run 84 (#50312836544) passed the foundation suite; run #50316466874 passed the authorization integration. Coach/cost/mobile UI verification pending final CI.
+- GitHub validation run 84 (#50312836544) passed the foundation suite; run #50316466874 passed the authorization integration. Full [validation run #50317509429](https://github.com/jasrasr/website/actions/runs/50317509429) passed the new coach, privacy, pricing and mobile Chromium tests plus all existing suites. Copilot review unavailable (quota); actual providers/Hostinger/physical phones not verified.
 
 ## v2.5.0 — 2026-12-18 (PR #240; milestone E implemented)
 - Upgrade existing pending receipt storage to a bounded account-scoped FIFO queue with backward-compatible read of the earlier single pending receipt.
