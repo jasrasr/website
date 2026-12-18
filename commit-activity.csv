@@ -2569,3 +2569,4 @@ ffb59f29207b22a4d55d6535d145d85817d9af87,2026-12-17T11:13:23-05:00,commit,Add na
 0c509f98d6c3c13e7c175f079501afcaf3f20d67,2026-12-17T16:14:49Z,commit,Generate stable and versioned PNGs for compact and highlights,5,4,2,4,ai-model-timeline
 8dbe8d18953a7750f2028fa14898a95894be4e1f,2026-12-17T11:15:50-05:00,commit,Protect historical compact and highlights SVG/PNG archives against future edits or deletion,1,1,1,0,.github
 a92ccbc50e361fee3c3a2b2756929e378ae8d4ad,2026-12-17T16:46:57-05:00,merge,Merge pull request #236 from jasrasr/feature/ai-timeline-compact-highlights-views,23,485,5,4,.github | ai-model-timeline
+e89cc17f6affa349a9704b72e45f944eadb72d2e,2026-12-17T19:33:14-05:00,commit,Document workout tracker expansion requirements and acceptance tests,1,71,0,0,workout-tracker
