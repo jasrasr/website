@@ -13,9 +13,9 @@ Changelog: 2.4.0 - Dashboard personalization and measurement/CSV preview. 2.3.0 
 
 Private PHP workout logger using shared **1-Framework** storage and central **user-management** authentication.
 
-**Project status:** See the [implementation plan](IMPLEMENTATION-PLAN.md#current-implementation-status) for one authoritative milestone roadmap and the [changelog](CHANGELOG.md) for versioned changes. Milestones A–C are merged into main; D is under development in PR #239. Production deployment and full release validation are separate gates.
+**Project status:** See the [implementation plan](IMPLEMENTATION-PLAN.md#current-implementation-status) for one authoritative milestone roadmap and the [changelog](CHANGELOG.md) for versioned changes. Milestones A–C are merged into main; D is implemented in PR #239 pending repository review and production validation. Production deployment and full release validation are separate gates.
 
-## Dashboard and measurement preview (v2.4.0 draft PR #239; milestone D in progress)
+## Dashboard and portability (v2.4.0; PR #239)
 
 Open **Customize dashboard** to show/hide/reorder optional cards and reset the default layout. Visit controls and quick logging remain fixed and accessible; an active plan is shown even when the planner card is hidden. Settings follow the authenticated account rather than the device. The rolling weekly recap compares the last seven calendar days with the preceding seven, showing distinct workout days, gym/home visits, recorded minutes, gym membership value and comparable exercise records. Personal records use actual dated measurements, not a coaching target. Small achievements are silent and recalculate from existing history. There are no extra AI requests.
 
@@ -27,7 +27,7 @@ Open an exercise detail and choose **Delete exercise** to remove it from statist
 
 **JSON export and restore:** Open the history backup section and use **Download my JSON data** for the five versioned data components. Upload that JSON (or the existing ZIP’s standalone workouts.json file), choose merge or replace, and preview new, duplicate, conflicting and removed records. Merge blocks the entire operation on any differing record ID or conflicting singleton settings (membership, planner or dashboard); it never overwrites. Replace substitutes only supplied components. Type MERGE or REPLACE explicitly, and preview again if another device changed data. Restore is blocked when a visit or plan is open, and uploaded backups may contain only finished visits/plans. Account-scoped writes are serialized with an automatic private before-image backup and rollback journal; interrupted imports recover before the next account data request. A no-op merge creates no backup. Download the previous recovery JSON to reverse an import via replace. JSON is capped at 8 MiB, subject to PHP upload limits; photos are referenced but not embedded. Restore missing photo files privately from your ZIP before restoring entries that reference them. Photos are never deleted by JSON restore. Passwords and provider configuration are not included. Older unknown schema fields are rejected rather than silently lost.
 
-D remains draft pending full regression, mobile import smoke and production release gates. Do not treat this draft PR as a complete release.
+D implementation has passed [GitHub validation run 73](https://github.com/jasrasr/website/actions/runs/50305040187), including synthetic PHP backup/restore and browser import preview/confirmation. Actual production data, physical phone and hosting validation remain G release gates. Do not treat the PR as a deployed release. Do not treat this draft PR as a complete release.
 
 ## Workout planner and local coach (v2.3.0; PR #238 merged)
 

@@ -30,15 +30,18 @@ const WorkoutUnits=(()=>{
  function bind(input,key,caption,canonicalValue=null,source=null,max=null){
   if(!input||!supported(key))return;
   const state={key,caption,label:caption?.textContent,canonical:canonicalValue==null||canonicalValue===''?null:Number(canonicalValue),source:source||null,max};
-  bound.set(input,state);input.dataset.workoutUnit=key;drawInput(input,state);
+  if(!bound.has(input)&&typeof input.addEventListener==='function')input.addEventListener('input',()=>{
+   const current=bound.get(input);if(current&&current.invalid!==undefined){delete current.invalid;input.title='';input.setCustomValidity?.('');}
+  });
+  bound.set(input,state);input.dataset.workoutUnit=key;input.setCustomValidity?.('');drawInput(input,state);
  }
  function read(input){
   const s=bound.get(input);
   if(!s)return {value:input.value,source:null};
   if(input.validity?.badInput)throw Error('Enter a valid '+map[s.key][3].toLowerCase()+'.');
   if(input.value===s.display&&!s.invalid)return {value:s.canonical,source:s.source};
+  if(s.invalid!==undefined&&(input.value===s.invalid||input.value===''))throw Error('Correct the invalid value in '+s.unit+'.');
   if(input.value==='')return {value:null,source:null};
-  if(s.invalid&&input.value===s.invalid)throw Error('Correct the invalid value in '+s.unit+'.');
   const n=Number(input.value);
   if(!Number.isFinite(n)||n<0)throw Error('Enter a valid '+map[s.key][3].toLowerCase()+'.');
   const v=canonical(s.key,n,s.unit);
@@ -58,7 +61,7 @@ const WorkoutUnits=(()=>{
   mode=next;
   for(const input of elements){
    const s=bound.get(input);if(!s)continue;drawInput(input,s);
-   if(s.invalid!==undefined){input.value=s.invalid;input.title='Correct this value in '+s.unit+' before saving.';}
+   if(s.invalid!==undefined){input.value=s.invalid;input.title='Correct this value in '+s.unit+' before saving.';input.setCustomValidity?.(input.title);}
    if(typeof input.dispatchEvent==='function'&&typeof Event==='function')input.dispatchEvent(new Event('workout-units-changed',{bubbles:true}));
   }
  }

@@ -26,6 +26,7 @@ assert.deepEqual(U.read(weight).source,row.source_units.weight_lb);
 assert.equal(U.format('distance_miles',1),'1.609 km');
 assert.equal(U.label('total_volume_lb','Volume'),'Total volume (kg)');
 weight.value='-2';U.setMode('us',root);assert.throws(()=>U.read(weight));weight.value='75';assert.equal(U.read(weight).value,75);
+speed.validity.badInput=true;speed.value='';U.setMode('metric',root);speed.validity.badInput=false;assert.throws(()=>U.read(speed));speed.value='12';assert.equal(U.read(speed).value,12/1.609344);
 distance.value='';assert.equal(U.collect(root,'input',{}).distance_miles,null);
 assert.equal(U.read(distance).source,null);
 console.log('Workout unit conversion, original measurement and invalid input tests passed.');

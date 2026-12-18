@@ -11,7 +11,7 @@ Changelog: 2.4.0 - Dashboard layout, recap, body measurement and CSV preview. 2.
 
 See the [implementation plan](IMPLEMENTATION-PLAN.md) for the canonical A–G milestone roadmap and acceptance gates. Merge status records repository integration, not confirmed production deployment. Earlier proposed headings are historical development checkpoints consolidated in their respective merged PRs.
 
-## v2.4.0 — 2026-12-18 (draft PR #239; milestone D in progress)
+## v2.4.0 — 2026-12-18 (PR #239; milestone D implemented)
 - Private reorder/show/hide/reset dashboard settings; visit and quick entry fixed; active plan remains accessible.
 - Rolling weekly recap, comparable exercise records and quiet achievements; current and previous membership lifetime cost.
 - Optional private birth date/height, body measurement history, original US/metric inputs, neutral weight/adult BMI trends and audited corrections/recoverable measurement delete/restore.
@@ -19,7 +19,7 @@ See the [implementation plan](IMPLEMENTATION-PLAN.md) for the canonical A–G mi
 - Recoverable exercise deletion/restore, including audit and photo/receipt retention; active visit protection, recalculation and independent explicit visit identity.
 - Exercise-wide US/metric preference for manual/quick entry, edit, live sets, trends and planner display. Preserve canonical values and original metric units on new measurements; validate metadata; CSV retains source-unit JSON. Explicit metric parser uses exact conversion.
 - Versioned private JSON export/restore across five components; strict schema and stable-ID duplicate/conflict preview, explicitly confirmed merge/replace, account-scoped stale-preview checks, before-image recovery JSON and durable multi-file rollback journal. JSON keeps existing photo references but does not embed photos.
-- Pending: full CI and deployment acceptance, including mobile restore smoke checks. Not a production release.
+- GitHub validation [run 73](https://github.com/jasrasr/website/actions/runs/50305040187) passed PHP, Node and all three synthetic mobile Chromium scenarios (including import, metric display and recovery). Pending review/merge and physical-device/hosting acceptance. Not a production release.
 
 ## v2.3.0 — 2026-12-18 (PR #238 merged into main)
 - Conservative starter routines, persistent endless rotation, push/skip/out-of-order selection, per-visit duration/intensity, 28-day agenda with recovery and availability.
