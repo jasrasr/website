@@ -13,6 +13,8 @@ return [
     'workspace_id' => 0,
     'collector_token' => 'REPLACE_WITH_A_LONG_RANDOM_SECRET',
     'timezone' => 'America/New_York',
+    // Days of event-timestamp activity recomputed on each pull (1-31, default 7).
+    'event_window_days' => 7,
     'resolved_status_ids' => [4, 5],
     // Optional fallback/overrides if the API key cannot read ticket-field metadata.
     'status_labels' => [],

@@ -36,12 +36,22 @@ final class FreshserviceClient
      */
     public function listTicketsForAgent(int $agentId): array
     {
+        return $this->searchTickets(sprintf('"agent_id:%d"', $agentId));
+    }
+
+    /**
+     * Run a ticket-filter query and return every page. $query must already be wrapped in double
+     * quotes as the filter endpoint requires, e.g. "agent_id:5 AND created_at:>'2026-12-15'".
+     * Shares the 10,000-result cap described above, so keep event-date queries narrow.
+     * @return array<int, array<string, mixed>>
+     */
+    public function searchTickets(string $query): array
+    {
         $tickets = [];
         $page = 1;
         $perPage = 100;
 
         do {
-            $query = sprintf('"agent_id:%d"', $agentId);
             $params = [
                 'query' => $query,
                 'page' => $page,
@@ -61,6 +71,28 @@ final class FreshserviceClient
         } while ($batch !== [] && count($tickets) < $total);
 
         return $tickets;
+    }
+
+    /**
+     * Event timestamps for one ticket. The filter endpoint does not return stats, so this is one
+     * call per ticket; callers must cache results and bound the number of calls.
+     * @return array{resolvedAt: ?string, closedAt: ?string}|null null when the lookup failed
+     */
+    public function getTicketStats(int $ticketId): ?array
+    {
+        try {
+            $response = $this->get('/api/v2/tickets/' . $ticketId . '?' . http_build_query([
+                'include' => 'stats',
+            ], '', '&', PHP_QUERY_RFC3986));
+        } catch (RuntimeException) {
+            return null;
+        }
+
+        $ticket = isset($response['ticket']) && is_array($response['ticket']) ? $response['ticket'] : null;
+        if ($ticket === null) return null;
+        $stats = isset($ticket['stats']) && is_array($ticket['stats']) ? $ticket['stats'] : [];
+        $text = static fn(mixed $value): ?string => is_string($value) && trim($value) !== '' ? $value : null;
+        return ['resolvedAt' => $text($stats['resolved_at'] ?? null), 'closedAt' => $text($stats['closed_at'] ?? null)];
     }
 
     /** @return array<string, mixed>|null */

@@ -223,6 +223,7 @@ $pullStartedAt = new DateTimeImmutable('now', new DateTimeZone((string) ($config
 
 try {
     require_once $root . '/lib/FreshserviceClient.php';
+    require_once $root . '/lib/EventActivity.php';
     $timezone = new DateTimeZone((string) ($config['timezone'] ?? 'America/New_York'));
     $now = new DateTimeImmutable('now', $timezone);
     $closedStatuses = array_map('intval', (array) ($config['resolved_status_ids'] ?? [4, 5]));
@@ -325,6 +326,17 @@ try {
     if ($isInitialRun) $startingUnresolved = $endingUnresolved;
     $analytics = aggregateAnalytics($currentTickets, $closedStatuses, $now, $statusLabels);
 
+    // Side-by-side comparison only: event-timestamp counts never change the snapshot-diff
+    // `activity` above. A failure here is recorded in the snapshot and never fails the pull.
+    $eventRun = EventActivity::collect(
+        $client,
+        $agentId,
+        $timezone,
+        $now,
+        (int) ($config['event_window_days'] ?? 7),
+        isset($state['eventStats']) && is_array($state['eventStats']) ? $state['eventStats'] : []
+    );
+
     $snapshots = readJsonFile($snapshotFile, ['entries' => []]);
     if (!isset($snapshots['entries']) || !is_array($snapshots['entries'])) $snapshots['entries'] = [];
     $snapshots['entries'][] = [
@@ -335,12 +347,14 @@ try {
         'note' => $isInitialRun ? 'Freshservice API baseline initialized.' : 'Automated Freshservice API snapshot.',
         'activity' => $activity,
         'analytics' => $analytics,
+        'eventActivity' => $eventRun['result'],
         'startingUnresolved' => $startingUnresolved,
     ];
 
     writeJsonAtomically($stateFile, [
         'lastRun' => $now->format(DateTimeInterface::ATOM),
         'tickets' => $currentTickets,
+        'eventStats' => $eventRun['cache'],
     ]);
     writeJsonAtomically($snapshotFile, $snapshots);
 

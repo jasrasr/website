@@ -222,6 +222,8 @@ function analyticsRows(array $analytics, string $key): array
             <label style="color:#4d95ff;font-weight:800"><input type="checkbox" data-chart-series="unresolved" checked>Unresolved</label>
             <label style="color:#ffad4d;opacity:.68"><input type="checkbox" data-chart-series="newTickets" checked>New</label>
             <label style="color:#3ddc84;opacity:.68"><input type="checkbox" data-chart-series="completed" checked>Resolved/Closed</label>
+            <label style="color:#ffad4d" title="Dotted line, hollow markers: counted from ticket created_at timestamps (comparison)"><input type="checkbox" data-chart-series="eventNew" checked>New (event dates)</label>
+            <label style="color:#3ddc84" title="Dotted line, hollow markers: counted from ticket resolved_at/closed_at timestamps (comparison)"><input type="checkbox" data-chart-series="eventCompleted" checked>Resolved/Closed (event dates)</label>
         </div>
         <div class="trend-shell">
             <div class="trend-axis trend-axis-left" id="unresolved-axis" aria-hidden="true"></div>
@@ -233,6 +235,7 @@ function analyticsRows(array $analytics, string $key): array
             <summary>About this chart and its calculations</summary>
             <p id="chart-note" class="muted" aria-live="polite"></p>
             <p class="muted">The combined view uses lines and bars for all three series. Unresolved uses the left scale; New and Resolved/Closed share the right scale. Activity is grouped by the day of the pull—not guaranteed event-day totals. A later resolved-to-closed change is not counted again. A reopened ticket completed again can count again. Missed transitions cannot be reconstructed. Missing activity is unknown, not zero; known zeroes are labeled 0.</p>
+            <p class="muted"><strong>Comparison series (dotted lines, hollow markers):</strong> “New (event dates)” and “Resolved/Closed (event dates)” are counted from each ticket’s own timestamps (created, resolved, closed) on the Eastern day they happened, for tickets currently assigned to this agent, so they do not depend on when a pull ran. New includes tickets created and already resolved. A ticket is completed once, on its resolved date (or its closed date if it was never resolved). Each pull recomputes the last several days; the latest pull’s value is shown. Days before this comparison began are blank, not zero. If a pull could not fetch every timestamp, completed stays blank rather than showing an undercount. These sit beside the original counts until they are confirmed.</p>
         </details>
     </section>
 
@@ -609,7 +612,7 @@ function dailyChartSamples(rawEntries) {
         const day = chartDay(time);
         let daily = days.get(day);
         if (!daily) {
-            daily = {value, time, day, newTickets:null, completed:null, resolved:null, closed:null};
+            daily = {value, time, day, newTickets:null, completed:null, resolved:null, closed:null, eventNew:null, eventCompleted:null, eventResolved:null, eventClosed:null};
             days.set(day, daily);
         }
         if (time >= daily.time) { daily.value = value; daily.time = time; }
@@ -627,10 +630,30 @@ function dailyChartSamples(rawEntries) {
             daily.completed = daily.resolved + daily.closed;
         }
     }
+    // Event-timestamp counts: each pull restates the last few days; the latest pull wins per day.
+    const ordered = rawEntries.filter(entry => entry.eventActivity && entry.eventActivity.ok === true &&
+        entry.eventActivity.days && Number.isFinite(Date.parse(entry.capturedAt)))
+        .sort((a, b) => Date.parse(a.capturedAt) - Date.parse(b.capturedAt));
+    const count = value => Number.isInteger(value) && value >= 0 ? value : null;
+    for (const entry of ordered) {
+        for (const [key, counts] of Object.entries(entry.eventActivity.days)) {
+            const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key);
+            if (!match || !counts) continue;
+            const daily = days.get(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+            if (!daily) continue;
+            const created = count(counts.new), completed = count(counts.completed);
+            if (created !== null) daily.eventNew = created;
+            if (completed !== null) {
+                daily.eventCompleted = completed;
+                daily.eventResolved = count(counts.resolved);
+                daily.eventClosed = count(counts.closed);
+            }
+        }
+    }
     return [...days.values()].sort((a, b) => a.day - b.day);
 }
 
-const chartSeries = {unresolved:true, newTickets:true, completed:true};
+const chartSeries = {unresolved:true, newTickets:true, completed:true, eventNew:true, eventCompleted:true};
 const dayPicker = document.getElementById('trend-day');
 document.querySelectorAll('[data-chart-series]').forEach(control => {
     control.addEventListener('change', () => {
@@ -666,12 +689,14 @@ function drawChart() {
     }
 
     renderTrendAnalysis(samples);
-    const activityVisible = chartSeries.newTickets || chartSeries.completed;
+    const activityVisible = chartSeries.newTickets || chartSeries.completed || chartSeries.eventNew || chartSeries.eventCompleted;
     const unresolvedMax = Math.max(1, ...samples.map(sample =>
         chartSeries.unresolved ? sample.value : 0));
     const activityMax = Math.max(1, ...samples.flatMap(sample => [
         chartSeries.newTickets ? sample.newTickets ?? 0 : 0,
-        chartSeries.completed ? sample.completed ?? 0 : 0
+        chartSeries.completed ? sample.completed ?? 0 : 0,
+        chartSeries.eventNew ? sample.eventNew ?? 0 : 0,
+        chartSeries.eventCompleted ? sample.eventCompleted ?? 0 : 0
     ]));
     const plotWidth = w - p.l - p.r, plotHeight = h - p.t - p.b;
     const xFor = day => dayCount === 1 ? p.l + plotWidth / 2 :
@@ -728,10 +753,12 @@ function drawChart() {
     }
     // Unknown values break a line; no fabricated zero markers.
     c.lineWidth = 3; c.lineJoin = 'round'; c.font = '12px system-ui';
-    for (const [key, field, color, radius, axis] of [
+    for (const [key, field, color, radius, axis, hollow] of [
         ['unresolved','value','#4d95ff',6.5,'unresolved'],
         ['newTickets','newTickets','#ffad4d',3.5,'activity'],
-        ['completed','completed','#3ddc84',3,'activity']
+        ['completed','completed','#3ddc84',3,'activity'],
+        ['eventNew','eventNew','#ffad4d',4,'activity',true],
+        ['eventCompleted','eventCompleted','#3ddc84',4,'activity',true]
     ]) {
         if (!chartSeries[key]) continue;
         const yFor = axis === 'unresolved' ? unresolvedYFor : activityYFor;
@@ -742,7 +769,7 @@ function drawChart() {
         for (let i = 1; i < samples.length; i++) {
             const previous = samples[i - 1], current = samples[i];
             if (previous[field] === null || current[field] === null) continue;
-            c.setLineDash(current.day - previous.day > calendarDayMs ? [5, 5] : []);
+            c.setLineDash(hollow ? [2, 4] : current.day - previous.day > calendarDayMs ? [5, 5] : []);
             c.beginPath(); c.moveTo(xFor(previous.day), yFor(previous[field]));
             c.lineTo(xFor(current.day), yFor(current[field])); c.stroke();
         }
@@ -750,7 +777,8 @@ function drawChart() {
         for (const sample of samples) {
             if (sample[field] === null) continue;
             const x = xFor(sample.day), y = yFor(sample[field]);
-            c.fillStyle = color; c.beginPath(); c.arc(x, y, radius, 0, Math.PI * 2); c.fill();
+            c.fillStyle = color; c.beginPath(); c.arc(x, y, radius, 0, Math.PI * 2);
+            if (hollow) { c.lineWidth = 1.5; c.strokeStyle = color; c.stroke(); } else c.fill();
             addLabel(sample[field], x, y, color, alpha);
         }
         c.globalAlpha = 1;
@@ -774,7 +802,7 @@ function drawChart() {
     }));
     c.textAlign = 'start';
     const todayIsPartial = lastDay === chartDay(Date.now());
-    note.textContent = 'Blue: latest daily unresolved total using the left scale. Orange: observed new tickets. Green: observed resolved/closed tickets. Orange and green use the right activity scale. Every series has a line and translucent bars. Activity is summed across daily pulls. ' +
+    note.textContent = 'Blue: latest daily unresolved total using the left scale. Orange: observed new tickets. Green: observed resolved/closed tickets. Dotted lines with hollow markers are the event-date comparison counts. Orange and green use the right activity scale. Every series has a line and translucent bars. Activity is summed across daily pulls. ' +
         (todayIsPartial ? 'Today is still in progress. ' : '') +
         'Only recorded days are shown, evenly spaced; dates without readings are omitted. ' +
         'Dashed lines indicate skipped dates. Tap a date column or choose Daily details. Swipe horizontally to see every recorded date.';
@@ -822,7 +850,10 @@ function showDailyDetails({sample, previous}) {
     const newLabel = sample.newTickets ?? 'unknown';
     const completedLabel = sample.completed === null ? 'unknown' :
         `${sample.completed} (${sample.resolved} resolved, ${sample.closed} closed)`;
-    note.textContent = `${sample.value} unresolved — last reading ${observed}. New: ${newLabel}. Resolved/Closed: ${completedLabel}. ${changeLabel}` +
+    const eventNewLabel = sample.eventNew ?? 'not recorded';
+    const eventCompletedLabel = sample.eventCompleted === null ? 'not recorded' :
+        `${sample.eventCompleted} (${sample.eventResolved ?? 0} resolved, ${sample.eventClosed ?? 0} closed)`;
+    note.textContent = `${sample.value} unresolved — last reading ${observed}. New: ${newLabel}. Resolved/Closed: ${completedLabel}. By event date — New: ${eventNewLabel}; Resolved/Closed: ${eventCompletedLabel}. ${changeLabel}` +
         ' Activity is observed, not a complete event history.' +
         (sample.day === chartDay(Date.now()) ? ' Today is still in progress.' : '');
 }
