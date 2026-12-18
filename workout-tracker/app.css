@@ -2,10 +2,10 @@
 File Name: app.css
 Author: Jason Lamb (with help from ChatGPT)
 Description: Calm, responsive workout dashboard with compact progressive-entry controls.
-Revision: 2.2.1
+Revision: 2.2.2
 Created Date: 2026-10-21
-Modified Date: 2026-12-17
-Changelog: 2.2.0 - Mobile visit timer and controls. 2.1.0 - Private membership cost and visit foundation. 1.8.0 - Style seconds fields, cumulative chart controls and accessible mobile legend. 1.7.0 - Style signed-in navigation, multiselect photo attachment and private galleries for mobile. 1.6.0 - Mobile-first workout attendance cards, timeline and weekday/calendar streak grid. 1.5.0 - Add mobile details panel, secure photo preview and backup download controls. 1.4.0 - Thumb-friendly set rows and expandable custom numeric measurements. 1.3.2 - Keep mobile date/time full width, compact numeric pairs, iOS-safe input fonts and thumb-friendly touch targets. 1.3.0 - Style editable history, tracking tags and incline controls. 1.2.0 - Add low-emphasis optional AI retry action. 1.1.0 - Mobile-first quick entry, measured progress, accessible review layout.
+Modified Date: 2026-12-18
+Changelog: 2.2.2 - Live strength set feedback. 2.2.0 - Mobile visit timer and controls. 2.1.0 - Private membership cost and visit foundation. 1.8.0 - Style seconds fields, cumulative chart controls and accessible mobile legend. 1.7.0 - Style signed-in navigation, multiselect photo attachment and private galleries for mobile. 1.6.0 - Mobile-first workout attendance cards, timeline and weekday/calendar streak grid. 1.5.0 - Add mobile details panel, secure photo preview and backup download controls. 1.4.0 - Thumb-friendly set rows and expandable custom numeric measurements. 1.3.2 - Keep mobile date/time full width, compact numeric pairs, iOS-safe input fonts and thumb-friendly touch targets. 1.3.0 - Style editable history, tracking tags and incline controls. 1.2.0 - Add low-emphasis optional AI retry action. 1.1.0 - Mobile-first quick entry, measured progress, accessible review layout.
 */
 :root{color-scheme:dark;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#08141f;color:#e7f5f8}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#173b44 0%,#0b1a29 50%,#08141f 100%);min-height:100vh}
@@ -316,3 +316,6 @@ details>summary{min-height:44px;display:list-item;align-content:center;}
 .rest-panel {border-top:1px solid var(--line, #375064);padding-top:12px;margin-top:12px;}
 .rest-panel .visit-clock {font-size:clamp(2rem,6vw,3rem);}
 .rest-panel #restStatus {min-height:1.4em;}
+
+.live-set-summary {padding-left:1.4rem;overflow-wrap:anywhere;}
+#liveSetStatus {min-height:1.4em;overflow-wrap:anywhere;}

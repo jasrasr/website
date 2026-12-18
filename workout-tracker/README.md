@@ -2,9 +2,9 @@
 File Name: README.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: Setup, key-free quick entry, optional AI and screenshot import guidance for Workout Tracker.
-Revision: 2.2.1
+Revision: 2.2.2
 Created Date: 2026-10-21
-Modified Date: 2026-12-17
+Modified Date: 2026-12-18
 Changelog: 2.2.0 - Persistent gym visits and backup sidecars. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Add a clear link to the live Jasr.me Workout Tracker project and document an independent all-workouts minutes and cumulative time graph. 1.9.0 - Document mobile X-axis date ticks and separated Y-axis data markers. 1.8.1 - Document paid AI quotas and private configuration backup protection. 1.8.0 - First-class MM:SS duration and per-workout versus accumulated exercise trends. 1.7.0 - Multiple photo uploads on saved workouts, central logout/navigation and opt-in seven-day login. 1.6.0 - Read-only workout-day attendance and weekday streak dashboard. 1.5.1 - Optional heart rate in BPM, including local parsing, charts and safe edits. 1.5.0 - Authenticated photo/detail view and per-user ZIP backup, preserving live data. 1.4.0 - Flexible exercise measurements, calories and variable weighted sets; safe legacy records. 1.3.2 - Responsive date/time layout and exercise-specific form measurements without losing hidden legacy fields. 1.3.1 - Fix Edit button form opening and add browser-compatible regression test. 1.3.0 - Safely edit saved workouts, add tracking tags and treadmill incline without migrating user data. 1.2.0 - Optional AI retry, exact-name config template and prepared screenshot import. 1.1.0 - Added local language parsing, batch entry, mobile-first review and tests. 1.0.0 - Initial release.
 -->
 # Workout Tracker
@@ -29,7 +29,15 @@ Start a gym or home visit, then save as many exercise batches as needed against 
 
 The sidecar `<hashed-id>.visits.json` uses the framework JSON envelope and per-user synchronization guard; revision conflicts are rejected rather than silently overwriting another device. Both sidecars are included when present in authenticated ZIP backups. Live visits do not change legacy entry dates or exercise history; attendance remains workout-day based. Visit controls are silent and sized for mobile. During an open visit, a separate rest countdown supports a 15–600 second setting, start/pause/resume, +15 seconds and reset. It uses timestamp deadlines and session storage for same-tab phone-lock/reload continuity, not cross-device synchronization. There is no sound or vibration; automatic countdown after each set remains pending.
 
-Run `node workout-tracker/tests/visits.test.cjs` and `php workout-tracker/tests/visits.test.php`. Before deployment, also verify two-device conflict recovery, paused/forgotten timer behavior on actual phones, backup contents, private storage HTTP denial and multiple same-day visits. Per-set autosave/idempotency, automatic rest countdown after a set, visit-level history editing, adding to finished visits and configurable idle threshold are still planned.
+Run `node workout-tracker/tests/visits.test.cjs` and `php workout-tracker/tests/visits.test.php`. Before deployment, also verify two-device conflict recovery, paused/forgotten timer behavior on actual phones, backup contents, private storage HTTP denial and multiple same-day visits. Visit-level history editing, adding to finished visits, configurable idle threshold and persistent offline retry recovery are still planned.
+
+### Immediate live strength logging (v2.2.2 preview)
+
+During an active or paused visit, enter an exercise, completed repetitions, optional weight and note. Tap **Log set** once; each completed set is saved immediately as part of an ordered set list for that exercise and visit. No empty or planned sets are created. The same visit/exercise has a separate live strength record from ordinary manually saved entries. The existing Details and Edit paths show and correct each saved set; charts derive totals from the ordered set list. A newly saved set extends the inactivity window. Enable **Start rest countdown after each saved set** to restart the existing silent countdown only when the server acknowledges the save.
+
+A failed or ambiguous response shows **Retry same set**; the original payload and random operation ID are retained until the server confirms it. Exact replays never duplicate sets, even if another device has since finished the visit. A changed payload with a reused ID is rejected. Stay in the same tab while recovering a failed save: retry data is in memory and is not an offline outbox. Check history before discarding an unconfirmed request. Each exercise supports up to 40 current sets in this slice. Inline per-set edit autosave and per-exercise rest defaults remain planned.
+
+Run `node workout-tracker/tests/live-sets.test.cjs` and `php workout-tracker/tests/live-sets.test.php`. Validate response-loss retry, simultaneous devices, finish-versus-save, existing history, phone controls and backup restore on a non-production copy before deployment.
 
 ## Quick entry — no API key required
 

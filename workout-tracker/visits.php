@@ -2,7 +2,7 @@
 /* File Name: visits.php
 Author: Jason Lamb (with help from ChatGPT)
 Description: Private visit lifecycle, revision checks and exercise attachment.
-Revision: 1.0.0 | Created/modified 2026-12-17 */
+Revision: 1.1.0 | Created 2026-12-17 | Modified 2026-12-18 */
 declare(strict_types=1);
 
 const WORKOUT_VISIT_IDLE_SECONDS = 7200;
@@ -52,9 +52,11 @@ function workout_visit_current(array $visits): ?array {
 function workout_visit_activity(array $v, array $entries, int $now): int {
     $last=$v['last_activity'];
     foreach ($entries as $e) {
-        if (($e['visit_id']??null)!==$v['id']||!is_string($e['created_at']??null)) continue;
-        $t=strtotime($e['created_at']);
+        if (($e['visit_id']??null)!==$v['id']) continue;
+        $t=is_string($e['created_at']??null)?strtotime($e['created_at']):false;
         if ($t!==false&&$t<=$now) $last=max($last,$t);
+        $setTime=$e['live_set_at']??null;
+        if (is_int($setTime)&&$setTime<=$now) $last=max($last,$setTime);
     }
     return $last;
 }

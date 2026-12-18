@@ -1,10 +1,10 @@
 # File Name: workout-tracker-validation.yml
 # Author: Jason Lamb (with help from ChatGPT)
 # Description: Validate PHP, JavaScript and preservation of Workout Tracker records.
-# Revision: 2.2.1
+# Revision: 2.2.2
 # Created Date: 2026-10-22
-# Modified Date: 2026-12-17
-# Changelog: 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Verify mixed-exercise duration totals and independently controlled chart. 1.9.0 - Test mobile graph dates and spacing between plotted markers and Y axis. 1.8.0 - Run paid AI quota regressions alongside current Workout Tracker tests. 1.7.0 - Validate precise minute/seconds parsing and cumulative graph presentation. 1.6.1 - Execute multi-photo browser handler validation. 1.6.0 - Test multi-photo persistence and global remember-me session lifetime. 1.5.0 - Validate seven-day and since-first attendance, weekday streaks, mobile card rendering. 1.4.0 - Run BPM parsing, input-validation and legacy-data isolation regression tests. 1.3.0 - Verify mobile detail-view DOM and private photo URLs. 1.2.0 - Test user-bound image access, backup ZIP, and read-only storage. 1.1.0 - Validate optional measurements, legacy-safe set edits and new advanced UI tests. 1.0.1 - Run DOM-backed Edit button regression test to catch empty CSS class exceptions. 1.0.0 - Run parser and lossless edit regression tests on pull requests.
+# Modified Date: 2026-12-18
+# Changelog: 2.2.2 - Validate immediate live set logging and retries. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Verify mixed-exercise duration totals and independently controlled chart. 1.9.0 - Test mobile graph dates and spacing between plotted markers and Y axis. 1.8.0 - Run paid AI quota regressions alongside current Workout Tracker tests. 1.7.0 - Validate precise minute/seconds parsing and cumulative graph presentation. 1.6.1 - Execute multi-photo browser handler validation. 1.6.0 - Test multi-photo persistence and global remember-me session lifetime. 1.5.0 - Validate seven-day and since-first attendance, weekday streaks, mobile card rendering. 1.4.0 - Run BPM parsing, input-validation and legacy-data isolation regression tests. 1.3.0 - Verify mobile detail-view DOM and private photo URLs. 1.2.0 - Test user-bound image access, backup ZIP, and read-only storage. 1.1.0 - Validate optional measurements, legacy-safe set edits and new advanced UI tests. 1.0.1 - Run DOM-backed Edit button regression test to catch empty CSS class exceptions. 1.0.0 - Run parser and lossless edit regression tests on pull requests.
 name: Workout Tracker validation
 on:
   pull_request:
@@ -31,6 +31,8 @@ jobs:
           php -v
           php -l workout-tracker/index.php
           php -l workout-tracker/membership.php
+          php -l workout-tracker/live-sets.php
+          php -l workout-tracker/tests/live-sets.test.php
           php -l workout-tracker/visits.php
           php -l workout-tracker/tests/visits.test.php
           php -l workout-tracker/tests/membership.test.php
@@ -56,6 +58,7 @@ jobs:
         run: |
           php workout-tracker/tests/membership.test.php
           php workout-tracker/tests/visits.test.php
+          php workout-tracker/tests/live-sets.test.php
           php workout-tracker/tests/parse.test.php
           php workout-tracker/tests/duration.test.php
           php workout-tracker/tests/edit.test.php
@@ -68,6 +71,8 @@ jobs:
         run: |
           node --check workout-tracker/app.js
           node --check workout-tracker/membership.js
+          node --check workout-tracker/live-sets.js
+          node workout-tracker/tests/live-sets.test.cjs
           node --check workout-tracker/visits.js
           node --check workout-tracker/rest-timer.js
           node workout-tracker/tests/rest-timer.test.cjs

@@ -1,7 +1,7 @@
 /* File Name: rest-timer.js
 Author: Jason Lamb (with help from ChatGPT)
 Description: Silent, timestamp-driven rest countdown with pause, extend and reset.
-Revision: 1.0.0 | Created/modified 2026-12-17 */
+Revision: 1.1.0 | Created 2026-12-17 | Modified 2026-12-18 */
 'use strict';
 const WorkoutRestTimer=(()=>{
  function fresh(seconds=90){return {remaining:seconds,deadline:null,status:'ready'};}
@@ -78,5 +78,6 @@ const WorkoutRestUI=(()=>{
   setInterval(render,250);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
  }
- return {init,setVisit};
+ function startAfterSet(id){if(id!==visitId)return;change('reset');change('start');}
+ return {init,setVisit,startAfterSet};
 })();
