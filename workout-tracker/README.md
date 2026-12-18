@@ -2,16 +2,26 @@
 File Name: README.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: Setup, key-free quick entry, optional AI and screenshot import guidance for Workout Tracker.
-Revision: 2.0.0
+Revision: 2.1.0
 Created Date: 2026-10-21
-Modified Date: 2026-11-18
-Changelog: 2.0.0 - Add a clear link to the live Jasr.me Workout Tracker project and document an independent all-workouts minutes and cumulative time graph. 1.9.0 - Document mobile X-axis date ticks and separated Y-axis data markers. 1.8.1 - Document paid AI quotas and private configuration backup protection. 1.8.0 - First-class MM:SS duration and per-workout versus accumulated exercise trends. 1.7.0 - Multiple photo uploads on saved workouts, central logout/navigation and opt-in seven-day login. 1.6.0 - Read-only workout-day attendance and weekday streak dashboard. 1.5.1 - Optional heart rate in BPM, including local parsing, charts and safe edits. 1.5.0 - Authenticated photo/detail view and per-user ZIP backup, preserving live data. 1.4.0 - Flexible exercise measurements, calories and variable weighted sets; safe legacy records. 1.3.2 - Responsive date/time layout and exercise-specific form measurements without losing hidden legacy fields. 1.3.1 - Fix Edit button form opening and add browser-compatible regression test. 1.3.0 - Safely edit saved workouts, add tracking tags and treadmill incline without migrating user data. 1.2.0 - Optional AI retry, exact-name config template and prepared screenshot import. 1.1.0 - Added local language parsing, batch entry, mobile-first review and tests. 1.0.0 - Initial release.
+Modified Date: 2026-12-17
+Changelog: 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Add a clear link to the live Jasr.me Workout Tracker project and document an independent all-workouts minutes and cumulative time graph. 1.9.0 - Document mobile X-axis date ticks and separated Y-axis data markers. 1.8.1 - Document paid AI quotas and private configuration backup protection. 1.8.0 - First-class MM:SS duration and per-workout versus accumulated exercise trends. 1.7.0 - Multiple photo uploads on saved workouts, central logout/navigation and opt-in seven-day login. 1.6.0 - Read-only workout-day attendance and weekday streak dashboard. 1.5.1 - Optional heart rate in BPM, including local parsing, charts and safe edits. 1.5.0 - Authenticated photo/detail view and per-user ZIP backup, preserving live data. 1.4.0 - Flexible exercise measurements, calories and variable weighted sets; safe legacy records. 1.3.2 - Responsive date/time layout and exercise-specific form measurements without losing hidden legacy fields. 1.3.1 - Fix Edit button form opening and add browser-compatible regression test. 1.3.0 - Safely edit saved workouts, add tracking tags and treadmill incline without migrating user data. 1.2.0 - Optional AI retry, exact-name config template and prepared screenshot import. 1.1.0 - Added local language parsing, batch entry, mobile-first review and tests. 1.0.0 - Initial release.
 -->
 # Workout Tracker
 
 **Live project:** [Open Workout Tracker on Jasr.me](https://jasr.me/github/workout-tracker/)
 
 Private PHP workout logger using shared **1-Framework** storage and central **user-management** authentication.
+
+## Membership and gym visits (v2.1.0 foundation preview)
+
+See the [master implementation plan](IMPLEMENTATION-PLAN.md) for the full roadmap. This initial slice replaces the previously hardcoded cost formula with optional, authenticated per-account membership settings. Configure the registration date/amount, monthly fee, scheduled debit day, and optional exclusive membership end date. Enter each actual debit as a correction for its nominal billing month; a correction changes both adjacent windows without shifting future default dates. Uncorrected recurring debits are assumed. Cost is computed in cents; zero visits has no average. The history shows cost, visits, per-cycle and accumulated cost per visit. Current-cycle and lifetime next-visit estimates are shown. A changed recurring amount/day preserves elapsed charges in the UI as corrections (unconfirmed charges retain assumed status); review the entries before saving. Rate-history, refunds, annual fees, pause/reactivation and cost-target analytics remain subsequent work.
+
+New quick/manual UI saves mark a batch as a distinct visit and optionally home. One batch with multiple exercises on a date counts once; two batches count separately. Home entries remain in exercise/attendance statistics but not membership math. In settings, explicitly choose whether historical records use one visit per date or original legacy session IDs. No historical records are rewritten. The active-visit lifecycle and adding to an already saved visit are still milestone B; for now, save all exercises for one trip in a single batch.
+
+Membership settings are stored in the existing private ignored storage directory as `<hashed-id>.membership.json`, using the framework JSON envelope and independent optimistic revision. No user amounts are seeded. The existing ZIP backup still covers exercise records and photos only; back up the new settings file in server backups until export support is expanded. Test private storage HTTP denial, cross-user isolation, old history, correction boundary behavior and phone layout before deploying.
+
+Run `node workout-tracker/tests/membership.test.cjs` and `php workout-tracker/tests/membership.test.php` in addition to the existing CI suite.
 
 ## Quick entry — no API key required
 
