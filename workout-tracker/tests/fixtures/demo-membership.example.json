@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "start_date": "2026-06-17",
+      "first_month": "2026-07",
+      "billing_day": 17,
+      "initial_cents": 3000,
+      "monthly_cents": 3000,
+      "end_date": null,
+      "legacy_grouping": "session",
+      "corrections": [
+        {
+          "month": "2026-08",
+          "date": "2026-08-16",
+          "cents": 3000,
+          "confirmed": true
+        }
+      ]
+    }
+  ]
+}

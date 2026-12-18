@@ -2,12 +2,49 @@
 File Name: CHANGELOG.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: Cumulative release history for private Workout Tracker.
-Revision: 2.0.0
+Revision: 2.2.4
 Created Date: 2026-10-21
-Modified Date: 2026-10-27
-Changelog: 2.0.0 - Record all-exercise duration graph and accurate overall minutes totals. 1.9.0 - Document date-axis density and unclipped mobile plot markers. 1.8.0 - Document v1.8.1 AI request quotas and private configuration filename denial. 1.7.0 - Record v1.8.0 precise duration and dual-session/cumulative charts. 1.6.0 - Record v1.7.0 photo attachments, account links, and remembered login. 1.5.0 - Record v1.6.0 attendance dates, weekend-excluded percentages, and streaks. 1.4.1 - Document optional heart-rate BPM field and local parser in v1.5.1. 1.4.0 - Document v1.5.0 authenticated photos, workout details and ZIP backups. 1.3.0 - Document v1.4.0 calories, custom numeric metrics and per-set strength logging. 1.2.2 - Document workout-specific fields and iPhone-safe date/time layout in v1.3.2. 1.2.1 - Document v1.3.1 Edit button DOMException repair and regression. 1.2.0 - Document v1.3.0 non-destructive edits, tags, incline and regression coverage. 1.1.0 - Document v1.2.0 AI fallback, prepared screenshots and secrets convention. 1.0.0 - Initial release history including v1.0.0 and v1.1.0.
+Modified Date: 2026-12-18
+Changelog: 2.2.0 - Persistent gym visit lifecycle. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Record all-exercise duration graph and accurate overall minutes totals. 1.9.0 - Document date-axis density and unclipped mobile plot markers. 1.8.0 - Document v1.8.1 AI request quotas and private configuration filename denial. 1.7.0 - Record v1.8.0 precise duration and dual-session/cumulative charts. 1.6.0 - Record v1.7.0 photo attachments, account links, and remembered login. 1.5.0 - Record v1.6.0 attendance dates, weekend-excluded percentages, and streaks. 1.4.1 - Document optional heart-rate BPM field and local parser in v1.5.1. 1.4.0 - Document v1.5.0 authenticated photos, workout details and ZIP backups. 1.3.0 - Document v1.4.0 calories, custom numeric metrics and per-set strength logging. 1.2.2 - Document workout-specific fields and iPhone-safe date/time layout in v1.3.2. 1.2.1 - Document v1.3.1 Edit button DOMException repair and regression. 1.2.0 - Document v1.3.0 non-destructive edits, tags, incline and regression coverage. 1.1.0 - Document v1.2.0 AI fallback, prepared screenshots and secrets convention. 1.0.0 - Initial release history including v1.0.0 and v1.1.0.
 -->
 # Workout Tracker changelog
+
+## v2.2.4 — 2026-12-18 (proposed)
+- Inline revision-checked set correction with audit and exact-operation replay; server-backed exercise rest defaults and skip rest.
+- Account-scoped IndexedDB recovery for one pending set log or correction across reopen/reconnect, including account guards and compare-and-set receipt semantics.
+- Manual/backdated finished visits, paused timer correction, revision-checked explicit atomic exercise reassignment and audited latest-move undo.
+- Grouped visit history with location filter and individual-exercise view, explicit server refresh and idle-screen foreground refresh.
+- Expanded PHP/Node and synthetic real-browser regression coverage. Full offline shell/multiple-operation queue and production-device validation remain later gates.
+
+## v2.2.3 — 2026-12-18 (proposed)
+- Select any recorded finished live visit to correct start/end timestamps, elapsed time and gym/home classification; changes are revision-checked and can undo the latest correction.
+- Preserve the original attached exercise dates, measurements, photos and IDs. Corrected visit date and location drive membership attribution.
+- Explicitly attach a newly saved exercise batch to a finished visit using its current revision, even while another visit is open. No implicit reassignment of existing historical records.
+- Choose a 15–480 minute inactivity cutoff when starting or resuming; persist the choice with the visit. Older visits retain the two-hour default. The next visit defaults to the last saved setting.
+
+## v2.2.2 — 2026-12-18 (proposed)
+- Log each completed strength set directly during an open visit; same exercise groups ordered sets and keeps existing manual entries untouched.
+- Retry a failed or unconfirmed request using its original operation ID and payload. A confirmed replay never adds another set, even after the visit finishes or the set was corrected.
+- Update the inactivity guard from the most recent saved set; optionally restart the silent rest countdown only after server confirmation.
+- Saved strength entries use the existing detail, chart, edit and private backup paths. Pending retries remain in the current tab's memory; offline persistence, editing each set inline and per-exercise rest defaults are still pending.
+
+## v2.2.1 — 2026-12-17 (proposed)
+- Add a silent, independent rest countdown during live visits, with large start/pause/resume/reset and +15 second controls.
+- Recover same-tab rest timer state after phone lock/reload using timestamps and session storage; no automatic set-trigger or cross-device countdown yet.
+
+## v2.2.0 — 2026-12-17 (proposed)
+- Start, pause, resume and finish a server-backed gym/home visit with an elapsed timer, independent of exercise durations.
+- Add multiple exercise batches to one visit, distinguish separate same-day visits, count even a visit without exercises, and prevent stale-device lifecycle writes.
+- Stop an unattended timer at its latest recorded activity after two hours; support audited duration correction for the latest finished visit.
+- Include the membership and visit JSON documents in private backup ZIPs.
+- Per-set autosave, rest timer, extended past-visit editing and planner are pending; phone and production checks remain required.
+
+## v2.1.0 — 2026-12-17 (proposed foundation)
+
+- Replace hardcoded attendance cost cards with private membership settings, assumed recurring charges, actual-debit corrections, lifetime/cycle visit averages and payment history.
+- Distinguish newly saved visit batches and optional home workouts; support explicit legacy date grouping without migration.
+- Add synthetic calculation and optimistic-lock storage regressions; preserve existing exercise/photo data.
+- Active visit management, full planner, adaptive coach, expanded backups and demo are later milestones of the implementation plan. Production deployment not verified.
 
 ## v2.0.0 — 2026-11-17
 
@@ -130,3 +167,4 @@ Changelog: 2.0.0 - Record all-exercise duration graph and accurate overall minut
 
 - Initial private workout tracker with per-exercise chart, manual logging, optional external AI extraction and photo storage.
 - Merged via PR #122; initial parser required optional configured service and recognized one exercise per extraction.
+

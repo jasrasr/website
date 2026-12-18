@@ -2,10 +2,10 @@
 File Name: attendance.js
 Author: Jason Lamb (with help from ChatGPT)
 Description: Read-only workout attendance, weekday metrics and streaks by local workout date.
-Revision: 1.0.0
+Revision: 2.1.0
 Created Date: 2026-10-27
-Modified Date: 2026-10-27
-Changelog: 1.0.0 - Count unique workout dates with rolling seven-day, since-first, weekday and streak tracking.
+Modified Date: 2026-12-17
+Changelog: 2.1.0 - Private membership cost and visit foundation. 1.0.0 - Count unique workout dates with rolling seven-day, since-first, weekday and streak tracking.
 */
 'use strict';
 const WorkoutAttendance = (() => {
@@ -54,24 +54,6 @@ const WorkoutAttendance = (() => {
   }
   return {attended,eligible,percentage:rate(attended,eligible)};
  }
- const COST_PER_CHARGE=0.35;
- const REGISTRATION_DATE='2026-09-12';
- const FIRST_MONTHLY_CHARGE='2026-10-14';
- function costSummary(unique,todayDate){
-  const today=dayNumber(todayDate), registration=dayNumber(REGISTRATION_DATE), firstCharge=dayNumber(FIRST_MONTHLY_CHARGE);
-  let total=COST_PER_CHARGE;
-  for(let day=firstCharge;day<=today;){
-   total+=COST_PER_CHARGE;
-   const date=new Date(day*DAY_MS), month=date.getUTCMonth(), year=date.getUTCFullYear();
-   const next=month===11?new Date(Date.UTC(year+1,0,14)):new Date(Date.UTC(year,month+1,14));
-   day=Math.floor(next.getTime()/DAY_MS);
-  }
-  const visits=[...unique].filter(day=>day>=registration), month=todayDate.slice(0,7);
-  const monthVisits=visits.filter(day=>isoDate(day).slice(0,7)===month).length;
-  const currentMonthCharge=dayNumber(month+'-14');
-  const monthCost=today>=currentMonthCharge&&today>=firstCharge?COST_PER_CHARGE:0;
-  return {overallCost:total,overallVisits:visits.length,overallPerVisit:visits.length?total/visits.length:0,monthCost,monthVisits,monthPerVisit:monthVisits?monthCost/monthVisits:0};
- }
  function calculate(records,todayDate){
   const today=dayNumber(todayDate);
   if(today===null)throw Error('Attendance needs a valid local date.');
@@ -87,7 +69,7 @@ const WorkoutAttendance = (() => {
    rollingCalendar:summary(unique,today,today,false),
    rollingWeekdays:summary(unique,today,today,true),
    calendarStreak:{current:0,longest:0},
-   weekdayStreak:{current:0,longest:0},lastSeven:[],costs:costSummary(unique,todayDate)
+   weekdayStreak:{current:0,longest:0},lastSeven:[]
   };
   const first=Math.min(...unique);
   const rollingStart=Math.max(first,today-6);
@@ -103,8 +85,8 @@ const WorkoutAttendance = (() => {
    rollingWeekdays:summary(unique,rollingStart,today,true),
    calendarStreak:streaks(unique,first,today,false),
    weekdayStreak:streaks(unique,first,today,true),
-   lastSeven,costs:costSummary(unique,todayDate)
+   lastSeven
   };
  }
- return {calculate,dayNumber,isWeekday,costSummary};
+ return {calculate,dayNumber,isWeekday};
 })();

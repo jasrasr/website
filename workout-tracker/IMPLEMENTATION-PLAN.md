@@ -69,3 +69,51 @@ Custom routine creation/duplication and advanced template editing/imports; goal-
 
 ## Open technical details
 Confirm exact storage schema, legacy grouping rules, progression thresholds, membership exceptions, provider compatibility/pricing maintenance, offline cache retention and conflict UX during implementation. This document records requirements, not completed features.
+
+## Implementation contract and milestone gates (revision 1.1 — 2026-12-17)
+
+This is the authoritative design, not a claim that the release is implemented. Deliver in reviewable feature branches; no automatic production deploy or merge. Start with a vertical membership/visit slice, then build the rest of the first release.
+
+| Milestone | Exit criteria |
+| --- | --- |
+| A — Membership and visit foundation | Remove existing hardcoded cost constants; private revision-checked settings, actual/assumed cycle dates, zero-visit handling, lifetime/current/next-visit metrics and historical cycle table; explicit new visit identity and home classification; unchanged legacy records. |
+| B — Active visits | Server-authoritative visit lifecycle, add-to-existing and grouping UI, set autosave/idempotency, edit/restore and timestamps, rest timer and stale visit guard; backup coverage. |
+| C — Planner and coach | Starter machine/cardio routines, endless queue, calendar projection, time budget, availability, optional effort/skip reason, adaptive comparable-session rules with safe defaults and explanation. |
+| D — Dashboard and portability | Achievements, weekly recap, card layout, measurements, units, recoverable deletion, JSON/CSV and previewed merge/replace. |
+| E — Offline and demo | Minimal authenticated offline workout shell/outbox, verified reconnect/reauthentication; isolated public demo and six-month synthetic JSON dataset with $30 recurring membership. |
+| F — Optional AI | Personal encrypted credentials, provider model discovery/test, cost tiers, manual request, shared-key approval/revocation, no hidden fallback. |
+| G — Release gate | Complete acceptance matrix, accessibility and phone QA, backup/restore and hosting deployment verification, release version/changelog. |
+
+### Membership and record contracts
+- Store currency in integer US cents, use ISO local date-only strings and stable nominal billing-month keys. A correction replaces that month's assumed debit rather than adding a second charge. Never generate another charge for the initial registration month. A cycle starts on its actual debit date (or assumed date until corrected); the next debit date is exclusive. Reject crossed/duplicate cycle boundaries. Do not count future charges or visits in paid-to-date totals. A void/no-charge cycle and refunds/annual fees require explicit ledger events in a later milestone; a rate change must be effective-dated or represented by preserved historical overrides, never silently rewrite history.
+- Initial charge covers the first cycle including any registration fee. A cancelled membership ends on an explicit exclusive date; later workouts do not reduce membership cost. Future cancellation or pause/reactivation rules should use effective-dated membership intervals. Current cycle is not directly comparable to closed cycles without an in-progress label.
+- Preserve all old session IDs and exercise IDs. Legacy grouping by day is an explicit per-user choice (confirmed for the requesting user's history); otherwise preserve legacy batch session identity, grouping unassigned records by date. Explicit new visit IDs take precedence. One batch on a date is one visit, independent of exercise count; home visits never enter membership denominator. Live visits now allow separate exercise batches to share a visit ID. A standalone batch still creates a separate visit. No rewrite or destructive migration needed for milestone A.
+- Per-user membership settings use the same authenticated stable user hash and ignored HTTP-denied storage as exercise history, with an independent JsonStore envelope/revision. No personal payment values are committed. The backup now includes the membership and visit JSON sidecars when present; keep private server backups as well.
+- Changes to membership or exercise data are authoritative for derived charts; calculation code is pure/read-only. Zero visits means no average (not zero). More visits reduce average only with fixed cost; a new payment can increase it.
+- Treat all optional health fields and coaching data as private. Routine recommendations are general fitness, not treatment; no max-effort testing, forced increase, breath holding, or progression through pain. Include optional privately entered exercise restrictions/BP notes rather than medical-record integrations or hard-coded individual diagnoses; a clinician's restrictions take priority. Unknown effort does not justify aggressive increases. Intensity 0 holds or reduces, never increases. Three comparable sessions is a default, not a claim of medical clearance.
+- Existing optional AI parser currently uses server-wide config. In milestone F, gate **all** paid routes (including that parser) behind personal credentials or explicit per-user shared access, deny demo traffic, and keep the no-key parser working. No credential data in normal backup/export. Do not enable public demo login until complete session isolation and AI denial are verified.
+- First-pass scope excludes custom routine authoring/import, specialized fitness goals, email, smart-scale sync, advanced equipment availability; maintain the deferred backlog above.
+
+### Current implementation status
+Milestone A is implemented in the feature branch. Milestone B feature implementation is complete for the active-visit slice as of v2.2.4; review and release gates remain. Milestone C is next; D–G are planned. Do not confuse a branch or passing unit tests with deployment.
+
+
+
+### Milestone B implementation checkpoint — 2026-12-17 (proposed v2.2.0)
+
+Implemented in the foundation branch: per-user server-backed start/pause/resume/finish, explicit exercise attachment to open visits, gym/home classification, stable visit identity including zero-exercise visits, same-day repeats, two-hour stale timer with confirmation, audited latest-finished duration correction, revision conflicts, and backup inclusion of membership and visit sidecars. New tests cover lifecycle and membership counting. The v2.2.1 follow-up adds a silent manual rest countdown with large controls and same-tab timer recovery. Remaining B: full per-set autosave/idempotency, general past-visit grouping/editing and restore, explicit start/end-time corrections, configurable inactivity, auto-start rest countdown on set completion, richer cross-device refresh and offline recovery. Keep B open until these and the deployment validation gates are satisfied.
+
+
+### Milestone B checkpoint — 2026-12-18 (proposed v2.2.2)
+
+The live strength logger now immediately persists each explicitly completed set in the current visit, with ordered sets, operation-ID replay protection inside the existing guarded JsonStore write, updated inactivity evidence, and optional silent automatic rest restart after server confirmation. Same-exercise live entries are distinct from existing manual exercise entries. The existing revision-checked entry editor supports corrections; retry receipts survive history edits. Pending retries are held only in the current tab memory. Remaining B: inline per-set edit autosave, persistent pending-write recovery, broader past-visit editing/grouping/restore, timestamp corrections, configurable inactivity, per-exercise rest defaults and richer cross-device refresh. Milestone B is still open; deployment and mobile/backup acceptance remain unverified.
+
+
+### Milestone B checkpoint — 2026-12-18 (proposed v2.2.3)
+
+Implemented: per-visit configurable inactivity (15–480 minutes, 120 default for legacy rows; change on start/resume; latest choice preselected), arbitrary finished server-backed visit selection, revision-checked date/start/end/elapsed/location correction, audited undo of the latest correction, and explicit late exercise batch attachment to finished visits. Editing the visit anchor updates membership calculations without rewriting associated exercise records. No new storage file is needed; existing private visit backup includes the new fields and audit. Remaining B: inline per-set corrections/autosave, persistent pending-write recovery, manual/backdated visit creation and reassignment of previously saved exercises (including legacy/standalone grouping), per-exercise rest defaults, cross-device refresh. Recoverable deletion and full backup/restore acceptance remain required under the overall implementation contract. Milestone B is still open; deployment and mobile QA remain unverified.
+
+
+### Milestone B checkpoint — 2026-12-18 (proposed v2.2.4)
+
+Implemented in PR #237: inline audited set corrections on field change with revision protection and idempotent receipts; exercise-specific persisted rest countdowns, skip; account-scoped persistent IndexedDB recovery of one pending live set write with server-side scope check, same-account reauthentication, exact conditional clear and reconnect/reopen retry; manual/backdated finished visits, paused visit time correction, explicit finished-visit reassignment of selected prior exercise rows with latest-move undo, grouped exercise history and location filter, and manual/foreground cross-device refresh. Preserve IDs, measurements, photos and existing audit; no automatic production migration. Feature implementation for Milestone B is complete pending code/CI review. Scope boundaries: full offline shell, multi-operation offline queue and offline cold reopen belong to E; recoverable deletion/full import/export to D; production mobile browser and backup restoration/hosting acceptance to G. Account-specific browser receipts are not encrypted device storage and are subject to eviction. No production deployment or user data access. Review the PR after validation before merging or starting Milestone C.

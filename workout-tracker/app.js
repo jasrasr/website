@@ -1,10 +1,10 @@
 /* File Name: app.js
 Author: Jason Lamb (with help from ChatGPT)
 Description: Workout quick entry, editable review, and per-exercise trends.
-Revision: 2.0.0
+Revision: 2.2.4
 Created Date: 2026-10-21
-Modified Date: 2026-10-27
-Changelog: 2.0.0 - Render independent all-exercises time chart with each workout and cumulative duration. 1.9.0 - Use real mobile canvas sizing, readable X-axis workout dates and inset data markers. 1.8.0 - Keep MM:SS precise and overlay cumulative totals on each-workout charts. 1.7.0 - Multi-photo galleries and upload-after-save controls while keeping earlier uploads. 1.6.0 - Read-only workout attendance, weekday percentages and calendar/weekday streaks. 1.5.1 - Display and edit heart rate BPM with cardio-focused fields and separate trends. 1.5.0 - Add authenticated workout details/photo viewer and private backup download UI. 1.4.0 - Editable set-by-set weight/reps, custom measurements, calories and exercise-specific progress. 1.3.2 - Optimize mobile exercise fields, retain hidden measurements, and keep optional metrics near the measurements. 1.3.1 - Fix Edit button crash caused by adding an empty CSS class during form creation. 1.3.0 - Add safe entry editing, tags, incline and history filtering. 1.2.0 - Add opt-in AI retry and private config status. 1.1.0 - Local parsing without API key and multi-exercise saving. */
+Modified Date: 2026-12-18
+Changelog: 2.2.4 - Visit-grouped history and foreground refresh; account-scoped set replay. 2.2.2 - Initialize immediate live set logging. 2.2.0 - Server-backed visit timer and attachment. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Render independent all-exercises time chart with each workout and cumulative duration. 1.9.0 - Use real mobile canvas sizing, readable X-axis workout dates and inset data markers. 1.8.0 - Keep MM:SS precise and overlay cumulative totals on each-workout charts. 1.7.0 - Multi-photo galleries and upload-after-save controls while keeping earlier uploads. 1.6.0 - Read-only workout attendance, weekday percentages and calendar/weekday streaks. 1.5.1 - Display and edit heart rate BPM with cardio-focused fields and separate trends. 1.5.0 - Add authenticated workout details/photo viewer and private backup download UI. 1.4.0 - Editable set-by-set weight/reps, custom measurements, calories and exercise-specific progress. 1.3.2 - Optimize mobile exercise fields, retain hidden measurements, and keep optional metrics near the measurements. 1.3.1 - Fix Edit button crash caused by adding an empty CSS class during form creation. 1.3.0 - Add safe entry editing, tags, incline and history filtering. 1.2.0 - Add opt-in AI retry and private config status. 1.1.0 - Local parsing without API key and multi-exercise saving. */
 'use strict';
 const $=selector=>document.querySelector(selector);
 const measures=[['distance_miles','Miles'],['duration_minutes','Minutes'],['duration_seconds','Seconds (0–59)'],['speed_mph','Speed (mph)'],['incline_percent','Treadmill incline (%)'],['calories_kcal','Calories (kcal)'],['heart_rate_bpm','Heart rate (BPM)'],['reps','Reps'],['sets','Sets'],['weight_lb','Weight (lb)']];
@@ -14,6 +14,7 @@ let editingRevision=null;
 let showAllHistory=false;
 let manualAdvanced=null;
 let detailEntryId=null;
+let historyVisits=[],historyGrouping='session';
 function localDate(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
 function localTime(d=new Date()){return [String(d.getHours()).padStart(2,'0'),String(d.getMinutes()).padStart(2,'0')].join(':');}
 function offset(d=new Date()){const n=-d.getTimezoneOffset(),a=Math.abs(n);return (n>=0?'+':'-')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0');}
@@ -212,8 +213,10 @@ async function retryWithAi(){
 async function save(rows,photo=null){
  const button=$('#saveBtn');button.disabled=true;button.textContent='Saving…';
  try{const data=payload('save_batch');data.set('entries',JSON.stringify(rows));
+  data.set('home_workout',$('#homeWorkout')?.checked?'1':'0');
+  if(typeof WorkoutVisitUI!=='undefined')WorkoutVisitUI.attach(rows,data);
   data.set('time_local',$('#sessionTime').value||localTime());data.set('utc_offset',offset());if(photo)data.set('photo',photo);
-  const result=await api(data);$('#note').value='';$('#photo').value='';$('#entryTag').value='';$('#review').hidden=true;
+  const result=await api(data);if($('#homeWorkout'))$('#homeWorkout').checked=false;$('#note').value='';$('#photo').value='';$('#entryTag').value='';$('#review').hidden=true;
   message('Saved '+result.entries.length+' exercise'+(result.entries.length===1?'':'s')+'. Every session counts.');
   await load();window.scrollTo({top:0,behavior:'smooth'});
   return true;
@@ -356,8 +359,8 @@ function closeWorkoutDetails(){
 }
 
 function renderHistory(){
- const history=historyItems(),visible=showAllHistory?history:history.slice(0,10);
- $('#recent').replaceChildren(...visible.map(e=>{
+ const history=historyItems();
+ const renderEntry=e=>{
   const li=document.createElement('li'),name=document.createElement('strong');name.textContent=titleCase(e.exercise);
   const day=document.createElement('span');day.textContent=niceDay(e.date);
   const detail=document.createElement('small');detail.textContent=describe(e)+(e.tag?' · #'+e.tag:'')+(workoutPhotoCount(e)?' · '+workoutPhotoCount(e)+' picture'+(workoutPhotoCount(e)===1?'':'s'):'');
@@ -369,10 +372,35 @@ function renderHistory(){
   const edit=document.createElement('button');edit.type='button';edit.className='history-edit';
   edit.textContent='Edit';edit.dataset.editId=e.id||'';
   edit.disabled=!e.id||!e._revision;edit.setAttribute('aria-label','Edit '+e.exercise+' from '+niceDay(e.date));
-  actions.append(view,edit);li.append(name,day,detail,actions);return li;
- }));
- const toggle=$('#toggleHistory');toggle.hidden=history.length<=10;
- toggle.textContent=showAllHistory?'Show latest 10':'View all '+history.length+' entries';
+  actions.append(view,edit);
+  if(e.edit_history?.at(-1)?.action==='visit_reassign'){
+   const undo=document.createElement('button');undo.type='button';undo.className='history-edit';undo.textContent='Undo move';
+   undo.addEventListener('click',async()=>{
+    if(!window.confirm('Return this exercise to its previous visit grouping? Existing recorded visits remain counted even when empty.'))return;
+    undo.disabled=true;
+    try{const data=payload('restore_visit_assignment');data.set('visit',JSON.stringify({entry_id:e.id,expected_revision:e._revision}));await api(data);message('Exercise assignment restored.');await load();}
+    catch(error){message(error.message,true);undo.disabled=false;}
+   });actions.append(undo);
+  }
+  li.append(name,day,detail,actions);return li;
+ };
+ const location=$('#historyLocation')?.value||'all';
+ const grouped=$('#historyView')?.value==='visits'&&typeof WorkoutVisitClock!=='undefined';
+ const tag=$('#historyTag').value;
+ const groups=typeof WorkoutVisitClock!=='undefined'?WorkoutVisitClock.historyGroups(entries.slice().sort((a,b)=>(b.performed_at||b.date).localeCompare(a.performed_at||a.date)),historyVisits,historyGrouping,!tag,location).map(g=>({...g,entries:g.entries.filter(e=>!tag||(e.tag||'')===tag)})).filter(g=>!tag||g.entries.length):[];
+ const filtered=location==='all'||typeof WorkoutVisitClock==='undefined'?history:groups.flatMap(g=>g.entries);
+ const total=grouped?groups.length:filtered.length;
+ if(grouped){
+  $('#recent').replaceChildren(...(showAllHistory?groups:groups.slice(0,10)).map(g=>{
+   const section=document.createElement('li');section.className='history-visit-group';
+   const header=document.createElement('strong');header.textContent=niceDay(g.date)+' · '+(g.home?'Home':'Gym')+(g.visit?' · '+WorkoutVisitClock.localStamp(g.visit.started_at).slice(11,16):'');
+   const detail=document.createElement('small');detail.textContent=g.entries.length+' exercise'+(g.entries.length===1?'':'s')+(g.visit?.status==='finished'?' · '+WorkoutVisitClock.format(g.visit.elapsed_seconds):g.visit?' · Open visit':' · Historical grouping');
+   const nested=document.createElement('ul');nested.className='history-visit-entries';nested.append(...g.entries.map(renderEntry));
+   section.append(header,detail,nested);return section;
+  }));
+ }else $('#recent').replaceChildren(...(showAllHistory?filtered:filtered.slice(0,10)).map(renderEntry));
+ const toggle=$('#toggleHistory');toggle.hidden=total<=10;
+ toggle.textContent=showAllHistory?'Show latest 10':'View all '+total+(grouped?' visits':' entries');
  $('#empty').hidden=entries.length>0;
 }
 /**
@@ -402,11 +430,6 @@ function refreshAttendance(){
   ['attendanceLongestWeekStreak',stats.weekdayStreak.longest]
  ];
  streaks.forEach(([id,value])=>{$('#'+id).textContent=value+' day'+(value===1?'':'s');});
- const costs=stats.costs;
- $('#attendanceCostOverall').textContent='$'+costs.overallPerVisit.toFixed(2);
- $('#attendanceCostOverallCount').textContent='$'+costs.overallCost.toFixed(2)+' / '+costs.overallVisits+' visit'+(costs.overallVisits===1?'':'s');
- $('#attendanceCostMonth').textContent='$'+costs.monthPerVisit.toFixed(2);
- $('#attendanceCostMonthCount').textContent='$'+costs.monthCost.toFixed(2)+' / '+costs.monthVisits+' visit'+(costs.monthVisits===1?'':'s');
  const strip=$('#attendanceStrip');
  strip.replaceChildren(...stats.lastSeven.map(item=>{
   const el=document.createElement('div');el.className='attendance-day';
@@ -665,7 +688,11 @@ function drawWorkoutChart(allDurations){
    ' · First '+pretty(first)+unit+' · Change '+(change>0?'+':'')+pretty(change)+unit+
    (available?' · Running total '+pretty(data.total)+unit:'');
 }
-async function load(){try{const data=await api();entries=data.entries;$('#csrf').value=data.csrf;
+let loadSequence=0;
+async function load(){const sequence=++loadSequence;try{const data=await api();if(sequence!==loadSequence)return false;entries=data.entries;historyVisits=data.visits||[];historyGrouping=data.membership?.legacy_grouping||'session';$('#csrf').value=data.csrf;
+ if(typeof WorkoutMembershipUI!=='undefined')WorkoutMembershipUI.load(data,localDate());
+ if(typeof WorkoutVisitUI!=='undefined')WorkoutVisitUI.load(data);
+ if(typeof WorkoutLiveSetsUI!=='undefined')WorkoutLiveSetsUI.load(data);
  const retry=$('#aiParseBtn');retry.dataset.enabled=data.ai_available?'yes':'';
  retry.disabled=!data.ai_available;
  $('#aiHint').textContent=data.ai_available
@@ -674,11 +701,12 @@ async function load(){try{const data=await api();entries=data.entries;$('#csrf')
  $('#backupCsrf').value=data.csrf;
  $('#backupBtn').disabled=!data.backup_available;
  $('#backupStatus').textContent=data.backup_available
-  ?'This ZIP contains your original workout records, edit history and attached photos. Store it privately.'
+  ?'This ZIP contains workout records, edit history, attached photos, and membership and visit data when present. Store it privately.'
   :'ZIP exports are unavailable on this server; PHP ZipArchive must be enabled.';
  refresh();
  if(detailEntryId && !$('#detailPanel').hidden)openWorkoutDetails(detailEntryId);
- }catch(e){message(e.message,true);}}
+ return true;
+ }catch(e){if(sequence===loadSequence)message(e.message,true);return false;}}
 $('#dateLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
 $('#parseBtn').addEventListener('click',review);
 $('#aiParseBtn').addEventListener('click',retryWithAi);
@@ -687,6 +715,7 @@ $('#saveBtn').addEventListener('click',()=>{try{save(collect(),$('#photo').files
 $('#exerciseFilter').addEventListener('change',()=>{refreshChartMetrics();draw();});$('#metric').addEventListener('change',draw);$('#trendMode').addEventListener('change',draw);
 $('#allDurationMode').addEventListener('change',drawAllDuration);
 $('#historyTag').addEventListener('change',()=>{showAllHistory=false;renderHistory();draw();});
+for(const id of ['#historyLocation','#historyView'])$(id)?.addEventListener('change',()=>{showAllHistory=false;renderHistory();});
 if(typeof window!=='undefined')window.addEventListener('resize',()=>{
  if(!entries.length)return;
  if(!$('#trendPanel').hidden)draw();
@@ -702,7 +731,13 @@ $('#savedPhotos').addEventListener('change',()=>{
  const files=$('#savedPhotos').files||[];
  $('#addPhotosButton').disabled=!files.length||!current||workoutPhotoCount(current)+files.length>12;
 });
-document.addEventListener('visibilitychange',()=>{if(!document.hidden && entries.length)refreshAttendance();});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)return;
+ if(entries.length)refreshAttendance();if(typeof WorkoutMembershipUI!=='undefined')WorkoutMembershipUI.refresh(localDate());if(typeof WorkoutVisitUI!=='undefined')WorkoutVisitUI.refresh();
+ // Do not replace in-progress forms when returning from another app or tab.
+ const editing=$('#editPanel')?.hidden===false||$('#review')?.hidden===false||$('details[open]')||document.activeElement?.matches?.('input,textarea,select');
+ if(!editing&&typeof WorkoutVisitUI!=='undefined')load();
+});
 $('#closeDetail').addEventListener('click',closeWorkoutDetails);
 $('#editFromDetail').addEventListener('click',()=>{if(detailEntryId)beginEdit(detailEntryId);});
 $('#backupForm').addEventListener('submit',()=>{$('#backupStatus').textContent='Preparing your private backup download…';});
@@ -714,9 +749,12 @@ $('#manualForm').addEventListener('submit',async e=>{
  try{Object.assign(row,WorkoutAdvanced.collect($('#manualForm .field-grid')));}
  catch(err){message(err.message,true);return;}
  const saved=await save([row],photo);
- if(saved){e.currentTarget.reset();manualAdvanced?.reset();$('#manualDate').value=localDate();}
+ if(saved){e.currentTarget.reset();manualAdvanced?.reset();$('#manualDate').value=localDate();if(typeof WorkoutVisitUI!=='undefined')WorkoutVisitUI.syncDate();}
 });
 $('#manualDate').value=localDate();
 installExerciseVisibility($('#manualForm .field-grid'),$('#manualForm [name="exercise"]'));
 manualAdvanced=WorkoutAdvanced.attach($('#manualForm .field-grid'),{},$('#manualForm [name="exercise"]'));
+if(typeof WorkoutVisitUI!=='undefined')WorkoutVisitUI.init(input=>{const data=payload(input.transition==='reassign_entries'?'reassign_visit_entries':'visit_transition');data.set('visit',JSON.stringify(input));return api(data);},load);
+if(typeof WorkoutLiveSetsUI!=='undefined')WorkoutLiveSetsUI.init((input,kind='log_live_set',scope=null)=>{const data=payload(kind);data.set('set',JSON.stringify(input));if(scope)data.set('account_scope',scope);return api(data);},load);
 load();
+

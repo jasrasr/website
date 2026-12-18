@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const t=require('../rest-timer.js');
+let state=t.fresh(90);
+state=t.transition(state,'start',1000,90);assert.equal(t.remaining(state,31000),60);
+state=t.transition(state,'pause',31000);assert.equal(t.remaining(state,70000),60);
+state=t.transition(state,'start',71000,90);assert.equal(t.remaining(state,81000),50);
+state=t.transition(state,'extend',81000);assert.equal(t.remaining(state,81000),65);
+state=t.transition(state,'tick',146000);assert.equal(state.status,'done');assert.equal(t.remaining(state,150000),0);
+state=t.transition(state,'reset',150000,120);assert.equal(state.remaining,120);assert.equal(state.status,'ready');
+assert(t.valid(state));assert(!t.valid({status:'running',remaining:20,deadline:null}));
+console.log('Passed rest countdown, background elapsed time, pause, extend, reset and validation.');
+state=t.transition(state,'start',160000,120);
+state=t.transition(state,'skip',161000,120);
+assert.equal(state.status,'done');assert.equal(t.remaining(state,161000),0);
