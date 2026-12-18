@@ -63,3 +63,13 @@ console.log('Passed custom cutoff, timestamp precision, correction/undo controls
  assert.equal(el('visitStart').hidden,true,'Open visit preserved during history correction');
  console.log('Passed DOM historical selector, revision-bound late attachment and correction while another visit is open.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
+const manual=clock.manualVisit('manual',clock.localStamp(start),clock.localStamp(end),'45',false);
+assert.equal(manual.transition,'create_finished');assert.equal(manual.duration_seconds,2700);assert.equal(manual.started_at,start);
+const openCorrection=clock.openCorrection(archived,clock.localStamp(start),'15');
+assert.equal(openCorrection.started_at,start);assert.equal(openCorrection.duration_seconds,900);
+const mixed=[{id:'one',_revision:'r',date:'2026-12-17',visit_id:'a'},{id:'two',_revision:'r',date:'2026-12-17',visit_id:'active'},{id:'three',_revision:'r',date:'2026-12-17',exercise:'row'}];
+assert.deepEqual(clock.candidates(mixed,[{id:'active',status:'active'}],'a','2026-12-17').map(e=>e.id),['three']);
+const grouped=clock.historyGroups(mixed,[{...archived,home_workout:true},{id:'active',date:'2026-12-17',status:'active',home_workout:false,started_at:end},{id:'empty',date:'2026-12-18',status:'finished',home_workout:false,started_at:end}], 'date');
+assert.equal(grouped.length,4);assert.equal(grouped[0].key,'visit:empty');assert.equal(grouped.find(g=>g.key==='visit:a').home,true);
+assert.equal(clock.historyGroups(mixed,[{...archived,home_workout:true}],'date',true,'home').length,1);
+console.log('Passed manual historical visit, paused correction, grouping and location filtering.');

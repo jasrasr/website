@@ -2,7 +2,7 @@
 /* File Name: visits.php
 Author: Jason Lamb (with help from ChatGPT)
 Description: Private visit lifecycle, revision checks and exercise attachment.
-Revision: 1.2.0 | Created 2026-12-17 | Modified 2026-12-18 */
+Revision: 1.3.0 | Created 2026-12-17 | Modified 2026-12-18 */
 declare(strict_types=1);
 
 const WORKOUT_VISIT_IDLE_SECONDS = 7200;
@@ -79,6 +79,27 @@ function workout_visit_view(array $v,array $entries,int $now): array {
 function workout_visit_transition(array $visits,array $entries,array $input,int $now): array {
     $action=$input['transition']??null;
     $current=workout_visit_current($visits);
+    if ($action==='create_finished') {
+        $id=$input['id']??null;$started=$input['started_at']??null;$ended=$input['ended_at']??null;
+        $duration=$input['duration_seconds']??null;$home=$input['home_workout']??null;
+        $day=workout_membership_date($input['date']??null);
+        if (!is_string($id)||!preg_match('/^[a-f0-9]{24}$/D',$id)||!is_int($started)||!is_int($ended)
+            ||$started<946598400||$ended<$started||$ended>$now||!is_int($duration)||$duration<0||$duration>86400
+            ||$day<gmdate('Y-m-d',$started-86400)||$day>gmdate('Y-m-d',$started+86400)||!is_bool($home))
+            throw new InvalidArgumentException('Check the backdated visit date, start, end, elapsed time and location.');
+        $fingerprint=hash('sha256',json_encode([$day,$started,$ended,$duration,$home],JSON_THROW_ON_ERROR));
+        $existing=workout_visit_find($visits,$id);
+        if ($existing!==null) {
+            if (!hash_equals($existing['manual_creation']??'', $fingerprint)) throw new WorkoutEditConflict('This visit request was already used with different details.');
+            return $visits;
+        }
+        // Do not shadow a standalone batch's ID or an unknown legacy visit ID.
+        foreach($entries as $entry) if (($entry['visit_id']??null)===$id) throw new WorkoutEditConflict('This ID is already in workout history.');
+        $visits[]=['id'=>$id,'revision'=>1,'date'=>$day,'home_workout'=>$home,'status'=>'finished',
+            'started_at'=>$started,'last_activity'=>$ended,'running_since'=>null,'elapsed_seconds'=>$duration,
+            'ended_at'=>$ended,'history'=>[],'manual_creation'=>$fingerprint];
+        return $visits;
+    }
     if ($action==='start') {
         if ($current!==null) throw new WorkoutEditConflict('A visit is already open. Reload and continue that visit.');
         $day=workout_membership_date($input['date']??null);
@@ -92,7 +113,7 @@ function workout_visit_transition(array $visits,array $entries,array $input,int 
             'elapsed_seconds'=>0,'ended_at'=>null,'history'=>[]];
         return $visits;
     }
-    if (!in_array($action,['pause','resume','finish','correct_duration','correct_visit','restore_visit'],true)) throw new InvalidArgumentException('Unknown visit action.');
+    if (!in_array($action,['pause','resume','finish','correct_duration','correct_visit','restore_visit','correct_open'],true)) throw new InvalidArgumentException('Unknown visit action.');
     $id=$input['id']??null;$revision=$input['revision']??null;
     if (!is_string($id)||!is_int($revision)) throw new InvalidArgumentException('Missing visit revision.');
     foreach ($visits as $i=>$v) {
@@ -104,6 +125,14 @@ function workout_visit_transition(array $visits,array $entries,array $input,int 
         if ($action==='correct_duration') {
             if ($v['status']!=='finished'||$duration===null) throw new InvalidArgumentException('Finish the visit before correcting its duration.');
             $v['elapsed_seconds']=$duration;
+        } elseif ($action==='correct_open') {
+            if ($v['status']!=='paused') throw new WorkoutEditConflict('Pause the visit before correcting its running time.');
+            $started=$input['started_at']??null;$date=workout_membership_date($input['date']??null);
+            if (!is_int($started)||$started<946598400||$started>$now||$duration===null
+                ||$date<gmdate('Y-m-d',$started-86400)||$date>gmdate('Y-m-d',$started+86400))
+                throw new InvalidArgumentException('Check the visit start and elapsed duration.');
+            $v['started_at']=$started;$v['date']=$date;$v['elapsed_seconds']=$duration;
+            $v['last_activity']=max($started,$v['last_activity']);
         } elseif ($action==='correct_visit') {
             if ($v['status']!=='finished') throw new WorkoutEditConflict('Finish the visit before editing its history.');
             $started=$input['started_at']??null;
@@ -162,4 +191,70 @@ function workout_visit_attach(array $visits, string $id, array $saved, array $en
     }
     unset($row);
     return $saved;
+}
+
+/** Explicitly move selected existing records into a finished visit. No inferred merges. */
+function workout_visit_reassign(array $records,array $visits,array $input): array {
+    $id=$input['id']??null;$revision=$input['revision']??null;$selected=$input['entries']??null;
+    if (!is_string($id)||!is_int($revision)||!is_array($selected)||!array_is_list($selected)||count($selected)<1||count($selected)>100)
+        throw new InvalidArgumentException('Choose a finished visit and 1–100 existing exercises.');
+    $visit=workout_visit_find($visits,$id);
+    if ($visit===null||$visit['status']!=='finished'||$visit['revision']!==$revision) throw new WorkoutEditConflict('The target finished visit changed. Reload and review.');
+    $wanted=[];
+    foreach($selected as $item) {
+        if (!is_array($item)||array_is_list($item)) throw new InvalidArgumentException('Invalid exercise selection.');
+        $entryId=$item['id']??null;$expected=$item['revision']??null;
+        if (!is_string($entryId)||!preg_match('/^[a-f0-9]{24}$/D',$entryId)||!is_string($expected)||!preg_match('/^[a-f0-9]{64}$/D',$expected)||isset($wanted[$entryId]))
+            throw new InvalidArgumentException('Invalid or duplicate exercise selection.');
+        $wanted[$entryId]=$expected;
+    }
+    $seen=[];
+    foreach($records as $i=>$record) {
+        $entryId=$record['id']??null;
+        if (!is_string($entryId)||!isset($wanted[$entryId])) continue;
+        if (isset($seen[$entryId])||!hash_equals(workout_record_revision($record),$wanted[$entryId])||!empty($record['deleted_at']))
+            throw new WorkoutEditConflict('A selected exercise changed elsewhere. Reload and review all selections.');
+        $seen[$entryId]=true;
+        if (($record['visit_id']??null)===$id) continue;
+        $source=is_string($record['visit_id']??null)?workout_visit_find($visits,$record['visit_id']):null;
+        if ($source!==null&&$source['status']!=='finished') throw new WorkoutEditConflict('Finish the source visit before moving its exercises.');
+        $previous=$record;unset($previous['edit_history']);
+        $history=$record['edit_history']??[];
+        if (!is_array($history)) throw new RuntimeException('Invalid workout edit history.');
+        $history[]=['edited_at'=>gmdate('c'),'action'=>'visit_reassign','previous'=>$previous];
+        $record['visit_id']=$id;
+        // Live set receipts remain available for retries, but the moved record must
+        // not create a second mutable live-strength group for the same exercise.
+        if (($record['live_strength']??false)===true) $record['live_strength']=false;
+        $record['edit_history']=$history;$record['updated_at']=gmdate('c');
+        $records[$i]=$record;
+    }
+    if (count($seen)!==count($wanted)) throw new WorkoutEditConflict('One or more exercises no longer exist. No exercises were moved.');
+    return $records;
+}
+
+/** Undo the latest explicit move, not any subsequent measurement edits. */
+function workout_visit_restore_assignment(array $records,array $visits,array $input): array {
+    $id=$input['entry_id']??null;$revision=$input['expected_revision']??null;
+    if (!is_string($id)||!preg_match('/^[a-f0-9]{24}$/D',$id)||!is_string($revision)||!preg_match('/^[a-f0-9]{64}$/D',$revision))
+        throw new InvalidArgumentException('Choose an exercise and its current revision.');
+    foreach($records as $i=>$record) {
+        if (($record['id']??null)!==$id) continue;
+        if (!hash_equals(workout_record_revision($record),$revision)) throw new WorkoutEditConflict('This exercise changed elsewhere.');
+        $history=$record['edit_history']??[];
+        $last=$history[array_key_last($history)]??null;
+        if (($last['action']??null)!=='visit_reassign'||!is_array($last['previous']??null))
+            throw new WorkoutEditConflict('The latest edit is not an exercise reassignment.');
+        $prior=$last['previous'];
+        $source=is_string($prior['visit_id']??null)?workout_visit_find($visits,$prior['visit_id']):null;
+        if ($source!==null&&$source['status']!=='finished') throw new WorkoutEditConflict('Finish the original visit before restoring the assignment.');
+        $previous=$record;unset($previous['edit_history']);
+        foreach(['visit_id','live_strength'] as $field) {
+            if (array_key_exists($field,$prior)) $record[$field]=$prior[$field];else unset($record[$field]);
+        }
+        $history[]=['edited_at'=>gmdate('c'),'action'=>'visit_reassign_restore','previous'=>$previous];
+        $record['edit_history']=$history;$record['updated_at']=gmdate('c');
+        $records[$i]=$record;return $records;
+    }
+    throw new WorkoutEditConflict('Exercise not found.');
 }

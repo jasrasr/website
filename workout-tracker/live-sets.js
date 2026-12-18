@@ -1,79 +1,167 @@
 /* File Name: live-sets.js
 Author: Jason Lamb (with help from ChatGPT)
-Description: Immediate strength logging and exact-payload retries.
-Revision: 1.0.0 | Created/modified 2026-12-18 */
+Description: Immediate set logging, audited inline correction, rest defaults and persistent exact retries.
+Revision: 1.1.0 | Created/modified 2026-12-18 */
 'use strict';
 const WorkoutLiveSets=(()=>{
- function request(visitId,operationId,exercise,reps,weight,note,time,offset){
-  const name=exercise.trim().toLowerCase();
-  if(!/^[a-z0-9][a-z0-9 _-]{1,79}$/.test(name))throw Error('Enter an exercise name of 2–80 characters.');
+ function values(reps,weight,note){
   const count=Number(reps),load=weight.trim()===''?null:Number(weight);
   if(!Number.isInteger(count)||count<1||count>1000)throw Error('Enter 1–1000 repetitions.');
   if(load!==null&&(!Number.isFinite(load)||load<0||load>10000))throw Error('Enter a valid weight or leave it blank.');
   if(note.length>120)throw Error('Set note must be 120 characters or fewer.');
-  return {visit_id:visitId,operation_id:operationId,exercise:name,time_local:time,utc_offset:offset,
-   set:{reps:count,weight_lb:load,note:note.trim()}};
+  return {reps:count,weight_lb:load,note:note.trim()};
+ }
+ function request(visitId,operationId,exercise,reps,weight,note,time,offset,rest){
+  const name=exercise.trim().toLowerCase();
+  if(!/^[a-z0-9][a-z0-9 _-]{1,79}$/.test(name))throw Error('Enter an exercise name of 2–80 characters.');
+  const result={visit_id:visitId,operation_id:operationId,exercise:name,time_local:time,utc_offset:offset,set:values(reps,weight,note)};
+  if(rest!==undefined){
+   const n=Number(rest);
+   if(!Number.isInteger(n)||n<15||n>600)throw Error('Rest must be 15–600 whole seconds.');
+   result.rest_seconds=n;
+  }
+  return result;
+ }
+ function correction(entry,index,operation,reps,weight,note){
+  return {visit_id:entry.visit_id,entry_id:entry.id,expected_revision:entry._revision,set_index:index,operation_id:operation,set:values(reps,weight,note)};
  }
  function summaries(entries,visitId){
-  return entries.filter(e=>e.visit_id===visitId&&e.live_strength===true)
+  return entries.filter(e=>e.visit_id===visitId&&e.live_strength===true&&!e.deleted_at)
    .map(e=>({exercise:e.exercise,sets:Array.isArray(e.sets_detail)?e.sets_detail.length:0}));
  }
- return {request,summaries};
+ function restDefault(entries,name){
+  const matching=entries.filter(e=>e.exercise===name.trim().toLowerCase()&&Number.isInteger(e.live_rest_seconds)&&e.live_rest_seconds>=15&&e.live_rest_seconds<=600&&!e.deleted_at);
+  return matching.reduce((last,e)=>!last||(e.live_rest_at??0)>=(last.live_rest_at??0)?e:last,null)?.live_rest_seconds??90;
+ }
+ return {request,correction,summaries,restDefault};
 })();
 if(typeof module==='object'&&module.exports)module.exports=WorkoutLiveSets;
 const WorkoutLiveSetsUI=(()=>{
- let current=null,pending=null,busy=false,send=null,refresh=null,rows=[],autoRest=false;
+ let current=null,pending=null,busy=false,send=null,refresh=null,rows=[],scope=null,recovering=false,reconnect=false;
  const el=id=>document.getElementById(id);
- const fieldIds=['liveSetExercise','liveSetReps','liveSetWeight','liveSetNote','liveSetAutoRest'];
+ const fieldIds=['liveSetExercise','liveSetReps','liveSetWeight','liveSetNote','liveSetAutoRest','liveSetRest'];
+ const outbox=()=>typeof WorkoutOutbox!=='undefined'&&scope?WorkoutOutbox:null;
+ const op=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+ function restPreset(){el('liveSetRest').value=String(WorkoutLiveSets.restDefault(rows,el('liveSetExercise').value));}
+ function editFields(entry,index,set){
+  const box=document.createElement('div');box.className='live-set-edit';
+  const title=document.createElement('strong');title.textContent=entry.exercise+' · Set '+(index+1);box.append(title);
+  const controls=[];
+  for(const [label,type,value,min,max,step] of [['Reps','number',set.reps,1,1000,1],['Weight (lb)','number',set.weight_lb,0,10000,.001],['Note','text',set.note??'',null,null,null]]){
+   const wrap=document.createElement('label');wrap.className='field';
+   const caption=document.createElement('span');caption.textContent=label;
+   const input=document.createElement('input');input.type=type;input.value=String(value??'');input.disabled=busy||!!pending||recovering;
+   if(type==='number'){input.min=String(min);input.max=String(max);input.step=String(step);input.inputMode=step===1?'numeric':'decimal';}else input.maxLength=120;
+   controls.push(input);wrap.append(caption,input);box.append(wrap);
+  }
+  for(const control of controls)control.addEventListener('change',()=>{
+   if(busy||pending||recovering)return;
+   try{
+    const request=WorkoutLiveSets.correction(entry,index,op(),...controls.map(input=>input.value));
+    const old={reps:Number(set.reps),weight_lb:set.weight_lb==null?null:Number(set.weight_lb),note:set.note??''};
+    if(JSON.stringify(request.set)===JSON.stringify(old))return;
+    submit({kind:'correct_live_set',request,autoRest:false});
+   }catch(e){el('liveSetStatus').textContent=e.message;render();}
+  });
+  return box;
+ }
  function render(){
   el('liveSetsPanel').hidden=!current&&!pending;
-  for(const id of fieldIds)el(id).disabled=busy||!!pending;
-  el('liveSetSave').disabled=busy||(!current&&!pending);
-  el('liveSetSave').textContent=busy?'Saving set…':pending?'Retry same set':'Log set';
-  el('liveSetDiscard').hidden=!pending||busy;
+  for(const id of fieldIds)el(id).disabled=busy||!!pending||recovering;
+  el('liveSetSave').disabled=busy||recovering||(!current&&!pending);
+  el('liveSetSave').textContent=busy?'Saving set…':recovering?'Checking pending set…':pending?'Retry same set':'Log set';
+  el('liveSetDiscard').hidden=!pending||busy||recovering;
   const list=el('liveSetSummary');list.replaceChildren();
   for(const summary of WorkoutLiveSets.summaries(rows,current?.id)){
    const li=document.createElement('li');li.textContent=summary.exercise+' · '+summary.sets+' saved set'+(summary.sets===1?'':'s');list.append(li);
   }
+  const edits=el('liveSetEditRows');edits.replaceChildren();
+  if(current&&!busy&&!pending&&!recovering&&el('liveSetCorrections').open){
+   for(const entry of rows.filter(e=>e.visit_id===current.id&&e.live_strength===true&&e._revision&&!e.deleted_at)){
+    (entry.sets_detail||[]).forEach((set,index)=>edits.append(editFields(entry,index,set)));
+   }
+  }
+ }
+ async function recover(account){
+  const db=outbox();if(!db)return;
+  recovering=true;render();
+  try{
+   const saved=await db.read(account);
+   if(scope!==account)return;
+   if(saved?.request?.operation_id&&['log_live_set','correct_live_set'].includes(saved.kind)){
+    pending=saved;el('liveSetStatus').textContent='Recovering an unconfirmed set from this account.';
+   }
+  }catch(e){if(scope===account)el('liveSetStatus').textContent='Browser recovery storage unavailable. Saves can still be retried while this tab stays open.';}
+  finally{if(scope===account){recovering=false;render();if(pending)submit();}}
  }
  function load(data){
+  const next=data.account_scope??null,changed=next!==scope;
+  if(changed){scope=next;pending=null;recovering=false;busy=false;}
   current=Array.isArray(data.visits)?data.visits.find(v=>v.status!=='finished')||null:null;
   rows=data.entries||[];render();
+  if(changed){restPreset();if(scope)recover(scope);}
+  if(reconnect){reconnect=false;if(pending&&!busy&&!recovering)submit();}
  }
- async function submit(){
-  if(busy||(!current&&!pending))return;
+ async function submit(newRecord=null){
+  if(busy||recovering||(!current&&!pending))return;
   if(!pending){
-   if(current.stale){el('liveSetStatus').textContent='Resume the forgotten visit first.';return;}
-   try{
-    const operation=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
-    pending=WorkoutLiveSets.request(current.id,operation,el('liveSetExercise').value,el('liveSetReps').value,
-     el('liveSetWeight').value,el('liveSetNote').value,localTime(),offset());
-    autoRest=el('liveSetAutoRest').checked;
-   }catch(e){el('liveSetStatus').textContent=e.message;return;}
+   if(newRecord&&newRecord.kind==='correct_live_set')pending=newRecord;
+   else {
+    if(current.stale){el('liveSetStatus').textContent='Resume the forgotten visit first.';return;}
+    try{
+     const request=WorkoutLiveSets.request(current.id,op(),el('liveSetExercise').value,el('liveSetReps').value,
+      el('liveSetWeight').value,el('liveSetNote').value,localTime(),offset(),el('liveSetRest').value||'90');
+     pending={kind:'log_live_set',request,autoRest:el('liveSetAutoRest').checked};
+    }catch(e){el('liveSetStatus').textContent=e.message;return;}
+   }
   }
-  const request=pending;
+  const account=scope,db=outbox();let record=pending,storageWarning='';
   busy=true;render();el('liveSetStatus').textContent='Saving set…';
   try{
-   const result=await send(request);
+   if(db){
+    try{
+     const claimed=await db.claim(account,record);
+     if(scope!==account)return;
+     if(claimed.request.operation_id!==record.request.operation_id){
+      pending=claimed;el('liveSetStatus').textContent='Another tab has an unconfirmed set. Retry it before logging a new one.';return;
+     }
+    }catch(e){storageWarning=' Browser recovery storage is unavailable; keep this tab open if the save fails.';}
+   }
+   const result=await send(record.request,record.kind,account);
+   if(scope!==account)return;
+   if(db)try{await db.clear(account,record.request.operation_id);}catch(e){storageWarning=' Saved on server; browser receipt may be retried safely.';}
+   if(scope!==account)return;
    pending=null;
    const index=rows.findIndex(e=>e.id===result.entry.id);
    if(index<0)rows=[...rows,result.entry];else rows=rows.map((e,i)=>i===index?result.entry:e);
-   el('liveSetNote').value='';
-   el('liveSetStatus').textContent=result.duplicate?'Set already saved — no duplicate added.':'Set saved.';
-   if(autoRest&&current?.id===request.visit_id&&typeof WorkoutRestUI!=='undefined')WorkoutRestUI.startAfterSet(request.visit_id);
+   if(record.kind==='log_live_set')el('liveSetNote').value='';
+   el('liveSetStatus').textContent=(result.duplicate?'Set already saved — no duplicate added.':record.kind==='correct_live_set'?'Set correction saved.':'Set saved.')+storageWarning;
+   if(record.autoRest&&current?.id===record.request.visit_id&&typeof WorkoutRestUI!=='undefined')WorkoutRestUI.startAfterSet(record.request.visit_id,record.request.rest_seconds);
    await refresh();
   }catch(e){
-   el('liveSetStatus').textContent=e.message+' Retry the same set to avoid a duplicate.';
-  }finally{busy=false;render();}
+   if(scope===account)el('liveSetStatus').textContent=e.message+' Retry the same set to avoid a duplicate.'+storageWarning;
+  }finally{if(scope===account){busy=false;render();}}
  }
  function init(post,reload){
   send=post;refresh=reload;
   el('liveSetForm').addEventListener('submit',event=>{event.preventDefault();submit();});
+  el('liveSetExercise').addEventListener('change',restPreset);
+  el('liveSetCorrections').addEventListener('toggle',render);
   el('liveSetDiscard').addEventListener('click',async()=>{
    if(!pending||busy)return;
-   if(!window.confirm('Discard this retry? If the first request reached the server, the set is already saved. Check the refreshed history before logging it again.'))return;
-   pending=null;el('liveSetStatus').textContent='Retry discarded. Check saved workout history before logging again.';
-   await refresh();render();
+   if(!window.confirm('Discard this retry? If the request reached the server, the set is already saved. Check refreshed history before logging it again.'))return;
+   const account=scope,record=pending,db=outbox();busy=true;render();
+   try{
+    if(db)await db.clear(account,record.request.operation_id);
+    if(scope!==account)return;
+    pending=null;el('liveSetStatus').textContent='Retry discarded. Check saved workout history before logging again.';
+    await refresh();
+   }catch(e){el('liveSetStatus').textContent='Could not discard recovery receipt. Retry or check browser storage.';}
+   finally{if(scope===account){busy=false;render();}}
+  });
+  if(typeof window.addEventListener==='function')window.addEventListener('online',()=>{if(pending){reconnect=true;refresh();}});
+  document.querySelector?.('.logout-form')?.addEventListener('submit',event=>{
+   if((pending||busy||recovering)&&!window.confirm('A set may be unconfirmed. Sign out anyway? Pending browser recovery requires signing back into this same account.'))event.preventDefault();
   });
  }
  return {init,load};

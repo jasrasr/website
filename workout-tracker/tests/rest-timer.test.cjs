@@ -9,3 +9,6 @@ state=t.transition(state,'tick',146000);assert.equal(state.status,'done');assert
 state=t.transition(state,'reset',150000,120);assert.equal(state.remaining,120);assert.equal(state.status,'ready');
 assert(t.valid(state));assert(!t.valid({status:'running',remaining:20,deadline:null}));
 console.log('Passed rest countdown, background elapsed time, pause, extend, reset and validation.');
+state=t.transition(state,'start',160000,120);
+state=t.transition(state,'skip',161000,120);
+assert.equal(state.status,'done');assert.equal(t.remaining(state,161000),0);

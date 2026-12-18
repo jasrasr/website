@@ -40,3 +40,21 @@ conflict(fn()=>workout_log_live_set([],[],$input,$now+60));
 conflict(fn()=>workout_log_live_set($second['records'],$visits,array_replace($input,['operation_id'=>str_repeat('f',32)]),$now+14000));
 try{workout_log_live_set([],$visits,array_replace($input,['set'=>['reps'=>0]]),$now+60);throw new RuntimeException('Invalid reps accepted.');}catch(InvalidArgumentException $e){}
 echo "Passed live set grouping, replay, payload conflict, edits, totals, inactivity, isolation and finish.\n";
+
+// Inline corrections are audited and revision-checked, never append another set,
+// and retain their own replay receipt independently of subsequent edits.
+$withRest=workout_log_live_set([$legacy],$visits,array_replace($input,['rest_seconds'=>150]),$now+60);
+check($withRest['entry']['live_rest_seconds']===150,'Rest preset persisted per exercise');
+check(workout_log_live_set($withRest['records'],$visits,array_replace($input,['rest_seconds'=>150]),$now+61)['duplicate'],'Rest preset replay');
+$entry=$withRest['entry'];
+$correction=['entry_id'=>$entry['id'],'visit_id'=>$id,'expected_revision'=>workout_record_revision($entry),
+ 'operation_id'=>str_repeat('9',32),'set_index'=>0,'set'=>['reps'=>11,'weight_lb'=>76,'note'=>'corrected']];
+$fixed=workout_correct_live_set($withRest['records'],$visits,$correction,$now+62);
+check($fixed['records'][0]===$legacy&&count($fixed['entry']['sets_detail'])===1,'Only intended set changed');
+check($fixed['entry']['sets_detail'][0]['reps']===11&&count($fixed['entry']['edit_history'])===1,'Audit retained');
+check($fixed['entry']['live_set_at']===$entry['live_set_at'],'Correction does not extend timer');
+check(workout_correct_live_set($fixed['records'],$finished,$correction,$now+9000)['duplicate'],'Correction replay after finish');
+conflict(fn()=>workout_correct_live_set($fixed['records'],$visits,array_replace($correction,['operation_id'=>str_repeat('8',32)]),$now+63));
+conflict(fn()=>workout_correct_live_set($fixed['records'],$visits,array_replace($correction,['set'=>['reps'=>12]]),$now+63));
+check(workout_log_live_set($fixed['records'],$visits,array_replace($input,['rest_seconds'=>150]),$now+64)['duplicate'],'Original logging receipt survives correction');
+echo "Passed audited inline corrections, conflicts, preserved operation receipts and rest presets.\n";

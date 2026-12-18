@@ -2,10 +2,10 @@
 /* File Name: index.php
 Author: Jason Lamb (with help from ChatGPT)
 Description: Authenticated workout dashboard and JSON API.
-Revision: 2.2.3
+Revision: 2.2.4
 Created Date: 2026-10-21
 Modified Date: 2026-12-18
-Changelog: 2.2.3 - Past visit corrections, attachments and configurable visit inactivity. 2.2.2 - Immediate duplicate-safe live set logging and optional automatic rest. 2.2.1 - Silent rest countdown. 2.2.0 - Persistent visit lifecycle and exercise attachment. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Add independently filtered all-exercise workout minutes and cumulative time graph. 1.9.0 - Show more actual workout dates and keep chart axes clear of data markers. 1.8.1 - Guard paid AI with configurable request quotas without interrupting free workout entry. 1.8.0 - Parse MM:SS accurately, add a seconds field and show per-workout and running totals. 1.7.0 - Multiple photos on saved workouts, secure User Management navigation and shared sign-out. 1.6.0 - Add rolling and since-first attendance with weekday-only rates and workout streaks. 1.5.1 - Add optional heart rate (BPM) to parsing, manual entry, editing, AI fallback and trends. 1.5.0 - Authenticated workout detail/photo viewing and read-only user backup ZIP. 1.4.0 - Backward-compatible calories, configurable metrics and detailed weightlifting sets; closes #128. 1.3.2 - Mobile input layout and context-sensitive exercise measurements (display only, no storage changes). 1.3.1 - Bust cached JavaScript and mark Edit button UI repair. 1.3.0 - Edit prior entries safely, optional tracking tags, treadmill incline and retained edit history. 1.2.0 - Add explicit optional AI retry with private config and multi-exercise validation. 1.1.0 - No-key text parsing and atomic multi-exercise logging. 1.0.1 - Use framework JsonStore for private entries. 1.0.0 - Initial release. */
+Changelog: 2.2.4 - Complete visit workflow, inline set edits and persistent failed-save recovery. 2.2.3 - Past visit corrections, attachments and configurable visit inactivity. 2.2.2 - Immediate duplicate-safe live set logging and optional automatic rest. 2.2.1 - Silent rest countdown. 2.2.0 - Persistent visit lifecycle and exercise attachment. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Add independently filtered all-exercise workout minutes and cumulative time graph. 1.9.0 - Show more actual workout dates and keep chart axes clear of data markers. 1.8.1 - Guard paid AI with configurable request quotas without interrupting free workout entry. 1.8.0 - Parse MM:SS accurately, add a seconds field and show per-workout and running totals. 1.7.0 - Multiple photos on saved workouts, secure User Management navigation and shared sign-out. 1.6.0 - Add rolling and since-first attendance with weekday-only rates and workout streaks. 1.5.1 - Add optional heart rate (BPM) to parsing, manual entry, editing, AI fallback and trends. 1.5.0 - Authenticated workout detail/photo viewing and read-only user backup ZIP. 1.4.0 - Backward-compatible calories, configurable metrics and detailed weightlifting sets; closes #128. 1.3.2 - Mobile input layout and context-sensitive exercise measurements (display only, no storage changes). 1.3.1 - Bust cached JavaScript and mark Edit button UI repair. 1.3.0 - Edit prior entries safely, optional tracking tags, treadmill incline and retained edit history. 1.2.0 - Add explicit optional AI retry with private config and multi-exercise validation. 1.1.0 - No-key text parsing and atomic multi-exercise logging. 1.0.1 - Use framework JsonStore for private entries. 1.0.0 - Initial release. */
 declare(strict_types=1);
 require_once dirname(__DIR__) . '/1-Framework/bootstrap.php';
 require_once __DIR__ . '/parse.php';
@@ -21,6 +21,7 @@ require_once __DIR__ . '/live-sets.php';
 $auth = \Jasr\Framework\SharedIdentity::connect();
 $user = $auth->requireProject('workout-tracker', $_SERVER['REQUEST_METHOD'] === 'POST' ? 'member' : 'viewer', isset($_GET['api']));
 $uid = (string)$user['id'];
+$accountScope=hash('sha256','workout-outbox:'.$uid);
 $root = __DIR__ . '/storage';
 if (!is_dir($root) && !mkdir($root, 0700, true) && !is_dir($root)) { http_response_code(500); exit('Storage unavailable'); }
 $path = $root . '/' . hash('sha256', $uid) . '.json';
@@ -99,7 +100,7 @@ if (isset($_GET['api'])) {
             } catch (Throwable $e) {
                 $visitData=['visits_error'=>'Visit timer unavailable. Existing exercise history remains readable.'];
             }
-            reply(200,['entries'=>$records,'csrf'=>$auth->csrf(),'ai_available'=>workoutAiConfig()!==null,'backup_available'=>class_exists(ZipArchive::class)]+$membershipData+$visitData);
+            reply(200,['entries'=>$records,'account_scope'=>$accountScope,'csrf'=>$auth->csrf(),'ai_available'=>workoutAiConfig()!==null,'backup_available'=>class_exists(ZipArchive::class)]+$membershipData+$visitData);
         }
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') reply(405, ['error'=>'Method not allowed']);
         $csrf = $_POST['csrf'] ?? '';
@@ -124,17 +125,34 @@ if (isset($_GET['api'])) {
             reply(200,['saved'=>true]);
         }
 
-        if ($action === 'log_live_set') {
+        if ($action === 'reassign_visit_entries' || $action === 'restore_visit_assignment') {
+            $encoded=$_POST['visit']??null;
+            if (!is_string($encoded)||strlen($encoded)>20000) reply(422,['error'=>'Invalid reassignment request.']);
+            $input=json_decode($encoded,true);
+            if (!is_array($input)||array_is_list($input)) reply(422,['error'=>'Select existing exercise records.']);
+            try {
+                workout_visit_guard($visitsPath,static function() use ($visitsPath,$path,$input,$action):void {
+                    $visits=workout_visit_read($visitsPath);
+                    \Jasr\Framework\JsonStore::update($path,static fn(array $records):array=>$action==='restore_visit_assignment'?workout_visit_restore_assignment($records,$visits,$input):workout_visit_reassign($records,$visits,$input));
+                });
+            } catch (InvalidArgumentException $e) { reply(422,['error'=>$e->getMessage()]); }
+            catch (WorkoutEditConflict $e) { reply(409,['error'=>$e->getMessage()]); }
+            reply(200,['saved'=>true]);
+        }
+
+        if ($action === 'log_live_set' || $action === 'correct_live_set') {
+            if (isset($_POST['account_scope'])&&(!is_string($_POST['account_scope'])||!hash_equals($accountScope,$_POST['account_scope']))) reply(409,['error'=>'Sign in to the original account to replay this set.']);
+            if ($action==='correct_live_set'&&!isset($_POST['account_scope'])) reply(422,['error'=>'Missing workout account scope.']);
             $encoded=$_POST['set']??null;
             if (!is_string($encoded)||strlen($encoded)>4000) reply(422,['error'=>'Invalid live set request.']);
             $input=json_decode($encoded,true);
             if (!is_array($input)||array_is_list($input)) reply(422,['error'=>'Invalid live set details.']);
             try {
-                $result=workout_visit_guard($visitsPath,static function() use ($visitsPath,$path,$input):array {
+                $result=workout_visit_guard($visitsPath,static function() use ($visitsPath,$path,$input,$action):array {
                     $visits=workout_visit_read($visitsPath);
                     $result=null;
-                    \Jasr\Framework\JsonStore::update($path,static function(array $records) use ($visits,$input,&$result):array {
-                        $result=workout_log_live_set($records,$visits,$input,time());
+                    \Jasr\Framework\JsonStore::update($path,static function(array $records) use ($visits,$input,&$result,$action):array {
+                        $result=$action==='correct_live_set'?workout_correct_live_set($records,$visits,$input,time()):workout_log_live_set($records,$visits,$input,time());
                         return $result['records'];
                     });
                     return $result;
@@ -455,23 +473,24 @@ if (isset($_GET['api'])) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08141f">
 <title>Workout Tracker · Keep moving</title>
-<link rel="stylesheet" href="app.css?v=2.2.3">
+<link rel="stylesheet" href="app.css?v=2.2.4">
 <script src="advanced.js?v=1.4.0" defer></script>
 <script src="attendance.js?v=2.1.0" defer></script>
 <script src="duration-trends.js?v=2.0.0" defer></script>
 <script src="membership.js?v=1.1.0" defer></script>
 <script src="membership-ui.js?v=1.1.0" defer></script>
-<script src="rest-timer.js?v=1.1.0" defer></script>
-<script src="visits.js?v=1.2.0" defer></script>
-<script src="live-sets.js?v=1.0.0" defer></script>
-<script src="app.js?v=2.2.2" defer></script>
+<script src="rest-timer.js?v=1.2.0" defer></script>
+<script src="visits.js?v=1.3.0" defer></script>
+<script src="live-outbox.js?v=1.0.0" defer></script>
+<script src="live-sets.js?v=1.1.0" defer></script>
+<script src="app.js?v=2.2.4" defer></script>
 </head>
 <body><main>
 <header class="hero">
  <div><div class="eyebrow">Personal fitness · Your pace</div>
   <h1>Keep moving.</h1>
   <p class="subtitle">Every session counts. Progress happens one workout at a time.</p>
-  <p class="version">Workout Tracker v2.2.3 · Updated December 18, 2026</p>
+  <p class="version">Workout Tracker v2.2.4 · Updated December 18, 2026</p>
  </div>
  <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 25h9l6-11 9 22 7-14h11"/></svg></div>
  <nav class="account-nav" aria-label="Account navigation">
@@ -595,6 +614,29 @@ if (isset($_GET['api'])) {
     <p class="footnote">Correcting the start updates the visit's membership date; attached exercises keep their original dates and measurements. Elapsed time is independent of start/end to account for pauses.</p>
     <div class="visit-buttons"><button type="button" id="visitCorrect" class="primary">Save visit correction</button><button type="button" id="visitRestore" class="secondary-action" hidden>Undo last correction</button><button type="button" id="visitReloadHistory" class="secondary-action">Reload selected visit</button></div>
    </details>
+   <details id="visitOpenCorrection" hidden><summary>Correct paused visit time</summary>
+    <label class="field"><span>Start (local time)</span><input id="visitOpenStart" type="datetime-local" step="1"></label>
+    <label class="field"><span>Elapsed minutes (excluding pauses)</span><input id="visitOpenDuration" type="number" min="0" max="1440" step="any"></label>
+    <button id="visitOpenSave" type="button" class="primary">Save paused visit time</button>
+   </details>
+   <details id="visitManual"><summary>Add a past visit</summary>
+    <div class="field-grid">
+     <label class="field full"><span>Start (local time)</span><input id="manualVisitStart" type="datetime-local" step="1"></label>
+     <label class="field full"><span>End (local time)</span><input id="manualVisitEnd" type="datetime-local" step="1"></label>
+     <label class="field full"><span>Elapsed minutes (excluding pauses)</span><input id="manualVisitDuration" type="number" min="0" max="1440" step="any"></label>
+    </div>
+    <label class="membership-home"><input type="checkbox" id="manualVisitHome"> Home workout</label>
+    <p class="footnote">Creates one finished visit, even with no exercises. Move existing exercises to it below if needed.</p>
+    <div class="visit-buttons"><button id="manualVisitSave" class="primary" type="button">Add finished visit</button><button id="manualVisitDiscard" class="secondary-action" type="button" hidden>Discard retry</button></div>
+   </details>
+   <details id="visitRegroup" hidden><summary>Move existing exercises into a finished visit</summary>
+    <label class="field"><span>Target finished visit</span><select id="regroupVisit"></select></label>
+    <label class="field"><span>Filter original exercise date</span><input id="regroupDate" type="date"></label>
+    <p class="footnote">Original dates, session IDs, measurements and photos remain unchanged. The target visit controls gym cost. Empty recorded visits still count; review both visits after moving exercises.</p>
+    <div id="regroupEntries"></div>
+    <button type="button" id="regroupSave" class="primary">Move selected exercises</button>
+   </details>
+   <button id="visitRefresh" class="secondary-action" type="button">Refresh from server</button>
    <p id="visitFeedback" role="status" aria-live="polite"></p>
    <section id="liveSetsPanel" class="rest-panel" hidden aria-labelledby="liveSetsTitle">
     <h3 id="liveSetsTitle">Log completed strength sets</h3>
@@ -605,6 +647,7 @@ if (isset($_GET['api'])) {
       <label class="field"><span>Weight (lb, optional)</span><input id="liveSetWeight" type="number" inputmode="decimal" min="0" max="10000" step="0.001"></label>
       <label class="field full"><span>Set note (optional)</span><input id="liveSetNote" maxlength="120"></label>
      </div>
+     <label class="field"><span>Rest for this exercise (seconds, saved with set)</span><input id="liveSetRest" type="number" value="90" min="15" max="600" step="1" inputmode="numeric"></label>
      <label class="membership-home"><input type="checkbox" id="liveSetAutoRest"> Start rest countdown after each saved set</label>
      <div class="visit-buttons">
       <button id="liveSetSave" type="submit" class="primary">Log set</button>
@@ -613,6 +656,7 @@ if (isset($_GET['api'])) {
     </form>
     <p id="liveSetStatus" role="status" aria-live="polite"></p>
     <ul id="liveSetSummary" class="live-set-summary" aria-label="Saved live strength exercises"></ul>
+    <details id="liveSetCorrections"><summary>Correct saved sets (autosaves on change)</summary><div id="liveSetEditRows"></div></details>
    </section>
    <section id="restPanel" class="rest-panel" hidden aria-labelledby="restTitle">
     <h3 id="restTitle">Rest timer</h3>
@@ -623,6 +667,7 @@ if (isset($_GET['api'])) {
      <button type="button" id="restPause" class="secondary-action" hidden>Pause rest</button>
      <button type="button" id="restExtend" class="secondary-action">+15 sec</button>
      <button type="button" id="restReset" class="secondary-action">Reset</button>
+     <button type="button" id="restSkip" class="secondary-action">Skip rest</button>
     </div>
     <p id="restStatus" role="status" aria-live="polite"></p>
    </section>
@@ -732,6 +777,7 @@ if (isset($_GET['api'])) {
     <button id="toggleHistory" class="secondary-action history-toggle" type="button" hidden>View all entries</button>
    </div>
    <label class="field"><span>Filter workouts and trends by tag</span><select id="historyTag"><option value="">All tags</option></select></label>
+   <div class="field-grid"><label class="field"><span>History view</span><select id="historyView"><option value="visits">By visit</option><option value="exercises">Individual exercises</option></select></label><label class="field"><span>Location</span><select id="historyLocation"><option value="all">All locations</option><option value="gym">Gym</option><option value="home">Home</option></select></label></div>
    <ul id="recent" class="recent-list"></ul>
    <section id="detailPanel" class="review workout-detail" hidden aria-labelledby="detailTitle">
     <div class="panel-head">

@@ -95,7 +95,7 @@ This is the authoritative design, not a claim that the release is implemented. D
 - First-pass scope excludes custom routine authoring/import, specialized fitness goals, email, smart-scale sync, advanced equipment availability; maintain the deferred backlog above.
 
 ### Current implementation status
-Milestone A is implemented in the feature branch. Milestone B remains in progress; see the latest checkpoint below. Milestone C is next; D–G are planned. Do not confuse a branch or passing unit tests with deployment.
+Milestone A is implemented in the feature branch. Milestone B feature implementation is complete for the active-visit slice as of v2.2.4; review and release gates remain. Milestone C is next; D–G are planned. Do not confuse a branch or passing unit tests with deployment.
 
 
 
@@ -112,3 +112,8 @@ The live strength logger now immediately persists each explicitly completed set 
 ### Milestone B checkpoint — 2026-12-18 (proposed v2.2.3)
 
 Implemented: per-visit configurable inactivity (15–480 minutes, 120 default for legacy rows; change on start/resume; latest choice preselected), arbitrary finished server-backed visit selection, revision-checked date/start/end/elapsed/location correction, audited undo of the latest correction, and explicit late exercise batch attachment to finished visits. Editing the visit anchor updates membership calculations without rewriting associated exercise records. No new storage file is needed; existing private visit backup includes the new fields and audit. Remaining B: inline per-set corrections/autosave, persistent pending-write recovery, manual/backdated visit creation and reassignment of previously saved exercises (including legacy/standalone grouping), per-exercise rest defaults, cross-device refresh. Recoverable deletion and full backup/restore acceptance remain required under the overall implementation contract. Milestone B is still open; deployment and mobile QA remain unverified.
+
+
+### Milestone B checkpoint — 2026-12-18 (proposed v2.2.4)
+
+Implemented in PR #237: inline audited set corrections on field change with revision protection and idempotent receipts; exercise-specific persisted rest countdowns, skip; account-scoped persistent IndexedDB recovery of one pending live set write with server-side scope check, same-account reauthentication, exact conditional clear and reconnect/reopen retry; manual/backdated finished visits, paused visit time correction, explicit finished-visit reassignment of selected prior exercise rows with latest-move undo, grouped exercise history and location filter, and manual/foreground cross-device refresh. Preserve IDs, measurements, photos and existing audit; no automatic production migration. Feature implementation for Milestone B is complete pending code/CI review. Scope boundaries: full offline shell, multi-operation offline queue and offline cold reopen belong to E; recoverable deletion/full import/export to D; production mobile browser and backup restoration/hosting acceptance to G. Account-specific browser receipts are not encrypted device storage and are subject to eviction. No production deployment or user data access. Review the PR after validation before merging or starting Milestone C.

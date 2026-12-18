@@ -126,6 +126,6 @@ assert.deepEqual(Array.from(duplicate,t=>t.date),['2026-11-06','2026-11-08'],
  'more than one exercise on a date gets just one date label');
 
 assert.match(html,/id="chartDateRange"/,'accessible full date range element exists');
-assert.match(html,/app\.js\?v=2\.2\.2/,'mobile browser receives updated code with cache bust');
+assert.match(html,/app\.js\?v=2\.2\.4/,'mobile browser receives updated code with cache bust');
 console.log('Passed: 320px Retina graph, four cycling date labels, axis inset, dense dates, duplicate days and unchanged totals.');
 

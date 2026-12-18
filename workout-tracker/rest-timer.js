@@ -1,7 +1,7 @@
 /* File Name: rest-timer.js
 Author: Jason Lamb (with help from ChatGPT)
 Description: Silent, timestamp-driven rest countdown with pause, extend and reset.
-Revision: 1.1.0 | Created 2026-12-17 | Modified 2026-12-18 */
+Revision: 1.2.0 | Created 2026-12-17 | Modified 2026-12-18 */
 'use strict';
 const WorkoutRestTimer=(()=>{
  function fresh(seconds=90){return {remaining:seconds,deadline:null,status:'ready'};}
@@ -18,6 +18,7 @@ const WorkoutRestTimer=(()=>{
     {remaining:Math.min(600,left+15),deadline:now+Math.min(600,left+15)*1000,status:'running'}:
     {remaining:Math.min(600,left+15),deadline:null,status:'paused'};
    case 'reset':return fresh(seconds);
+   case 'skip':return {remaining:0,deadline:null,status:'done'};
    case 'tick':return state.status==='running'&&left===0?{remaining:0,deadline:null,status:'done'}:state;
    default:return state;
   }
@@ -68,7 +69,7 @@ const WorkoutRestUI=(()=>{
   state=WorkoutRestTimer.transition(state,action,Date.now(),seconds);persist();render();
  }
  function init(){
-  for(const [id,action] of [['restStart','start'],['restPause','pause'],['restExtend','extend'],['restReset','reset']])
+  for(const [id,action] of [['restStart','start'],['restPause','pause'],['restExtend','extend'],['restReset','reset'],['restSkip','skip']])
    el(id).addEventListener('click',()=>change(action));
   el('restSeconds').addEventListener('change',()=>{
    const value=Number(el('restSeconds').value);
@@ -78,6 +79,6 @@ const WorkoutRestUI=(()=>{
   setInterval(render,250);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
  }
- function startAfterSet(id){if(id!==visitId)return;change('reset');change('start');}
+ function startAfterSet(id,preset){if(id!==visitId)return;if(Number.isInteger(preset)&&preset>=15&&preset<=600){seconds=preset;el('restSeconds').value=String(seconds);}change('reset');change('start');}
  return {init,setVisit,startAfterSet};
 })();

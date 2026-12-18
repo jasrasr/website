@@ -76,3 +76,29 @@ foreach(['date','home_workout','started_at','ended_at','elapsed_seconds','last_a
 check($restored[0]['revision']===5&&count($restored[0]['history'])===4,'Restore appends audit event');
 conflict(fn()=>workout_visit_transition($restored,[$entry],['transition'=>'restore_visit','id'=>$cid,'revision'=>5],$now+2002));
 echo "Passed configurable inactivity, older visit corrections, finished attachments, conflict checks and audited restore.\n";
+
+// Manual historical creation is retry-safe, including a second same-day visit,
+// and selected prior exercises can be moved without altering their measurements.
+$manual=['transition'=>'create_finished','id'=>str_repeat('7',24),'date'=>'2026-12-16','started_at'=>$now-86400,
+ 'ended_at'=>$now-86400+3600,'duration_seconds'=>2700,'home_workout'=>false];
+$manualVisits=workout_visit_transition($unrelated,[$entry],$manual,$now+2000);
+check(count($manualVisits)===3&&$manualVisits[2]['status']==='finished'&&$manualVisits[2]['elapsed_seconds']===2700,'Backdated finished visit created while another open');
+check(workout_visit_transition($manualVisits,[$entry],$manual,$now+2001)===$manualVisits,'Manual creation replay');
+conflict(fn()=>workout_visit_transition($manualVisits,[$entry],array_replace($manual,['duration_seconds'=>2701]),$now+2001));
+$historical=['id'=>str_repeat('d',24),'session_id'=>'legacy','date'=>'2026-12-16','exercise'=>'bike','duration_minutes'=>22,'photo'=>'private.jpg'];
+$move=['id'=>$manual['id'],'revision'=>1,'entries'=>[['id'=>$historical['id'],'revision'=>workout_record_revision($historical)]]];
+$moved=workout_visit_reassign([$historical,$entry],$manualVisits,$move);
+check($moved[0]['visit_id']===$manual['id']&&$moved[0]['session_id']===$historical['session_id']&&$moved[0]['photo']===$historical['photo'],'Stable session, picture and visit assignment');
+check($moved[0]['duration_minutes']===22&&$moved[0]['date']===$historical['date']&&$moved[1]===$entry,'Measurements and unrelated row unchanged');
+check($moved[0]['edit_history'][0]['previous']===$historical,'Original historical record audited');
+conflict(fn()=>workout_visit_reassign($moved,$manualVisits,$move));
+conflict(fn()=>workout_visit_reassign([$historical],$manualVisits,array_replace($move,['revision'=>99])));
+$openEntry=array_replace($historical,['visit_id'=>$unrelated[1]['id']]);
+conflict(fn()=>workout_visit_reassign([$openEntry],$manualVisits,array_replace($move,['entries'=>[['id'=>$openEntry['id'],'revision'=>workout_record_revision($openEntry)]]])));
+$paused=workout_visit_transition($manualVisits,[],['transition'=>'pause','id'=>$unrelated[1]['id'],'revision'=>1],$now+1950);
+$fixedOpen=workout_visit_transition($paused,[],['transition'=>'correct_open','id'=>$unrelated[1]['id'],'revision'=>2,'date'=>'2026-12-17','started_at'=>$now+1800,'duration_seconds'=>110],$now+2000);
+check($fixedOpen[1]['status']==='paused'&&$fixedOpen[1]['elapsed_seconds']===110&&$fixedOpen[1]['started_at']===$now+1800,'Correct paused timer without resuming');
+echo "Passed backdated visit creation, replay, atomic regrouping, preserved history and paused timer correction.\n";
+$undo=workout_visit_restore_assignment($moved,$manualVisits,['entry_id'=>$historical['id'],'expected_revision'=>workout_record_revision($moved[0])]);
+check(!isset($undo[0]['visit_id'])&&$undo[0]['session_id']===$historical['session_id']&&$undo[0]['photo']===$historical['photo'],'Reassignment undo restores legacy grouping');
+check($undo[0]['edit_history'][1]['action']==='visit_reassign_restore'&&$undo[1]===$entry,'Undo audit and unrelated records preserved');
