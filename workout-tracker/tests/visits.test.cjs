@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict');
+const clock=require('../visits.js'),membership=require('../membership.js');
+const active={status:'active',activity_at:1000,running_since:900,elapsed_seconds:20};
+assert.deepEqual(clock.snapshot(active,1100),{elapsed:220,stale:false});
+assert.deepEqual(clock.snapshot(active,8200),{elapsed:120,stale:true});
+assert.deepEqual(clock.snapshot({...active,status:'paused'},100000),{elapsed:20,stale:false});
+assert.equal(clock.format(3661),'01:01:01');
+const tracked=[{id:'a',date:'2026-12-17',home_workout:false},{id:'b',date:'2026-12-17',home_workout:false},{id:'c',date:'2026-12-17',home_workout:true}];
+const rows=[{visit_id:'a',date:'2026-12-17'},{visit_id:'a',date:'2026-12-18'},{visit_id:'c',date:'2026-12-17'},{visit_id:'standalone',date:'2026-12-17'}];
+assert.equal(membership.visits(rows,'date','2026-12-18',tracked).filter(v=>!v.home).length,3,'Anchored visits count once even with no exercises or changed exercise dates');
+assert.equal(membership.visits(rows,'date','2026-12-18',tracked).filter(v=>v.home).length,1,'Home excluded');
+console.log('Passed timestamp timer, pause, stale cutoff, multiple visits and membership deduplication.');
