@@ -4,7 +4,7 @@ Description: Workout quick entry, editable review, and per-exercise trends.
 Revision: 2.6.0
 Created Date: 2026-10-21
 Modified Date: 2026-12-18
-Changelog: 2.6.0 - Explicit authorized AI settings and parser consent. 2.4.0 - Load private dashboard and measurement settings. 2.3.0 - Integrate private planner and local coach. 2.2.4 - Visit-grouped history and foreground refresh; account-scoped set replay. 2.2.2 - Initialize immediate live set logging. 2.2.0 - Server-backed visit timer and attachment. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Render independent all-exercises time chart with each workout and cumulative duration. 1.9.0 - Use real mobile canvas sizing, readable X-axis workout dates and inset data markers. 1.8.0 - Keep MM:SS precise and overlay cumulative totals on each-workout charts. 1.7.0 - Multi-photo galleries and upload-after-save controls while keeping earlier uploads. 1.6.0 - Read-only workout attendance, weekday percentages and calendar/weekday streaks. 1.5.1 - Display and edit heart rate BPM with cardio-focused fields and separate trends. 1.5.0 - Add authenticated workout details/photo viewer and private backup download UI. 1.4.0 - Editable set-by-set weight/reps, custom measurements, calories and exercise-specific progress. 1.3.2 - Optimize mobile exercise fields, retain hidden measurements, and keep optional metrics near the measurements. 1.3.1 - Fix Edit button crash caused by adding an empty CSS class during form creation. 1.3.0 - Add safe entry editing, tags, incline and history filtering. 1.2.0 - Add opt-in AI retry and private config status. 1.1.0 - Local parsing without API key and multi-exercise saving. */
+Changelog: 2.6.0 - Explicit authorized AI settings, parser consent and cross-account transient draft clearing. 2.4.0 - Load private dashboard and measurement settings. 2.3.0 - Integrate private planner and local coach. 2.2.4 - Visit-grouped history and foreground refresh; account-scoped set replay. 2.2.2 - Initialize immediate live set logging. 2.2.0 - Server-backed visit timer and attachment. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Render independent all-exercises time chart with each workout and cumulative duration. 1.9.0 - Use real mobile canvas sizing, readable X-axis workout dates and inset data markers. 1.8.0 - Keep MM:SS precise and overlay cumulative totals on each-workout charts. 1.7.0 - Multi-photo galleries and upload-after-save controls while keeping earlier uploads. 1.6.0 - Read-only workout attendance, weekday percentages and calendar/weekday streaks. 1.5.1 - Display and edit heart rate BPM with cardio-focused fields and separate trends. 1.5.0 - Add authenticated workout details/photo viewer and private backup download UI. 1.4.0 - Editable set-by-set weight/reps, custom measurements, calories and exercise-specific progress. 1.3.2 - Optimize mobile exercise fields, retain hidden measurements, and keep optional metrics near the measurements. 1.3.1 - Fix Edit button crash caused by adding an empty CSS class during form creation. 1.3.0 - Add safe entry editing, tags, incline and history filtering. 1.2.0 - Add opt-in AI retry and private config status. 1.1.0 - Local parsing without API key and multi-exercise saving. */
 'use strict';
 const $=selector=>document.querySelector(selector);
 const measures=[['distance_miles','Miles'],['duration_minutes','Minutes'],['duration_seconds','Seconds (0–59)'],['speed_mph','Speed (mph)'],['incline_percent','Treadmill incline (%)'],['calories_kcal','Calories (kcal)'],['heart_rate_bpm','Heart rate (BPM)'],['reps','Reps'],['sets','Sets'],['weight_lb','Weight (lb)']];
@@ -194,26 +194,26 @@ function collect(){
 }
 async function review(){
  const note=$('#note').value.trim();if(!note){message('Describe your workout first.',true);$('#note').focus();return;}
- const button=$('#parseBtn');button.disabled=true;button.textContent='Reading your workout…';
+ const button=$('#parseBtn'),epoch=accountEpoch;button.disabled=true;button.textContent='Reading your workout…';
  try{const data=payload('parse_local');data.set('note',note);data.set('today',localDate());
-  const result=await api(data);renderReview(result.suggestions);message('Review the summary, then save. No AI key needed.');
- }catch(e){$('#review').hidden=true;message(e.message,true);}
+  const result=await api(data);if(epoch!==accountEpoch)return;renderReview(result.suggestions);message('Review the summary, then save. No AI key needed.');
+ }catch(e){if(epoch===accountEpoch){$('#review').hidden=true;message(e.message,true);}}
  finally{button.disabled=false;button.textContent='Review workout';}
 }
 async function retryWithAi(){
  const note=$('#note').value.trim();
  if(!note){message('Describe your workout first.',true);$('#note').focus();return;}
- const ctx=typeof WorkoutAiUI!=='undefined'?WorkoutAiUI.context():null,account=currentAccountScope;
+ const ctx=typeof WorkoutAiUI!=='undefined'?WorkoutAiUI.context():null,account=currentAccountScope,epoch=accountEpoch;
  if(!ctx||!account){message('Select an available AI provider in settings first.',true);return;}
  if(!window.confirm('Send this workout description and local date to '+WorkoutAiUI.info()+'? Provider charges may apply.'))return;
  const button=$('#aiParseBtn');button.disabled=true;button.textContent='Asking AI to interpret…';
  try{
   const data=payload('parse_ai');data.set('note',note);data.set('today',localDate());data.set('account_scope',account);data.set('ai_context',JSON.stringify(ctx));
   const result=await api(data);
-  if(currentAccountScope!==account)return;
+  if(currentAccountScope!==account||epoch!==accountEpoch)return;
   renderReview(result.suggestions);
   message('AI suggested these details. Confirm each value before saving.');
- }catch(e){if(currentAccountScope===account)message(e.message,true);}
+ }catch(e){if(currentAccountScope===account&&epoch===accountEpoch)message(e.message,true);}
  finally{button.textContent='Try AI interpretation instead (optional)';button.disabled=!button.dataset.enabled;}
 }
 async function save(rows,photo=null){
@@ -725,8 +725,22 @@ function renderDeletedHistory(){
  }
 }
 
-let loadSequence=0;
-async function load(){const sequence=++loadSequence;try{const data=await api();if(sequence!==loadSequence)return false;entries=data.entries;currentAccountScope=data.account_scope||null;deletedEntries=data.deleted_entries||[];historyVisits=data.visits||[];historyGrouping=data.membership?.legacy_grouping||'session';$('#csrf').value=data.csrf;
+// Clear only unsaved DOM drafts when the authenticated account actually changes.
+// Persisted offline outboxes remain managed separately by account scope.
+function clearAccountDrafts(){
+ for(const id of ['#note','#entryTag','#photo','#savedPhotos','#sessionTime']){const n=$(id);if(n)n.value='';}
+ const home=$('#homeWorkout');if(home)home.checked=false;
+ const review=$('#review');if(review)review.hidden=true;
+ $('#reviewList')?.replaceChildren();$('#reviewHeading').textContent='Review exercises';
+ closeEdit();closeWorkoutDetails();$('#detailSummary')?.replaceChildren();
+ for(const id of ['#detailDate','#photoStatus','#existingPhotos','#editStatus']){const n=$(id);if(n)n.textContent='';}
+ $('#detailTitle').textContent='Workout details';
+ $('#manualForm')?.reset();bindManualUnits();manualAdvanced?.reset();$('#manualDate').value=localDate();
+ const exercise=$('#manualForm [name="exercise"]');if(exercise)exercise.dispatchEvent(new Event('input'));
+ message('Account changed. Unsaved screen drafts were cleared; pending offline records remain scoped to their original account.');
+}
+let loadSequence=0,accountEpoch=0;
+async function load(){const sequence=++loadSequence;try{const data=await api();if(sequence!==loadSequence)return false;const nextScope=data.account_scope||null;if(currentAccountScope&&currentAccountScope!==nextScope){++accountEpoch;clearAccountDrafts();}entries=data.entries;currentAccountScope=nextScope;deletedEntries=data.deleted_entries||[];historyVisits=data.visits||[];historyGrouping=data.membership?.legacy_grouping||'session';$('#csrf').value=data.csrf;
  if(typeof WorkoutUnits!=='undefined'){
   const oldMode=WorkoutUnits.mode();WorkoutUnits.setMode(data.dashboard?.units||'us');
   if(oldMode!==WorkoutUnits.mode()&&!$('#review').hidden){
