@@ -2,10 +2,10 @@
 /* File Name: index.php
 Author: Jason Lamb (with help from ChatGPT)
 Description: Authenticated workout dashboard and JSON API.
-Revision: 2.1.0
+Revision: 2.2.0
 Created Date: 2026-10-21
 Modified Date: 2026-12-17
-Changelog: 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Add independently filtered all-exercise workout minutes and cumulative time graph. 1.9.0 - Show more actual workout dates and keep chart axes clear of data markers. 1.8.1 - Guard paid AI with configurable request quotas without interrupting free workout entry. 1.8.0 - Parse MM:SS accurately, add a seconds field and show per-workout and running totals. 1.7.0 - Multiple photos on saved workouts, secure User Management navigation and shared sign-out. 1.6.0 - Add rolling and since-first attendance with weekday-only rates and workout streaks. 1.5.1 - Add optional heart rate (BPM) to parsing, manual entry, editing, AI fallback and trends. 1.5.0 - Authenticated workout detail/photo viewing and read-only user backup ZIP. 1.4.0 - Backward-compatible calories, configurable metrics and detailed weightlifting sets; closes #128. 1.3.2 - Mobile input layout and context-sensitive exercise measurements (display only, no storage changes). 1.3.1 - Bust cached JavaScript and mark Edit button UI repair. 1.3.0 - Edit prior entries safely, optional tracking tags, treadmill incline and retained edit history. 1.2.0 - Add explicit optional AI retry with private config and multi-exercise validation. 1.1.0 - No-key text parsing and atomic multi-exercise logging. 1.0.1 - Use framework JsonStore for private entries. 1.0.0 - Initial release. */
+Changelog: 2.2.0 - Persistent visit lifecycle and exercise attachment. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Add independently filtered all-exercise workout minutes and cumulative time graph. 1.9.0 - Show more actual workout dates and keep chart axes clear of data markers. 1.8.1 - Guard paid AI with configurable request quotas without interrupting free workout entry. 1.8.0 - Parse MM:SS accurately, add a seconds field and show per-workout and running totals. 1.7.0 - Multiple photos on saved workouts, secure User Management navigation and shared sign-out. 1.6.0 - Add rolling and since-first attendance with weekday-only rates and workout streaks. 1.5.1 - Add optional heart rate (BPM) to parsing, manual entry, editing, AI fallback and trends. 1.5.0 - Authenticated workout detail/photo viewing and read-only user backup ZIP. 1.4.0 - Backward-compatible calories, configurable metrics and detailed weightlifting sets; closes #128. 1.3.2 - Mobile input layout and context-sensitive exercise measurements (display only, no storage changes). 1.3.1 - Bust cached JavaScript and mark Edit button UI repair. 1.3.0 - Edit prior entries safely, optional tracking tags, treadmill incline and retained edit history. 1.2.0 - Add explicit optional AI retry with private config and multi-exercise validation. 1.1.0 - No-key text parsing and atomic multi-exercise logging. 1.0.1 - Use framework JsonStore for private entries. 1.0.0 - Initial release. */
 declare(strict_types=1);
 require_once dirname(__DIR__) . '/1-Framework/bootstrap.php';
 require_once __DIR__ . '/parse.php';
@@ -16,6 +16,7 @@ require_once __DIR__ . '/backup.php';
 require_once __DIR__ . '/photo-upload.php';
 require_once __DIR__ . '/ai-limits.php';
 require_once __DIR__ . '/membership.php';
+require_once __DIR__ . '/visits.php';
 $auth = \Jasr\Framework\SharedIdentity::connect();
 $user = $auth->requireProject('workout-tracker', $_SERVER['REQUEST_METHOD'] === 'POST' ? 'member' : 'viewer', isset($_GET['api']));
 $uid = (string)$user['id'];
@@ -23,6 +24,7 @@ $root = __DIR__ . '/storage';
 if (!is_dir($root) && !mkdir($root, 0700, true) && !is_dir($root)) { http_response_code(500); exit('Storage unavailable'); }
 $path = $root . '/' . hash('sha256', $uid) . '.json';
 $membershipPath = $root . '/' . hash('sha256', $uid) . '.membership.json';
+$visitsPath = $root . '/' . hash('sha256', $uid) . '.visits.json';
 function reply(int $status, array $body): never { http_response_code($status); header('Content-Type: application/json'); header('Cache-Control: no-store'); echo json_encode($body, JSON_THROW_ON_ERROR); exit; }
 function store(string $path, ?array $new = null): array {
     if ($new !== null) {
@@ -88,13 +90,38 @@ if (isset($_GET['api'])) {
             } catch (Throwable $e) {
                 $membershipData=['membership_error'=>'Membership settings unavailable. Workout history is unaffected.'];
             }
-            reply(200,['entries'=>$records,'csrf'=>$auth->csrf(),'ai_available'=>workoutAiConfig()!==null,'backup_available'=>class_exists(ZipArchive::class)]+$membershipData);
+            $visitData=[];
+            try {
+                $visits=workout_visit_read($visitsPath);
+                $now=time();
+                $visitData=['visits'=>array_map(static fn(array $v):array=>workout_visit_view($v,$records,$now),$visits)];
+            } catch (Throwable $e) {
+                $visitData=['visits_error'=>'Visit timer unavailable. Existing exercise history remains readable.'];
+            }
+            reply(200,['entries'=>$records,'csrf'=>$auth->csrf(),'ai_available'=>workoutAiConfig()!==null,'backup_available'=>class_exists(ZipArchive::class)]+$membershipData+$visitData);
         }
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') reply(405, ['error'=>'Method not allowed']);
         $csrf = $_POST['csrf'] ?? '';
         if (!$auth->validCsrf(is_string($csrf) ? $csrf : null)) reply(403, ['error'=>'Invalid CSRF']);
         $action = $_POST['action'] ?? 'save';
 
+
+        if ($action === 'visit_transition') {
+            $encoded=$_POST['visit']??null;
+            if (!is_string($encoded)||strlen($encoded)>4000) reply(422,['error'=>'Invalid visit request.']);
+            $input=json_decode($encoded,true);
+            if (!is_array($input)||array_is_list($input)) reply(422,['error'=>'Invalid visit details.']);
+            try {
+                workout_visit_guard($visitsPath,static function() use ($visitsPath,$path,$input):void {
+                    $visits=workout_visit_read($visitsPath);
+                    $records=\Jasr\Framework\JsonStore::read($path)['records'];
+                    $next=workout_visit_transition($visits,$records,$input,time());
+                    \Jasr\Framework\JsonStore::update($visitsPath,static fn(array $old):array=>$next);
+                });
+            } catch (InvalidArgumentException $e) { reply(422,['error'=>$e->getMessage()]); }
+            catch (WorkoutEditConflict $e) { reply(409,['error'=>$e->getMessage()]); }
+            reply(200,['saved'=>true]);
+        }
 
         if ($action === 'save_membership') {
             $encoded=$_POST['settings']??null;
@@ -111,7 +138,7 @@ if (isset($_GET['api'])) {
         if ($action === 'export_backup') {
             if (!class_exists(ZipArchive::class)) reply(503, ['error'=>'ZIP backup is unavailable on this server.']);
             try {
-                $archive = workout_prepare_backup($path, $root, $uid);
+                $archive = workout_visit_guard($visitsPath,static fn():string=>workout_prepare_backup($path, $root, $uid, ['membership.json'=>$membershipPath,'visits.json'=>$visitsPath]));
             } catch (RuntimeException $e) {
                 reply(409, ['error'=>$e->getMessage()]);
             }
@@ -228,6 +255,10 @@ if (isset($_GET['api'])) {
             if (!is_string($time) || !preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/D',$time)) reply(422,['error'=>'Invalid local time.']);
             if (!is_string($offset) || !preg_match('/^[+-](?:0\d|1[0-4]):[0-5]\d$/D',$offset)) reply(422,['error'=>'Invalid timezone offset.']);
             $session=bin2hex(random_bytes(12));
+            $selectedVisit=$_POST['visit_id']??'';
+            $separate=$_POST['visit_scope']??'';
+            if (!in_array($separate,['','separate'],true)) reply(422,['error'=>'Invalid visit scope.']);
+            if (!is_string($selectedVisit)||($selectedVisit!==''&&!preg_match('/^[a-f0-9]{24}$/D',$selectedVisit))) reply(422,['error'=>'Invalid visit selection.']);
             $home=$_POST['home_workout']??'0';
             if (!in_array($home,['0','1'],true)) reply(422,['error'=>'Invalid workout location.']);
             $saved=[];
@@ -268,11 +299,21 @@ if (isset($_GET['api'])) {
                 $saved[0]['photo']=$filename;
             }
             try {
-                \Jasr\Framework\JsonStore::update($path,static function(array $existing) use ($saved):array {
-                    return array_merge($existing,$saved);
+                $saved=workout_visit_guard($visitsPath,static function() use ($path,$visitsPath,$selectedVisit,$separate,$saved):array {
+                    $visits=workout_visit_read($visitsPath);
+                    if ($selectedVisit!=='') {
+                        $existing=\Jasr\Framework\JsonStore::read($path)['records'];
+                        $saved=workout_visit_attach($visits,$selectedVisit,$saved,$existing,time());
+                    } elseif ($separate!=='separate'&&workout_visit_current($visits)!==null) {
+                        throw new WorkoutEditConflict('A visit is open on another device. Reload and choose the current or separate visit.');
+                    }
+                    \Jasr\Framework\JsonStore::update($path,static fn(array $rows):array=>array_merge($rows,$saved));
+                    return $saved;
                 });
             } catch (Throwable $e) {
                 if ($uploadedPath!==null && is_file($uploadedPath)) unlink($uploadedPath);
+                if ($e instanceof WorkoutEditConflict) reply(409,['error'=>$e->getMessage()]);
+                if ($e instanceof InvalidArgumentException) reply(422,['error'=>$e->getMessage()]);
                 throw $e;
             }
             reply(201,['entries'=>$saved]);
@@ -385,20 +426,21 @@ if (isset($_GET['api'])) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08141f">
 <title>Workout Tracker · Keep moving</title>
-<link rel="stylesheet" href="app.css?v=2.1.0">
+<link rel="stylesheet" href="app.css?v=2.2.0">
 <script src="advanced.js?v=1.4.0" defer></script>
 <script src="attendance.js?v=2.1.0" defer></script>
 <script src="duration-trends.js?v=2.0.0" defer></script>
-<script src="membership.js?v=1.0.0" defer></script>
-<script src="membership-ui.js?v=1.0.0" defer></script>
-<script src="app.js?v=2.1.0" defer></script>
+<script src="membership.js?v=1.1.0" defer></script>
+<script src="membership-ui.js?v=1.1.0" defer></script>
+<script src="visits.js?v=1.0.0" defer></script>
+<script src="app.js?v=2.2.0" defer></script>
 </head>
 <body><main>
 <header class="hero">
  <div><div class="eyebrow">Personal fitness · Your pace</div>
   <h1>Keep moving.</h1>
   <p class="subtitle">Every session counts. Progress happens one workout at a time.</p>
-  <p class="version">Workout Tracker v2.1.0 · Updated December 17, 2026</p>
+  <p class="version">Workout Tracker v2.2.0 · Updated December 17, 2026</p>
  </div>
  <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 25h9l6-11 9 22 7-14h11"/></svg></div>
  <nav class="account-nav" aria-label="Account navigation">
@@ -496,6 +538,25 @@ if (isset($_GET['api'])) {
  <p id="membershipMessage" role="status" aria-live="polite"></p>
 </section>
 <div class="content">
+ <section class="panel visit-panel" aria-labelledby="visitTitle">
+  <div class="panel-head"><h2 id="visitTitle">Your gym visit</h2><span id="visitState" class="date-chip">Loading</span></div>
+  <p id="visitSummary" class="muted" role="status">Loading your visit…</p>
+  <div id="visitControls" hidden>
+   <div id="visitClock" class="visit-clock" aria-label="Elapsed visit time">00:00:00</div>
+   <div class="visit-buttons">
+    <button type="button" id="visitStart" class="primary">Start visit</button>
+    <button type="button" id="visitPause" class="secondary-action" hidden>Pause</button>
+    <button type="button" id="visitResume" class="primary" hidden>Resume</button>
+    <button type="button" id="visitFinish" class="secondary-action" hidden>Finish visit</button>
+   </div>
+   <label id="visitHomeLabel" class="membership-home"><input type="checkbox" id="visitHome"> Home workout (excluded from gym cost)</label>
+   <details id="visitCorrection" hidden><summary>Correct visit duration</summary>
+    <label class="field"><span>Elapsed minutes (excluding pauses)</span><input id="visitDuration" type="number" min="0" max="1440" step="any" inputmode="decimal"></label>
+    <button type="button" id="visitCorrect" class="secondary-action">Save corrected duration</button>
+   </details>
+   <p id="visitFeedback" role="status" aria-live="polite"></p>
+  </div>
+ </section>
  <section class="panel" aria-labelledby="logTitle">
   <div class="panel-head"><h2 id="logTitle">What did you do?</h2><span class="day-label" id="dateLabel">Today</span></div>
   <p class="muted lead">Type it naturally. The app reads common exercises and numbers right here, with no AI key.</p>
@@ -507,7 +568,8 @@ if (isset($_GET['api'])) {
   <p class="footnote" id="aiHint">Local parsing is always free. Add a private AI API key on Hostinger to enable AI retry for ambiguous descriptions.</p>
   <p class="footnote">Today and your current time are automatic. Say “yesterday” or enter a date to backdate.</p>
   <label class="membership-home"><input id="homeWorkout" type="checkbox"> Home workout (not a gym visit)</label>
-  <p class="footnote">Save all exercises from one trip together. Each new saved batch counts as a separate visit.</p>
+  <label class="field" id="visitAttachLabel" hidden><span>Save exercises to</span><select id="visitAttach"><option value="active">Current visit</option><option value="separate">Separate visit</option></select></label>
+  <p class="footnote" id="visitAttachHint">Start a visit above to add exercises over time, or save a standalone visit.</p>
   <p id="message" role="status" aria-live="polite"></p>
   <input type="hidden" id="csrf" value="">
   <section class="review" id="review" hidden aria-label="Review exercise entries">
@@ -642,3 +704,4 @@ if (isset($_GET['api'])) {
 </div>
 <footer>Private fitness log · Powered by 1-Framework and central user-management</footer>
 </main></body></html>
+
