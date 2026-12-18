@@ -2,12 +2,16 @@
 File Name: CHANGELOG.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: Cumulative release history for private Workout Tracker.
-Revision: 2.2.0
+Revision: 2.2.1
 Created Date: 2026-10-21
 Modified Date: 2026-12-17
 Changelog: 2.2.0 - Persistent gym visit lifecycle. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Record all-exercise duration graph and accurate overall minutes totals. 1.9.0 - Document date-axis density and unclipped mobile plot markers. 1.8.0 - Document v1.8.1 AI request quotas and private configuration filename denial. 1.7.0 - Record v1.8.0 precise duration and dual-session/cumulative charts. 1.6.0 - Record v1.7.0 photo attachments, account links, and remembered login. 1.5.0 - Record v1.6.0 attendance dates, weekend-excluded percentages, and streaks. 1.4.1 - Document optional heart-rate BPM field and local parser in v1.5.1. 1.4.0 - Document v1.5.0 authenticated photos, workout details and ZIP backups. 1.3.0 - Document v1.4.0 calories, custom numeric metrics and per-set strength logging. 1.2.2 - Document workout-specific fields and iPhone-safe date/time layout in v1.3.2. 1.2.1 - Document v1.3.1 Edit button DOMException repair and regression. 1.2.0 - Document v1.3.0 non-destructive edits, tags, incline and regression coverage. 1.1.0 - Document v1.2.0 AI fallback, prepared screenshots and secrets convention. 1.0.0 - Initial release history including v1.0.0 and v1.1.0.
 -->
 # Workout Tracker changelog
+
+## v2.2.1 — 2026-12-17 (proposed)
+- Add a silent, independent rest countdown during live visits, with large start/pause/resume/reset and +15 second controls.
+- Recover same-tab rest timer state after phone lock/reload using timestamps and session storage; no automatic set-trigger or cross-device countdown yet.
 
 ## v2.2.0 — 2026-12-17 (proposed)
 - Start, pause, resume and finish a server-backed gym/home visit with an elapsed timer, independent of exercise durations.
