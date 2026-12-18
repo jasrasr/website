@@ -14,7 +14,7 @@ const defaults=()=>({schema:1,revision:0,layout:['planner','recap','stats','atte
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   const scope='c'.repeat(64);let account=scope,dashboard=defaults(),writes=0;
   const today=new Date().toISOString().slice(0,10);
-  const data=[{id:'a'.repeat(24),_revision:'d'.repeat(64),date:today,exercise:'bike',duration_minutes:20,session_id:'b'.repeat(24)}];
+  const data=[{id:'a'.repeat(24),_revision:'d'.repeat(64),date:today,exercise:'bike',duration_minutes:20,distance_miles:2/1.609344,source_units:{distance_miles:{value:2,unit:'km'}},session_id:'b'.repeat(24)}];
   await page.route(base+'**',async route=>{
    const req=route.request(),url=new URL(req.url());
    if(url.searchParams.has('api')){
@@ -53,6 +53,10 @@ const defaults=()=>({schema:1,revision:0,layout:['planner','recap','stats','atte
   assert.equal(await page.locator('#workoutTotals').isVisible(),false);
   assert.equal(await page.locator('#dashboardCards').evaluate(n=>n.firstElementChild.id),'recapPanel');
   assert.equal(await page.locator('#visitStart').isVisible(),true);
+  assert.equal(await page.locator('#milesLabel').innerText(),'Total kilometers');
+  assert.equal(await page.locator('#miles').innerText(),'2.00');
+  assert.equal(await page.locator('#manualForm [name="distance_miles"]').locator('..').locator('span').innerText(),'Distance (km)');
+  assert.equal(await page.locator('#liveSetWeight').locator('..').locator('span').innerText(),'Weight (kg)');
   await page.getByText('Private profile',{exact:true}).click();
   await page.getByLabel('Date of birth',{exact:true}).fill('1980-01-01');
   await page.getByLabel('Height',{exact:true}).fill('178');

@@ -24,8 +24,8 @@ const WorkoutPlannerUI=(()=>{
  function targetText(item){
   const t=item.target;
   if(item.caution)return 'Pause this exercise; see guidance.';
-  if(item.kind==='cardio')return [t.minutes+' min',t.speed_mph!=null?t.speed_mph+' mph':'comfortable pace',t.incline_percent!=null?t.incline_percent+'% incline':'',t.resistance?'resistance '+t.resistance.value+' '+t.resistance.unit:''].filter(Boolean).join(' · ');
-  return t.sets+' × '+t.reps+' reps'+(item.kind==='weighted'?(t.weight_lb!=null?' · '+t.weight_lb+' lb':' · choose comfortable load'):'');
+  if(item.kind==='cardio')return [t.minutes+' min',t.speed_mph!=null?(typeof WorkoutUnits!=='undefined'?WorkoutUnits.format('speed_mph',t.speed_mph):t.speed_mph+' mph'):'comfortable pace',t.incline_percent!=null?t.incline_percent+'% incline':'',t.resistance?'resistance '+t.resistance.value+' '+t.resistance.unit:''].filter(Boolean).join(' · ');
+  return t.sets+' × '+t.reps+' reps'+(item.kind==='weighted'?(t.weight_lb!=null?' · '+(typeof WorkoutUnits!=='undefined'?WorkoutUnits.format('weight_lb',t.weight_lb):t.weight_lb+' lb'):' · choose comfortable load'):'');
  }
  function guidance(item){
   const w=node('div',null,'planner-guidance');
@@ -33,8 +33,8 @@ const WorkoutPlannerUI=(()=>{
   if(item.prior?.length){
    const l=node('ul',null,'planner-prior');
    for(const p of item.prior){
-    const actual=item.kind==='cardio'?Math.floor(p.seconds/60)+':'+String(Math.round(p.seconds%60)).padStart(2,'0')+' min'+(p.speed_mph!=null?' / '+p.speed_mph+' mph':'')+(p.distance_miles!=null?' / '+p.distance_miles+' mi':'')+(p.resistance?' / resistance '+p.resistance.value+' '+p.resistance.unit:''):
-      p.sets+' sets · '+p.reps+' min reps'+(p.weight_lb!=null?' · '+p.weight_lb+' lb minimum':'');
+    const actual=item.kind==='cardio'?Math.floor(p.seconds/60)+':'+String(Math.round(p.seconds%60)).padStart(2,'0')+' min'+(p.speed_mph!=null?' / '+(typeof WorkoutUnits!=='undefined'?WorkoutUnits.format('speed_mph',p.speed_mph):p.speed_mph+' mph'):'')+(p.distance_miles!=null?' / '+(typeof WorkoutUnits!=='undefined'?WorkoutUnits.format('distance_miles',p.distance_miles):p.distance_miles+' mi'):'')+(p.resistance?' / resistance '+p.resistance.value+' '+p.resistance.unit:''):
+      p.sets+' sets · '+p.reps+' min reps'+(p.weight_lb!=null?' · '+(typeof WorkoutUnits!=='undefined'?WorkoutUnits.format('weight_lb',p.weight_lb):p.weight_lb+' lb')+' minimum':'');
     l.append(node('li',p.date+' — '+actual+' · effort '+(p.effort||'not reported')));
    }
    w.append(l);

@@ -2,10 +2,10 @@
 /* File Name: entries.php
 Author: Jason Lamb (with help from ChatGPT)
 Description: Validated per-entry edits preserving all existing workout records and prior values.
-Revision: 1.4.0
+Revision: 1.5.0
 Created Date: 2026-10-22
 Modified Date: 2026-12-18
-Changelog: 1.4.0 - Recoverable workout deletion and restore. 1.3.0 - Preserve and validate optional duration seconds in audited edits. 1.2.0 - Permit validated optional heart_rate_bpm on individual audited edits. 1.1.0 - Preserve/validate optional calories, custom metrics and individual set arrays in revision-locked edits. 1.0.0 - Add optimistic-lock edits, tags, incline, and reversible edit history. */
+Changelog: 1.5.0 - Retain source units on edited measurements. 1.4.0 - Recoverable workout deletion and restore. 1.3.0 - Preserve and validate optional duration seconds in audited edits. 1.2.0 - Permit validated optional heart_rate_bpm on individual audited edits. 1.1.0 - Preserve/validate optional calories, custom metrics and individual set arrays in revision-locked edits. 1.0.0 - Add optimistic-lock edits, tags, incline, and reversible edit history. */
 declare(strict_types=1);
 require_once __DIR__ . '/measurements.php';
 
@@ -98,10 +98,14 @@ function workout_apply_entry_edit(array $records, string $id, string $expectedRe
         $changed = false;
         foreach ($changes as $key => $value) {
             if ($key === 'performed_at' || in_array($key, ['exercise','date','notes','tag','incline_percent',
-                'distance_miles','duration_minutes','duration_seconds','speed_mph','reps','sets','weight_lb','calories_kcal','heart_rate_bpm','custom_metrics','sets_detail'], true)) {
+                'distance_miles','duration_minutes','duration_seconds','speed_mph','reps','sets','weight_lb','calories_kcal','heart_rate_bpm','custom_metrics','sets_detail','source_units'], true)) {
                 if (($record[$key] ?? null) !== $value && !($value === '' && !isset($record[$key]))) $changed = true;
                 $record[$key] = $value;
             }
+        }
+        if (!array_key_exists('source_units',$changes)&&is_array($record['source_units']??null)) {
+            foreach (workout_units_map() as $key=>$unused) if (array_key_exists($key,$changes)&&isset($record['source_units'][$key])&&
+                ($previous[$key]??null)!=$changes[$key]) {unset($record['source_units'][$key]);$changed=true;}
         }
         if (!$changed) { $records[$i] = $record; continue; }
         // Retain the original entry in a local audit history instead of destroying it.

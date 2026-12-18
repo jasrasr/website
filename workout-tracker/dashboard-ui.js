@@ -38,7 +38,7 @@ const WorkoutDashboardUI=(()=>{
    up.setAttribute('aria-label','Move '+cards[c.id][1]+' up');down.setAttribute('aria-label','Move '+cards[c.id][1]+' down');r.append(l,up,down);ui.append(r);
   }
   units.id='dashboardUnits';
-  ui.append(field('Dashboard display units',units),p('Changes recap and body-measurement display. Existing exercise-entry forms and charts retain their original US-unit fields. An active plan and visit/quick entry remain accessible.'),
+  ui.append(field('Dashboard display units',units),p('Changes exercise inputs, charts, planner targets, recap and body measurement display. Custom measurements retain their named units. An active plan and visit/quick entry remain accessible.'),
    btn('Save layout and units',()=>act({transition:'layout',layout,units:units.value}),true),
    btn('Reset default layout',()=>{layout=Object.keys(cards).map(id=>({id,visible:true}));dirty=true;renderLayout();}));
  }

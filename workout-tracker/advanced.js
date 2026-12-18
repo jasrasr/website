@@ -90,17 +90,17 @@ const WorkoutAdvanced = (() => {
    rows.forEach((row,index)=>{row.querySelector('.set-number').textContent='Set '+(index+1);});
    addSet.disabled=rows.length>=40;
    const draft=[];
-   rows.forEach(row=>{
+   try{rows.forEach(row=>{
     const fields=fieldsIn(row);
     if(fields.reps!=='' && Number(fields.reps)>0){
      draft.push({reps:Number(fields.reps),
-       weight_lb:fields.weight_lb===''?null:Number(fields.weight_lb)});
+       weight_lb:typeof WorkoutUnits!=='undefined'?readWeight(row).value:fields.weight_lb===''?null:Number(fields.weight_lb)});
     }
-   });
+   });}catch(_){setSummary.textContent='Correct the set weight to update the summary.';return;}
    const totals=stats({sets_detail:draft});
    setSummary.textContent=totals?
     totals.set_count+' sets · '+totals.total_reps+' total reps'+
-     (totals.max_weight_lb!==null?' · '+totals.max_weight_lb+' lb heaviest · '+totals.total_volume_lb+' lb total volume':''):
+     (totals.max_weight_lb!==null?' · '+(typeof WorkoutUnits!=='undefined'?WorkoutUnits.format('max_weight_lb',totals.max_weight_lb):totals.max_weight_lb+' lb')+' heaviest · '+(typeof WorkoutUnits!=='undefined'?WorkoutUnits.format('total_volume_lb',totals.total_volume_lb):totals.total_volume_lb+' lb')+' total volume':''):
     'Enter weight and reps for each set. Weight may be blank for bodyweight.';
   }
   function appendSet(item={}){
@@ -108,12 +108,15 @@ const WorkoutAdvanced = (() => {
    const row=el('div','advanced-row set-row');
    const number=el('span','set-number','Set '+(setRows.children.length+1));
    const weight=control('Weight (lb)','weight_lb',item.weight_lb,{min:0,max:10000});
+   row.dataset.setNote=item.note??'';
+   if(typeof WorkoutUnits!=='undefined')WorkoutUnits.bind(weight.children[1],'weight_lb',weight.children[0],item.weight_lb,item.source_weight,10000);
    const reps=control('Reps','reps',item.reps,{min:1,max:1000,step:1});
    const remove=button('Remove','remove-item');
    remove.setAttribute('aria-label','Remove this set');
    remove.addEventListener('click',()=>{row.remove();refreshSetNumbers();});
    row.append(number,weight,reps,remove);
    row.addEventListener('input',refreshSetNumbers);
+   row.addEventListener('workout-units-changed',refreshSetNumbers);
    setRows.append(row);
    refreshSetNumbers();
   }
@@ -169,6 +172,7 @@ const WorkoutAdvanced = (() => {
    metricsPanel.open=false;refreshSetNumbers();refreshMetricNumbers();updateSetVisibility();
   }};
  }
+ function readWeight(row){return WorkoutUnits.read(row.querySelector('[data-advanced-field="weight_lb"]'));}
  function collect(container) {
   const result={};
   const setsPanel=container.querySelector('.advanced-sets');
@@ -180,10 +184,11 @@ const WorkoutAdvanced = (() => {
      const reps=Number(item.reps);
      if(item.reps===''||!Number.isInteger(reps)||reps<1||reps>1000)
       throw Error('Set '+(index+1)+': enter 1 to 1000 repetitions.');
-     const weight=item.weight_lb===''?null:Number(item.weight_lb);
+     const source=typeof WorkoutUnits!=='undefined'?readWeight(row):null;
+     const weight=source?source.value:item.weight_lb===''?null:Number(item.weight_lb);
      if(weight!==null&&(!Number.isFinite(weight)||weight<0||weight>10000))
       throw Error('Set '+(index+1)+': check weight (lb).');
-     return {reps,weight_lb:weight,note:''};
+     return {reps,weight_lb:weight,note:row.dataset?.setNote||'',...(source?.source?{source_weight:source.source}:{})};
     });
    }
   }
@@ -203,3 +208,4 @@ const WorkoutAdvanced = (() => {
  }
  return {attach,collect,stats,metricValue,customKey};
 })();
+
