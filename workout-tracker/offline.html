@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102433">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Workout Tracker — offline</title>
+<link rel="stylesheet" href="offline.css">
+<script src="offline-context.js" defer></script>
+<script src="units.js" defer></script>
+<script src="live-outbox.js" defer></script>
+<script src="offline-shell.js" defer></script>
+</head>
+<body>
+<main>
+ <h1>Workout Tracker</h1>
+ <p class="offline-label">Offline logging</p>
+ <p id="offlineStatus" role="status" aria-live="polite">Checking local offline access…</p>
+ <section id="offlineEntry" hidden>
+  <h2>Log completed strength set</h2>
+  <p id="offlineVisit"></p>
+  <form id="offlineSet">
+   <label>Exercise<input id="offlineExercise" maxlength="80" required autocomplete="off" placeholder="e.g. bench press"></label>
+   <label>Repetitions<input id="offlineReps" type="number" min="1" max="1000" step="1" inputmode="numeric" required></label>
+   <label><span id="offlineWeightLabel">Weight (lb)</span><input id="offlineWeight" type="number" min="0" step="any" inputmode="decimal"></label>
+   <label>Set note (optional)<input id="offlineNote" maxlength="120"></label>
+   <button type="submit" id="offlineSave">Save to this device</button>
+  </form>
+  <p id="offlinePending" role="status"></p>
+  <p>Queued sets are not yet saved on the server. Keep this browser's storage until you reconnect.</p>
+ </section>
+ <button type="button" id="offlineReturn">Reconnect and sync</button>
+ <button type="button" id="offlineDisable" hidden>Disable offline access on this device</button>
+ <p class="small">Offline access is optional and only for a trusted device. Sign in online again to manage data, start or finish a visit, or resolve conflicts.</p>
+</main>
+</body>
+</html>

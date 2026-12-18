@@ -1,0 +1,9 @@
+{
+  "name": "Workout Tracker",
+  "short_name": "Workout Tracker",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#102433",
+  "theme_color": "#102433"
+}

@@ -14,7 +14,8 @@ See the [implementation plan](IMPLEMENTATION-PLAN.md) for the canonical A–G mi
 ## v2.5.0 — 2026-12-18 (draft; milestone E in progress)
 - Upgrade existing pending receipt storage to a bounded account-scoped FIFO queue with backward-compatible read of the earlier single pending receipt.
 - Explicitly queue additional completed sets behind a failed/unconfirmed request, show pending count, preserve exact immutable payloads, retry in order and stop on a rejection. No delayed rest auto-start for explicitly queued sets.
-- Remaining E: neutral service-worker shell, offline cold reopen, additional workout types and queue conflict UX, isolated demo seed and restrictions, all acceptance tests.
+- Opt-in 24-hour minimal offline visit context, neutral static-only service worker/app shell, strength entry from an offline reopened tab, reconnect to the same account for FIFO sync. Never cache authenticated pages, API responses or photos.
+- Remaining E: offline cardio/other exercise types and conflict resolution, physical-device/PWA install checks, isolated demo seed and restrictions. Real Chromium simulated-offline test added; CI pending.
 
 ## v2.4.0 — 2026-12-18 (PR #239; milestone D implemented)
 - Private reorder/show/hide/reset dashboard settings; visit and quick entry fixed; active plan remains accessible.

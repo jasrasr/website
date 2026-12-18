@@ -83,6 +83,10 @@ jobs:
           php workout-tracker/tests/ai-limits.test.php
       - name: Verify JavaScript syntax and Edit button behavior
         run: |
+          node --check workout-tracker/offline-context.js
+          node --check workout-tracker/offline-connect.js
+          node --check workout-tracker/offline-shell.js
+          node --check workout-tracker/offline-sw.js
           node --check workout-tracker/import-ui.js
           node --check workout-tracker/units.js
           node workout-tracker/tests/units.test.cjs
@@ -136,3 +140,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node workout-tracker/tests/browser-smoke.cjs
           NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node workout-tracker/tests/planner-browser.cjs
           NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node workout-tracker/tests/dashboard-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node workout-tracker/tests/offline-browser.cjs

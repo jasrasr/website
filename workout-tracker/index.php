@@ -621,6 +621,7 @@ if (isset($_GET['api'])) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08141f">
 <title>Workout Tracker · Keep moving</title>
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="app.css?v=2.4.0">
 <script src="units.js?v=1.0.0" defer></script>
 <script src="advanced.js?v=2.4.0" defer></script>
@@ -636,7 +637,9 @@ if (isset($_GET['api'])) {
 <script src="dashboard-analytics.js?v=1.0.0" defer></script>
 <script src="dashboard-ui.js?v=2.4.0" defer></script>
 <script src="import-ui.js?v=1.0.0" defer></script>
-<script src="app.js?v=2.4.0" defer></script>
+<script src="offline-context.js" defer></script>
+<script src="offline-connect.js" defer></script>
+<script src="app.js?v=2.5.0" defer></script>
 </head>
 <body><main>
 <header class="hero">
@@ -801,6 +804,11 @@ if (isset($_GET['api'])) {
    </details>
    <button id="visitRefresh" class="secondary-action" type="button">Refresh from server</button>
    <p id="visitFeedback" role="status" aria-live="polite"></p>
+   <details id="offlineSettings"><summary>Offline logging</summary>
+    <p id="offlineAvailability" class="footnote">Checking offline support…</p>
+    <button type="button" id="offlineEnable" class="secondary-action" disabled>Enable offline logging on this device</button>
+    <button type="button" id="offlineDisableOnline" class="secondary-action" hidden>Disable offline access on this device</button>
+   </details>
    <section id="liveSetsPanel" class="rest-panel" hidden aria-labelledby="liveSetsTitle">
     <h3 id="liveSetsTitle">Log completed strength sets</h3>
     <form id="liveSetForm">
