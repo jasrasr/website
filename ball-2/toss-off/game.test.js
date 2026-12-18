@@ -1,0 +1,147 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {createGame}=require('./game');
+const toss=(ballId,time=1)=>({eventType:'toss',ballId,time});
+const stream=(ballId,rows)=>({eventType:'stream',ballId,time:rows.at(-1)[0],
+  modes: rows.map(x=>x[1]),samples: rows.map(([timestamp,,g])=>({timestamp,accel:[g*9.80665,0,0]}))});
+const landing=peak=>[[1,'FreeFalling',0],[1.1,'FreeFalling',0],[1.2,'FreeFalling',0],[1.3,'FreeFalling',0],[1.4,'GeneralMotion',peak],[1.5,'GeneralMotion',1],[1.6,'GeneralMotion',1]];
+test('minimum, qualifying streak, exact shared goal and shared overshoot',()=>{
+  const g=createGame();g.start(true,{mode:'together',goal:10});
+  g.record(0,'catch',0.9);assert.equal(g.state().height,0);
+  g.record(0,'catch',6);g.record(1,'catch',4);
+  assert.equal(g.state().phase,'finished');assert.equal(g.state().height,10);
+  assert.deepEqual(g.state().players.map(p=>p.streak),[1,1]);
+  g.start(true,{mode:'together',goal:10});
+  g.record(0,'catch',6);g.record(1,'catch',5);
+  assert.equal(g.state().phase,'finished');assert.equal(g.state().height,6);
+  assert.equal(g.state().players[1].out,true);
+});
+test('Against keeps separate totals and honors both bust policies; solo goal works',()=>{
+  const g=createGame();g.start(true,{goal:10,bust:'player-out'});
+  g.record(0,'catch',6);g.record(1,'catch',6);
+  assert.equal(g.state().phase,'playing');
+  g.record(0,'drop');assert.equal(g.state().phase,'playing');
+  assert.equal(g.record(0,'catch',2),false);
+  g.record(1,'catch',4);assert.equal(g.state().phase,'finished');
+  g.start(true,{});g.record(0,'drop');assert.equal(g.state().phase,'finished');
+  g.start(true,{players:1,goal:2,count:false});g.record(0,'catch',2);
+  assert.equal(g.state().players.length,1);assert.equal(g.state().players[0].streak,0);
+  assert.equal(g.state().players[0].total,2);
+});
+test('live: generic impact does not score, estimate and raw peak are computed, manual confirmation works',()=>{
+  const g=createGame();g.start(false,{players:1});
+  assert.equal(g.record(0,'catch',3),false);
+  g.sensor(toss('blue'));g.sensor({eventType:'hit',ballId:'blue',time:1.4});
+  assert.equal(g.state().players[0].streak,0);
+  g.sensor(stream('blue',landing(9)));
+  assert.equal(g.state().players[0].peakG,9);
+  assert.ok(g.state().players[0].estimate>0.6);
+  assert.equal(g.state().phase,'playing');
+  assert.equal(g.record(0,'catch',2),true);
+  assert.equal(g.record(0,'catch',2),false);
+  assert.equal(g.state().players[0].streak,1);
+});
+test('opt-in calibrated hard impact can bust but soft landing and partial stream do not',()=>{
+  const g=createGame();g.start(false,{impactThreshold:8,autoImpact:true});
+  g.sensor(toss('blue'));g.sensor(stream('blue',landing(4)));
+  assert.equal(g.state().phase,'playing');assert.equal(g.state().players[0].peakG,4);
+  g.record(0,'catch',3);
+  g.sensor(toss('red'));g.sensor(stream('red',[[1,'FreeFalling',0],[2,'GeneralMotion',20]]));
+  assert.equal(g.state().phase,'playing');
+  g.reset();g.start(false,{impactThreshold:8,autoImpact:true});
+  g.sensor(toss('red'));g.sensor(stream('red',landing(9)));
+  assert.equal(g.state().phase,'finished');assert.equal(g.state().players[0].out,true);
+});
+
+test('Against: exactly 100 wins; going over gives the other player the win',()=>{
+  const g=createGame();g.start(true,{min:0});
+  for (let i=0;i<9;i++) g.record(0,'catch',10);
+  g.record(0,'catch',10);
+  assert.equal(g.state().phase,'finished');
+  assert.match(g.state().message,/Player 1 wins/);
+  assert.equal(g.state().players[0].total,100);
+  g.start(true,{min:0});
+  for (let i=0;i<9;i++) g.record(0,'catch',10);
+  g.record(1,'catch',8);
+  g.record(0,'catch',11);
+  assert.equal(g.state().phase,'finished');
+  assert.match(g.state().message,/Player 1 bust.*Player 2 wins/);
+  assert.deepEqual(g.state().players.map(p=>p.total),[90,8]);
+});
+
+test('99–100 feet wins by default, tolerance is adjustable, and overshoot always busts',()=>{
+  const g=createGame();g.start(true,{players:1});
+  for(let i=0;i<9;i++) g.record(0,'catch',10);
+  g.record(0,'catch',9);
+  assert.equal(g.state().phase,'finished');assert.match(g.state().message,/You win/);
+  g.start(true,{mode:'together',tolerance:0});
+  for(let i=0;i<9;i++) g.record(i%2,'catch',10);
+  g.record(1,'catch',9);assert.equal(g.state().phase,'playing');
+  g.record(0,'catch',2);assert.match(g.state().message,/Over the height goal/);
+  g.start(true,{mode:'against',tolerance:2});
+  for(let i=0;i<9;i++) g.record(1,'catch',10);
+  g.record(1,'catch',8);assert.match(g.state().message,/Player 2 wins/);
+});
+
+test('one foot is the default minimum; zero removes it and tall throws use the normal bust rule',()=>{
+  const g=createGame();g.start(true,{players:1});
+  assert.equal(g.state().settings.min,1);
+  g.record(0,'catch',1);assert.equal(g.state().players[0].streak,1);
+  g.reset();g.start(true,{players:1,min:0});
+  g.record(0,'catch',0.05);assert.equal(g.state().players[0].streak,1);
+  g.record(0,'catch',400);assert.equal(g.state().phase,'finished');
+  assert.match(g.state().message,/Over the height goal/);
+  g.start(true,{players:1,unit:'meters',min:123});assert.equal(g.state().settings.min,123);
+});
+
+test('restart clears scores and preserves settings and assigned balls; end freezes scoring',()=>{
+  const g=createGame();
+  assert.equal(g.restart(),false);
+  g.start(false,{players:1,goal:75,min:0,tolerance:2});
+  g.sensor(toss('blue'));g.record(0,'catch',3);const old=g.state().id;
+  g.finish();assert.equal(g.state().phase,'finished');
+  assert.equal(g.state().players[0].total,3);
+  assert.equal(g.record(0,'drop'),false);
+  assert.equal(g.restart(),true);
+  const next=g.state();assert.equal(next.phase,'playing');
+  assert.ok(next.id!==old);assert.equal(next.players[0].id,'blue');
+  assert.equal(next.players[0].total,0);assert.equal(next.settings.goal,75);assert.equal(next.settings.tolerance,2);
+  g.restart();assert.equal(g.state().players[0].id,'blue');
+});
+
+test('named team saves one combined row, survives restart, and can opt out',()=>{
+  const g=createGame(), play=options=>g.start(false,{mode:'together',teamName:'  Red Team  ',...options});
+  play({});g.sensor(toss('blue'));g.record(0,'catch',2);
+  g.sensor(toss('red'));g.record(1,'catch',3);g.finish();
+  assert.equal(g.state().scoreRows.length,1);
+  const row=g.state().scoreRows[0];assert.equal(row.name,'Red Team');assert.equal(row.group,'team');
+  assert.equal(row.total,5*0.3048);assert.equal(row.streak,2);
+  g.restart();assert.equal(g.state().settings.teamName,'Red Team');assert.deepEqual(g.state().scoreRows,[]);
+  g.reset();play({saveScores:false});g.sensor(toss('blue'));g.record(0,'catch',2);g.finish();
+  assert.deepEqual(g.state().scoreRows,[]);
+});
+test('Against saves results under player names and practice never saves',()=>{
+  const g=createGame();g.start(false,{player1:' Blue player '});
+  g.sensor(toss('blue'));g.record(0,'catch',2);g.finish();
+  assert.equal(g.state().scoreRows[0].name,'Blue player');assert.equal(g.state().scoreRows[0].group,'player');
+  g.start(true,{mode:'together',teamName:'Practice'});g.record(0,'catch',2);g.finish();
+  assert.deepEqual(g.state().scoreRows,[]);
+});
+
+test('throw statistics include measured short throws without increasing the scoring total',()=>{
+  const g=createGame();g.start(true,{mode:'together'});
+  g.record(0,'catch',0.5);g.record(0,'catch',2);g.record(1,'catch',3);
+  const s=g.state();assert.equal(s.throws,3);assert.equal(s.measured,3);
+  assert.equal(s.height,5);assert.equal(s.measuredTotal,5.5);
+  assert.equal(s.players[0].measuredTotal/s.players[0].measured,1.25);
+  assert.equal(s.players[0].lastHeight,2);
+  g.record(1,'drop');assert.equal(g.state().throws,4);assert.equal(g.state().measured,3);
+});
+test('live attempts count once and unmeasured tosses do not enter the average',()=>{
+  const g=createGame();g.start(false,{players:1});
+  g.sensor(toss('blue',1));g.sensor(toss('blue',1));assert.equal(g.state().throws,1);
+  g.record(0,'catch',2);g.sensor(toss('blue',2));g.sensor(toss('blue',1));
+  assert.equal(g.state().throws,2);assert.equal(g.state().measured,1);
+  assert.equal(g.state().measuredTotal,2);
+});
