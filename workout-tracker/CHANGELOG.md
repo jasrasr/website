@@ -11,7 +11,7 @@ Changelog: 2.5.0 - Offline queue and shell; isolated synthetic demo. 2.4.0 - Das
 
 See the [implementation plan](IMPLEMENTATION-PLAN.md) for the canonical A–G milestone roadmap and acceptance gates. Merge status records repository integration, not confirmed production deployment. Earlier proposed headings are historical development checkpoints consolidated in their respective merged PRs.
 
-## v2.5.0 — 2026-12-18 (draft; milestone E in progress)
+## v2.5.0 — 2026-12-18 (PR #240; milestone E implemented)
 - Upgrade existing pending receipt storage to a bounded account-scoped FIFO queue with backward-compatible read of the earlier single pending receipt.
 - Explicitly queue additional completed sets behind a failed/unconfirmed request, show pending count, preserve exact immutable payloads, retry in order and stop on a rejection. No delayed rest auto-start for explicitly queued sets.
 - Opt-in 24-hour minimal offline visit context, neutral static-only service worker/app shell, strength entry from an offline reopened tab, reconnect to the same account for FIFO sync. Never cache authenticated pages, API responses or photos.
@@ -20,7 +20,7 @@ See the [implementation plan](IMPLEMENTATION-PLAN.md) for the canonical A–G mi
 - Add a six-month reusable synthetic JSON seed (70 visits, 266 exercises, 70 plan outcomes, 14 measurements; $30 monthly membership), independent randomized demo cookie/data directories, reset/logout, expiry, capped allocation/storage and API request limits, and allowlist denying AI, photo upload, offline and restore. Public route is host-opt-in and remains disabled until isolation/hosting gates pass.
 - Demo fixture/schema and actual two-cookie PHP HTTP isolation, CSRF, reset/logout, restricted endpoints and real-route separation passed GitHub validation run 78 (#50309282337). Demo live-set retries stay in the current tab instead of persistent IndexedDB.
 - Add complete FIFO conflict review, original visit date and time/offset, original units, current versus pending set correction comparison, and a private read-only recovery reference download. No automatic reattachment or overwrite; pending operations remain intact. Full conflict/download/exact retry browser regression passed GitHub run 81 (#50310192133).
-- Add purpose-specific standard/maskable PWA icons and Apple touch icon; verify manifest and image dimensions in Chromium.
+- Add purpose-specific standard/maskable PWA icons and Apple touch icon; verify manifest and image dimensions in Chromium. Full validation run 82 (#50310849718) and Project Index passed.
 - Physical-device/PWA install and hosting checks belong to G. No production deployment.
 
 ## v2.4.0 — 2026-12-18 (PR #239 merged; milestone D implemented)
