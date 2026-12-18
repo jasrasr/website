@@ -23,11 +23,14 @@ require_once __DIR__ . '/planner.php';
 require_once __DIR__ . '/dashboard.php';
 require_once __DIR__ . '/portability.php';
 require_once __DIR__ . '/import.php';
-$auth = \Jasr\Framework\SharedIdentity::connect();
+require_once __DIR__ . '/demo-session.php';
+// Only demo.php may establish this in-process mode, after validating its independent cookie.
+$demoMode=defined('WORKOUT_DEMO_MODE')&&WORKOUT_DEMO_MODE===true;
+$auth = $demoMode ? new WorkoutDemoIdentity($workoutDemoSession) : \Jasr\Framework\SharedIdentity::connect();
 $user = $auth->requireProject('workout-tracker', $_SERVER['REQUEST_METHOD'] === 'POST' ? 'member' : 'viewer', isset($_GET['api']));
 $uid = (string)$user['id'];
 $accountScope=hash('sha256','workout-outbox:'.$uid);
-$root = __DIR__ . '/storage';
+$root = $demoMode ? $workoutDemoSession['folder'] : __DIR__ . '/storage';
 if (!is_dir($root) && !mkdir($root, 0700, true) && !is_dir($root)) { http_response_code(500); exit('Storage unavailable'); }
 $path = $root . '/' . hash('sha256', $uid) . '.json';
 $membershipPath = $root . '/' . hash('sha256', $uid) . '.membership.json';
@@ -133,12 +136,16 @@ if (isset($_GET['api'])) {
             }
             try {$dashboardData=['dashboard'=>workout_dashboard_read($dashboardPath)];}
             catch (Throwable $e) {$dashboardData=['dashboard_error'=>'Dashboard settings unavailable. Existing workout data remains readable.'];}
-            reply(200,['entries'=>$records,'deleted_entries'=>$deletedRecords,'account_scope'=>$accountScope,'csrf'=>$auth->csrf(),'ai_available'=>workoutAiConfig()!==null,'backup_available'=>class_exists(ZipArchive::class)]+$membershipData+$visitData+$plannerData+$dashboardData);
+            reply(200,['entries'=>$records,'deleted_entries'=>$deletedRecords,'account_scope'=>$accountScope,'csrf'=>$auth->csrf(),'demo_mode'=>$demoMode,'ai_available'=>!$demoMode&&workoutAiConfig()!==null,'backup_available'=>!$demoMode&&class_exists(ZipArchive::class)]+$membershipData+$visitData+$plannerData+$dashboardData);
         }
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') reply(405, ['error'=>'Method not allowed']);
         $csrf = $_POST['csrf'] ?? '';
         if (!$auth->validCsrf(is_string($csrf) ? $csrf : null)) reply(403, ['error'=>'Invalid CSRF']);
         $action = $_POST['action'] ?? 'save';
+        if ($demoMode) {
+            if (!is_string($action)||!workout_demo_allowed($action,$_FILES)) reply(403,['error'=>'This action is unavailable in the public demo.']);
+            if (!workout_demo_reserve($workoutDemoSession,time())) reply(429,['error'=>'Demo request or storage limit reached. Wait a minute or reset the demo.']);
+        }
 
 
         if (in_array($action,['delete_entry','restore_entry'],true)) {
@@ -626,7 +633,7 @@ if (isset($_GET['api'])) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08141f">
 <title>Workout Tracker · Keep moving</title>
-<link rel="manifest" href="manifest.webmanifest">
+<?php if (!$demoMode): ?><link rel="manifest" href="manifest.webmanifest"><?php endif; ?>
 <link rel="stylesheet" href="app.css?v=2.4.0">
 <script src="units.js?v=1.0.0" defer></script>
 <script src="advanced.js?v=2.4.0" defer></script>
@@ -646,7 +653,7 @@ if (isset($_GET['api'])) {
 <script src="offline-connect.js" defer></script>
 <script src="app.js?v=2.5.0" defer></script>
 </head>
-<body><main>
+<body<?= $demoMode?' data-demo="true"':'' ?>><main>
 <header class="hero">
  <div><div class="eyebrow">Personal fitness · Your pace</div>
   <h1>Keep moving.</h1>
@@ -655,14 +662,24 @@ if (isset($_GET['api'])) {
  </div>
  <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 25h9l6-11 9 22 7-14h11"/></svg></div>
  <nav class="account-nav" aria-label="Account navigation">
+  <?php if ($demoMode): ?>
+  <form method="post" action="demo.php" class="logout-form">
+   <input type="hidden" name="csrf" value="<?= htmlspecialchars($auth->csrf(),ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8') ?>">
+   <button class="account-signout" name="action" value="demo_reset" type="submit">Reset demo</button>
+   <button class="account-signout" name="action" value="demo_logout" type="submit">Exit demo</button>
+  </form>
+  <?php else: ?>
+  <?php if (workout_demo_enabled()): ?><a class="account-link" href="demo.php">Try demo</a><?php endif; ?>
   <a class="account-link" href="<?= htmlspecialchars($auth->portal(),ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8') ?>">User Management</a>
   <form method="post" action="<?= htmlspecialchars($auth->portal(),ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8') ?>" class="logout-form">
    <input type="hidden" name="csrf" value="<?= htmlspecialchars($auth->csrf(),ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8') ?>">
    <input type="hidden" name="action" value="logout">
    <button class="account-signout" type="submit" title="Sign out of User Management and connected projects">Sign out</button>
   </form>
+  <?php endif; ?>
  </nav>
 </header>
+<?php if ($demoMode): ?><section class="panel"><h2>Demo session · synthetic data</h2><p class="muted">Changes are temporary and isolated from real accounts. Reset restores the original six months of history. Please do not enter personal information. AI, offline logging, photos and restore are unavailable.</p></section><?php endif; ?>
 <section id="dashboardControls" class="panel dashboard-controls" aria-label="Dashboard settings" hidden>
  <details><summary>Customize dashboard</summary><div id="layoutBody"></div><button id="dashboardRefresh" class="secondary-action" type="button">Refresh settings</button></details>
  <p id="dashboardMessage" role="status" aria-live="polite"></p>
@@ -809,7 +826,7 @@ if (isset($_GET['api'])) {
    </details>
    <button id="visitRefresh" class="secondary-action" type="button">Refresh from server</button>
    <p id="visitFeedback" role="status" aria-live="polite"></p>
-   <details id="offlineSettings"><summary>Offline logging</summary>
+   <details id="offlineSettings"<?= $demoMode?' hidden':'' ?>><summary>Offline logging</summary>
     <p id="offlineAvailability" class="footnote">Checking offline support…</p>
     <button type="button" id="offlineEnable" class="secondary-action" disabled>Enable offline logging on this device</button>
     <button type="button" id="offlineDisableOnline" class="secondary-action" hidden>Disable offline access on this device</button>
@@ -875,7 +892,7 @@ if (isset($_GET['api'])) {
    <details><summary>Change recorded time or attach a photo (optional)</summary>
     <div class="utility">
      <label class="field"><span>Time (local)</span><input type="time" id="sessionTime"></label>
-     <label class="field"><span>Photo</span><input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label>
+     <label class="field"<?= $demoMode?' hidden':'' ?>><span>Photo</span><input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label>
     </div>
     <p class="footnote">One photo attaches to the first exercise. Stored privately; maximum 5 MB.</p>
    </details>
@@ -898,7 +915,7 @@ if (isset($_GET['api'])) {
      <label class="field"><span>Weight (lb)</span><input type="number" min="0" step="any" name="weight_lb"></label>
      <label class="field full"><span>Tracking tag</span><input name="tag" maxlength="64" placeholder="e.g. cardio"></label>
      <label class="field full"><span>Notes</span><textarea rows="2" name="notes"></textarea></label>
-     <label class="field full"><span>Photo (optional)</span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+     <label class="field full"<?= $demoMode?' hidden':'' ?>><span>Photo (optional)</span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
     </div>
     <button class="primary" type="submit">Save manual entry</button>
    </form>
@@ -978,7 +995,7 @@ if (isset($_GET['api'])) {
      <button class="primary" type="submit" id="confirmEdit">Save changes to this entry</button>
      <button class="secondary-action" type="button" id="cancelEdit">Cancel</button>
     </form>
-    <form id="photosForm" class="add-photos-form" enctype="multipart/form-data" aria-labelledby="addPhotosTitle">
+    <form id="photosForm" class="add-photos-form"<?= $demoMode?' hidden':'' ?> enctype="multipart/form-data" aria-labelledby="addPhotosTitle">
      <h3 id="addPhotosTitle">Add pictures to this workout</h3>
      <p class="muted">Upload up to five JPEG, PNG, or WebP pictures at once (5 MB each). Existing pictures stay saved. Maximum 12 pictures per workout.</p>
      <p id="existingPhotos" class="footnote"></p>
@@ -991,7 +1008,7 @@ if (isset($_GET['api'])) {
    </section>
    <p id="historyVisibilityStatus" role="status" aria-live="polite"></p>
    <details id="deletedHistory" hidden><summary>Recoverable deleted exercises</summary><p class="footnote">Deleted exercises do not count in performance statistics. Recorded visits remain independent events. Restore keeps the original ID and history.</p><div id="deletedHistoryRows"></div></details>
-   <form id="backupForm" action="?api=1" method="post" class="backup-form">
+   <form id="backupForm" action="?api=1" method="post" class="backup-form"<?= $demoMode?' hidden':'' ?>>
     <h2>Keep a private backup</h2>
     <p class="muted">Download your own workout history and attached photos in one ZIP file. No workout records are changed.</p>
     <input type="hidden" name="action" value="export_backup">
@@ -1000,13 +1017,13 @@ if (isset($_GET['api'])) {
     <p class="footnote" id="backupStatus">Checking secure backup availability…</p>
    </form>
    <details class="backup-form" id="importPanel">
-    <summary>JSON export and restore</summary>
-    <p class="footnote">JSON includes workouts, visits, membership, planner, preferences and body measurements. It does not contain photo files; keep the separate ZIP backup. Finish any open visit and plan before restoring.</p>
+    <summary><?= $demoMode?'JSON export':'JSON export and restore' ?></summary>
+    <p class="footnote"><?= $demoMode?'Download this session’s synthetic workout data. Restore is unavailable in the demo.':'JSON includes workouts, visits, membership, planner, preferences and body measurements. It does not contain photo files; keep the separate ZIP backup. Finish any open visit and plan before restoring.' ?></p>
     <form id="jsonExportForm" action="?api=1" method="post">
      <input type="hidden" name="action" value="export_json"><input type="hidden" name="csrf"><input type="hidden" name="account_scope">
      <button class="secondary-action" type="submit" disabled>Download my JSON data</button>
     </form>
-    <form id="importForm">
+    <form id="importForm"<?= $demoMode?' hidden':'' ?>>
      <label class="field"><span>Workout JSON backup (up to 8 MiB)</span><input id="importFile" type="file" accept=".json,application/json" required></label>
      <label class="field"><span>Import mode</span><select id="importMode"><option value="merge">Merge — keep existing records</option><option value="replace">Replace — replace supplied sections</option></select></label>
      <button id="importPreview" class="secondary-action" type="submit" disabled>Preview import</button>
@@ -1017,7 +1034,7 @@ if (isset($_GET['api'])) {
      <button type="submit" class="secondary-action" id="importCommit" disabled>Confirm import</button>
     </form>
     <p id="importStatus" role="status" aria-live="polite"></p>
-    <form id="importRecoveryForm" action="?api=1" method="post">
+    <form id="importRecoveryForm"<?= $demoMode?' hidden':'' ?> action="?api=1" method="post">
      <input type="hidden" name="action" value="export_recovery"><input type="hidden" name="csrf"><input type="hidden" name="account_scope"><input type="hidden" name="backup_id">
      <button type="submit" class="secondary-action" disabled>Download previous import recovery JSON</button>
     </form>

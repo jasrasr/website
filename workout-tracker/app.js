@@ -739,7 +739,7 @@ async function load(){const sequence=++loadSequence;try{const data=await api();i
  if(typeof WorkoutPlannerUI!=='undefined')WorkoutPlannerUI.load(data);
  const retry=$('#aiParseBtn');retry.dataset.enabled=data.ai_available?'yes':'';
  retry.disabled=!data.ai_available;
- $('#aiHint').textContent=data.ai_available
+ $('#aiHint').textContent=data.demo_mode?'AI is not available in demo sessions.':data.ai_available
   ?'AI fallback is configured. Select it only when the local interpretation needs another try. Your description will be sent to your configured AI provider.'
   :'AI fallback is optional and disabled until config.local.example.php is copied to config.local.php on Hostinger with a private API key.';
  $('#backupCsrf').value=data.csrf;

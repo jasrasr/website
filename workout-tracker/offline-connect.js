@@ -32,11 +32,12 @@ const WorkoutOffline=(()=>{
   }catch(e){el('offlineAvailability').textContent=e.message;el('offlineEnable').disabled=false;}
  }
  function init(){
+  if(document.body?.dataset.demo==='true')return;
   el('offlineEnable').addEventListener('click',enable);
   el('offlineDisableOnline').addEventListener('click',()=>{C.revoke();render();});
   document.querySelector('.logout-form')?.addEventListener('submit',event=>{if(!event.defaultPrevented)C.revoke();});
  }
- function load(next){data=next;C.sync(data);render();}
+ function load(next){if(next.demo_mode)return;data=next;C.sync(data);render();}
  function revoke(){C.revoke();data=null;render();}
  return {init,load,revoke};
 })();

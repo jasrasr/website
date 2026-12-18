@@ -30,6 +30,9 @@ jobs:
         run: |
           php -v
           php -l workout-tracker/index.php
+          php -l workout-tracker/demo.php
+          php -l workout-tracker/demo-session.php
+          php -l workout-tracker/tests/demo.test.php
           php -l workout-tracker/dashboard.php
           php -l workout-tracker/portability.php
           php -l workout-tracker/tests/dashboard.test.php
@@ -68,6 +71,7 @@ jobs:
           php -l workout-tracker/tests/parse.test.php
       - name: Verify parser and preservation tests
         run: |
+          php workout-tracker/tests/demo.test.php
           php workout-tracker/tests/dashboard.test.php
           php workout-tracker/tests/planner.test.php
           php workout-tracker/tests/membership.test.php
@@ -86,6 +90,7 @@ jobs:
           php workout-tracker/tests/ai-limits.test.php
       - name: Verify JavaScript syntax and Edit button behavior
         run: |
+          node workout-tracker/tests/demo-http.cjs
           node --check workout-tracker/offline-context.js
           node --check workout-tracker/offline-connect.js
           node --check workout-tracker/offline-shell.js
