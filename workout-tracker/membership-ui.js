@@ -1,10 +1,10 @@
 /* File Name: membership-ui.js
 Author: Jason Lamb (with help from ChatGPT)
 Description: Private membership settings and payment cycle dashboard.
-Revision: 1.0.0 | Created/modified 2026-12-17 */
+Revision: 1.1.0 | Created/modified 2026-12-17 */
 'use strict';
 const WorkoutMembershipUI=(()=>{
- let config=null,revision='',csrf='',records=[],today='';
+ let config=null,revision='',csrf='',records=[],tracked=[],today='';
  const el=id=>document.getElementById(id);
  const money=cents=>cents===null?'—':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
  function fieldValue(id,value){el(id).value=value??'';}
@@ -40,7 +40,7 @@ const WorkoutMembershipUI=(()=>{
   (config?.corrections||[]).forEach(addCorrection);
  }
  function render(){
-  const data=WorkoutMembership.calculate(config,records,today);
+  const data=WorkoutMembership.calculate(config,records,today,tracked);
   const cards=el('membershipResults');cards.hidden=!data;
   if(!data)return;
   el('membershipLifetime').textContent=money(data.lifetimePerVisit);
@@ -61,9 +61,9 @@ const WorkoutMembershipUI=(()=>{
  }
  function load(data,date){
   config=data.membership??null;revision=data.membership_revision??'';csrf=data.csrf;
-  records=data.entries||[];today=date;
+  records=data.entries||[];tracked=data.visits||[];today=date;
   el('membershipForm').hidden=!!data.membership_error;
-  el('membershipMessage').textContent=data.membership_error||'';
+  el('membershipMessage').textContent=data.membership_error||(data.visits_error?'Visit data unavailable; cost estimates may be incomplete.':'');
   populate();render();
  }
  async function save(event){
@@ -104,3 +104,4 @@ const WorkoutMembershipUI=(()=>{
  el('membershipAddCorrection').addEventListener('click',()=>addCorrection());
  return {load,refresh};
 })();
+
