@@ -77,10 +77,21 @@ const WorkoutLiveSetsUI=(()=>{
    el('liveQueueToggle').hidden=!queueAllowed||busy||recovering;
    el('liveQueueToggle').textContent=queueMode?'Cancel additional set':'Queue another set';
    el('liveQueueAdd').hidden=!queueMode;el('liveQueueAdd').disabled=busy||recovering;
-   el('liveQueueCount').textContent=pendingCount>0?pendingCount+' pending set operation'+(pendingCount===1?'':'s')+' — saved sets shown separately.':'';
+   el('liveQueueCount').textContent=pendingCount>0?pendingCount+' pending workout operation'+(pendingCount===1?'':'s')+' — saved sets shown separately.':'';
+  }
+  if(el('liveQueueHead')){
+   const r=pending?.request;let info='';
+   if(r){
+    const fmt=(key,n)=>n==null?'':typeof WorkoutUnits!=='undefined'?WorkoutUnits.format(key,n):String(n);
+    if(pending.kind==='log_offline_exercise'){
+     const e=r.entry;info=r.exercise+' · '+(e.duration_minutes||0)+'m '+(e.duration_seconds||0)+'s'+(e.distance_miles==null?'':' · '+fmt('distance_miles',e.distance_miles))+(e.speed_mph==null?'':' · '+fmt('speed_mph',e.speed_mph))+(e.notes?' · '+e.notes:'');
+    }else if(r.set){info=(r.exercise||'Set correction')+' · '+r.set.reps+' reps'+(r.set.weight_lb==null?'':' · '+fmt('weight_lb',r.set.weight_lb))+(r.set.note?' · '+r.set.note:'');}
+    if(r.visit_id!==current?.id)info+=' · Original visit unavailable or finished. Review saved history before manually recovering.';
+   }
+   el('liveQueueHead').textContent=info?'Next pending: '+info:'';
   }
   el('liveSetSave').disabled=busy||recovering||queueMode||(!current&&!pending);
-  el('liveSetSave').textContent=busy?'Saving set…':recovering?'Checking pending set…':pending?'Retry same set':'Log set';
+  el('liveSetSave').textContent=busy?'Saving set…':recovering?'Checking pending set…':pending?(pending.kind==='log_offline_exercise'?'Retry queued workout':'Retry same set'):'Log set';
   el('liveSetDiscard').hidden=!pending||busy||recovering||queueMode;
   const list=el('liveSetSummary');list.replaceChildren();
   for(const summary of WorkoutLiveSets.summaries(rows,current?.id)){
@@ -99,7 +110,7 @@ const WorkoutLiveSetsUI=(()=>{
   try{
    const items=await db.list(account),saved=items[0];
    if(scope!==account)return;
-   if(saved?.request?.operation_id&&['log_live_set','correct_live_set'].includes(saved.kind)){
+   if(saved?.request?.operation_id&&['log_live_set','correct_live_set','log_offline_exercise'].includes(saved.kind)){
     pending=saved;pendingCount=items.length;durable=true;el('liveSetStatus').textContent='Recovering '+items.length+' unconfirmed set operation(s) from this account.';
    }
   }catch(e){if(scope===account)el('liveSetStatus').textContent='Browser recovery storage unavailable. Saves can still be retried while this tab stays open.';}
@@ -168,7 +179,7 @@ const WorkoutLiveSetsUI=(()=>{
    const index=rows.findIndex(e=>e.id===result.entry.id);
    if(index<0)rows=[...rows,result.entry];else rows=rows.map((e,i)=>i===index?result.entry:e);
    if(record.kind==='log_live_set')el('liveSetNote').value='';
-   el('liveSetStatus').textContent=(result.duplicate?'Set already saved — no duplicate added.':record.kind==='correct_live_set'?'Set correction saved.':'Set saved.')+storageWarning;
+   el('liveSetStatus').textContent=(result.duplicate?(record.kind==='log_offline_exercise'?'Workout already saved — no duplicate added.':'Set already saved — no duplicate added.'):record.kind==='correct_live_set'?'Set correction saved.':record.kind==='log_offline_exercise'?'Workout saved.':'Set saved.')+storageWarning;
    if(record.autoRest&&current?.id===record.request.visit_id&&typeof WorkoutRestUI!=='undefined')WorkoutRestUI.startAfterSet(record.request.visit_id,record.request.rest_seconds);
    await refresh();
   }catch(e){

@@ -47,7 +47,7 @@ const WorkoutOutbox=(()=>{
  });
  const enqueue=(scope,record)=>transaction(scope,'readwrite',old=>{
   const items=queue(old),id=operation(record);
-  if(record?.kind!=='log_live_set'||typeof id!=='string'||!id)throw Error('Only new completed sets can be queued.');
+  if(!['log_live_set','log_offline_exercise'].includes(record?.kind)||typeof id!=='string'||!id)throw Error('Only new completed workouts can be queued.');
   const existing=items.find(item=>operation(item)===id);
   if(existing){
    if(JSON.stringify(existing)!==JSON.stringify(record))throw Error('This operation ID already has different details.');

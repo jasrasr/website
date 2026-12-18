@@ -37,6 +37,8 @@ jobs:
           php -l workout-tracker/coach.php
           php -l workout-tracker/tests/planner.test.php
           php -l workout-tracker/membership.php
+          php -l workout-tracker/offline-exercise.php
+          php -l workout-tracker/tests/offline-exercise.test.php
           php -l workout-tracker/live-sets.php
           php -l workout-tracker/tests/live-sets.test.php
           php -l workout-tracker/visits.php
@@ -70,6 +72,7 @@ jobs:
           php workout-tracker/tests/planner.test.php
           php workout-tracker/tests/membership.test.php
           php workout-tracker/tests/visits.test.php
+          php workout-tracker/tests/offline-exercise.test.php
           php workout-tracker/tests/live-sets.test.php
           php workout-tracker/tests/parse.test.php
           php workout-tracker/tests/duration.test.php

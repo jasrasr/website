@@ -18,6 +18,7 @@ require_once __DIR__ . '/ai-limits.php';
 require_once __DIR__ . '/membership.php';
 require_once __DIR__ . '/visits.php';
 require_once __DIR__ . '/live-sets.php';
+require_once __DIR__ . '/offline-exercise.php';
 require_once __DIR__ . '/planner.php';
 require_once __DIR__ . '/dashboard.php';
 require_once __DIR__ . '/portability.php';
@@ -191,7 +192,7 @@ if (isset($_GET['api'])) {
 
         if ($action === 'visit_transition') {
             $encoded=$_POST['visit']??null;
-            if (!is_string($encoded)||strlen($encoded)>4000) reply(422,['error'=>'Invalid visit request.']);
+            if (!is_string($encoded)||strlen($encoded)>12000) reply(422,['error'=>'Invalid visit request.']);
             $input=json_decode($encoded,true);
             if (!is_array($input)||array_is_list($input)) reply(422,['error'=>'Invalid visit details.']);
             try {
@@ -221,9 +222,9 @@ if (isset($_GET['api'])) {
             reply(200,['saved'=>true]);
         }
 
-        if ($action === 'log_live_set' || $action === 'correct_live_set') {
+        if (in_array($action,['log_live_set','correct_live_set','log_offline_exercise'],true)) {
             if (isset($_POST['account_scope'])&&(!is_string($_POST['account_scope'])||!hash_equals($accountScope,$_POST['account_scope']))) reply(409,['error'=>'Sign in to the original account to replay this set.']);
-            if ($action==='correct_live_set'&&!isset($_POST['account_scope'])) reply(422,['error'=>'Missing workout account scope.']);
+            if ($action!=='log_live_set'&&!isset($_POST['account_scope'])) reply(422,['error'=>'Missing workout account scope.']);
             $encoded=$_POST['set']??null;
             if (!is_string($encoded)||strlen($encoded)>4000) reply(422,['error'=>'Invalid live set request.']);
             $input=json_decode($encoded,true);
@@ -233,7 +234,11 @@ if (isset($_GET['api'])) {
                     $visits=workout_visit_read($visitsPath);
                     $result=null;
                     \Jasr\Framework\JsonStore::update($path,static function(array $records) use ($visits,$input,&$result,$action):array {
-                        $result=$action==='correct_live_set'?workout_correct_live_set($records,$visits,$input,time()):workout_log_live_set($records,$visits,$input,time());
+                        $result=match($action) {
+                            'correct_live_set'=>workout_correct_live_set($records,$visits,$input,time()),
+                            'log_offline_exercise'=>workout_log_offline_exercise($records,$visits,$input,time()),
+                            default=>workout_log_live_set($records,$visits,$input,time())
+                        };
                         return $result['records'];
                     });
                     return $result;
@@ -631,8 +636,8 @@ if (isset($_GET['api'])) {
 <script src="membership-ui.js?v=1.1.0" defer></script>
 <script src="rest-timer.js?v=1.2.0" defer></script>
 <script src="visits.js?v=1.3.0" defer></script>
-<script src="live-outbox.js?v=1.1.0" defer></script>
-<script src="live-sets.js?v=2.5.0" defer></script>
+<script src="live-outbox.js?v=1.2.0" defer></script>
+<script src="live-sets.js?v=2.5.1" defer></script>
 <script src="planner-ui.js?v=2.4.0" defer></script>
 <script src="dashboard-analytics.js?v=1.0.0" defer></script>
 <script src="dashboard-ui.js?v=2.4.0" defer></script>
@@ -829,6 +834,7 @@ if (isset($_GET['api'])) {
     </form>
     <p id="liveSetStatus" role="status" aria-live="polite"></p>
     <p id="liveQueueCount" class="footnote" role="status"></p>
+    <p id="liveQueueHead" class="footnote"></p>
     <ul id="liveSetSummary" class="live-set-summary" aria-label="Saved live strength exercises"></ul>
     <details id="liveSetCorrections"><summary>Correct saved sets (autosaves on change)</summary><div id="liveSetEditRows"></div></details>
    </section>

@@ -17,17 +17,29 @@
  <p class="offline-label">Offline logging</p>
  <p id="offlineStatus" role="status" aria-live="polite">Checking local offline access…</p>
  <section id="offlineEntry" hidden>
-  <h2>Log completed strength set</h2>
+  <h2>Log completed exercise</h2>
   <p id="offlineVisit"></p>
   <form id="offlineSet">
    <label>Exercise<input id="offlineExercise" maxlength="80" required autocomplete="off" placeholder="e.g. bench press"></label>
-   <label>Repetitions<input id="offlineReps" type="number" min="1" max="1000" step="1" inputmode="numeric" required></label>
-   <label><span id="offlineWeightLabel">Weight (lb)</span><input id="offlineWeight" type="number" min="0" step="any" inputmode="decimal"></label>
-   <label>Set note (optional)<input id="offlineNote" maxlength="120"></label>
+   <label>Logging type<select id="offlineType"><option value="strength">Strength set</option><option value="timed">Timed workout (cardio, walking, stretching)</option></select></label>
+   <div id="offlineStrength">
+    <label>Repetitions<input id="offlineReps" type="number" min="1" max="1000" step="1" inputmode="numeric" required></label>
+    <label><span id="offlineWeightLabel">Weight (lb)</span><input id="offlineWeight" type="number" min="0" step="any" inputmode="decimal"></label>
+   </div>
+   <div id="offlineTimed" hidden>
+    <label>Duration minutes<input id="offlineMinutes" type="number" min="0" max="1440" step="1" inputmode="numeric"></label>
+    <label>Remaining seconds<input id="offlineSeconds" type="number" min="0" max="59" step="1" inputmode="numeric"></label>
+    <label><span id="offlineDistanceLabel">Distance (mi)</span><input id="offlineDistance" type="number" min="0" step="any" inputmode="decimal"></label>
+    <label><span id="offlineSpeedLabel">Speed (mph)</span><input id="offlineSpeed" type="number" min="0" step="any" inputmode="decimal"></label>
+    <label>Incline (%)<input id="offlineIncline" type="number" min="0" max="100" step="any"></label>
+    <label>Calories (kcal)<input id="offlineCalories" type="number" min="0" max="100000" step="any"></label>
+    <label>Heart rate (BPM)<input id="offlineHeart" type="number" min="1" max="300" step="1"></label>
+   </div>
+   <label>Note (optional)<input id="offlineNote" maxlength="120"></label>
    <button type="submit" id="offlineSave">Save to this device</button>
   </form>
   <p id="offlinePending" role="status"></p>
-  <p>Queued sets are not yet saved on the server. Keep this browser's storage until you reconnect.</p>
+  <p>Queued workouts are not yet saved on the server. Keep this browser's storage until you reconnect.</p>
  </section>
  <button type="button" id="offlineReturn">Reconnect and sync</button>
  <button type="button" id="offlineDisable" hidden>Disable offline access on this device</button>

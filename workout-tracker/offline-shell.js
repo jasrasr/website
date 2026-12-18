@@ -16,30 +16,56 @@ Revision: 1.0.0 | Created/modified 2026-12-18 */
   el('offlineVisit').textContent='Saved visit date: '+state.visit.date;
   WorkoutUnits.setMode(state.units);
   WorkoutUnits.bind(el('offlineWeight'),'weight_lb',el('offlineWeightLabel'),null,null,10000);
+  WorkoutUnits.bind(el('offlineDistance'),'distance_miles',el('offlineDistanceLabel'),null,null,100000);
+  WorkoutUnits.bind(el('offlineSpeed'),'speed_mph',el('offlineSpeedLabel'),null,null,100000);
+  updateType();
   const scope=state.scope;
-  try{const rows=await WorkoutOutbox.list(scope);if(state?.scope===scope&&C.read()?.scope===scope)el('offlinePending').textContent=rows.length+' pending set operation(s).';}
+  try{const rows=await WorkoutOutbox.list(scope);if(state?.scope===scope&&C.read()?.scope===scope)el('offlinePending').textContent=rows.length+' pending workout operation(s).';}
   catch(_){status('Browser storage unavailable. Reconnect to log workouts.');el('offlineSave').disabled=true;}
  };
- const reconnect=()=>{if(!busy)location.href=new URL('./',location.href).href;};
+ function updateType(){
+  const strength=el('offlineType').value==='strength';
+  el('offlineStrength').hidden=!strength;el('offlineTimed').hidden=strength;
+  for(const input of el('offlineStrength').querySelectorAll('input'))input.disabled=!strength;
+  for(const input of el('offlineTimed').querySelectorAll('input'))input.disabled=strength;
+  el('offlineNote').maxLength=strength?120:2000;
+ }
+ el('offlineType').addEventListener('change',updateType);
+ const reconnect=()=>{if(busy)return;const target=new URL('./',location.href).href;if(location.href===target||location.href===new URL('index.php',target).href)location.reload();else location.href=target;};
  el('offlineSet').addEventListener('input',()=>{dirty=true;});
  el('offlineSet').addEventListener('submit',async event=>{
   event.preventDefault();if(busy)return;
   const active=C.read();if(!state?.visit||active?.scope!==state.scope||active.visit?.id!==state.visit.id){status('Offline authorization changed. Reconnect before logging.');await load();return;}
-  const exercise=el('offlineExercise').value.trim().toLowerCase(),reps=Number(el('offlineReps').value),note=el('offlineNote').value.trim();
-  if(!/^[a-z0-9][a-z0-9 _-]{1,79}$/.test(exercise)||!Number.isInteger(reps)||reps<1||reps>1000||note.length>120){status('Check exercise, reps and note.');return;}
-  let weight;try{weight=WorkoutUnits.read(el('offlineWeight'));}catch(e){status(e.message);return;}
+  const exercise=el('offlineExercise').value.trim().toLowerCase(),reps=Number(el('offlineReps').value),note=el('offlineNote').value.trim(),timed=el('offlineType').value==='timed';
+  if(!/^[a-z0-9][a-z0-9 _-]{1,79}$/.test(exercise)||(!timed&&(!Number.isInteger(reps)||reps<1||reps>1000||note.length>120))||note.length>2000){status('Check exercise, repetitions and note.');return;}
   const date=new Date(),time=[date.getHours(),date.getMinutes()].map(n=>String(n).padStart(2,'0')).join(':');
   const zone=-date.getTimezoneOffset(),offset=(zone<0?'-':'+')+String(Math.floor(Math.abs(zone)/60)).padStart(2,'0')+':'+String(Math.abs(zone)%60).padStart(2,'0');
   const operation_id=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
-  const set={reps,weight_lb:weight.value,note,...(weight.source?{source_weight:weight.source}:{})};
-  const record={kind:'log_live_set',request:{visit_id:active.visit.id,operation_id,exercise,time_local:time,utc_offset:offset,set},autoRest:false};
+  const shared={visit_id:active.visit.id,operation_id,exercise,time_local:time,utc_offset:offset};
+  let record;
+  try{
+   if(timed){
+    const field=id=>el(id).value===''?null:Number(el(id).value);
+    const minutes=field('offlineMinutes')??0,seconds=field('offlineSeconds')??0;
+    if(!Number.isInteger(minutes)||!Number.isInteger(seconds)||minutes<0||seconds<0||seconds>59||minutes*60+seconds<1||minutes*60+seconds>86400)throw Error('Enter a duration between 1 second and 24 hours.');
+    const distance=WorkoutUnits.read(el('offlineDistance')),speed=WorkoutUnits.read(el('offlineSpeed')),source_units={};
+    if(distance.source)source_units.distance_miles=distance.source;if(speed.source)source_units.speed_mph=speed.source;
+    const entry={date:active.visit.date,duration_minutes:minutes,duration_seconds:seconds,distance_miles:distance.value,speed_mph:speed.value,
+     incline_percent:field('offlineIncline'),calories_kcal:field('offlineCalories'),heart_rate_bpm:field('offlineHeart'),notes:note,source_units};
+    record={kind:'log_offline_exercise',request:{...shared,entry},autoRest:false};
+   }else{
+    const weight=WorkoutUnits.read(el('offlineWeight'));
+    const set={reps,weight_lb:weight.value,note,...(weight.source?{source_weight:weight.source}:{})};
+    record={kind:'log_live_set',request:{...shared,set},autoRest:false};
+   }
+  }catch(e){status(e.message);return;}
   busy=true;el('offlineSave').disabled=true;
   try{
    const rows=await WorkoutOutbox.enqueue(active.scope,record);
    if(C.read()?.scope!==active.scope){await load();return;}
-   el('offlinePending').textContent=rows.length+' pending set operation(s).';
+   el('offlinePending').textContent=rows.length+' pending workout operation(s).';
    el('offlineNote').value='';dirty=false;
-   status('Set saved locally. It will sync after the same account reconnects.');
+   status((timed?'Workout':'Set')+' saved locally. It will sync after the same account reconnects.');
   }catch(e){status(e.message+' No additional set was confirmed.');}
   finally{busy=false;el('offlineSave').disabled=false;}
  });
