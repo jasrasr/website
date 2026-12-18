@@ -1,7 +1,7 @@
 /* File Name: membership.js
 Author: Jason Lamb (with help from ChatGPT)
 Description: Pure visit grouping and payment-defined membership calculations.
-Revision: 1.0.0 | Created/modified 2026-12-17 */
+Revision: 1.1.0 | Created/modified 2026-12-17 */
 'use strict';
 const WorkoutMembership = (() => {
  function validDate(date) {
@@ -18,10 +18,17 @@ const WorkoutMembership = (() => {
   const last=new Date(Date.UTC(y,m,0)).getUTCDate();
   return month+'-'+String(Math.min(last,day)).padStart(2,'0');
  }
- function visits(records, grouping='session', today='2099-12-31') {
-  const unique=new Map();
+ function visits(records, grouping='session', today='2099-12-31', tracked=[]) {
+  const unique=new Map(),anchored=new Set();
+  for(const v of tracked||[]){
+   if(!v||!v.id||!validDate(v.date))continue;
+   anchored.add(v.id);
+   if(v.date>today)continue;
+   const key=v.date+'|visit:'+v.id;
+   unique.set(key,{date:v.date,key,home:v.home_workout===true});
+  }
   for(const row of records||[]){
-   if(!row||row.deleted_at||!validDate(row.date)||row.date>today)continue;
+   if(!row||row.deleted_at||anchored.has(row.visit_id)||!validDate(row.date)||row.date>today)continue;
    // Scope by date to avoid combining legacy multi-date batches.
    const id=row.visit_id?'visit:'+row.visit_id:
     grouping==='date'||!row.session_id?'legacy:date':'legacy:'+row.session_id;
@@ -32,7 +39,7 @@ const WorkoutMembership = (() => {
   }
   return [...unique.values()].sort((a,b)=>a.date.localeCompare(b.date)||a.key.localeCompare(b.key));
  }
- function calculate(config,records,today) {
+ function calculate(config,records,today,tracked=[]) {
   if(!config||!validDate(today))return null;
   const byMonth=new Map((config.corrections||[]).map(c=>[c.month,c]));
   const charges=[{month:config.start_date.slice(0,7),date:config.start_date,cents:config.initial_cents,confirmed:true}];
@@ -44,7 +51,7 @@ const WorkoutMembership = (() => {
    if(config.end_date&&date>=config.end_date)break;
    charges.push({month,date,cents:c?c.cents:config.monthly_cents,confirmed:!!c&&c.confirmed!==false});
   }
-  const gym=visits(records,config.legacy_grouping,today).filter(v=>!v.home&&v.date>=config.start_date&&(!config.end_date||v.date<config.end_date));
+  const gym=visits(records,config.legacy_grouping,today,tracked).filter(v=>!v.home&&v.date>=config.start_date&&(!config.end_date||v.date<config.end_date));
   let total=0,count=0;
   const cycles=[];
   for(let i=0;i<charges.length;i++){
@@ -66,3 +73,4 @@ const WorkoutMembership = (() => {
  return {validDate,visits,calculate,scheduledDate};
 })();
 if(typeof module==='object'&&module.exports)module.exports=WorkoutMembership;
+
