@@ -13,7 +13,9 @@ Changelog: 2.4.0 - Dashboard personalization and measurement/CSV preview. 2.3.0 
 
 Private PHP workout logger using shared **1-Framework** storage and central **user-management** authentication.
 
-## Dashboard and measurement preview (v2.4.0 proposed; milestone D in progress)
+**Project status:** See the [implementation plan](IMPLEMENTATION-PLAN.md#current-implementation-status) for one authoritative milestone roadmap and the [changelog](CHANGELOG.md) for versioned changes. Milestones A–C are merged into main; D is under development in PR #239. Production deployment and full release validation are separate gates.
+
+## Dashboard and measurement preview (v2.4.0 draft PR #239; milestone D in progress)
 
 Open **Customize dashboard** to show/hide/reorder optional cards and reset the default layout. Visit controls and quick logging remain fixed and accessible; an active plan is shown even when the planner card is hidden. Settings follow the authenticated account rather than the device. The rolling weekly recap compares the last seven calendar days with the preceding seven, showing distinct workout days, gym/home visits, recorded minutes, gym membership value and comparable exercise records. Personal records use actual dated measurements, not a coaching target. Small achievements are silent and recalculate from existing history. There are no extra AI requests.
 
@@ -23,9 +25,9 @@ Choose **Export exercise CSV** from history to export whitelisted exercise colum
 
 Open an exercise detail and choose **Delete exercise** to remove it from statistics and future coaching while preserving its ID, photos, operation receipts and audit history. Restore from **Recoverable deleted exercises**. Explicit tracked visits remain independent membership/attendance events even with no exercises. Finish any open visit before deleting or restoring its entries; this protects in-flight live-set saves. The CSV marks deleted exercises; the complete ZIP retains them.
 
-Still pending for D: full exercise metric input/chart conversion, reviewed JSON import/merge/replace with rollback, and any remaining record/achievement refinements. Do not deploy this stacked draft as a complete release.
+Still pending for D: full exercise metric input/chart conversion, reviewed JSON import/merge/replace with rollback, and any remaining record/achievement refinements. Do not treat this draft PR as a complete release.
 
-## Workout planner and local coach (v2.3.0 proposed)
+## Workout planner and local coach (v2.3.0; PR #238 merged)
 
 Start a gym or home visit; then select the next starter plan or a later card in the rotation. The first card is prominent; later cards expand independently. Plans use a 15–120 minute time budget in 15-minute increments and estimate work, rest and setup. The 28-day agenda respects your preferred weekly workout days, all-seven-days default availability, weekday/date exclusions, one recovery day between projected workouts and pushed dates. It is advisory: manual work remains available every day. Push preserves queue position; skip rotates a fresh template instance; choosing a later card preserves the order of the others. Missed dates never discard cards.
 
@@ -37,7 +39,7 @@ The planner is stored in `<hashed-id>.planner.json` under the existing HTTP-deni
 
 Run `php workout-tracker/tests/planner.test.php` and the Chromium planner scenario in CI.
 
-## Membership and gym visits (foundation preview)
+## Membership and gym visits (v2.2.4; PR #237 merged)
 
 See the [master implementation plan](IMPLEMENTATION-PLAN.md) for the full roadmap. This initial slice replaces the previously hardcoded cost formula with optional, authenticated per-account membership settings. Configure the registration date/amount, monthly fee, scheduled debit day, and optional exclusive membership end date. Enter each actual debit as a correction for its nominal billing month; a correction changes both adjacent windows without shifting future default dates. Uncorrected recurring debits are assumed. Cost is computed in cents; zero visits has no average. The history shows cost, visits, per-cycle and accumulated cost per visit. Current-cycle and lifetime next-visit estimates are shown. A changed recurring amount/day preserves elapsed charges in the UI as corrections (unconfirmed charges retain assumed status); review the entries before saving. Rate-history, refunds, annual fees, pause/reactivation and cost-target analytics remain subsequent work.
 

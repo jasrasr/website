@@ -9,7 +9,9 @@ Changelog: 2.4.0 - Dashboard layout, recap, body measurement and CSV preview. 2.
 -->
 # Workout Tracker changelog
 
-## v2.4.0 — 2026-12-18 (proposed, milestone D in progress)
+See the [implementation plan](IMPLEMENTATION-PLAN.md) for the canonical A–G milestone roadmap and acceptance gates. Merge status records repository integration, not confirmed production deployment. Earlier proposed headings are historical development checkpoints consolidated in their respective merged PRs.
+
+## v2.4.0 — 2026-12-18 (draft PR #239; milestone D in progress)
 - Private reorder/show/hide/reset dashboard settings; visit and quick entry fixed; active plan remains accessible.
 - Rolling weekly recap, comparable exercise records and quiet achievements; current and previous membership lifetime cost.
 - Optional private birth date/height, body measurement history, original US/metric inputs, neutral weight/adult BMI trends and audited corrections/recoverable measurement delete/restore.
@@ -17,13 +19,13 @@ Changelog: 2.4.0 - Dashboard layout, recap, body measurement and CSV preview. 2.
 - Recoverable exercise deletion/restore, including audit and photo/receipt retention; active visit protection, recalculation and independent explicit visit identity.
 - Remaining D: metric mode across existing exercise inputs/charts and validated JSON merge/replace preview with rollback. Not a production release.
 
-## v2.3.0 — 2026-12-18 (proposed)
+## v2.3.0 — 2026-12-18 (PR #238 merged into main)
 - Conservative starter routines, persistent endless rotation, push/skip/out-of-order selection, per-visit duration/intensity, 28-day agenda with recovery and availability.
 - Separate active planned targets and actual exercise records, movement alternatives, added exercises, optional effort/reasons, partial carry or advance, immutable historical snapshots.
 - Local adaptive targets use corrected comparable measurements, maintain/hold/reduce rules, modest bounded reps/time progression, discomfort caution and explanations; no external AI requests.
 - Private revision-checked planner sidecar, account-scoped writes and ZIP backup coverage; PHP and mobile browser validation. No automatic deployment.
 
-## v2.2.4 — 2026-12-18 (proposed)
+## v2.2.4 — 2026-12-18 (PR #237 merged into main)
 - Inline revision-checked set correction with audit and exact-operation replay; server-backed exercise rest defaults and skip rest.
 - Account-scoped IndexedDB recovery for one pending set log or correction across reopen/reconnect, including account guards and compare-and-set receipt semantics.
 - Manual/backdated finished visits, paused timer correction, revision-checked explicit atomic exercise reassignment and audited latest-move undo.
