@@ -165,3 +165,13 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node workout-tracker/tests/dashboard-browser.cjs
           NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node workout-tracker/tests/offline-browser.cjs
           NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node workout-tracker/tests/ai-browser.cjs
+
+
+      - name: Verify isolated release HTTP and Apache privacy gates
+        run: |
+          if ! command -v apache2 >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y apache2-bin
+          fi
+          node workout-tracker/tests/release-auth-http.cjs
+          node workout-tracker/tests/release-host-smoke.cjs

@@ -103,7 +103,7 @@ This is the authoritative design, not a claim that the release is implemented. D
 | D — Dashboard and portability | Implemented, CI-tested and merged | [#239](https://github.com/jasrasr/website/pull/239), v2.4.0 |
 | E — Offline and demo | Implemented and CI-tested; pending review/merge | [#240](https://github.com/jasrasr/website/pull/240), v2.5.0 |
 | F — Optional multi-provider AI | Implemented and CI-tested; pending review/merge | [#241](https://github.com/jasrasr/website/pull/241), v2.6.0 |
-| G — Release validation | Planned; actual phone and hosting acceptance not yet verified | — |
+| G — Release validation | In progress; isolated central-auth and Apache gates added; live checks pending | [Release validation checklist](RELEASE-VALIDATION.md) |
 
 The A–G names and exit criteria in this plan are the canonical roadmap. A merged PR means the code is in main, not that the production deployment or every original acceptance criterion is verified. Update this table, the detailed checkpoints, README and CHANGELOG with implementation slices and merge/validation evidence; retain historical checkpoints for accountability.
 
@@ -169,3 +169,8 @@ Integrate authenticated, CSRF-protected account-scope routes and HTTPS-only pers
 ### Milestone F validation checkpoint — 2026-12-18 (v2.6.0; PR #241)
 
 [Full validation run 50317509429](https://github.com/jasrasr/website/actions/runs/50317509429) passed PHP lint and synthetic server tests (authorization/revocation/quotas, credential redaction, exact aggregate preview and stale confirmation rejection, pricing order), demo HTTP isolation/denial, existing preservation/parser/planner/dashboard/offline regressions, and the mobile Chromium AI workflow (save masked key, explicit selection/test, ordered discovery, cancelled and confirmed parser/coach, exact preview, plain-text response, account-switch clearing). No paid request or real secret was used. Copilot review was unavailable because its quota was exhausted; do not call that an independent review pass. F is feature-complete and ready for review after the documentation-only head passes validation. E remains a prerequisite, then retarget F to main if needed. Production deployment, real provider availability, Hostinger HTTPS/storage denial and actual device acceptance remain G.
+
+
+### Milestone G checkpoint — 2026-12-18 (release validation branch)
+
+Track the [release acceptance matrix and operator procedure](RELEASE-VALIDATION.md). In addition to the existing A–F automated suites, use an isolated, tracked-source-only test copy with actual central identity and PHP HTTP paths to validate viewer/member/project-admin/central-super-admin permissions, CSRF/account scope, shared approval/revocation, secure connection checks and secret-free exports. A separate loopback Apache test verifies actual .htaccess behavior with harmless config/storage/photo/AI canaries and a public control. No production identity, private files, paid provider or Hostinger deployment is accessed. CI pending. Actual Hostinger/HTTPS/private data preservation, physical iOS/Android, and optional live provider setup are still release gates. The version remains v2.6.0 because this slice adds validation, not a runtime feature.
