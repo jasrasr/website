@@ -2644,6 +2644,11 @@ ade5912d99078570c75b4b24cc72e90bd7004b17,2026-12-18T09:13:06-05:00,commit,Start 
 e21c46941868ddef46c8d66b4e8b3a71356d5aa7,2026-12-18T09:32:56-05:00,commit,Gate optional workout AI behind explicit account selection and shared approval,15,594,102,0,.github | workout-tracker
 52168d6963875e300ba9de6079b20a4026a12ae8,2026-12-18T09:38:37-05:00,commit,Add previewed manual AI workout coaching and dated model cost ranking,12,291,17,0,.github | workout-tracker
 c12c049e66eaaa495b5010847e3027fec9b265b9,2026-12-18T09:40:48-05:00,commit,Record passing milestone F tests and production release gates,3,13,8,0,workout-tracker
+97b1da2d4345cd62b1de084427f560655f07c2ab,2026-12-18T09:45:46-05:00,commit,Add isolated release HTTP authorization and Apache privacy acceptance checks,7,234,2,0,.github | workout-tracker
+10b06d737989449c05180b941bdf58b3a55e34d7,2026-12-18T09:49:04-05:00,commit,Clear prior-account screen drafts and verify mobile AI accessibility,9,54,22,0,workout-tracker
+2eed1b6076e7ca2827a3ea61b3552f9924f758fe,2026-12-18T09:50:51-05:00,commit,Record green release candidate validation and outstanding hosting checks,4,11,6,0,workout-tracker
 141b95e8e94cd9cb458329cb661537bc83e2e1ea,2026-12-18T13:47:37-05:00,merge,Merge pull request #240 from jasrasr/feature/workout-tracker-offline-demo,32,1579,75,4,.github | workout-tracker
 0ef149bf322a0e90c8544b54c765e604bde20df2,2026-12-18T13:48:03-05:00,merge,Merge branch 'main' into feature/workout-tracker-ai-coach,0,0,0,0,
 b32385ad249a3b1bd22c6951e298896570eb488e,2026-12-18T13:48:11-05:00,merge,Merge pull request #241 from jasrasr/feature/workout-tracker-ai-coach,22,1256,96,0,.github | workout-tracker
+97031c4d9a120c5c0db22e8dae8479ab8879778e,2026-12-18T13:48:25-05:00,merge,Merge branch 'main' into feature/workout-tracker-release-validation,0,0,0,0,
+abcb65b58cef25d5e112959e4d729815bd197fd0,2026-12-18T13:48:33-05:00,merge,Merge pull request #242 from jasrasr/feature/workout-tracker-release-validation,13,287,18,0,.github | workout-tracker
