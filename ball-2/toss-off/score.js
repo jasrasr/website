@@ -1,6 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const keys = ['players','mode','unit','min','goal','bust','count','speak','milestone','impactThreshold','autoImpact'];
+const keys = ['players','mode','unit','min','goal','tolerance','bust','count','speak','milestone','impactThreshold','autoImpact'];
 const storage = 'ball2-toss-count-scores-v1';
 let scores = [];
 try { scores = JSON.parse(localStorage.getItem(storage)) || []; if (!Array.isArray(scores)) scores = []; } catch {}
@@ -93,6 +93,7 @@ function action(path, body={}) {
   });
 }
 function settings() {
+  $('tolerance').max = $('goal').value;
   const out={};
   for(const key of keys) {
     const e=$(key);
@@ -104,7 +105,7 @@ function settings() {
 let previousUnit=$('unit').value;
 $('unit').onchange=()=>{
   const unit=$('unit').value, ratio=previousUnit==='feet'?0.3048:1/0.3048;
-  if (unit!==previousUnit) for(const key of ['goal','min']) if(Number.isFinite($(key).valueAsNumber)) $(key).value=String(Math.round($(key).valueAsNumber*ratio*1e6)/1e6);
+  if (unit!==previousUnit) for(const key of ['goal','min','tolerance']) if(Number.isFinite($(key).valueAsNumber)) $(key).value=String(Math.round($(key).valueAsNumber*ratio*1e6)/1e6);
   previousUnit=unit;
 };
 for(const id of ['start','practice']) $(id).onclick=()=>{const s=settings();if(s)action('/'+id,s);};

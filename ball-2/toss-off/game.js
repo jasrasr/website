@@ -1,5 +1,5 @@
 'use strict';
-const defaults = { players: 2, mode: 'against', min: 1.1, goal: 100, bust: 'end-round', unit: 'feet', count: true, speak: false, milestone: 0, impactThreshold: 0, autoImpact: false };
+const defaults = { players: 2, mode: 'against', min: 1.1, goal: 100, tolerance: 1, bust: 'end-round', unit: 'feet', count: true, speak: false, milestone: 0, impactThreshold: 0, autoImpact: false };
 const factor = { feet: 0.3048, meters: 1 };
 const round = n => Math.round(n * 1e6) / 1e6;
 function createGame() {
@@ -22,6 +22,7 @@ function createGame() {
       impactThreshold: read('impactThreshold', 0, 0, 200), autoImpact: options.autoImpact === true,
       speak: options.speak === true, milestone: Math.floor(read('milestone', 0, 0, 10000)),
     };
+    settings.tolerance = read('tolerance', Math.min(settings.goal / 100, settings.unit === 'feet' ? 1 : 0.3048), 0, settings.goal);
     mode = simulate ? 'practice' : 'live';
     players = Array.from({length: settings.players}, (_, i) => fresh(simulate ? 'practice-' + (i+1) : null));
     phase = 'playing';
@@ -102,9 +103,9 @@ function createGame() {
     if (settings.count) p.streak++;
     p.last = 'Clean catch';
     message = 'Player ' + (index+1) + ': clean catch.';
-    if (round(total + height) === settings.goal) {
+    if (round(total + height) >= round(settings.goal - settings.tolerance)) {
       phase = 'finished';
-      message = (shared ? 'Team wins!' : settings.players === 1 ? 'You win!' : 'Player ' + (index+1) + ' wins!') + ' Height goal reached exactly.';
+      message = (shared ? 'Team wins!' : settings.players === 1 ? 'You win!' : 'Player ' + (index+1) + ' wins!') + ' Within the winning range.';
     }
     else if (settings.count && settings.milestone && p.streak % settings.milestone === 0) message += ' Milestone: ' + p.streak + ' catches!';
     return true;

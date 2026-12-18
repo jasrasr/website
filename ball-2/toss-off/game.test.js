@@ -69,3 +69,17 @@ test('Against: exactly 100 wins; going over gives the other player the win',()=>
   assert.match(g.state().message,/Player 1 bust.*Player 2 wins/);
   assert.deepEqual(g.state().players.map(p=>p.total),[90,8]);
 });
+
+test('99–100 feet wins by default, tolerance is adjustable, and overshoot always busts',()=>{
+  const g=createGame();g.start(true,{players:1});
+  for(let i=0;i<9;i++) g.record(0,'catch',10);
+  g.record(0,'catch',9);
+  assert.equal(g.state().phase,'finished');assert.match(g.state().message,/You win/);
+  g.start(true,{mode:'together',tolerance:0});
+  for(let i=0;i<9;i++) g.record(i%2,'catch',10);
+  g.record(1,'catch',9);assert.equal(g.state().phase,'playing');
+  g.record(0,'catch',2);assert.match(g.state().message,/Over the height goal/);
+  g.start(true,{mode:'against',tolerance:2});
+  for(let i=0;i<9;i++) g.record(1,'catch',10);
+  g.record(1,'catch',8);assert.match(g.state().message,/Player 2 wins/);
+});
