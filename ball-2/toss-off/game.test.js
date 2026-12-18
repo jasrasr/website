@@ -23,8 +23,7 @@ test('Against keeps separate totals and honors both bust policies; solo goal wor
   assert.equal(g.state().phase,'playing');
   g.record(0,'drop');assert.equal(g.state().phase,'playing');
   assert.equal(g.record(0,'catch',2),false);
-  g.record(1,'catch',4);assert.equal(g.state().phase,'playing');
-  g.record(1,'catch',2);assert.equal(g.state().phase,'finished');
+  g.record(1,'catch',4);assert.equal(g.state().phase,'finished');
   g.start(true,{});g.record(0,'drop');assert.equal(g.state().phase,'finished');
   g.start(true,{players:1,goal:2,count:false});g.record(0,'catch',2);
   assert.equal(g.state().players.length,1);assert.equal(g.state().players[0].streak,0);
@@ -55,12 +54,18 @@ test('opt-in calibrated hard impact can bust but soft landing and partial stream
   assert.equal(g.state().phase,'finished');assert.equal(g.state().players[0].out,true);
 });
 
-test('Against: 100 is safe and the first player over loses',()=>{
+test('Against: exactly 100 wins; going over gives the other player the win',()=>{
   const g=createGame();g.start(true,{min:0});
-  g.record(0,'catch',99);g.record(0,'catch',1);g.record(1,'catch',80);
-  assert.equal(g.state().phase,'playing');
-  g.record(0,'catch',1);
+  for (let i=0;i<9;i++) g.record(0,'catch',10);
+  g.record(0,'catch',10);
+  assert.equal(g.state().phase,'finished');
+  assert.match(g.state().message,/Player 1 wins/);
+  assert.equal(g.state().players[0].total,100);
+  g.start(true,{min:0});
+  for (let i=0;i<9;i++) g.record(0,'catch',10);
+  g.record(1,'catch',8);
+  g.record(0,'catch',11);
   assert.equal(g.state().phase,'finished');
   assert.match(g.state().message,/Player 1 bust.*Player 2 wins/);
-  assert.deepEqual(g.state().players.map(p=>p.total),[100,80]);
+  assert.deepEqual(g.state().players.map(p=>p.total),[90,8]);
 });

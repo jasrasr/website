@@ -33,7 +33,7 @@ Install Node.js 22 or newer, then in the `ball-2/toss-off` directory run `npm ci
 ## Rules
 
 - Minimum 1.1 feet and goal 100 feet by default. Zero disables the minimum; a short catch earns no score and does not bust.
-- A qualifying clean catch adds its height and extends the streak. Exactly reaching the goal finishes Solo or Together successfully. Exactly reaching it in Against is safe, but the round continues. Going over or dropping the ball busts.
+- A qualifying clean catch adds its height and extends the streak. Exactly reaching the goal wins in all modes. Going over or dropping the ball busts.
 - Together combines heights. Against tracks each player separately and awards the other player the win on the first bust (default) or let the other player continue. Solo uses one ball.
 - Optional spoken catch counts and celebration milestones. Completed live rounds can appear on browser-local leaders for longest streak, total height, and average catch height, with Today or All time filters. Practice does not write leaderboard entries.
 

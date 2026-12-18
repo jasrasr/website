@@ -103,8 +103,8 @@ function createGame() {
     p.last = 'Clean catch';
     message = 'Player ' + (index+1) + ': clean catch.';
     if (round(total + height) === settings.goal) {
-      if (shared || settings.players === 1) { phase = 'finished'; message = 'Height goal reached exactly!'; }
-      else message = 'Player ' + (index+1) + ' is exactly at the limit. No bust.';
+      phase = 'finished';
+      message = (shared ? 'Team wins!' : settings.players === 1 ? 'You win!' : 'Player ' + (index+1) + ' wins!') + ' Height goal reached exactly.';
     }
     else if (settings.count && settings.milestone && p.streak % settings.milestone === 0) message += ' Milestone: ' + p.streak + ' catches!';
     return true;
