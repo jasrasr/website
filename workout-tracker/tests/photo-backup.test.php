@@ -78,7 +78,13 @@ try {
         'photo reads and manifest checks never rewrite JSON');
 
     if (class_exists(ZipArchive::class)) {
-        $archive=workout_prepare_backup($jsonPath,$root,$user);
+        $membershipPath=$root.'/'.hash('sha256',$user).'.membership.json';
+        $visitsPath=$root.'/'.hash('sha256',$user).'.visits.json';
+        JsonStore::update($membershipPath,static fn(array $old):array=>[['monthly_cents'=>3000]]);
+        JsonStore::update($visitsPath,static fn(array $old):array=>[['id'=>'demo-visit']]);
+        $beforeMembership=file_get_contents($membershipPath);
+        $beforeVisits=file_get_contents($visitsPath);
+        $archive=workout_prepare_backup($jsonPath,$root,$user,['membership.json'=>$membershipPath,'visits.json'=>$visitsPath]);
         try {
             test_assert(is_file($archive),'a temporary backup ZIP is produced');
             test_assert(strpos(realpath($archive), realpath($root).DIRECTORY_SEPARATOR)!==0,
@@ -92,6 +98,9 @@ try {
                 'exact owned private photo is included in archive');
             test_assert($zip->getFromName('config.local.php')===false,
                 'secrets are never included');
+            test_assert(json_decode((string)$zip->getFromName('membership.json'),true)===JsonStore::read($membershipPath),'membership included');
+            test_assert(json_decode((string)$zip->getFromName('visits.json'),true)===JsonStore::read($visitsPath),'visits included');
+            test_assert(file_get_contents($membershipPath)===$beforeMembership&&file_get_contents($visitsPath)===$beforeVisits,'backup never rewrites sidecars');
             $zip->close();
         } finally { if (is_file($archive)) unlink($archive); }
     } else {
@@ -114,3 +123,4 @@ try {
     if (is_dir($photos)) rmdir($photos);
     if (is_dir($root)) rmdir($root);
 }
+
