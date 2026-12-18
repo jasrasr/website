@@ -2,13 +2,28 @@
 const defaults = { players: 2, mode: 'against', min: 1, goal: 100, tolerance: 1, bust: 'end-round', unit: 'feet', count: true, speak: false, milestone: 0, impactThreshold: 0, autoImpact: false };
 const factor = { feet: 0.3048, meters: 1 };
 const round = n => Math.round(n * 1e6) / 1e6;
+const cleanName = (name, fallback) => typeof name === 'string' ? (name.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 40) || fallback) : fallback;
 function createGame() {
   let players = [], serial = 0, phase = 'ready', mode = 'live', settings = { ...defaults }, message = '';
   let id = null;
   const fresh = (id = null) => ({ id, pending: false, estimate: null, peakG: null, landing: null, qualified: 0, streak: 0, total: 0, out: false, last: null, seen: null, flight: null, sampleTime: -1 });
   function state() {
     const shown = players.slice(0, settings.players).map(({ seen, flight, landing, sampleTime, ...p }) => p);
-    return { id, phase, mode, settings, message, players: shown, height: round(shown.reduce((sum,p) => sum+p.total, 0)) };
+    const height = round(shown.reduce((sum,p) => sum+p.total, 0));
+    const scoreRows = [];
+    if (phase === 'finished' && mode === 'live' && settings.saveScores && shown.some(p => p.qualified)) {
+      const convert = factor[settings.unit], team = settings.players === 2 && settings.mode === 'together';
+      if (team) {
+        scoreRows.push({ name: settings.teamName, group: 'team', streak: shown.reduce((sum,p)=>sum+p.streak,0),
+          total: height * convert, average: height * convert / shown.reduce((sum,p)=>sum+p.qualified,0) });
+      } else {
+        for (const [i,p] of shown.entries()) if (p.qualified) {
+          scoreRows.push({ name: settings['player' + (i+1)], group: 'player', streak: p.streak,
+            total: p.total * convert, average: p.total * convert / p.qualified });
+        }
+      }
+    }
+    return { id, phase, mode, settings, message, players: shown, height, scoreRows };
   }
   function start(simulate, options = {}) {
     if (phase === 'playing') return false;
@@ -22,6 +37,10 @@ function createGame() {
       impactThreshold: read('impactThreshold', 0, 0, 200), autoImpact: options.autoImpact === true,
       speak: options.speak === true, milestone: Math.floor(read('milestone', 0, 0, 10000)),
     };
+    settings.teamName = cleanName(options.teamName, 'Together');
+    settings.player1 = cleanName(options.player1, 'Player 1');
+    settings.player2 = cleanName(options.player2, 'Player 2');
+    settings.saveScores = options.saveScores !== false;
     settings.tolerance = read('tolerance', Math.min(settings.goal / 100, settings.unit === 'feet' ? 1 : 0.3048), 0, settings.goal);
     mode = simulate ? 'practice' : 'live';
     players = Array.from({length: settings.players}, (_, i) => fresh(simulate ? 'practice-' + (i+1) : null));

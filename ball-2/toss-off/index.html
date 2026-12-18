@@ -9,6 +9,11 @@
 <label>Play style<select id="playStyle"><option value="practice">Practice</option><option value="live" disabled>Live balls</option></select></label>
 <label>Players<select id="players"><option value="1">One player</option><option value="2" selected>Two players</option></select></label>
 <label>Two-ball mode<select id="mode"><option value="against">Against</option><option value="together">Together</option></select></label>
+<label id="teamField" hidden>Team name <input id="teamName" list="previousTeams" maxlength="40" placeholder="Choose or type a team name"></label>
+<datalist id="previousTeams"></datalist>
+<label>Player 1 name <input id="player1" maxlength="40" placeholder="Player 1"></label>
+<label id="player2Field">Player 2 name <input id="player2" maxlength="40" placeholder="Player 2"></label>
+<label><input type="checkbox" id="saveScores" checked> Save live results to the local leaderboard</label>
 <label>Height unit<select id="unit"><option value="feet">Feet</option><option value="meters">Meters</option></select></label>
 <label>Minimum toss height (0 disables)<input id="min" type="number" step="any" min="0" value="1"></label>
 <label>Total height goal<input id="goal" type="number" step="any" min="0.01" max="10000" value="100"></label>
@@ -31,7 +36,7 @@
 <p id="message" role="status"></p>
 <details><summary>Local leaders</summary>
 <div class="settings"><label>Rank by<select id="metric"><option value="streak">Longest streak</option><option value="total">Session total height</option><option value="average">Average catch height</option></select></label>
-<label>Period<select id="period"><option value="all">All time</option><option value="today">Today</option></select></label></div>
+<label>Results<select id="resultsGroup"><option value="all">Teams and players</option><option value="team">Teams</option><option value="player">Players</option></select></label><label>Period<select id="period"><option value="all">All time</option><option value="today">Today</option></select></label></div>
 <ol id="leaders"></ol><button id="clear" type="button">Clear local scores</button>
 </details>
 <template id="card"><section class="card"><h2></h2><strong></strong><small></small>

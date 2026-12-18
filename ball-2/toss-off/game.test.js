@@ -109,3 +109,22 @@ test('restart clears scores and preserves settings and assigned balls; end freez
   assert.equal(next.players[0].total,0);assert.equal(next.settings.goal,75);assert.equal(next.settings.tolerance,2);
   g.restart();assert.equal(g.state().players[0].id,'blue');
 });
+
+test('named team saves one combined row, survives restart, and can opt out',()=>{
+  const g=createGame(), play=options=>g.start(false,{mode:'together',teamName:'  Red Team  ',...options});
+  play({});g.sensor(toss('blue'));g.record(0,'catch',2);
+  g.sensor(toss('red'));g.record(1,'catch',3);g.finish();
+  assert.equal(g.state().scoreRows.length,1);
+  const row=g.state().scoreRows[0];assert.equal(row.name,'Red Team');assert.equal(row.group,'team');
+  assert.equal(row.total,5*0.3048);assert.equal(row.streak,2);
+  g.restart();assert.equal(g.state().settings.teamName,'Red Team');assert.deepEqual(g.state().scoreRows,[]);
+  g.reset();play({saveScores:false});g.sensor(toss('blue'));g.record(0,'catch',2);g.finish();
+  assert.deepEqual(g.state().scoreRows,[]);
+});
+test('Against saves results under player names and practice never saves',()=>{
+  const g=createGame();g.start(false,{player1:' Blue player '});
+  g.sensor(toss('blue'));g.record(0,'catch',2);g.finish();
+  assert.equal(g.state().scoreRows[0].name,'Blue player');assert.equal(g.state().scoreRows[0].group,'player');
+  g.start(true,{mode:'together',teamName:'Practice'});g.record(0,'catch',2);g.finish();
+  assert.deepEqual(g.state().scoreRows,[]);
+});

@@ -1,6 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const keys = ['players','mode','unit','min','goal','tolerance','bust','count','speak','milestone','impactThreshold','autoImpact'];
+const keys = ['players','mode','unit','min','goal','tolerance','bust','count','speak','milestone','impactThreshold','autoImpact','teamName','player1','player2','saveScores'];
 const storage = 'ball2-toss-count-scores-v1';
 let scores = [];
 try { scores = JSON.parse(localStorage.getItem(storage)) || []; if (!Array.isArray(scores)) scores = []; } catch {}
@@ -20,6 +20,7 @@ function set(el, value) { if(el.textContent !== String(value)) el.textContent=va
 function rank() {
   const metric = $('metric').value, today = new Date().toDateString();
   const list = scores.filter(s => $('period').value !== 'today' || new Date(s.when).toDateString() === today)
+    .filter(s => $('resultsGroup').value === 'all' || (s.group || 'player') === $('resultsGroup').value)
     .sort((a,b) => b[metric]-a[metric]).slice(0,10);
   $('leaders').replaceChildren(...list.map(s => {
     const li = document.createElement('li'), v = s[metric];
@@ -43,8 +44,9 @@ function draw(s) {
   $('play').disabled = !inSetup;
   const foot = s.settings.unit === 'feet', unit = foot ? 'ft' : 'm';
   $('total').hidden = s.phase === 'ready' || s.settings.players !== 2 || s.settings.mode !== 'together';
-  set($('total'), 'Together: ' + fmt(s.height) + ' / ' + fmt(s.settings.goal) + ' ' + unit);
+  set($('total'), (s.settings.teamName || 'Together') + ': ' + fmt(s.height) + ' / ' + fmt(s.settings.goal) + ' ' + unit);
   keys.forEach(k => { $(k).disabled = active; });
+  if (!active) nameFields();
   $('finish').disabled=!active;
   $('restart').disabled=inSetup;
   set($('message'), s.message || '');
@@ -52,6 +54,7 @@ function draw(s) {
     const p=s.players[i], input=card.querySelector('input');
     card.hidden=!p;
     if (!p) return;
+    set(card.querySelector('h2'), s.settings['player' + (i+1)] || 'Player ' + (i+1));
     set(card.querySelector('strong'), (s.settings.count ? p.streak + ' in a row · ' : '') + fmt(p.total) + ' ' + unit);
     set(card.querySelector('small'), [
       p.out ? 'Busted' : p.pending ? 'Toss detected' : p.id ? 'Ball ready' : 'Waiting for ball',
@@ -70,11 +73,9 @@ function draw(s) {
     input.setAttribute('aria-label','Player ' + (i+1) + ' toss height in ' + s.settings.unit);
   });
   shownRound=s.id;
-  if (s.phase==='finished' && s.mode==='live' && s.id && s.players.some(p=>p.qualified) && !scores.some(x=>x.round===s.id)) {
-    const multiplier=foot ? .3048 : 1;
-    for (const [i,p] of s.players.entries()) if (p.qualified) scores.unshift({round:s.id,name:'Player '+(i+1),when:Date.now(),unit:s.settings.unit,streak:p.streak,total:p.total*multiplier,average:p.total*multiplier/p.qualified});
-    if (s.settings.players===2 && s.settings.mode==='together') scores.unshift({round:s.id,name:'Together',when:Date.now(),unit:s.settings.unit,streak:s.players.reduce((a,p)=>a+p.streak,0),total:s.height*multiplier,average:s.height*multiplier/s.players.reduce((a,p)=>a+p.qualified,0)});
-    scores=scores.slice(0,300); store();rank();
+  if (s.scoreRows?.length && s.id && !scores.some(x=>x.round===s.id)) {
+    for (const row of s.scoreRows) scores.unshift({ ...row, round:s.id, when:Date.now(), unit:s.settings.unit });
+    scores=scores.slice(0,300); store();rank();teams();
   }
   const announce=s.id+':'+s.players.map(p=>p.streak).join(',');
   if(s.settings.speak && s.settings.count && announce!==spoken && s.players.some(p=>p.streak) && window.speechSynthesis) {
@@ -133,6 +134,24 @@ $('reset').onclick=()=>{
   if (!$('finish').disabled && !confirm('Leave this round and return to setup?')) return;
   action('/reset');
 };
-$('metric').onchange=$('period').onchange=rank;
-$('clear').onclick=()=>{if(confirm('Clear saved scores in this browser?')){scores=[];store();rank();}};
-rank();poll();
+function teams() {
+  const seen = new Map();
+  for (const s of scores) {
+    if (s.group !== 'team' || !s.name) continue;
+    const key = s.name.toLocaleLowerCase();
+    if (!seen.has(key)) seen.set(key,s.name);
+  }
+  $('previousTeams').replaceChildren(...[...seen.values()].sort((a,b)=>a.localeCompare(b)).map(name=>{
+    const option = document.createElement('option'); option.value=name; return option;
+  }));
+}
+function nameFields() {
+  const solo = $('players').value === '1';
+  $('mode').disabled = solo;
+  $('teamField').hidden = solo || $('mode').value !== 'together';
+  $('player2Field').hidden = solo;
+}
+$('players').onchange=$('mode').onchange=nameFields;
+$('metric').onchange=$('period').onchange=$('resultsGroup').onchange=rank;
+$('clear').onclick=()=>{if(confirm('Clear saved scores in this browser?')){scores=[];store();rank();teams();}};
+rank();teams();nameFields();poll();

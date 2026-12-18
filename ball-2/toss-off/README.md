@@ -36,7 +36,7 @@ Install Node.js 22 or newer, then in the `ball-2/toss-off` directory run `npm ci
 - Minimum 1 foot and goal 100 feet by default. Zero disables the minimum; there is no separate per-throw maximum, but exceeding the total goal still busts; a short catch earns no score and does not bust.
 - A qualifying clean catch adds its height and extends the streak. Finishing from 99 through 100 feet wins by default. Change the winning tolerance in Settings (zero requires an exact total). Going over the goal or dropping the ball busts.
 - Together combines heights. Against tracks each player separately and awards the other player the win on the first bust (default) or let the other player continue. Solo uses one ball.
-- Optional spoken catch counts and celebration milestones. Completed live rounds can appear on browser-local leaders for longest streak, total height, and average catch height, with Today or All time filters. Practice does not write leaderboard entries.
+- Optional spoken catch counts and celebration milestones. Name players or, in Together mode, choose a previously saved team name or type a new one. Turn off **Save live results** if you don’t want this round kept. Completed live rounds with qualifying catches can appear on browser-local leaders for longest streak, total height, and average catch height, with Today or All time filters. Practice does not write leaderboard entries.
 
 ## Live sensor limits and calibration
 
