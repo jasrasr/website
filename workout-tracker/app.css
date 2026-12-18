@@ -363,7 +363,8 @@ details>summary{min-height:44px;display:list-item;align-content:center;}
 .dashboard-cards .attendance-panel,.dashboard-cards .membership-panel{margin:0}
 .dashboard-layout-row{display:flex;align-items:center;gap:8px;border-bottom:1px solid #29465b;padding:8px 0}
 .dashboard-layout-row label{flex:1;min-width:0;overflow-wrap:anywhere}
-.dashboard-layout-row button{min-width:48px;min-height:48px;padding:6px}
+.dashboard-layout-row button{flex:0 0 48px;width:48px;min-width:48px;min-height:48px;padding:6px}
+.dashboard-layout-row input[type=checkbox]{flex:0 0 18px;width:18px;height:18px;min-height:18px;padding:0}
 .dashboard-controls select,.dashboard-controls button,#measurementPanel select,#measurementPanel input,#measurementPanel button{min-height:48px;max-width:100%}
 #measurementPanel .field-grid{margin:8px 0}
 .dashboard-measurement-row{border-bottom:1px solid #29465b;padding:12px 0;overflow-wrap:anywhere}

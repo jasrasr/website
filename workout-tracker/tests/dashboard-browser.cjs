@@ -18,10 +18,17 @@ const defaults=()=>({schema:1,revision:0,layout:['planner','recap','stats','atte
   await page.route(base+'**',async route=>{
    const req=route.request(),url=new URL(req.url());
    if(url.searchParams.has('api')){
-    if(req.method()==='GET')return route.fulfill({json:{account_scope:account,csrf:'synthetic',entries:account===scope?data:[],visits:[],
+    if(req.method()==='GET')return route.fulfill({json:{account_scope:account,csrf:'synthetic',entries:account===scope?data.filter(r=>!r.deleted_at):[],deleted_entries:account===scope?data.filter(r=>r.deleted_at):[],visits:[],
      dashboard:account===scope?dashboard:defaults(),membership:null,ai_available:false,backup_available:true}});
     const form=await new Request(req.url(),{method:'POST',headers:req.headers(),body:req.postDataBuffer()}).formData();
-    assert.equal(form.get('action'),'dashboard_action');assert.equal(form.get('account_scope'),scope);
+    assert.equal(form.get('account_scope'),scope);
+    const action=form.get('action');
+    if(action==='delete_entry'||action==='restore_entry'){
+     assert.equal(form.get('entry_id'),data[0].id);assert.equal(form.get('expected_revision'),data[0]._revision);
+     if(action==='delete_entry')data[0].deleted_at=new Date().toISOString();else data[0].deleted_at=null;
+     return route.fulfill({json:{saved:true}});
+    }
+    assert.equal(action,'dashboard_action');
     const i=JSON.parse(form.get('dashboard'));assert.equal(i.revision,dashboard.revision);writes++;
     if(i.transition==='layout'){dashboard.layout=i.layout;dashboard.units=i.units;}
     else if(i.transition==='profile'){dashboard.profile=i.profile;}
@@ -64,11 +71,19 @@ const defaults=()=>({schema:1,revision:0,layout:['planner','recap','stats','atte
   await page.getByRole('button',{name:/Restore /}).click();
   await page.waitForFunction(()=>document.querySelector('#measurementStatus').textContent==='Dashboard saved.');
   assert.equal(await page.locator('.measurement-chart canvas').count(),2);assert.equal(writes,5);
+  await page.getByRole('button',{name:/View bike details/}).click();
+  page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Delete exercise',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('#historyVisibilityStatus').textContent.includes('recoverable history'));
+  assert.equal(await page.locator('#count').innerText(),'0');
+  await page.getByText('Recoverable deleted exercises',{exact:true}).click();
+  await page.getByRole('button',{name:'Restore exercise',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('#historyVisibilityStatus').textContent==='Exercise restored.');
+  assert.equal(await page.locator('#count').innerText(),'1');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'No horizontal mobile scrolling');
   account='d'.repeat(64);await page.reload();await page.locator('#dashboardControls').waitFor({state:'visible'});
   assert.equal(await page.locator('#workoutTotals').isVisible(),true);
   assert.equal(await page.locator('.measurement-chart').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('Passed real mobile Chromium dashboard ordering, hiding, units, private measurement add/delete/restore, account switch and layout.');
+  console.log('Passed real mobile Chromium dashboard ordering, hiding, units, private measurement and exercise delete/restore, account switch and layout.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

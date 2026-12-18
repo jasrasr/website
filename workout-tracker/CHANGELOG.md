@@ -14,7 +14,8 @@ Changelog: 2.4.0 - Dashboard layout, recap, body measurement and CSV preview. 2.
 - Rolling weekly recap, comparable exercise records and quiet achievements; current and previous membership lifetime cost.
 - Optional private birth date/height, body measurement history, original US/metric inputs, neutral weight/adult BMI trends and audited corrections/recoverable measurement delete/restore.
 - Read-only authenticated exercise CSV with formula-neutralized text and structured measurement columns; private dashboard sidecar included in ZIP.
-- Remaining D: metric mode across existing exercise inputs/charts, recoverable exercise deletion and validated JSON merge/replace preview with rollback. Not a production release.
+- Recoverable exercise deletion/restore, including audit and photo/receipt retention; active visit protection, recalculation and independent explicit visit identity.
+- Remaining D: metric mode across existing exercise inputs/charts and validated JSON merge/replace preview with rollback. Not a production release.
 
 ## v2.3.0 — 2026-12-18 (proposed)
 - Conservative starter routines, persistent endless rotation, push/skip/out-of-order selection, per-visit duration/intensity, 28-day agenda with recovery and availability.

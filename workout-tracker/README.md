@@ -21,7 +21,9 @@ Under **Body measurements**, optionally set private date of birth and height, th
 
 Choose **Export exercise CSV** from history to export whitelisted exercise columns (detailed sets and custom measurements as JSON columns). User-controlled text is neutralized against spreadsheet formula injection; ZIP remains the complete private backup including original data, photos and settings. Dashboard/profile/measurements are stored independently in `<hashed-id>.dashboard.json`, guarded by private account scope and optimistic revision and included in ZIP exports.
 
-Still pending for D: full exercise metric input/chart conversion, recoverable exercise deletion, reviewed JSON import/merge/replace with rollback, and any remaining record/achievement refinements. Do not deploy this stacked draft as a complete release.
+Open an exercise detail and choose **Delete exercise** to remove it from statistics and future coaching while preserving its ID, photos, operation receipts and audit history. Restore from **Recoverable deleted exercises**. Explicit tracked visits remain independent membership/attendance events even with no exercises. Finish any open visit before deleting or restoring its entries; this protects in-flight live-set saves. The CSV marks deleted exercises; the complete ZIP retains them.
+
+Still pending for D: full exercise metric input/chart conversion, reviewed JSON import/merge/replace with rollback, and any remaining record/achievement refinements. Do not deploy this stacked draft as a complete release.
 
 ## Workout planner and local coach (v2.3.0 proposed)
 

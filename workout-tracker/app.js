@@ -14,7 +14,7 @@ let editingRevision=null;
 let showAllHistory=false;
 let manualAdvanced=null;
 let detailEntryId=null;
-let historyVisits=[],historyGrouping='session';
+let historyVisits=[],historyGrouping='session',currentAccountScope=null,deletedEntries=[],visibilityBusy=false;
 function localDate(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
 function localTime(d=new Date()){return [String(d.getHours()).padStart(2,'0'),String(d.getMinutes()).padStart(2,'0')].join(':');}
 function offset(d=new Date()){const n=-d.getTimezoneOffset(),a=Math.abs(n);return (n>=0?'+':'-')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0');}
@@ -247,6 +247,8 @@ function openWorkoutDetails(id){
  const entry=entries.find(row=>row.id===id);
  if(!entry){message('That workout is no longer available. Refresh your history.',true);return;}
  detailEntryId=id;
+ const deleteButton=$('#deleteFromDetail');
+ if(deleteButton){const open=historyVisits.some(v=>v.id===entry.visit_id&&v.status!=='finished');deleteButton.disabled=open;deleteButton.textContent=open?'Finish visit to delete exercise':'Delete exercise';}
  const title=$('#detailTitle');title.textContent=titleCase(entry.exercise)+' details';
  $('#detailDate').textContent=niceDay(entry.date)+
   (typeof entry.performed_at==='string'?' · '+entry.performed_at.slice(11,16)+' local time':'')+
@@ -688,8 +690,33 @@ function drawWorkoutChart(allDurations){
    ' · First '+pretty(first)+unit+' · Change '+(change>0?'+':'')+pretty(change)+unit+
    (available?' · Running total '+pretty(data.total)+unit:'');
 }
+
+function visibilityMessage(text,error=false){message(text,error);const n=$('#historyVisibilityStatus');if(n){n.textContent=text;n.classList.toggle('error',error);}}
+async function changeVisibility(entry,deleted){
+ if(visibilityBusy||!currentAccountScope||!entry?._revision)return;
+ const scope=currentAccountScope;visibilityBusy=true;
+ try{
+  const data=payload(deleted?'delete_entry':'restore_entry');data.set('entry_id',entry.id);data.set('expected_revision',entry._revision);data.set('account_scope',scope);
+  await api(data);if(scope!==currentAccountScope)return;
+  if(deleted&&detailEntryId===entry.id)closeWorkoutDetails();
+  if(deleted&&editingId===entry.id)closeEdit();
+  await load();if(scope===currentAccountScope)visibilityMessage(deleted?'Exercise moved to recoverable history.':'Exercise restored.');
+ }catch(e){if(scope===currentAccountScope)visibilityMessage(e.message,true);}
+ finally{visibilityBusy=false;}
+}
+function renderDeletedHistory(){
+ const region=$('#deletedHistoryRows'),details=$('#deletedHistory');if(!region||!details)return;
+ details.hidden=deletedEntries.length===0;region.replaceChildren();
+ for(const entry of deletedEntries){
+  const row=document.createElement('div');row.className='dashboard-measurement-row';
+  const title=document.createElement('p');title.textContent=titleCase(entry.exercise)+' · '+niceDay(entry.date);
+  const restore=document.createElement('button');restore.type='button';restore.className='secondary-action';restore.textContent='Restore exercise';
+  restore.addEventListener('click',()=>changeVisibility(entry,false));row.append(title,restore);region.append(row);
+ }
+}
+
 let loadSequence=0;
-async function load(){const sequence=++loadSequence;try{const data=await api();if(sequence!==loadSequence)return false;entries=data.entries;historyVisits=data.visits||[];historyGrouping=data.membership?.legacy_grouping||'session';$('#csrf').value=data.csrf;
+async function load(){const sequence=++loadSequence;try{const data=await api();if(sequence!==loadSequence)return false;entries=data.entries;currentAccountScope=data.account_scope||null;deletedEntries=data.deleted_entries||[];historyVisits=data.visits||[];historyGrouping=data.membership?.legacy_grouping||'session';$('#csrf').value=data.csrf;
  if(typeof WorkoutMembershipUI!=='undefined')WorkoutMembershipUI.load(data,localDate());
  if(typeof WorkoutVisitUI!=='undefined')WorkoutVisitUI.load(data);
  if(typeof WorkoutLiveSetsUI!=='undefined')WorkoutLiveSetsUI.load(data);
@@ -707,7 +734,8 @@ async function load(){const sequence=++loadSequence;try{const data=await api();i
   :'ZIP exports are unavailable on this server; PHP ZipArchive must be enabled.';
  refresh();
  if(typeof WorkoutDashboardUI!=='undefined')WorkoutDashboardUI.load(data,localDate());
- if(detailEntryId && !$('#detailPanel').hidden)openWorkoutDetails(detailEntryId);
+ if(detailEntryId && !$('#detailPanel').hidden){if(entries.some(e=>e.id===detailEntryId))openWorkoutDetails(detailEntryId);else closeWorkoutDetails();}
+ renderDeletedHistory();
  return true;
  }catch(e){if(sequence===loadSequence)message(e.message,true);return false;}}
 $('#dateLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
@@ -743,6 +771,8 @@ document.addEventListener('visibilitychange',()=>{
 });
 $('#closeDetail').addEventListener('click',closeWorkoutDetails);
 $('#editFromDetail').addEventListener('click',()=>{if(detailEntryId)beginEdit(detailEntryId);});
+$('#deleteFromDetail')?.addEventListener('click',()=>{const entry=entries.find(e=>e.id===detailEntryId);if(entry&&window.confirm('Delete this exercise from your statistics? You can restore it from deleted exercise history.'))changeVisibility(entry,true);});
+
 $('#backupForm').addEventListener('submit',()=>{$('#backupStatus').textContent='Preparing your private backup download…';});
 $('#manualForm').addEventListener('submit',async e=>{
  e.preventDefault();

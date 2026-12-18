@@ -85,11 +85,15 @@ if (isset($_GET['photo'])) {
 if (isset($_GET['api'])) {
     try {
         if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-            $records=store($path)['entries'];
-            foreach ($records as &$record) {
-                if (is_array($record)) $record['_revision']=workout_record_revision($record);
+            $allRecords=store($path)['entries'];
+            $records=[];$deletedRecords=[];
+            foreach ($allRecords as $record) {
+                if (!is_array($record)) continue;
+                $record['_revision']=workout_record_revision($record);
+                if (!empty($record['deleted_at'])) {
+                    $deletedRecords[]=['id'=>$record['id'],'_revision'=>$record['_revision'],'exercise'=>$record['exercise'],'date'=>$record['date'],'deleted_at'=>$record['deleted_at']];
+                } else $records[]=$record;
             }
-            unset($record);
             $membershipData=[];
             try {
                 $membership=workout_membership_read($membershipPath);
@@ -114,13 +118,28 @@ if (isset($_GET['api'])) {
             }
             try {$dashboardData=['dashboard'=>workout_dashboard_read($dashboardPath)];}
             catch (Throwable $e) {$dashboardData=['dashboard_error'=>'Dashboard settings unavailable. Existing workout data remains readable.'];}
-            reply(200,['entries'=>$records,'account_scope'=>$accountScope,'csrf'=>$auth->csrf(),'ai_available'=>workoutAiConfig()!==null,'backup_available'=>class_exists(ZipArchive::class)]+$membershipData+$visitData+$plannerData+$dashboardData);
+            reply(200,['entries'=>$records,'deleted_entries'=>$deletedRecords,'account_scope'=>$accountScope,'csrf'=>$auth->csrf(),'ai_available'=>workoutAiConfig()!==null,'backup_available'=>class_exists(ZipArchive::class)]+$membershipData+$visitData+$plannerData+$dashboardData);
         }
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') reply(405, ['error'=>'Method not allowed']);
         $csrf = $_POST['csrf'] ?? '';
         if (!$auth->validCsrf(is_string($csrf) ? $csrf : null)) reply(403, ['error'=>'Invalid CSRF']);
         $action = $_POST['action'] ?? 'save';
 
+
+        if (in_array($action,['delete_entry','restore_entry'],true)) {
+            if (!is_string($_POST['account_scope']??null)||!hash_equals($accountScope,$_POST['account_scope'])) reply(409,['error'=>'Reload the original account before changing exercise history.']);
+            $id=$_POST['entry_id']??null;$revision=$_POST['expected_revision']??null;
+            if (!is_string($id)||!is_string($revision)) reply(422,['error'=>'Choose an exercise and its revision.']);
+            try {
+                workout_visit_guard($visitsPath,static function() use ($path,$visitsPath,$id,$revision,$action):void {
+                    $visits=workout_visit_read($visitsPath);
+                    \Jasr\Framework\JsonStore::update($path,static fn(array $records):array=>workout_apply_entry_visibility($records,$visits,$id,$revision,$action==='delete_entry'));
+                });
+            } catch (InvalidArgumentException $e) {reply(422,['error'=>$e->getMessage()]);}
+            catch (WorkoutEditConflict $e) {reply(409,['error'=>$e->getMessage()]);}
+            catch (WorkoutEntryNotFound $e) {reply(404,['error'=>$e->getMessage()]);}
+            reply(200,['saved'=>true]);
+        }
 
         if ($action === 'dashboard_action') {
             if (!is_string($_POST['account_scope']??null)||!hash_equals($accountScope,$_POST['account_scope'])) reply(409,['error'=>'Reload the dashboard in its original account.']);
@@ -275,6 +294,7 @@ if (isset($_GET['api'])) {
                 }
             }
             if ($current===null)reply(404,['error'=>'Workout entry not found.']);
+            if (!empty($current['deleted_at'])) reply(422,['error'=>'Restore this exercise before attaching photos.']);
             if (!hash_equals(workout_record_revision($current),$revision)) {
                 reply(409,['error'=>'Workout was edited elsewhere. Reload before uploading pictures.']);
             }
@@ -861,7 +881,7 @@ if (isset($_GET['api'])) {
     <p id="detailDate" class="muted"></p>
     <div id="detailSummary" class="detail-summary" aria-live="polite"></div>
     <div id="detailImage" class="detail-image" hidden></div>
-    <div class="detail-actions"><button type="button" class="secondary-action" id="editFromDetail">Edit or add pictures</button></div>
+    <div class="detail-actions"><button type="button" class="secondary-action" id="editFromDetail">Edit or add pictures</button><button type="button" class="secondary-action" id="deleteFromDetail">Delete exercise</button></div>
    </section>
    <section id="editPanel" class="review edit-panel" hidden aria-labelledby="editTitle">
     <h2 id="editTitle">Edit saved workout</h2>
@@ -883,6 +903,8 @@ if (isset($_GET['api'])) {
      <p id="photoStatus" role="status" aria-live="polite" class="footnote"></p>
     </form>
    </section>
+   <p id="historyVisibilityStatus" role="status" aria-live="polite"></p>
+   <details id="deletedHistory" hidden><summary>Recoverable deleted exercises</summary><p class="footnote">Deleted exercises do not count in performance statistics. Recorded visits remain independent events. Restore keeps the original ID and history.</p><div id="deletedHistoryRows"></div></details>
    <form id="backupForm" action="?api=1" method="post" class="backup-form">
     <h2>Keep a private backup</h2>
     <p class="muted">Download your own workout history and attached photos in one ZIP file. No workout records are changed.</p>
