@@ -2654,6 +2654,7 @@ b32385ad249a3b1bd22c6951e298896570eb488e,2026-12-18T13:48:11-05:00,merge,Merge p
 abcb65b58cef25d5e112959e4d729815bd197fd0,2026-12-18T13:48:33-05:00,merge,Merge pull request #242 from jasrasr/feature/workout-tracker-release-validation,13,287,18,0,.github | workout-tracker
 60eafe3d3c6aca9f8cc6df58b73881c7804f50e6,2026-12-18T15:14:11-05:00,commit,feat(fs): add event-date New and Resolved/Closed comparison series,11,326,15,0,fs
 25e4e7df73f67c1d7f0aef068e99a6593b351201,2026-12-18T15:15:03-05:00,merge,Merge pull request #243 from jasrasr/feature/fs-event-date-counts,11,326,15,0,fs
+b46d95a8d6668be6fb22c7cfc4571381454c421a,2026-12-19T16:52:15-05:00,commit,Add Skydive Windows launch and holiday access milestone,1,8,0,0,ai-model-timeline
 05dba0c1aebae40254be81ea44b9e1b53cc0dd01,2026-12-18T17:28:48-05:00,commit,Add Ball 2 .gitignore,1,1,0,0,ball-2
 790f94172a0a1cf91aa75ded0140df795fcd00c6,2026-12-18T17:28:49-05:00,commit,Add Ball 2 package.json,1,1,0,0,ball-2
 9c0767e0ffe611793a6e840220c640bcad11fed9,2026-12-18T17:28:50-05:00,commit,Add Ball 2 package-lock.json,1,39,0,0,ball-2
@@ -2680,3 +2681,5 @@ f31f26425d5cfcbb0abc493e5b3ab361fd84ac76,2026-12-18T17:43:59-05:00,commit,Open t
 7c2cd590483d710b2d59e79fd624334261d7516b,2026-12-19T09:49:47-05:00,commit,Save Toss Count projector rules as a PNG,2,2,0,1,ball-2
 4e3401853851101d5e277343371058fe9dea0a1a,2026-12-19T12:22:13-05:00,commit,adding actual screenshot,1,0,0,1,ball-2
 2bd2eab6fcb3daed5416bf0f9bf6a3108d3c3348,2026-12-19T18:14:52-05:00,merge,Merge pull request #244 from jasrasr/feature/ball-2-toss-game,16,920,0,2,ball-2
+278302a5b9d8742923c2e94f5f0dcd0be70922d7,2026-12-19T18:15:11-05:00,merge,Merge branch 'main' into ai-model-timeline/skydive-windows,16,920,0,2,ball-2
+32ef1e196889ebff7cb054fb367606389b65ba7f,2026-12-19T18:15:20-05:00,merge,Merge pull request #245 from jasrasr/ai-model-timeline/skydive-windows,1,8,0,0,ai-model-timeline
