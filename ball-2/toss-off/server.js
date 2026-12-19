@@ -15,6 +15,8 @@ const streamPort = Number(process.env.BALL2_PORT || 8080);
 const streamPath = '/' + randomBytes(16).toString('hex');
 const files = {
   '/': ['index.html', 'text/html; charset=utf-8'],
+  '/rules.html': ['rules.html', 'text/html; charset=utf-8'],
+  '/rules.js': ['rules.js', 'application/javascript; charset=utf-8'],
   '/score.js': ['score.js', 'application/javascript; charset=utf-8'],
 };
 const ui = http.createServer(async (req, res) => {

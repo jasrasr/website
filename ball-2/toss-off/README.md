@@ -59,3 +59,7 @@ The public stream documents a toss and a generic impact, not a distinct catch/dr
 Start with manual confirmation. Compare the peak on a few ordinary catches and safe drops during a live test. You can set a threshold to flag hard impacts, then separately enable experimental auto-bust after calibration. A lower impact is **not** assumed to be a catch. If a peak or height estimate is missing, use manual controls. Physical iPhone/Ball 2 validation is still required.
 
 The scoreboard binds to loopback. Live mode opens the receiver on TCP 8080; allow access only on a trusted private network and never port-forward it. No raw sensor data is saved. Run `npm test` for scoring and synthetic HTTP/WebSocket tests.
+
+## Projector rules for a group
+
+In Game setup, select **Open projector rules**, then **Enter full screen** (or press F11 on Windows). The slide uses the default rules: 1 ft minimum, 99–100 ft wins, and a drop or a total over 100 ft busts. If you need the slide without running Node.js, open `rules.html` directly from this folder; keep `rules.js` next to it for the full-screen button.
