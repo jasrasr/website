@@ -97,6 +97,14 @@
       "date": "2026-12-14",
       "url": "https://openai.com/index/meet-skydive/",
       "description": "OpenAI launched Skydive in the ChatGPT macOS app for real-time voice/text-guided computer use, screen guidance, and app control. Initial rollout to eligible ChatGPT Pro users outside the EEA, UK and Switzerland, and Business Premium globally; not a distinct model."
+    },
+    {
+      "id": "openai-skydive-windows-launch",
+      "platform": "OpenAI",
+      "title": "Skydive for Windows",
+      "date": "2026-12-18",
+      "url": "https://openai.com/index/meet-skydive/",
+      "description": "Skydive expanded to Windows. A holiday promotion also offers eligible Plus and Business Standard users on Mac and Windows 60 minutes every seven days at Default speed through January 2, 2027, 10 a.m. PT; see https://help.openai.com/en/articles/20001753-skydive-holiday-promo. Platform availability milestone, not a distinct model."
     }
   ]
 }
