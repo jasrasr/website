@@ -13,7 +13,7 @@ Changelog: 2.6.0 - Explicit account/provider AI settings. 2.5.0 - Ordered offlin
 
 Private PHP workout logger using shared **1-Framework** storage and central **user-management** authentication.
 
-**Project status:** See the [implementation plan](IMPLEMENTATION-PLAN.md#current-implementation-status) for one authoritative milestone roadmap and the [changelog](CHANGELOG.md) for versioned changes. Milestones A–D are merged into main (D: PR #239); PR #240 implements E and has passed feature validation; F is implemented and CI-tested separately; both feature PRs await integration. Milestone G automated release regressions passed on PR #242; production hosting and physical-device acceptance remain pending. See [release acceptance checklist](RELEASE-VALIDATION.md).
+**Project status:** See the [implementation plan](IMPLEMENTATION-PLAN.md#current-implementation-status) for one authoritative milestone roadmap and the [changelog](CHANGELOG.md) for versioned changes. Milestones A–F are merged into main through PR #241. PR #242 added the automated release-validation suite and is merged; production hosting and physical-device acceptance remain pending. See the [release acceptance checklist](RELEASE-VALIDATION.md) for the remaining G checks.
 
 ## Optional AI coach — Milestone F implemented (v2.6.0; PR #241)
 
