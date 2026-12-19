@@ -63,3 +63,5 @@ The scoreboard binds to loopback. Live mode opens the receiver on TCP 8080; allo
 ## Projector rules for a group
 
 In Game setup, select **Open projector rules**, then **Enter full screen** (or press F11 on Windows). The slide uses the default rules: 1 ft minimum, 99–100 ft wins, and a drop or a total over 100 ft busts. If you need the slide without running Node.js, open `rules.html` directly from this folder; keep `rules.js` next to it for the full-screen button.
+
+For a 16:9 image to drop into slides or open directly, use [toss-count-rules.png](toss-count-rules.png).
