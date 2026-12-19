@@ -2652,6 +2652,12 @@ c12c049e66eaaa495b5010847e3027fec9b265b9,2026-12-18T09:40:48-05:00,commit,Record
 b32385ad249a3b1bd22c6951e298896570eb488e,2026-12-18T13:48:11-05:00,merge,Merge pull request #241 from jasrasr/feature/workout-tracker-ai-coach,22,1256,96,0,.github | workout-tracker
 97031c4d9a120c5c0db22e8dae8479ab8879778e,2026-12-18T13:48:25-05:00,merge,Merge branch 'main' into feature/workout-tracker-release-validation,0,0,0,0,
 abcb65b58cef25d5e112959e4d729815bd197fd0,2026-12-18T13:48:33-05:00,merge,Merge pull request #242 from jasrasr/feature/workout-tracker-release-validation,13,287,18,0,.github | workout-tracker
+5fc0456b78eb2fc90af95916b493229d1e3ae452,2026-12-19T17:38:42-05:00,commit,docs(workout-tracker): record merged milestone status,1,1,1,0,workout-tracker
+10adbf581d4d7fb12c22ce2b08b9570025029808,2026-12-19T17:38:43-05:00,commit,docs(workout-tracker): record merged milestone status,0,0,0,0,
+2fb77633da99e780f2c9381a2aa3d4e3c2affdb6,2026-12-19T17:38:44-05:00,commit,docs(workout-tracker): record merged milestone status,1,1,1,0,workout-tracker
+93a1e0fbc2f41f6ff41d717b559fe50119614994,2026-12-19T17:38:46-05:00,commit,docs(workout-tracker): record merged milestone status,1,2,2,0,workout-tracker
+a0e2c4c0b21b96f27f7eb95f77a157386d3ab780,2026-12-19T17:39:23-05:00,commit,docs(workout-tracker): complete post-merge status records,1,5,5,0,workout-tracker
+0db5b746f7fb19628caf7fb5f9ec41297d8e2445,2026-12-19T17:39:24-05:00,commit,docs(workout-tracker): complete post-merge status records,0,0,0,0,
 60eafe3d3c6aca9f8cc6df58b73881c7804f50e6,2026-12-18T15:14:11-05:00,commit,feat(fs): add event-date New and Resolved/Closed comparison series,11,326,15,0,fs
 25e4e7df73f67c1d7f0aef068e99a6593b351201,2026-12-18T15:15:03-05:00,merge,Merge pull request #243 from jasrasr/feature/fs-event-date-counts,11,326,15,0,fs
 b46d95a8d6668be6fb22c7cfc4571381454c421a,2026-12-19T16:52:15-05:00,commit,Add Skydive Windows launch and holiday access milestone,1,8,0,0,ai-model-timeline
@@ -2683,3 +2689,5 @@ f31f26425d5cfcbb0abc493e5b3ab361fd84ac76,2026-12-18T17:43:59-05:00,commit,Open t
 2bd2eab6fcb3daed5416bf0f9bf6a3108d3c3348,2026-12-19T18:14:52-05:00,merge,Merge pull request #244 from jasrasr/feature/ball-2-toss-game,16,920,0,2,ball-2
 278302a5b9d8742923c2e94f5f0dcd0be70922d7,2026-12-19T18:15:11-05:00,merge,Merge branch 'main' into ai-model-timeline/skydive-windows,16,920,0,2,ball-2
 32ef1e196889ebff7cb054fb367606389b65ba7f,2026-12-19T18:15:20-05:00,merge,Merge pull request #245 from jasrasr/ai-model-timeline/skydive-windows,1,8,0,0,ai-model-timeline
+984cad50d66303e3400afcf0b4fada6f2d9478df,2026-12-19T18:15:36-05:00,merge,Merge branch 'main' into docs/workout-tracker-post-merge-status,28,1254,15,2,ai-model-timeline | ball-2 | fs
+1e4f21e8eac3babbed48dd15217e94a316299811,2026-12-19T18:15:45-05:00,merge,Merge pull request #246 from jasrasr/docs/workout-tracker-post-merge-status,4,9,9,0,workout-tracker
