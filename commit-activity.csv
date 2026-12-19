@@ -2652,3 +2652,31 @@ c12c049e66eaaa495b5010847e3027fec9b265b9,2026-12-18T09:40:48-05:00,commit,Record
 b32385ad249a3b1bd22c6951e298896570eb488e,2026-12-18T13:48:11-05:00,merge,Merge pull request #241 from jasrasr/feature/workout-tracker-ai-coach,22,1256,96,0,.github | workout-tracker
 97031c4d9a120c5c0db22e8dae8479ab8879778e,2026-12-18T13:48:25-05:00,merge,Merge branch 'main' into feature/workout-tracker-release-validation,0,0,0,0,
 abcb65b58cef25d5e112959e4d729815bd197fd0,2026-12-18T13:48:33-05:00,merge,Merge pull request #242 from jasrasr/feature/workout-tracker-release-validation,13,287,18,0,.github | workout-tracker
+60eafe3d3c6aca9f8cc6df58b73881c7804f50e6,2026-12-18T15:14:11-05:00,commit,feat(fs): add event-date New and Resolved/Closed comparison series,11,326,15,0,fs
+25e4e7df73f67c1d7f0aef068e99a6593b351201,2026-12-18T15:15:03-05:00,merge,Merge pull request #243 from jasrasr/feature/fs-event-date-counts,11,326,15,0,fs
+05dba0c1aebae40254be81ea44b9e1b53cc0dd01,2026-12-18T17:28:48-05:00,commit,Add Ball 2 .gitignore,1,1,0,0,ball-2
+790f94172a0a1cf91aa75ded0140df795fcd00c6,2026-12-18T17:28:49-05:00,commit,Add Ball 2 package.json,1,1,0,0,ball-2
+9c0767e0ffe611793a6e840220c640bcad11fed9,2026-12-18T17:28:50-05:00,commit,Add Ball 2 package-lock.json,1,39,0,0,ball-2
+1485ced828647974e4e58999fc893d140c50b8ea,2026-12-18T17:28:51-05:00,commit,Add Ball 2 game.js,1,43,0,0,ball-2
+bc3548ef8740576dca4703e4f8d992ed344333fa,2026-12-18T17:28:53-05:00,commit,Add Ball 2 server.js,1,60,0,0,ball-2
+18a6ad124afc3bac0c04cbf4256e030acd47ccfb,2026-12-18T17:28:54-05:00,commit,Add Ball 2 index.html,1,13,0,0,ball-2
+12247ff4b1ca5fad3b3395bb8e2e3d86a44e36a0,2026-12-18T17:28:55-05:00,commit,Add Ball 2 score.js,1,50,0,0,ball-2
+01060b2862514f0eae514a52695ff11568eb7a19,2026-12-18T17:28:56-05:00,commit,Add Ball 2 game.test.js,1,33,0,0,ball-2
+09d9c8ca7991b8ffbdc41bc069fddf60fd30aee7,2026-12-18T17:28:58-05:00,commit,Add Ball 2 server.test.js,1,54,0,0,ball-2
+7eaa8b180948149a4537e12ac95067a1a9bc8667,2026-12-18T17:28:59-05:00,commit,Add Ball 2 Start-Ball2.ps1,1,43,0,0,ball-2
+a3bd836fc637361facf2da70b118c022d946b2fa,2026-12-18T17:29:00-05:00,commit,Add Ball 2 README.md,1,33,0,0,ball-2
+96f23fdf184d1f486ba9f48b109240c93f7ab962,2026-12-18T17:32:04-05:00,commit,Put Toss-Off in its own Ball 2 game folder,12,43,24,0,ball-2
+cf66dc519b7d7365d175b2633cb4a8e803fdc3c0,2026-12-18T17:40:02-05:00,commit,Match Ball 2 Toss Count rules and add impact calibration,8,354,133,0,ball-2
+9a4a4c97e4d644ce0169f892afc72ef5de90cf61,2026-12-18T17:40:18-05:00,commit,Win by hitting the height goal exactly,3,15,10,0,ball-2
+bb03c875a159b20f6808b5ea632b6776e920c035,2026-12-18T17:40:40-05:00,commit,Allow an adjustable one-foot winning range in Toss Count,5,23,6,0,ball-2
+3f68f79921cadcafbb573425c34aeb2fe9ac130d,2026-12-18T17:42:52-05:00,commit,Default Toss Count minimum to one foot,4,17,6,0,ball-2
+f31f26425d5cfcbb0abc493e5b3ab361fd84ac76,2026-12-18T17:43:59-05:00,commit,Open the Toss Count scoreboard after the Windows launcher starts Node,4,28,6,0,ball-2
+089b2839915c4b64a260ecc4ff438de34fbb3451,2026-12-18T17:44:27-05:00,commit,Open Toss Count setup first and switch to scoreboard on Play,5,39,16,0,ball-2
+438344b684c7c26b4c19d1b2dd19f5241e66d485,2026-12-18T17:45:12-05:00,commit,"Add end, restart, and settings controls to Toss Count rounds",6,33,3,0,ball-2
+88193864b0c890b8f23968bc33a9ae6b97127807,2026-12-18T17:46:43-05:00,commit,Save Toss Count team scores and offer previous team names,5,75,13,0,ball-2
+23c75115a7cfa75357672111d66c64bcd0f0d339,2026-12-18T17:48:14-05:00,commit,"Show Toss Count throw totals, measured heights, and averages",5,49,6,0,ball-2
+6610c3882000900c79525668ea51f7bd2b733fa5,2026-12-18T17:49:11-05:00,commit,Document fresh branch clone and Windows launch in Toss Count README,1,13,3,0,ball-2
+9e0c3869cca1e543074e59d4cb79122da069501b,2026-12-19T09:47:42-05:00,commit,Add full-screen Toss Count projector rules,5,86,1,0,ball-2
+7c2cd590483d710b2d59e79fd624334261d7516b,2026-12-19T09:49:47-05:00,commit,Save Toss Count projector rules as a PNG,2,2,0,1,ball-2
+4e3401853851101d5e277343371058fe9dea0a1a,2026-12-19T12:22:13-05:00,commit,adding actual screenshot,1,0,0,1,ball-2
+2bd2eab6fcb3daed5416bf0f9bf6a3108d3c3348,2026-12-19T18:14:52-05:00,merge,Merge pull request #244 from jasrasr/feature/ball-2-toss-game,16,920,0,2,ball-2
