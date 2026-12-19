@@ -672,18 +672,25 @@ if (isset($_GET['api'])) {
   <?php endif; ?>
  </nav>
 </header>
+<nav class="section-nav" aria-label="Workout tracker sections" id="sectionNav">
+ <button type="button" data-section="activity" aria-selected="true">Log workout</button>
+ <button type="button" data-section="dashboard" aria-selected="false">Dashboard</button>
+ <button type="button" data-section="history" aria-selected="false">History</button>
+ <button type="button" data-section="membership" aria-selected="false">Membership</button>
+ <button type="button" data-section="settings" aria-selected="false">Settings</button>
+</nav>
 <?php if ($demoMode): ?><section class="panel"><h2>Demo session · synthetic data</h2><p class="muted">Changes are temporary and isolated from real accounts. Reset restores the original six months of history. Please do not enter personal information. AI, offline logging, photos and restore are unavailable.</p></section><?php endif; ?>
-<section id="dashboardControls" class="panel dashboard-controls" aria-label="Dashboard settings" hidden>
+<section id="dashboardControls" data-nav-section="settings" class="panel dashboard-controls" aria-label="Dashboard settings" hidden>
  <details><summary>Customize dashboard</summary><div id="layoutBody"></div><button id="dashboardRefresh" class="secondary-action" type="button">Refresh settings</button></details>
  <p id="dashboardMessage" role="status" aria-live="polite"></p>
 </section>
-<section id="workoutTotals" class="stats" aria-label="Workout totals">
+<section id="workoutTotals" data-nav-section="dashboard" class="stats" aria-label="Workout totals">
  <div class="stat"><span>Sessions</span><strong id="sessions">—</strong></div>
  <div class="stat"><span>Exercise entries</span><strong id="count">—</strong></div>
  <div class="stat"><span>Total minutes</span><strong id="minutes">—</strong></div>
  <div class="stat"><span id="milesLabel">Total miles</span><strong id="miles">—</strong></div>
 </section>
-<section id="attendancePanel" class="panel attendance-panel" aria-labelledby="attendanceHeading" hidden>
+<section id="attendancePanel" data-nav-section="dashboard" class="panel attendance-panel" aria-labelledby="attendanceHeading" hidden>
  <div class="panel-head attendance-heading">
   <div>
    <div class="eyebrow">Consistency over time</div>
@@ -728,7 +735,7 @@ if (isset($_GET['api'])) {
  <div id="attendanceStrip" class="attendance-strip" aria-label="Workout attendance for the last seven days"></div>
  <p class="footnote attendance-note">Streaks allow today to remain unfinished. Weekend days are skipped in weekday streaks. Attendance counts workout days; membership separately counts gym visits.</p>
 </section>
-<section id="membershipPanel" class="panel membership-panel" aria-labelledby="membershipHeading">
+<section id="membershipPanel" data-nav-section="membership" class="panel membership-panel" aria-labelledby="membershipHeading">
  <h2 id="membershipHeading">Gym membership value</h2>
  <div id="membershipResults" hidden>
   <div class="attendance-grid">
@@ -739,7 +746,7 @@ if (isset($_GET['api'])) {
   </div>
   <p id="membershipCycle" class="footnote"></p>
   <details><summary>Billing history</summary>
-   <div class="membership-table-wrap"><table class="membership-table"><thead><tr><th>Debit date</th><th>Status</th><th>Cost</th><th>Visits</th><th>Per visit</th><th>Lifetime</th></tr></thead><tbody id="membershipHistory"></tbody></table></div>
+   <div class="membership-table-wrap"><table class="membership-table"><thead><tr><th>Debit date</th><th>Status</th><th>Cost</th><th>Visits</th><th>Per visit</th><th>Lifetime</th><th>Action</th></tr></thead><tbody id="membershipHistory"></tbody></table></div>
   </details>
  </div>
  <details><summary>Membership settings</summary>
@@ -763,7 +770,7 @@ if (isset($_GET['api'])) {
  <p id="membershipMessage" role="status" aria-live="polite"></p>
 </section>
 <div class="content">
- <section id="aiPanel" class="panel" aria-labelledby="aiTitle" hidden>
+ <section id="aiPanel" data-nav-section="settings" class="panel" aria-labelledby="aiTitle" hidden>
   <details id="aiSettings"><summary><strong id="aiTitle">Optional AI settings</strong></summary>
    <p id="aiSelection" class="footnote">Disabled</p>
    <p class="footnote">AI is optional, sends only the information described before each manual request, and may incur provider charges. It never runs automatically or replaces local coaching.</p>
@@ -794,13 +801,13 @@ if (isset($_GET['api'])) {
    <p id="aiStatus" role="status" aria-live="polite"></p>
   </details>
  </section>
- <section id="plannerPanel" class="panel visit-panel planner-panel" aria-labelledby="plannerTitle" hidden>
+ <section id="plannerPanel" data-nav-section="activity" class="panel visit-panel planner-panel" aria-labelledby="plannerTitle" hidden>
   <div class="panel-head"><h2 id="plannerTitle">Workout planner</h2><span class="date-chip">Local coach</span></div>
   <div id="plannerBody"></div>
   <p id="plannerMessage" role="status" aria-live="polite"></p>
   <button type="button" id="plannerReload" class="secondary-action">Refresh planner</button>
  </section>
- <section class="panel visit-panel" aria-labelledby="visitTitle">
+ <section data-nav-section="activity" class="panel visit-panel" aria-labelledby="visitTitle">
   <div class="panel-head"><h2 id="visitTitle">Your gym visit</h2><span id="visitState" class="date-chip">Loading</span></div>
   <p id="visitSummary" class="muted" role="status">Loading your visit…</p>
   <div id="visitControls" hidden>
@@ -899,7 +906,7 @@ if (isset($_GET['api'])) {
    </section>
   </div>
  </section>
- <section class="panel" aria-labelledby="logTitle">
+ <section data-nav-section="activity" class="panel" aria-labelledby="logTitle">
   <div class="panel-head"><h2 id="logTitle">What did you do?</h2><span class="day-label" id="dateLabel">Today</span></div>
   <p class="muted lead">Type it naturally. The app reads common exercises and numbers right here, with no AI key.</p>
   <label class="field" for="note"><span>Workout description</span></label>
@@ -950,7 +957,7 @@ if (isset($_GET['api'])) {
    </form>
   </details>
  </section>
- <section id="progressPanel" class="panel" aria-label="Progress overview">
+ <section id="progressPanel" data-nav-section="history" class="panel" aria-label="Progress overview">
   <h2>Progress over time</h2>
   <p class="muted lead">Every exercise has its own trend. No mixed-up treadmill and push-up numbers.</p>
   <p class="empty" id="empty">Your first workout starts your history. Log a session above to see progress here.</p>
@@ -1076,7 +1083,7 @@ if (isset($_GET['api'])) {
    </form>
  </section>
 </div>
-<div id="dashboardCards" class="content dashboard-cards" hidden>
+<div id="dashboardCards" data-nav-section="dashboard" class="content dashboard-cards" hidden>
  <section id="recapPanel" class="panel" aria-labelledby="recapTitle"><h2 id="recapTitle">Weekly recap</h2><div id="recapBody"></div></section>
  <section id="measurementPanel" class="panel" aria-labelledby="measurementTitle"><h2 id="measurementTitle">Body measurements</h2><div id="measurementBody"></div><p id="measurementStatus" role="status" aria-live="polite"></p></section>
 </div>
