@@ -9,7 +9,7 @@ Changelog: 1.0.0 - Separate repeatable release regressions from actual deploymen
 -->
 # Workout Tracker v2.6.0 release validation
 
-This is the release gate (milestone G), not a claim that the application is deployed. See the [canonical roadmap](IMPLEMENTATION-PLAN.md) and [changelog](CHANGELOG.md). Merge #240, then #241, then the release-validation PR, using regular merge commits and fresh passing checks on each current head. Do not enable the public demo or configure real paid AI before privacy and hosting gates have passed.
+This is the release gate (milestone G), not a claim that the application is deployed. See the [canonical roadmap](IMPLEMENTATION-PLAN.md) and [changelog](CHANGELOG.md). PRs #240, #241, and #242 are merged in order with fresh passing checks on each current head; remaining work is deployment and device acceptance. Do not enable the public demo or configure real paid AI before privacy and hosting gates have passed.
 
 ## Automated acceptance matrix
 
@@ -75,7 +75,7 @@ Do not mark G complete until the actual hosting and physical-device evidence is 
 | --- | --- |
 | A–F feature automated validation | Passed (see linked CI) |
 | G release HTTP / Apache and accessibility/draft CI | Passed (runs 50318817867, 50319427371) |
-| E/F merge and G integration | Pending |
+| E/F merge and G integration | Merged in order (#240 → #241 → #242) |
 | Hosted environment and private preservation | Not verified |
 | Physical iOS/Android | Not verified |
 | Real provider setup (optional) | Not performed |
