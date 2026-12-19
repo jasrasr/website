@@ -1,0 +1,1 @@
+{"name":"ball-2-toss-game","version":"0.1.0","private":true,"engines":{"node":">=22"},"scripts":{"start":"node server.js","test":"node --test"},"dependencies":{"ws":"^8.18.3"}}
