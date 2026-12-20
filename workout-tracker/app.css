@@ -16,7 +16,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.8rem,6vw,3.1rem);line-height:1.05;l
 .subtitle{color:#bad1dc;margin:0;font-size:1rem}.hero-mark{width:68px;height:68px;border:1px solid #376a70;background:#153945;border-radius:23px;display:grid;place-items:center;flex:none;color:#7ce3c7}
 .hero-mark{width:48px;height:48px;border-radius:15px}.hero-mark svg{width:25px;height:25px}.version{color:#8ba8b7;font-size:.7rem;margin-top:6px}
 .section-nav{position:sticky;top:0;z-index:10;display:flex;gap:7px;overflow-x:auto;padding:8px 0;margin:0 0 12px;background:#08141fee;backdrop-filter:blur(10px)}
-.section-nav button{flex:0 0 auto;min-height:42px;padding:9px 13px;background:#122536;border:1px solid #35546a;color:#b9d8df;font-size:.82rem}
+.section-nav button{appearance:none;-webkit-appearance:none;flex:0 0 auto;min-height:42px;padding:9px 13px;background:#122536;border:1px solid #35546a;border-radius:12px;color:#b9d8df;font-size:.82rem;line-height:1;font-weight:750;box-shadow:none}
 .section-nav button[aria-selected="true"]{background:#2a9f9d;color:#031b2c;border-color:#6fe4d1}
 body[data-active-section="dashboard"] [data-nav-section]:not([data-nav-section="dashboard"]),body[data-active-section="activity"] [data-nav-section]:not([data-nav-section="activity"]),body[data-active-section="history"] [data-nav-section]:not([data-nav-section="history"]),body[data-active-section="membership"] [data-nav-section]:not([data-nav-section="membership"]),body[data-active-section="settings"] [data-nav-section]:not([data-nav-section="settings"]){display:none!important}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
@@ -56,6 +56,7 @@ details{margin-top:10px}summary{color:#86d9d3;cursor:pointer;font-size:.92rem;pa
 footer{margin-top:23px;color:#839eae;text-align:center;font-size:.75rem}
 @media(min-width:840px){.stats{grid-template-columns:repeat(4,1fr)}.content{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.panel{align-self:start}}
 @media(max-width:420px){.hero-mark{width:50px;height:50px;border-radius:15px}.hero-mark svg{width:28px;height:28px}.review-top{flex-wrap:wrap}.field-grid{grid-template-columns:1fr 1fr}.stat{padding:14px}}
+@media(max-width:560px){.hero .subtitle{display:none}.hero{padding-top:4px;padding-bottom:4px}.hero-mark{width:42px;height:42px}.hero-mark svg{width:22px;height:22px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}*{scroll-behavior:auto!important}}
 
 .entry-tag{margin-top:12px}
