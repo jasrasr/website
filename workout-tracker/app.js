@@ -836,7 +836,8 @@ manualAdvanced=WorkoutAdvanced.attach($('#manualForm .field-grid'),{},$('#manual
 // Keep the mobile dashboard focused: one major section is visible at a time.
 const sectionNav=document.getElementById('sectionNav');
 if(sectionNav){
- const activateSection=name=>{document.body.dataset.activeSection=name;sectionNav.querySelectorAll('button[data-section]').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.section===name)));window.scrollTo({top:0,behavior:'smooth'});};
+ const sectionGroups={activity:['#plannerPanel','section[aria-labelledby="visitTitle"]','section[aria-labelledby="logTitle"'],dashboard:['#workoutTotals','#attendancePanel','#dashboardCards'],history:['#progressPanel'],membership:['#membershipPanel'],settings:['#dashboardControls','#aiPanel']};
+ const activateSection=name=>{document.body.dataset.activeSection=name;for(const [group,selectors] of Object.entries(sectionGroups))for(const selector of selectors){const node=document.querySelector(selector);if(node)node.classList.toggle('section-hidden',group!==name);}const dashboard=document.querySelector('#dashboardCards');if(dashboard&&name==='dashboard')dashboard.hidden=false;sectionNav.querySelectorAll('button[data-section]').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.section===name)));sectionNav.scrollLeft=0;window.scrollTo({top:0,behavior:'smooth'});};
  sectionNav.addEventListener('click',event=>{const button=event.target.closest('button[data-section]');if(button)activateSection(button.dataset.section);});
  activateSection('activity');
 }
