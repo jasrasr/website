@@ -2704,3 +2704,5 @@ f799f979c58b995b6979d795880c4f2b8b171d7c,2026-12-19T19:26:26-05:00,commit,fix(wo
 b105621d51e88ec7688453ca4f37b4f219af4b2e,2026-12-19T19:31:37-05:00,commit,fix(workout-tracker): reveal selected section content reliably,1,1,1,0,workout-tracker
 8e539c0ddfaf28ec32589e5ff0a1eb748f0c80c1,2026-12-19T19:31:38-05:00,commit,fix(workout-tracker): reveal selected section content reliably,1,2,1,0,workout-tracker
 1b8800d42fd6650f4912cc99f9448e381d614ca8,2026-12-19T19:43:14-05:00,merge,Merge pull request #249 from jasrasr/fix/workout-tracker-section-visibility,2,3,2,0,workout-tracker
+cbb59d33a5c452dcecfaad291841396966dd9112,2026-12-19T20:08:56-05:00,commit,Place pulse graphic inline with compact mobile header,1,1,1,0,workout-tracker
+b93a7de4cbbda6aa4b72ffb764df4d12e2d0a209,2026-12-19T20:34:43-05:00,merge,Merge pull request #251 from jasrasr/fix/workout-compact-hero,1,1,1,0,workout-tracker

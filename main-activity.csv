@@ -1745,3 +1745,4 @@ abcb65b58cef25d5e112959e4d729815bd197fd0,2026-12-18T13:48:33-05:00,merge,Merge p
 f1f75369084baa32e8dbc13dd8542d92b66d1c16,2026-12-19T19:14:07-05:00,merge,Merge pull request #247 from jasrasr/feature/workout-tracker-mobile-navigation,5,42,16,0,workout-tracker
 7410065eea33c026e7027e487e5b3e12ee9d81d6,2026-12-19T19:29:30-05:00,merge,Merge pull request #248 from jasrasr/fix/workout-tracker-cache-and-nav,2,4,3,0,workout-tracker
 1b8800d42fd6650f4912cc99f9448e381d614ca8,2026-12-19T19:43:14-05:00,merge,Merge pull request #249 from jasrasr/fix/workout-tracker-section-visibility,2,3,2,0,workout-tracker
+b93a7de4cbbda6aa4b72ffb764df4d12e2d0a209,2026-12-19T20:34:43-05:00,merge,Merge pull request #251 from jasrasr/fix/workout-compact-hero,1,1,1,0,workout-tracker
