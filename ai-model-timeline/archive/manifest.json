@@ -1,7 +1,19 @@
 {
   "project": "AI Model Timeline",
-  "latest": "2.4.0",
+  "latest": "2.5.0",
   "releases": [
+    {
+      "version": "2.5.0",
+      "created": "2026-12-19",
+      "reason": "Include ten official provider marks alongside their names",
+      "changes": "Embed sourced SVG marks in left-hand provider labels of full, compact and highlights timelines; preserve previous archives.",
+      "models": 217,
+      "graphic": "archive/v2.5.0/ai-model-timeline-v2.5.0-2026-12-19.svg",
+      "dataset": "archive/v2.5.0/models-v2.5.0-2026-12-19.json",
+      "graphic_sha256": "93a2352994f2a54c10478248baef25bfb5a22fc062fff0954668673b1b1ab525",
+      "png_export_filename": "ai-model-timeline-v2.5.0-2026-12-19.png",
+      "png_committed": false
+    },
     {
       "version": "2.4.0",
       "created": "2026-12-19",
@@ -131,6 +143,6 @@
       "graphic_git_blob_sha": "c7d69fd9f7833544ba0dec57f4037c2d57e5e4f3"
     }
   ],
-  "project_version": "2.4.0",
-  "latest_graphic_version": "2.4.0"
+  "project_version": "2.5.0",
+  "latest_graphic_version": "2.5.0"
 }
