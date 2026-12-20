@@ -4,9 +4,9 @@ const PROVIDER_MARKS={"OpenAI":"<svg fill=\"currentColor\" fill-rule=\"evenodd\"
 function renderProviderLogo(platform,x,y,size=22){
  const raw=PROVIDER_MARKS[platform];
  if(!raw)return '';
- const match=raw.match(/<svg\\b[^>]*viewBox="([^"]+)"/i);
+ const match=raw.match(/<svg\b[^>]*viewBox="([^"]+)"/i);
  const viewBox=match?match[1]:'0 0 24 24';
- const body=raw.replace(/^[\\s\\S]*?<svg\\b[^>]*>/i,'').replace(/<\\/svg>\\s*$/i,'');
+ const body=raw.replace(/^[\s\S]*?<svg\b[^>]*>/i,'').replace(/<\/svg>\s*$/i,'');
  return '<svg class="provider-logo" x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" viewBox="'+viewBox+'" preserveAspectRatio="xMidYMid meet" color="#f5f8fd" fill="currentColor" aria-hidden="true">'+body+'</svg>';
 }
 if(typeof module!=='undefined'&&module.exports)module.exports=renderProviderLogo;
