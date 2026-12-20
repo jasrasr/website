@@ -79,4 +79,8 @@ test('real scoreboard and sensor receiver: practice, live confirmation, CSRF che
   }
   assert.deepEqual(answer.players.map(p=>[p.id,p.streak,p.attempts,p.pending]), [['blue',1,1,false],['red',1,1,false]]);
   assert.ok(answer.height > 1.28);
+  const banked = await api('/done', true, {player:null});
+  assert.equal(banked.result.kind, 'done');
+  assert.equal(banked.height, answer.height);
+  assert.ok(banked.players.every(player=>player.done));
 });

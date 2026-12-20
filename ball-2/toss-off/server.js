@@ -33,7 +33,7 @@ const ui = http.createServer(async (req, res) => {
   if (req.method === 'POST') {
     if (req.headers.origin !== uiOrigin) { res.writeHead(403).end(); return; }
     let data = {};
-    if (['/start', '/practice', '/record'].includes(req.url)) {
+    if (['/start', '/practice', '/record', '/done'].includes(req.url)) {
       let raw = '';
       for await (const chunk of req) {
         raw += chunk;
@@ -46,6 +46,9 @@ const ui = http.createServer(async (req, res) => {
     else if (req.url === '/practice') game.start(true, data);
     else if (req.url === '/reset') game.reset();
     else if (req.url === '/finish') game.finish();
+    else if (req.url === '/done') {
+      if (!game.done(data.player)) { res.writeHead(409).end(); return; }
+    }
     else if (req.url === '/restart') game.restart();
     else if (req.url === '/record') {
       if (![0, 1].includes(data.player) || !game.record(data.player, data.outcome, data.height)) {

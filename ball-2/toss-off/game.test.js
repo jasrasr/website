@@ -201,3 +201,72 @@ test('hands-free uses the existing minimum, together win and overshoot rules',()
   g.sensor(stream('blue',automaticFlight()));
   assert.match(g.state().message,/Over the height goal/);
 });
+
+function rotatingFlight(id, turns, time=1) {
+  const rows=automaticFlight(time);
+  const length=rows[7][0]-rows[1][0];
+  const event=stream(id,rows);
+  event.samples.forEach((s,i)=> { s.gyro=[0,0,(i>0 && i<7 ? turns : 200)*2*Math.PI/length]; });
+  return event;
+}
+test('rotation increments use in-air gyro only and apply the cap to per-throw height',()=>{
+  const g=createGame();g.start(false,{players:1,min:0});
+  for (const [i,turns,bonus] of [[0,9,0],[1,10,10],[2,26,20],[3,115,100]]) {
+    g.sensor(rotatingFlight('blue',turns,1+2*i));
+    const p=g.state().players[0];
+    assert.equal(p.lastRotations,turns);assert.equal(p.lastBonus,bonus);
+    assert.ok(Math.abs(p.lastScoredHeight-p.lastHeight*(1+bonus/100))<.000002);
+  }
+  assert.ok(g.state().height>g.state().measuredTotal);
+});
+test('rotation settings are configurable and an incomplete gyro reading earns no bonus',()=>{
+  const g=createGame();g.start(false,{players:1,min:0,rotationsPerStep:5,rotationPercent:25,rotationCap:30});
+  g.sensor(rotatingFlight('blue',12));
+  assert.equal(g.state().players[0].lastBonus,30);
+  const missing=rotatingFlight('blue',30,3);delete missing.samples[2].gyro;
+  g.sensor(missing);
+  assert.equal(g.state().players[0].lastRotations,null);
+  assert.equal(g.state().players[0].lastBonus,0);
+  g.finish();g.start(false,{players:1,min:0,rotationBonus:false});
+  g.sensor(rotatingFlight('blue',30));
+  assert.equal(g.state().players[0].lastBonus,0);
+});
+test('99 and 100 win, while any amount over 100 reports a bust with the attempted total',()=>{
+  for (const score of [99,100,100.0001]) {
+    const g=createGame();g.start(true,{players:1});
+    assert.equal(g.record(0,'catch',score),true);
+    const s=g.state();
+    assert.equal(s.result.kind,score>100?'bust':'win');
+    assert.equal(s.result.total,score);
+    if(score>100) assert.equal(s.result.banked,0);
+  }
+});
+test('rotation can push a throw over the goal before points are banked',()=>{
+  const g=createGame();g.start(false,{players:1,min:0,goal:1,tolerance:0});
+  g.sensor(rotatingFlight('blue',10));
+  const s=g.state();
+  assert.equal(s.result.kind,'bust');
+  assert.ok(s.result.total>1);
+  assert.equal(s.result.banked,0);
+  assert.equal(s.players[0].lastBonus,10);
+});
+test('Done locks one Against side, both balls in Together, and the only player in Solo',()=>{
+  const g=createGame();g.start(false,{mode:'against',min:0});
+  g.sensor(rotatingFlight('blue',0));
+  const total=g.state().players[0].total;
+  assert.equal(g.done(null),false);assert.equal(g.done(0),true);assert.equal(g.done(0),false);
+  assert.equal(g.state().phase,'playing');
+  assert.equal(g.sensor(rotatingFlight('blue',0,3)),false);
+  g.sensor(rotatingFlight('red',0));
+  assert.ok(g.state().players[1].total>0);
+  assert.equal(g.state().players[0].total,total);
+  assert.equal(g.done(1),true);assert.equal(g.state().phase,'finished');assert.equal(g.state().result.kind,'done');
+  g.start(true,{mode:'together',teamName:'Blue Team'});
+  g.record(0,'catch',40);g.record(1,'catch',58);
+  assert.equal(g.done(0),false);assert.equal(g.done(null),true);
+  assert.deepEqual(g.state().result,{kind:'done',name:'Blue Team',total:98});
+  assert.equal(g.record(1,'catch',2),false);
+  assert.ok(g.state().players.every(p=>p.done));
+  g.start(true,{players:1});g.record(0,'catch',65);assert.equal(g.done(0),true);
+  assert.equal(g.state().result.total,65);
+});

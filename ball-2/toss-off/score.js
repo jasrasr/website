@@ -1,6 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const keys = ['players','mode','unit','min','goal','tolerance','bust','count','speak','milestone','impactThreshold','autoImpact','autoCatch','teamName','player1','player2','saveScores'];
+const keys = ['players','mode','unit','min','goal','tolerance','bust','count','speak','milestone','impactThreshold','autoImpact','autoCatch','manualDrop','rotationBonus','rotationsPerStep','rotationPercent','rotationCap','teamName','player1','player2','saveScores'];
 const storage = 'ball2-toss-count-scores-v1';
 let scores = [];
 try { scores = JSON.parse(localStorage.getItem(storage)) || []; if (!Array.isArray(scores)) scores = []; } catch {}
@@ -12,6 +12,7 @@ const cards = [0,1].map(i => {
     if (outcome === 'catch' && !c.querySelector('input').reportValidity()) return;
     action('/record', { player:i, outcome, height });
   };
+  c.querySelector('.done').onclick = () => action('/done', { player:i });
   $('boards').append(c); return c;
 });
 let busy = false, next, spoken = '', shownRound = null, initialized = false;
@@ -55,20 +56,41 @@ function draw(s) {
   set($('teamStats'), throwStats(s.throws, s.measured, s.measuredTotal, unit));
   keys.forEach(k => { $(k).disabled = active; });
   if (!active) nameFields();
-  $('finish').disabled=!active;
+  const shared = s.settings.players === 2 && s.settings.mode === 'together';
+  $('teamControls').hidden = !shared || !active;
+  $('teamDone').disabled = !active || !shared;
+  $('teamDone').setAttribute('aria-label', 'Done: ' + (s.settings.teamName || 'Together'));
+  const result = s.result;
+  $('result').hidden = !result;
+  if (result) {
+    $('result').dataset.kind = result.kind;
+    set($('resultTitle'), {bust:'BUST!',win:'WIN!',done:'DONE'}[result.kind]);
+    const summary = result.total == null ? 'Final scores locked' : result.name + ' · ' + fmt(result.total,6) + ' ' + unit;
+    set($('resultDetail'), summary + (result.reason ? ' · ' + result.reason : '') +
+      (result.winner ? ' · ' + result.winner + ' wins' : ''));
+  }
   $('restart').disabled=inSetup;
+  $('roundActive').value=active ? 'yes' : 'no';
   set($('message'), s.message || '');
   cards.forEach((card,i) => {
     const p=s.players[i], input=card.querySelector('input');
     card.hidden=!p;
     if (!p) return;
     set(card.querySelector('h2'), s.settings['player' + (i+1)] || 'Player ' + (i+1));
+    const sideStatus = card.querySelector('.side-status');
+    card.dataset.status = p.out ? 'bust' : p.done ? 'done' : '';
+    sideStatus.hidden = !p.out && !p.done;
+    set(sideStatus, p.out ? 'BUST' + (p.bustTotal === null ? '' : ' · ' + fmt(p.bustTotal,6) + ' ' + unit) : 'DONE · SCORE LOCKED');
+    const rotationStats = card.querySelector('.rotation-stats');
+    rotationStats.hidden = p.lastRotations === null || !s.settings.rotationBonus;
+    set(rotationStats, fmt(p.lastRotations) + ' rotations · +' + fmt(p.lastBonus) + '%' +
+      (p.lastScoredHeight === null ? '' : ' · ' + fmt(p.lastScoredHeight) + ' ' + unit + ' after bonus'));
     set(card.querySelector('strong'), (s.settings.count ? p.streak + ' in a row · ' : '') + fmt(p.total) + ' ' + unit);
     const lastHeight = p.pending ? p.estimate : p.lastHeight;
     const last = lastHeight === null ? '—' : fmt(lastHeight) + ' ' + unit + (p.pending ? ' estimated' : '');
     set(card.querySelector('.throw-stats'), throwStats(p.attempts, p.measured, p.measuredTotal, unit) + ' · Last: ' + last);
     set(card.querySelector('small'), [
-      p.out ? 'Busted' : p.pending ? 'Toss detected' : p.id ? 'Ball ready' : 'Waiting for ball',
+      p.out ? 'Busted' : p.done ? 'Score locked' : p.pending ? 'Toss detected' : p.id ? 'Ball ready' : 'Waiting for ball',
       p.last,
       p.peakG === null ? '' : fmt(p.peakG,1) + ' g landing peak' +
         (s.settings.impactThreshold && p.peakG >= s.settings.impactThreshold ? ' (hard impact)' : ''),
@@ -81,8 +103,10 @@ function draw(s) {
     const automatic = s.mode === 'live' && s.settings.autoCatch;
     card.querySelector('.catch').hidden = automatic;
     input.closest('label').hidden = automatic;
-    card.querySelector('.catch').disabled=!active || p.out || (s.mode==='live' && !p.pending);
-    card.querySelector('.drop').disabled=!active || p.out;
+    card.querySelector('.catch').disabled=!active || p.out || p.done || (s.mode==='live' && !p.pending);
+    card.querySelector('.drop').hidden=automatic && !s.settings.manualDrop;
+    card.querySelector('.drop').disabled=!active || p.out || p.done;
+    card.querySelector('.done').hidden=shared || !active || p.out || p.done;
     input.disabled=card.querySelector('.catch').disabled;
     input.setAttribute('aria-label','Player ' + (i+1) + ' toss height in ' + s.settings.unit);
   });
@@ -99,7 +123,7 @@ function draw(s) {
 }
 async function request(path, body) {
   const r=await fetch(path,body===undefined? {cache:'no-store'} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  if (!r.ok) throw new Error(r.status===422?'Enter a valid height and confirm the pending toss.':'Can’t reach the local game.');
+  if (!r.ok) throw new Error(r.status===409?'That score is already locked.':r.status===422?'Enter a valid height and confirm the pending toss.':'Can’t reach the local game.');
   return r.json();
 }
 function poll() {
@@ -139,13 +163,13 @@ $('setupForm').onsubmit=event=>{
   const s=settings();
   if(s) action($('playStyle').value==='live' ? '/start' : '/practice',s);
 };
-$('finish').onclick=()=>action('/finish');
+$('teamDone').onclick=()=>action('/done',{ player:null });
 $('restart').onclick=()=>{
-  if (!$('finish').disabled && !confirm('Restart this round and clear its score?')) return;
+  if (!$('restart').disabled && $('roundActive').value === 'yes' && !confirm('Restart this round and clear its score?')) return;
   action('/restart');
 };
 $('reset').onclick=()=>{
-  if (!$('finish').disabled && !confirm('Leave this round and return to setup?')) return;
+  if ($('roundActive').value === 'yes' && !confirm('Leave this round and return to setup?')) return;
   action('/reset');
 };
 function teams() {
