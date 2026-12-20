@@ -201,6 +201,36 @@
       "priority": 3,
       "enabled": true,
       "notes": "Discovery only. Verify against original lab before adding timeline records."
+    },
+    {
+      "id": "zai-model-blog",
+      "provider": "Z.ai",
+      "url": "https://z.ai/blog",
+      "category": "official_news",
+      "tier": "official",
+      "priority": 1,
+      "enabled": true,
+      "notes": "First-party GLM release announcements; edits require manual verification."
+    },
+    {
+      "id": "zai-model-docs",
+      "provider": "Z.ai",
+      "url": "https://docs.z.ai/guides/llm/glm-5",
+      "category": "model_catalog",
+      "tier": "official",
+      "priority": 2,
+      "enabled": true,
+      "notes": "Developer model reference; release dates require release posts."
+    },
+    {
+      "id": "meta-muse-research",
+      "provider": "Meta",
+      "url": "https://research.meta.ai/blog",
+      "category": "official_news",
+      "tier": "official",
+      "priority": 1,
+      "enabled": true,
+      "notes": "Muse/Glimmer model announcements; primary dated posts."
     }
   ]
 }

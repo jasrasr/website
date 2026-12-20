@@ -36,9 +36,10 @@ for(const [mode,events] of Object.entries(outputs)){
   if(fs.existsSync(file(archive))||fs.existsSync(file(archivePng)))throw Error('Refusing to overwrite historical '+archive);
   active={version,date,models:events.filter(e=>e.kind==='model').length,milestones:events.filter(e=>e.kind==='milestone').length,width:Number(candidate.match(/width="(\d+)"/)[1]),height:Number(candidate.match(/height="(\d+)"/)[1]),archive,archive_png:archivePng,latest:mode+'/latest.svg',latest_png:mode+'/latest.png'};
   fs.mkdirSync(path.dirname(file(archive)),{recursive:true});
-  fs.writeFileSync(file(archive),candidate);
-  fs.writeFileSync(file(active.latest),candidate);
-  svg=candidate;
+  const releasedSvg=render(events,{mode,version});
+  fs.writeFileSync(file(archive),releasedSvg);
+  fs.writeFileSync(file(active.latest),releasedSvg);
+  svg=releasedSvg;
   manifest.views[mode]=active;
   changed=true;
  } else {

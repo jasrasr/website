@@ -42,7 +42,11 @@
     "m112",
     "m113",
     "m114",
-    "m120"
+    "m120",
+    "m207",
+    "m213",
+    "m216",
+    "m217"
   ],
   "milestone_ids": [
     "genie-4",
@@ -109,6 +113,10 @@
     "dots-plus": "Major documented platform launch or availability milestone: Dots for ChatGPT Plus.",
     "claude-duet-research-preview": "Major documented platform launch or availability milestone: Claude Duet research preview.",
     "claude-duet-general-availability": "Major documented platform launch or availability milestone: Claude Duet general availability.",
-    "openai-skydive-mac-launch": "Major documented platform launch or availability milestone: Skydive for Mac."
+    "openai-skydive-mac-launch": "Major documented platform launch or availability milestone: Skydive for Mac.",
+    "m207": "Z.ai's documented major GLM release representing the frontier coding/reasoning lineage.",
+    "m213": "Z.ai's documented major GLM release representing the frontier coding/reasoning lineage.",
+    "m216": "Z.ai's documented major GLM release representing the frontier coding/reasoning lineage.",
+    "m217": "Meta's open-weight local 30B multimodal coding/agent model announced 2026-12-18."
   }
 }

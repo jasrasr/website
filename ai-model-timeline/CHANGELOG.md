@@ -1,5 +1,13 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.4.0] — 2026-12-19 (graphic release)
+
+**Why:** Backfill Z.ai GLM family and Meta Muse Glimmer 1.5
+
+**Changes:** Add ten first-party documented GLM models under tenth provider Z.ai and Meta Muse Glimmer 1.5; rebuild full, stacked and highlights images and permanent latest aliases.
+
+**Graphic:** New archive `archive/v2.4.0/ai-model-timeline-v2.4.0-2026-12-19.svg`
+
 ## [2.3.0] — 2026-12-17 (new derived views; full graphic unchanged)
 
 **Why:** Preserve the complete historical reference while offering readable, shareable layouts.

@@ -1,5 +1,5 @@
 'use strict';
-const COLORS={'OpenAI':'#13c78b','Anthropic':'#ff9852','Google DeepMind':'#4e9cff','xAI':'#bc63ff','Meta':'#42bcff','Mistral':'#ffba47','DeepSeek':'#6795ff','Microsoft AI / MAI':'#bd78f8','Moonshot AI / Kimi':'#42dfdb'};
+const COLORS={'OpenAI':'#13c78b','Anthropic':'#ff9852','Google DeepMind':'#4e9cff','xAI':'#bc63ff','Meta':'#42bcff','Mistral':'#ffba47','DeepSeek':'#6795ff','Microsoft AI / MAI':'#bd78f8','Moonshot AI / Kimi':'#42dfdb','Z.ai':'#e9be63'};
 const LABS=Object.keys(COLORS);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const safeUrl=s=>typeof s==='string'&&/^https:\/\/[^\s"'<>]+$/.test(s)?s:null;

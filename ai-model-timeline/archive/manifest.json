@@ -1,7 +1,19 @@
 {
   "project": "AI Model Timeline",
-  "latest": "2.2.4",
+  "latest": "2.4.0",
   "releases": [
+    {
+      "version": "2.4.0",
+      "created": "2026-12-19",
+      "reason": "Backfill Z.ai GLM family and Meta Muse Glimmer 1.5",
+      "changes": "Add ten first-party documented GLM models under tenth provider Z.ai and Meta Muse Glimmer 1.5; rebuild full, stacked and highlights images and permanent latest aliases.",
+      "models": 217,
+      "graphic": "archive/v2.4.0/ai-model-timeline-v2.4.0-2026-12-19.svg",
+      "dataset": "archive/v2.4.0/models-v2.4.0-2026-12-19.json",
+      "graphic_sha256": "7880e53471d42cd1808ed4045dd0ff0c475bf9974fd693f059a8557e270ff01a",
+      "png_export_filename": "ai-model-timeline-v2.4.0-2026-12-19.png",
+      "png_committed": false
+    },
     {
       "version": "2.2.4",
       "created": "2026-12-16",
@@ -119,6 +131,6 @@
       "graphic_git_blob_sha": "c7d69fd9f7833544ba0dec57f4037c2d57e5e4f3"
     }
   ],
-  "project_version": "2.3.0",
-  "latest_graphic_version": "2.2.4"
+  "project_version": "2.4.0",
+  "latest_graphic_version": "2.4.0"
 }
