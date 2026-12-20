@@ -84,3 +84,35 @@ test('real scoreboard and sensor receiver: practice, live confirmation, CSRF che
   assert.equal(banked.height, answer.height);
   assert.ok(banked.players.every(player=>player.done));
 });
+
+test('testing mode reuses the printed key across actual server restarts', { timeout: 8000 }, async t => {
+  const { mkdtempSync, rmSync } = require('node:fs');
+  const directory=mkdtempSync(require('node:path').join(require('node:os').tmpdir(),'toss-restart-'));
+  t.after(()=>rmSync(directory,{recursive:true,force:true}));
+  const scorePort=await freePort();
+  const streamPort=await freePort();
+  const start=async keep=>{
+    const entry=`require('node:os').networkInterfaces=()=>({'Wi-Fi':[{address:'192.168.0.202'}]});require('./server');`;
+    const p=spawn(process.execPath,['-e',entry],{cwd:__dirname,env:{...process.env,LOCALAPPDATA:directory,
+      BALL2_LAN:'1',BALL2_KEEP_TEST_KEY:keep?'1':'0',BALL2_PORT:streamPort,SCORE_PORT:scorePort}});
+    try {
+      return await new Promise((resolve,reject)=>{
+        let output='';
+        p.once('error',reject);p.once('exit',code=>reject(new Error('Server exited: '+code)));
+        p.stdout.on('data',chunk=>{
+          output+=chunk;
+          const m=output.match(/^Sensor Lab address: (ws:\/\/[^\s]+)$/m);
+          if(m&&output.includes('Scoreboard: ')&&(!keep||output.includes('Test URL stays the same until')))resolve(m[1]);
+        });
+      });
+    } finally {
+      if(p.exitCode===null&&p.signalCode===null){const exited=once(p,'exit');p.kill();await exited;}
+    }
+  };
+  const first=await start(true);
+  assert.equal(await start(true),first);
+  const regular=await start(false);
+  assert.notEqual(regular,first);
+  assert.notEqual(await start(false),regular);
+  assert.equal(await start(true),first);
+});

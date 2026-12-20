@@ -3,7 +3,7 @@ const http = require('node:http');
 const { execFile } = require('node:child_process');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
-const { randomBytes } = require('node:crypto');
+const { streamSession } = require('./stream-session');
 const { WebSocketServer } = require('ws');
 const { sensorAddresses } = require('./lan-address');
 const { createGame } = require('./game');
@@ -13,7 +13,7 @@ const uiHost = '127.0.0.1:' + port;
 const uiOrigin = 'http://' + uiHost;
 const lan = process.env.BALL2_LAN === '1';
 const streamPort = Number(process.env.BALL2_PORT || 8080);
-const streamPath = '/' + randomBytes(16).toString('hex');
+const session = lan ? streamSession({ keepTestKey: process.env.BALL2_KEEP_TEST_KEY === '1' }) : null;
 const files = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/rules.html': ['rules.html', 'text/html; charset=utf-8'],
@@ -80,7 +80,7 @@ if (lan) {
   const receiver = http.createServer((req, res) => res.writeHead(404).end());
   const sockets = new WebSocketServer({ noServer: true, maxPayload: 65536, perMessageDeflate: false });
   receiver.on('upgrade', (req, socket, head) => {
-    if (req.url !== streamPath || sockets.clients.size) { socket.destroy(); return; }
+    if (req.url !== session.path || (session.expiresAt !== null && Date.now() >= session.expiresAt) || sockets.clients.size) { socket.destroy(); return; }
     sockets.handleUpgrade(req, socket, head, ws => sockets.emit('connection', ws));
   });
   sockets.on('connection', ws => {
@@ -93,13 +93,15 @@ if (lan) {
     });
   });
   receiver.listen(streamPort, '0.0.0.0', () => {
-    const urls = sensorAddresses(receiver.address().port, streamPath);
+    const urls = sensorAddresses(receiver.address().port, session.path);
     if (urls.length) {
       console.log('Sensor Lab address: ' + urls[0]);
       for (const url of urls.slice(1)) console.log('Alternate Sensor Lab address: ' + url);
     } else {
       console.warn('No usable IPv4 LAN address found. Connect the computer to the same network as the phone, then restart Live mode.');
     }
+    if (session.expiresAt !== null) console.log('Test URL stays the same until ' + new Date(session.expiresAt).toLocaleString() + ' if the IP and port are unchanged.');
+    if (session.testCacheFailed) console.warn('Could not save the test key. This launch uses a fresh session URL.');
     receiverReady = true;
     openBrowserWhenReady();
   });

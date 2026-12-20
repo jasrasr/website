@@ -27,6 +27,7 @@ The launcher checks for Node.js 22 or newer and npm. If Node is missing or too o
 - `-NoInstall`: check prerequisites and use the dependencies already installed; do not run installers.
 - `-NoBrowser`: print the scoreboard address without opening a browser.
 - `-Live`: also start the phone receiver on the local network.
+- `-Live -KeepTestKey`: reuse the same randomly generated test key for up to 8 hours across restarts. The PC's IP and port must stay the same. Use only on a trusted home network.
 
 The launcher opens the scoreboard in your default browser once the server is listening (default **http://127.0.0.1:8787**). If it doesn't open, use the address printed in PowerShell. Choose **Practice** on the Setup screen, then select **Play** and enter a toss height, then press **Clean catch** or **Drop**. Press Ctrl+C in the terminal to stop. You don't need the balls or phone for practice.
 
@@ -37,7 +38,7 @@ Install Node.js 22 or newer, then in the `ball-2/toss-off` directory run `npm ci
 ## Play with your two Ball 2s
 
 1. Run `.\Start-Ball2.ps1 -Live` on Windows, or use the manual live command above. Put the phone and computer on the same trusted Wi-Fi network.
-2. Copy the complete **Sensor Lab address** printed in the terminal, including the port and random suffix. The launcher detects the current IPv4 address and prefers Wi-Fi. If it shows alternatives, use the one on the phone's network. Restart Live mode if the PC changes networks; the suffix changes on restart.
+2. Copy the complete **Sensor Lab address** printed in the terminal, including the port and random suffix. The launcher detects the current IPv4 address and prefers Wi-Fi. If it shows alternatives, use the one on the phone's network. Restart Live mode if the PC changes networks. Normally the suffix changes on restart. For short testing sessions, use `-Live -KeepTestKey` on each launch instead. The key is kept in your local Windows user data, not in the repo. After it expires, restart to get a fresh URL.
 3. On the phone, open Ball 2 **Sensor Lab** → stream icon. Enter that address, select **Raw IMU stream** (required for automatic scoring; **Toss** is optional in automatic mode and required in manual mode), turn on **Stream all connected balls** if using two balls, and tap **Connect**. Leave Sensor Lab open. See Ball 2's [official stream setup](https://shop.ball2.ai/pages/socket-stream).
 4. Choose round settings and **Live balls** on the Setup screen, then select **Play**. Select **Done** to bank the current score. Solo and Together have one Done button; in Against, each side can bank independently and the other side can keep playing. **Restart round** clears the scores but keeps your settings and ball assignments. **Back to setup** lets you change the rules; it asks before leaving an active round. The first two balls that make a measured throw are assigned in order. **Score live throws automatically** is on by default for both players. A measured toss scores after landing without pressing **Clean catch**. To call misses manually, turn on **Show manual Drop button during automatic live play**. Uncheck automatic scoring to confirm each catch yourself. Keep the phone on Sensor Lab.
 
