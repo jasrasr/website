@@ -18,7 +18,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.8rem,6vw,3.1rem);line-height:1.05;l
 .section-nav{position:sticky;top:0;z-index:10;display:flex;gap:7px;overflow-x:auto;padding:8px 0;margin:0 0 12px;background:#08141fee;backdrop-filter:blur(10px)}
 .section-nav button{appearance:none;-webkit-appearance:none;flex:0 0 auto;min-height:42px;padding:9px 13px;background:#122536;border:1px solid #35546a;border-radius:12px;color:#b9d8df;font-size:.82rem;line-height:1;font-weight:750;box-shadow:none}
 .section-nav button[aria-selected="true"]{background:#2a9f9d;color:#031b2c;border-color:#6fe4d1}
-body[data-active-section="dashboard"] [data-nav-section]:not([data-nav-section="dashboard"]),body[data-active-section="activity"] [data-nav-section]:not([data-nav-section="activity"]),body[data-active-section="history"] [data-nav-section]:not([data-nav-section="history"]),body[data-active-section="membership"] [data-nav-section]:not([data-nav-section="membership"]),body[data-active-section="settings"] [data-nav-section]:not([data-nav-section="settings"]){display:none!important}
+.section-hidden{display:none!important}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
 .stat{border:1px solid #2b4558;border-radius:18px;padding:17px;background:linear-gradient(140deg,#183343,#122536)}
 .stat strong{font-size:clamp(1.6rem,5vw,2.5rem);line-height:1.15;display:block;font-variant-numeric:tabular-nums;margin-top:5px}.stat span{color:#aac1ce;font-size:.85rem}
