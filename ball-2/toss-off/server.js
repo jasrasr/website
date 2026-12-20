@@ -5,6 +5,7 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { randomBytes } = require('node:crypto');
 const { WebSocketServer } = require('ws');
+const { sensorAddresses } = require('./lan-address');
 const { createGame } = require('./game');
 const game = createGame();
 const port = Number(process.env.SCORE_PORT || 8787);
@@ -89,7 +90,13 @@ if (lan) {
     });
   });
   receiver.listen(streamPort, '0.0.0.0', () => {
-    console.log('Sensor Lab address: ws://<your-computer-LAN-IP>:' + streamPort + streamPath);
+    const urls = sensorAddresses(receiver.address().port, streamPath);
+    if (urls.length) {
+      console.log('Sensor Lab address: ' + urls[0]);
+      for (const url of urls.slice(1)) console.log('Alternate Sensor Lab address: ' + url);
+    } else {
+      console.warn('No usable IPv4 LAN address found. Connect the computer to the same network as the phone, then restart Live mode.');
+    }
     receiverReady = true;
     openBrowserWhenReady();
   });

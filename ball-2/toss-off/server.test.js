@@ -15,7 +15,9 @@ async function freePort() {
 test('real scoreboard and sensor receiver: practice, live confirmation, CSRF check', { timeout: 8000 }, async t => {
   const ui = await freePort(), sensor = await freePort();
   const origin = 'http://127.0.0.1:' + ui;
-  const p = spawn(process.execPath, ['server.js'], { cwd: __dirname,
+  // Advertise a deterministic Windows Wi-Fi address; connect to the real listener via loopback.
+  const entry = `require('node:os').networkInterfaces = () => ({'Wi-Fi': [{address:'192.168.0.202', internal:false}]}); require('./server');`;
+  const p = spawn(process.execPath, ['-e', entry], { cwd: __dirname,
     env: { ...process.env, SCORE_PORT: ui, BALL2_PORT: sensor, BALL2_LAN: '1' } });
   t.after(() => p.kill());
   p.stdout.setEncoding('utf8');
@@ -24,10 +26,15 @@ test('real scoreboard and sensor receiver: practice, live confirmation, CSRF che
     p.once('exit', code => reject(new Error('server exited: ' + code)));
     p.stdout.on('data', line => {
       output += line;
-      const match = output.match(/ws:\/\/<your-computer-LAN-IP>:(\d+\/[0-9a-f]+)\n/);
-      if (match && output.includes('Scoreboard: ')) resolve('ws://127.0.0.1:' + match[1]);
+      const match = output.match(/^Sensor Lab address: (ws:\/\/[^\s]+)$/m);
+      if (match && output.includes('Scoreboard: ')) resolve(match[1]);
     });
   });
+  const printed = new URL(address);
+  assert.match(printed.pathname, /^\/[0-9a-f]{32}$/);
+  assert.equal(printed.port, String(sensor));
+  assert.equal(printed.hostname, '192.168.0.202');
+  printed.hostname = '127.0.0.1';
   const api = async (path, post = false, data = {}) => {
     const r = await fetch(origin + path, post ? { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify(data) } : {});
     assert.equal(r.status, 200);
@@ -39,7 +46,7 @@ test('real scoreboard and sensor receiver: practice, live confirmation, CSRF che
   assert.equal((await api('/record', true, {player:1,outcome:'catch',height:2})).players[1].streak, 1);
   await api('/reset', true);
   await api('/start', true, {autoCatch:false});
-  const ws = new WebSocket(address);
+  const ws = new WebSocket(printed);
   t.after(() => ws.terminate());
   await once(ws, 'open');
   ws.send('not JSON');
