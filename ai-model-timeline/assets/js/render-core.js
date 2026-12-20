@@ -1,7 +1,7 @@
 const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created:'2026-11-23'}, collapsedYears=new Set(), _measureLabel, hiddenPlatforms=new Set(), linkModels=false){
   const palette={"OpenAI":"#12c889","Anthropic":"#ff9852","Google DeepMind":"#4e9cff","xAI":"#bc63ff","Meta":"#42bcff","Mistral":"#ffba47","DeepSeek":"#6795ff","Microsoft AI / MAI":"#bd78f8","Moonshot AI / Kimi":"#42dfdb","Z.ai":"#e9be63"};
   // Legacy archived graphics remain identical; logos first publish with graphic v2.5.0.
-  const showProviderLogos=/^\\d+\\.\\d+\\.\\d+$/.test(meta.version||'')&&(Number((meta.version||'0').split('.')[0])>2||(Number((meta.version||'0').split('.')[0])===2&&Number((meta.version||'0').split('.')[1])>=5));
+  const showProviderLogos=/^\d+\.\d+\.\d+$/.test(meta.version||'')&&(Number((meta.version||'0').split('.')[0])>2||(Number((meta.version||'0').split('.')[0])===2&&Number((meta.version||'0').split('.')[1])>=5));
   const logo=typeof renderProviderLogo==='function'?renderProviderLogo:(typeof require==='function'?require('./provider-logos.js'):()=> '');
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
   const labs=Object.keys(palette).filter(platform=>!hiddenPlatforms.has(platform)&&(platform!=='Z.ai'||models.some(m=>m.platform==='Z.ai')));
