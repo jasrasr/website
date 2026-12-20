@@ -3,16 +3,18 @@ const http = require('node:http');
 const { execFile } = require('node:child_process');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
-const { randomBytes } = require('node:crypto');
+const { streamSession } = require('./stream-session');
 const { WebSocketServer } = require('ws');
+const { sensorEndpoints } = require('./lan-address');
 const { createGame } = require('./game');
+const { version } = require('./package.json');
 const game = createGame();
 const port = Number(process.env.SCORE_PORT || 8787);
 const uiHost = '127.0.0.1:' + port;
 const uiOrigin = 'http://' + uiHost;
 const lan = process.env.BALL2_LAN === '1';
 const streamPort = Number(process.env.BALL2_PORT || 8080);
-const streamPath = '/' + randomBytes(16).toString('hex');
+const session = lan ? streamSession({ keepTestKey: process.env.BALL2_KEEP_TEST_KEY === '1' }) : null;
 const files = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/rules.html': ['rules.html', 'text/html; charset=utf-8'],
@@ -32,7 +34,7 @@ const ui = http.createServer(async (req, res) => {
   if (req.method === 'POST') {
     if (req.headers.origin !== uiOrigin) { res.writeHead(403).end(); return; }
     let data = {};
-    if (['/start', '/practice', '/record'].includes(req.url)) {
+    if (['/start', '/practice', '/record', '/done'].includes(req.url)) {
       let raw = '';
       for await (const chunk of req) {
         raw += chunk;
@@ -45,17 +47,20 @@ const ui = http.createServer(async (req, res) => {
     else if (req.url === '/practice') game.start(true, data);
     else if (req.url === '/reset') game.reset();
     else if (req.url === '/finish') game.finish();
+    else if (req.url === '/done') {
+      if (!game.done(data.player)) { res.writeHead(409).end(); return; }
+    }
     else if (req.url === '/restart') game.restart();
     else if (req.url === '/record') {
       if (![0, 1].includes(data.player) || !game.record(data.player, data.outcome, data.height)) {
-        res.writeHead(422, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ...game.state(), liveAvailable: lan }));
+        res.writeHead(422, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ...game.state(), liveAvailable: lan, version }));
         return;
       }
     } else { res.writeHead(404).end(); return; }
   } else if (req.method !== 'GET' || req.url !== '/state') {
     res.writeHead(404).end(); return;
   }
-  res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ...game.state(), liveAvailable: lan }));
+  res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ...game.state(), liveAvailable: lan, version }));
 });
 let uiReady = false, receiverReady = !lan, browserRequested = false;
 function openBrowserWhenReady() {
@@ -68,6 +73,7 @@ function openBrowserWhenReady() {
     error => { if (error) console.warn('Open the scoreboard manually: ' + uiOrigin); });
 }
 ui.listen(port, '127.0.0.1', () => {
+  console.log('Toss Count v' + version);
   console.log('Scoreboard: ' + uiOrigin);
   uiReady = true;
   openBrowserWhenReady();
@@ -76,7 +82,7 @@ if (lan) {
   const receiver = http.createServer((req, res) => res.writeHead(404).end());
   const sockets = new WebSocketServer({ noServer: true, maxPayload: 65536, perMessageDeflate: false });
   receiver.on('upgrade', (req, socket, head) => {
-    if (req.url !== streamPath || sockets.clients.size) { socket.destroy(); return; }
+    if (req.url !== session.path || (session.expiresAt !== null && Date.now() >= session.expiresAt) || sockets.clients.size) { socket.destroy(); return; }
     sockets.handleUpgrade(req, socket, head, ws => sockets.emit('connection', ws));
   });
   sockets.on('connection', ws => {
@@ -88,8 +94,18 @@ if (lan) {
       catch (error) { if (!(error instanceof SyntaxError)) throw error; }
     });
   });
-  receiver.listen(streamPort, '0.0.0.0', () => {
-    console.log('Sensor Lab address: ws://<your-computer-LAN-IP>:' + streamPort + streamPath);
+  receiver.listen(streamPort, '0.0.0.0', async () => {
+    const endpoints = await sensorEndpoints(receiver.address().port, session.path);
+    if (endpoints.length) {
+      for (const [i, { label, url }] of endpoints.entries()) {
+        const connection = { 'Wi-Fi': 'Wireless (Wi-Fi)', Ethernet: 'Wired (Ethernet)', 'Physical LAN': 'Physical adapter', LAN: 'Network adapter' }[label];
+        console.log((i ? 'Alternate Sensor Lab address' : 'Sensor Lab address') + ' [' + connection + ']: ' + url);
+      }
+    } else {
+      console.warn('No usable IPv4 address found for a physical network adapter. Connect the computer to the same network as the phone, then restart Live mode.');
+    }
+    if (session.expiresAt !== null) console.log('Test URL stays the same until ' + new Date(session.expiresAt).toLocaleString() + ' if the IP and port are unchanged.');
+    if (session.testCacheFailed) console.warn('Could not save the test key. This launch uses a fresh session URL.');
     receiverReady = true;
     openBrowserWhenReady();
   });

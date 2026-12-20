@@ -1,8 +1,18 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ball 2 Toss Count</title>
 <style>
 :root{color-scheme:dark;font:1rem system-ui;background:#101723;color:#f4f8ff}body{margin:0}main{max-width:56rem;margin:auto;padding:clamp(1rem,5vw,3rem)}h1{font-size:clamp(2.8rem,8vw,5rem);letter-spacing:-.07em;margin:.1em 0}.eyebrow,small{color:#b3c5da}.eyebrow{letter-spacing:.14em;font-size:.77rem}.grid,.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}.card,details{padding:1rem;border-radius:.8rem;background:#182639}.card{border-top:4px solid #72b8ff}.card+section{border-color:#ff7c91}.card strong{display:block;font-size:2.1rem}.buttons{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}button,select,input:not([type=checkbox]){border:1px solid #8194ac;border-radius:.45rem;background:#22354c;color:inherit;padding:.55rem .65rem;font:inherit;min-height:44px;box-sizing:border-box}button,summary{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ffd87b;outline-offset:3px}button:disabled{opacity:.55;cursor:default}label{display:block}label>input:not([type=checkbox]),label>select{display:block;width:100%;margin:.25rem 0}#message{min-height:1.4em}[hidden]{display:none!important}h2{margin:.2rem 0}@media(max-width:530px){.grid,.settings{grid-template-columns:1fr}}
+
+.result{margin:.8rem 0 1rem;padding:clamp(.85rem,3vw,1.55rem);border:2px solid #80b8ec;border-radius:.85rem;background:#1b344d;color:#eff8ff;text-align:center}
+.result[data-kind="bust"]{border-color:#ff8b95;background:#5b1724;color:#fff1f2}
+.result[data-kind="win"]{border-color:#7bdfad;background:#153d32;color:#e7fff1}
+.result strong{display:block;font-size:clamp(2.3rem,8vw,5rem);font-weight:850;line-height:1;letter-spacing:.035em}
+.result p{margin:.55rem 0 0;font-size:clamp(1.05rem,2.6vw,1.5rem);font-weight:650}
+.card[data-status="bust"]{border-color:#ff8b95}.card[data-status="done"]{border-color:#75c99a}
+.card .side-status{font-weight:750;letter-spacing:.06em;color:#c4f5d9;margin:0 0 .55rem}
+.card[data-status="bust"] .side-status{color:#ffb8be}.rotation-stats{color:#b6d7f0;margin:.45rem 0}
+button.done{background:#1c4c40;border-color:#8bd2b4;font-weight:750}
 </style></head><body><main>
-<div class="eyebrow">BALL 2 · LOCAL STREAK GAME</div><h1>Toss Count</h1>
+<div class="eyebrow">BALL 2 · LOCAL STREAK GAME <span id="buildRevision"></span></div><h1>Toss Count</h1>
 <p>Build a clean-catch streak. A drop or going over the height goal busts.</p>
 <section id="setup" aria-labelledby="setupTitle"><h2 id="setupTitle" tabindex="-1">Game setup</h2><p>Choose your rules, then select Play to open the scoreboard.</p><p><a href="./rules.html" target="_blank" rel="noopener" style="color:#92ddff">Open projector rules (new tab)</a></p>
 <form id="setupForm"><div class="settings">
@@ -25,13 +35,26 @@
 <label>Hard-impact threshold (g; 0 disables)<input id="impactThreshold" type="number" min="0" max="200" step="any" value="0"></label>
 <label><input type="checkbox" id="autoImpact"> Auto-bust at threshold (experimental)</label>
 </div>
-<small>Confirm catches and drops manually by default. Calibrate the hard-impact threshold on your own surface before enabling auto-bust.</small>
+<label><input type="checkbox" id="autoCatch" checked> Score live throws automatically</label>
+<label><input type="checkbox" id="manualDrop"> Show manual Drop button during automatic live play</label>
+<small>Automatic scoring needs Raw IMU stream. Ball 2 does not identify every drop; the manual button or a calibrated hard-impact setting can call one.</small>
+<fieldset><legend>Rotation bonus</legend>
+<label><input type="checkbox" id="rotationBonus" checked> Add a bonus for in-air rotations</label>
+<div class="settings">
+<label>Rotations per bonus step <input id="rotationsPerStep" type="number" min="1" max="10000" step="any" value="10" required></label>
+<label>Height bonus per step (%) <input id="rotationPercent" type="number" min="0" max="100" step="any" value="10" required></label>
+<label>Maximum height bonus (%) <input id="rotationCap" type="number" min="0" max="100" step="any" value="100" required></label>
+</div><small>Only complete steps during a measured flight earn bonus height. Bonus height counts toward the goal and can cause a bust.</small>
+</fieldset>
 <p id="launchHint">Connecting to the local game…</p>
 <div class="buttons"><button id="play" type="submit" disabled>Play</button></div></form></section>
-<section id="scoreboard" aria-labelledby="scoreTitle" hidden>
-<h2 id="scoreTitle" tabindex="-1">Scoreboard</h2><h2 id="total" hidden></h2><p id="teamStats" hidden></p>
+<section id="scoreboard" aria-labelledby="scoreTitle" hidden><input type="hidden" id="roundActive">
+<h2 id="scoreTitle" tabindex="-1">Scoreboard</h2>
+<div id="result" class="result" role="status" aria-atomic="true" hidden><strong id="resultTitle"></strong><p id="resultDetail"></p></div>
+<h2 id="total" hidden></h2><p id="teamStats" hidden></p>
+<div id="teamControls" class="buttons" hidden><button id="teamDone" class="done" type="button">Done</button></div>
 <div class="grid" id="boards"></div>
-<div class="buttons"><button id="finish" type="button">End round</button><button id="restart" type="button">Restart round</button><button id="reset" type="button">Back to setup</button></div>
+<div class="buttons"><button id="restart" type="button">Restart round</button><button id="reset" type="button">Back to setup</button></div>
 </section>
 <p id="message" role="status"></p>
 <details><summary>Local leaders</summary>
@@ -39,7 +62,7 @@
 <label>Results<select id="resultsGroup"><option value="all">Teams and players</option><option value="team">Teams</option><option value="player">Players</option></select></label><label>Period<select id="period"><option value="all">All time</option><option value="today">Today</option></select></label></div>
 <ol id="leaders"></ol><button id="clear" type="button">Clear local scores</button>
 </details>
-<template id="card"><section class="card"><h2></h2><strong></strong><p class="throw-stats"></p><small></small>
+<template id="card"><section class="card"><h2></h2><p class="side-status" hidden></p><strong></strong><p class="throw-stats"></p><p class="rotation-stats" hidden></p><small></small>
 <label>Toss height <input type="number" min="0.001" step="any" value="2"></label>
-<div class="buttons"><button type="button" class="catch">Clean catch</button><button type="button" class="drop">Drop</button></div></section></template>
+<div class="buttons"><button type="button" class="catch">Clean catch</button><button type="button" class="drop">Drop</button><button type="button" class="done">Done</button></div></section></template>
 <script src="/score.js" defer></script></main></body></html>
