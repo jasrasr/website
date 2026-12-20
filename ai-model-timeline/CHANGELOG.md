@@ -1,5 +1,13 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.6.0] — 2026-12-19 (project-only; graphic unchanged)
+
+**Why:** Introduce per-year and per-provider image exports
+
+**Changes:** Add selection page plus stable and versioned SVG/PNG images for every calendar year and provider; generate from canonical model and milestone data.
+
+**Graphic:** Reused `archive/v2.5.0/ai-model-timeline-v2.5.0-2026-12-19.svg`; no new graphic generated
+
 ## [2.5.0] — 2026-12-19 (graphic release)
 
 **Why:** Include ten official provider marks alongside their names
