@@ -5,7 +5,7 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { streamSession } = require('./stream-session');
 const { WebSocketServer } = require('ws');
-const { sensorAddresses } = require('./lan-address');
+const { sensorEndpoints } = require('./lan-address');
 const { createGame } = require('./game');
 const game = createGame();
 const port = Number(process.env.SCORE_PORT || 8787);
@@ -92,13 +92,14 @@ if (lan) {
       catch (error) { if (!(error instanceof SyntaxError)) throw error; }
     });
   });
-  receiver.listen(streamPort, '0.0.0.0', () => {
-    const urls = sensorAddresses(receiver.address().port, session.path);
-    if (urls.length) {
-      console.log('Sensor Lab address: ' + urls[0]);
-      for (const url of urls.slice(1)) console.log('Alternate Sensor Lab address: ' + url);
+  receiver.listen(streamPort, '0.0.0.0', async () => {
+    const endpoints = await sensorEndpoints(receiver.address().port, session.path);
+    if (endpoints.length) {
+      for (const [i, { label, url }] of endpoints.entries()) {
+        console.log((i ? 'Alternate Sensor Lab address' : 'Sensor Lab address') + ' (' + label + '): ' + url);
+      }
     } else {
-      console.warn('No usable IPv4 LAN address found. Connect the computer to the same network as the phone, then restart Live mode.');
+      console.warn('No usable IPv4 address found for a physical network adapter. Connect the computer to the same network as the phone, then restart Live mode.');
     }
     if (session.expiresAt !== null) console.log('Test URL stays the same until ' + new Date(session.expiresAt).toLocaleString() + ' if the IP and port are unchanged.');
     if (session.testCacheFailed) console.warn('Could not save the test key. This launch uses a fresh session URL.');

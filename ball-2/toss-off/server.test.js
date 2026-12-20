@@ -26,7 +26,7 @@ test('real scoreboard and sensor receiver: practice, live confirmation, CSRF che
     p.once('exit', code => reject(new Error('server exited: ' + code)));
     p.stdout.on('data', line => {
       output += line;
-      const match = output.match(/^Sensor Lab address: (ws:\/\/[^\s]+)$/m);
+      const match = output.match(/^Sensor Lab address \(Wi-Fi\): (ws:\/\/[^\s]+)$/m);
       if (match && output.includes('Scoreboard: ')) resolve(match[1]);
     });
   });
@@ -101,7 +101,7 @@ test('testing mode reuses the printed key across actual server restarts', { time
         p.once('error',reject);p.once('exit',code=>reject(new Error('Server exited: '+code)));
         p.stdout.on('data',chunk=>{
           output+=chunk;
-          const m=output.match(/^Sensor Lab address: (ws:\/\/[^\s]+)$/m);
+          const m=output.match(/^Sensor Lab address \(Wi-Fi\): (ws:\/\/[^\s]+)$/m);
           if(m&&output.includes('Scoreboard: ')&&(!keep||output.includes('Test URL stays the same until')))resolve(m[1]);
         });
       });
