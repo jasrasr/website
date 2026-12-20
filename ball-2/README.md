@@ -1,19 +1,31 @@
 # Ball 2 games
 
-Each game has its own folder with its source, launcher, and instructions.
+- [Toss Count](toss-off/): a clean-catch streak and height game for one or two Ball 2s, including practice mode.
 
-- [Toss Count](toss-off/): a clean-catch streak and height game for one or two Ball 2s, including a practice simulator.
+## Windows quick start
 
-## Clone and start Toss Count in PowerShell
-
-Clone into a separate folder:
+From the repository checkout:
 
 ```powershell
-git clone --branch main --single-branch https://github.com/jasrasr/website.git website-ball2
-cd .\website-ball2\ball-2\toss-off
-.\Start-Ball2.ps1
+cd .\ball-2
+.\Start-Ball2.ps1 -Game toss-off
 ```
 
-The PowerShell launcher opens **http://127.0.0.1:8787** in your default browser when the server is ready. On the **Setup** screen, choose **Practice** and select **Play**. To use your physical balls, stop the server with Ctrl+C and run `.\Start-Ball2.ps1 -Live` from the same folder. Copy the full Sensor Lab URL printed by the launcher, then follow the [phone setup instructions](toss-off/README.md#play-with-your-two-ball-2s).
+Add `-Live` for physical balls or `-Live -KeepTestKey` to keep the same Sensor Lab key during a short test session. The launcher opens the game in your browser. The existing command from inside `ball-2/toss-off/` also works:
 
-The Windows launcher checks Node.js, installs Node LTS via WinGet if needed, and installs the game dependency. The receiver is included in the game folder. Nothing needs to be installed on Hostinger.
+```powershell
+.\Start-Ball2.ps1 -Live -KeepTestKey
+```
+
+Node.js, the receiver dependency, and the Windows setup are shared. Install once with `npm ci` at `ball-2/`; run all shared and game tests with `npm test` from that same folder. See the [Toss Count phone setup](toss-off/README.md#play-with-your-two-ball-2s). The games run locally; nothing needs to be installed on Hostinger.
+
+## Folder layout
+
+| Path | What belongs there |
+| --- | --- |
+| `Start-Ball2.ps1` and `games.json` | Shared Windows setup, game selection, and launch flags |
+| `package.json` and `package-lock.json` | One install and lockfile for the games and common dependencies |
+| [`shared/`](shared/) | Sensor Lab receiver, session keys, and network address discovery |
+| [`toss-off/`](toss-off/) | Toss Count rules, scoring, screens, assets, tests, and changelog |
+
+To add a game, create its own folder with a `package.json`, a `server.js` entry point, and game tests. Register the folder in **both** `games.json` and the root `package.json` workspaces, then refresh the root lockfile with `npm install --package-lock-only`. Use the [shared receiver](shared/README.md) rather than copying its code. Keep rules and scoring inside the game.
