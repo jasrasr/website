@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generated": "2026-12-19",
   "version": "2.5.0",
-  "source_model_count": 206,
-  "source_milestone_count": 12,
+  "source_model_count": 217,
+  "source_milestone_count": 13,
   "views": {
     "compact": {
       "version": "2.5.0",
