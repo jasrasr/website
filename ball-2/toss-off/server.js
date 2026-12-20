@@ -96,7 +96,8 @@ if (lan) {
     const endpoints = await sensorEndpoints(receiver.address().port, session.path);
     if (endpoints.length) {
       for (const [i, { label, url }] of endpoints.entries()) {
-        console.log((i ? 'Alternate Sensor Lab address' : 'Sensor Lab address') + ' (' + label + '): ' + url);
+        const connection = { 'Wi-Fi': 'Wireless (Wi-Fi)', Ethernet: 'Wired (Ethernet)', 'Physical LAN': 'Physical adapter', LAN: 'Network adapter' }[label];
+        console.log((i ? 'Alternate Sensor Lab address' : 'Sensor Lab address') + ' [' + connection + ']: ' + url);
       }
     } else {
       console.warn('No usable IPv4 address found for a physical network adapter. Connect the computer to the same network as the phone, then restart Live mode.');
