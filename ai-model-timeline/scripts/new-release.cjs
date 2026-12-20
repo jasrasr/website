@@ -30,7 +30,8 @@ const oldData=readJSON(snapshot);
 if(release.graphic_git_blob_sha&&gitBlobSha(existing)!==release.graphic_git_blob_sha)throw Error('Archived graphic Git blob checksum mismatch');
 if(release.graphic_sha256&&sha256(existing)!==release.graphic_sha256)throw Error('Archived graphic SHA-256 mismatch');
 const candidate=graphicSVG(data.models,release.version,release.created);
-const visualChanged=sha256(candidate)!==sha256(existing);
+const forceGraphic=args.includes('--force-graphic');
+const visualChanged=forceGraphic||sha256(candidate)!==sha256(existing);
 if(visualChanged&&manifest.releases.some(r=>r.version===version))throw Error('Graphic version already exists');
 const target=path.join(root,'archive','v'+version);
 if(visualChanged&&fs.existsSync(target))throw Error('Refusing to overwrite existing graphic directory '+target);
@@ -77,4 +78,4 @@ console.log(visualChanged?'NEW GRAPHIC '+newGraphic.graphic:'NO GRAPHIC CHANGE; 
 console.log('Project v'+version+'; graphic v'+data.graphic_version+'; model records '+data.models.length);
 // Publish derived full-year and highlights views whenever their actual content changes.
 // The view generator retains the previous image URLs when the data is unchanged.
-require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'build-views.cjs'),'--write','--version='+version,'--date='+date],{stdio:'inherit'});
+require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'build-views.cjs'),'--write','--version='+version,'--date='+date,...(forceGraphic?['--force-variants']:[])],{stdio:'inherit'});
