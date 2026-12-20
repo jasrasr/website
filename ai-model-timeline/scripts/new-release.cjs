@@ -79,3 +79,5 @@ console.log('Project v'+version+'; graphic v'+data.graphic_version+'; model reco
 // Publish derived full-year and highlights views whenever their actual content changes.
 // The view generator retains the previous image URLs when the data is unchanged.
 require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'build-views.cjs'),'--write','--version='+version,'--date='+date,...(forceGraphic?['--force-variants']:[])],{stdio:'inherit'});
+// Independently publish each year's and each provider's images only if its content changes.
+require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'build-slices.cjs'),'--write','--version='+version,'--date='+date],{stdio:'inherit'});
