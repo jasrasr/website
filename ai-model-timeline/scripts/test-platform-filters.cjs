@@ -12,7 +12,7 @@ const original=fs.readFileSync(path.join(root,release.graphic),'utf8');
 const standard=render(models,{version:release.version,created:release.created});
 assert.equal(standard,original,'Default SVG must remain byte-for-byte identical to published archive');
 const allPlatforms=[...new Set(models.map(m=>m.platform))];
-assert.equal(allPlatforms.length,9,'All nine providers represented');
+assert.equal(allPlatforms.length,10,'All ten providers represented');
 const hidden=new Set(['OpenAI','Anthropic']);
 const filtered=render(models,{version:release.version,created:release.created},new Set(),undefined,hidden,false);
 assert(!filtered.includes('class="lab">OpenAI</text>'));
