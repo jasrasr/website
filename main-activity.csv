@@ -1746,3 +1746,4 @@ f1f75369084baa32e8dbc13dd8542d92b66d1c16,2026-12-19T19:14:07-05:00,merge,Merge p
 7410065eea33c026e7027e487e5b3e12ee9d81d6,2026-12-19T19:29:30-05:00,merge,Merge pull request #248 from jasrasr/fix/workout-tracker-cache-and-nav,2,4,3,0,workout-tracker
 1b8800d42fd6650f4912cc99f9448e381d614ca8,2026-12-19T19:43:14-05:00,merge,Merge pull request #249 from jasrasr/fix/workout-tracker-section-visibility,2,3,2,0,workout-tracker
 b93a7de4cbbda6aa4b72ffb764df4d12e2d0a209,2026-12-19T20:34:43-05:00,merge,Merge pull request #251 from jasrasr/fix/workout-compact-hero,1,1,1,0,workout-tracker
+eb8ca319f8886ac7e831a013c870fa74ef161726,2026-12-19T20:43:15-05:00,commit,Add Z.ai GLM family and Meta Muse Glimmer 1.5 to AI Model Timeline (#252),26,2785,38,5,.github | ai-model-timeline
