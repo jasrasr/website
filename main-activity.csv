@@ -1749,3 +1749,4 @@ b93a7de4cbbda6aa4b72ffb764df4d12e2d0a209,2026-12-19T20:34:43-05:00,merge,Merge p
 eb8ca319f8886ac7e831a013c870fa74ef161726,2026-12-19T20:43:15-05:00,commit,Add Z.ai GLM family and Meta Muse Glimmer 1.5 to AI Model Timeline (#252),26,2785,38,5,.github | ai-model-timeline
 8305348b31736510bee3ff5d27b44e8060ca6f70,2026-12-19T20:52:49-05:00,commit,Add provider brand logos beside names in all AI timeline layouts (#253),27,2653,22,5,.github | ai-model-timeline
 1a448db6915d5335c159501427b2d3a4ea413827,2026-12-19T20:57:11-05:00,commit,Add per-year and per-provider SVG/PNG timeline image exports (#254),71,482,10,28,.github | ai-model-timeline
+3c64d77e43190d1555ca35324f71c8171de4c844,2026-12-20T00:20:52-05:00,merge,Merge pull request #250 from jasrasr/fix/workout-section-wrapper,1,5,2,0,workout-tracker
