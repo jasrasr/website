@@ -2,12 +2,12 @@
 
 A local clean-catch streak and height game for one or two players. The Ball 2 phone app relays events; this project runs the scoreboard on your computer. It is not an app upload or a Hostinger deployment.
 
-## Windows quick start from the PR branch
+## Windows quick start
 
 Run these in PowerShell from the folder where you want a separate clone. This won't change your existing website checkout.
 
 ```powershell
-git clone --branch feature/ball-2-toss-game --single-branch https://github.com/jasrasr/website.git website-ball2
+git clone --branch main --single-branch https://github.com/jasrasr/website.git website-ball2
 cd .\website-ball2\ball-2\toss-off
 .\Start-Ball2.ps1
 ```
@@ -16,10 +16,10 @@ Already using this branch? From inside that clone, stop any running game with **
 
 ```powershell
 git status --short --branch
-git pull --ff-only origin feature/ball-2-toss-game
+git pull --ff-only origin main
 ```
 
-Check that the status shows `feature/ball-2-toss-game` before pulling. From `ball-2/toss-off`, run `.\Start-Ball2.ps1` again. To test the physical balls, stop practice with **Ctrl+C** and run `.\Start-Ball2.ps1 -Live` instead.
+Check that the status shows `main` before pulling. From `ball-2/toss-off`, run `.\Start-Ball2.ps1` again. To test the physical balls, stop practice with **Ctrl+C** and run `.\Start-Ball2.ps1 -Live` instead.
 
 The launcher checks for Node.js 22 or newer and npm. If Node is missing or too old, it offers the normal Windows installer flow via WinGet (Node.js LTS), then installs the locked npm dependency with `npm ci`. It does not download Ball 2's separate demo: the compatible receiver is already included here. If WinGet is unavailable, install [Node.js LTS](https://nodejs.org/), reopen PowerShell and retry. If PowerShell blocks the script, use the manual steps below rather than changing system execution policy.
 
@@ -38,8 +38,8 @@ Install Node.js 22 or newer, then in the `ball-2/toss-off` directory run `npm ci
 
 1. Run `.\Start-Ball2.ps1 -Live` on Windows, or use the manual live command above. Put the phone and computer on the same trusted Wi-Fi network.
 2. Find the computer's Wi-Fi IPv4 address (`ipconfig` on Windows). Keep the complete Sensor Lab address printed in the terminal, replacing only `<your-computer-LAN-IP>` with that IP. Keep the random suffix; it changes on restart.
-3. On the phone, open Ball 2 **Sensor Lab** → stream icon. Enter that address, select **Toss** and **Raw IMU stream** (raw data is optional for manual heights), turn on **Stream all connected balls** if using two balls, and tap **Connect**. Leave Sensor Lab open. See Ball 2's [official stream setup](https://shop.ball2.ai/pages/socket-stream).
-4. Choose round settings and **Live balls** on the Setup screen, then select **Play**. Use **End round** to stop scoring and keep the result. **Restart round** clears the scores but keeps your settings and ball assignments. **Back to setup** lets you change the rules; it asks before leaving an active round. The first two balls that report a toss are assigned in order. The scoreboard marks tosses pending. Confirm **Clean catch** with a height or press **Drop**. Keep the phone on Sensor Lab.
+3. On the phone, open Ball 2 **Sensor Lab** → stream icon. Enter that address, select **Raw IMU stream** (required for automatic scoring; **Toss** is optional in automatic mode and required in manual mode), turn on **Stream all connected balls** if using two balls, and tap **Connect**. Leave Sensor Lab open. See Ball 2's [official stream setup](https://shop.ball2.ai/pages/socket-stream).
+4. Choose round settings and **Live balls** on the Setup screen, then select **Play**. Use **End round** to stop scoring and keep the result. **Restart round** clears the scores but keeps your settings and ball assignments. **Back to setup** lets you change the rules; it asks before leaving an active round. The first two balls that make a measured throw are assigned in order. **Score live throws automatically** is on by default for both players. A measured toss scores after landing without pressing **Clean catch**. Use **Drop** to call a miss. Uncheck automatic scoring to confirm each catch yourself. Keep the phone on Sensor Lab.
 
 ## Rules
 
@@ -50,13 +50,13 @@ Install Node.js 22 or newer, then in the `ball-2/toss-off` directory run `npm ci
 
 ## Scoreboard statistics
 
-The scoreboard counts throws and shows the last height, measured total, and average height. Together also shows combined throw statistics. Only measured throws go into the average; the scoreboard indicates when a throw has no reading. The round's scoring total counts only qualifying clean catches, so a short throw can affect the measured average without moving the score toward the goal. A detected live toss should be confirmed before the next toss from that ball.
+The scoreboard counts throws and shows the last height, measured total, and average height. Together also shows combined throw statistics. Only measured throws go into the average; the scoreboard indicates when a throw has no reading. The round's scoring total counts only qualifying clean catches, so a short throw can affect the measured average without moving the score toward the goal. In automatic mode, one completed raw flight counts as one throw, even if the app sends multiple Toss events. In manual mode, confirm a toss before throwing that ball again.
 
 ## Live sensor limits and calibration
 
 The public stream documents a toss and a generic impact, not a distinct catch/drop classification. Raw IMU samples provide acceleration in m/s². This game estimates height from the duration of free fall, assuming the release and landing are at the same height; enter or correct the height manually when necessary. It uses the largest acceleration magnitude around landing, displayed in g, and ignores streams with large sampling gaps while estimating. That peak depends on the surface, orientation, and sensor behavior; a hard catch can still look like a drop.
 
-Start with manual confirmation. Compare the peak on a few ordinary catches and safe drops during a live test. You can set a threshold to flag hard impacts, then separately enable experimental auto-bust after calibration. A lower impact is **not** assumed to be a catch. If a peak or height estimate is missing, use manual controls. Physical iPhone/Ball 2 validation is still required.
+Automatic scoring assumes a measured toss was caught unless a drop is called or calibrated auto-bust detects a hard landing. It is not a confirmed catch signal. To calibrate, compare several ordinary catches and safe drops and set a threshold before enabling experimental auto-bust. If the raw stream cannot supply a full flight, no height is guessed. Switch to manual scoring if you need to enter heights or verify every catch yourself. Physical two-ball testing is still required.
 
 The scoreboard binds to loopback. Live mode opens the receiver on TCP 8080; allow access only on a trusted private network and never port-forward it. No raw sensor data is saved. Run `npm test` for scoring and synthetic HTTP/WebSocket tests.
 

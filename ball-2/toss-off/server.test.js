@@ -38,7 +38,7 @@ test('real scoreboard and sensor receiver: practice, live confirmation, CSRF che
   await api('/practice', true);
   assert.equal((await api('/record', true, {player:1,outcome:'catch',height:2})).players[1].streak, 1);
   await api('/reset', true);
-  await api('/start', true);
+  await api('/start', true, {autoCatch:false});
   const ws = new WebSocket(address);
   t.after(() => ws.terminate());
   await once(ws, 'open');
@@ -53,4 +53,23 @@ test('real scoreboard and sensor receiver: practice, live confirmation, CSRF che
   assert.deepEqual(answer.players.map(p=>[p.id,p.streak,p.pending]), [['blue',0,true],['red',0,true]]);
   assert.equal((await api('/record',true,{player:0,outcome:'catch',height:2})).players[0].streak,1);
   assert.equal((await api('/record',true,{player:1,outcome:'drop'})).phase,'finished');
+
+
+  // Use the same receiver and state endpoint as the scoreboard, with two interleaved balls.
+  await api('/start', true, { mode:'together', min:0 });
+  for (const ballId of ['blue','red','blue']) {
+    for (let i=0; i<12; i++) ws.send(JSON.stringify({eventType:'toss',ballId,time:1+i*0.015}));
+    const rows = [[1,'GeneralMotion',1],[1.1,'FreeFalling',0],[1.2,'FreeFalling',0],
+      [1.3,'FreeFalling',0],[1.4,'FreeFalling',0],[1.5,'GeneralMotion',4],
+      [1.6,'GeneralMotion',1],[1.65,'GeneralMotion',1]];
+    ws.send(JSON.stringify({eventType:'stream',ballId,time:1.65,modes:rows.map(r=>r[1]),
+      samples:rows.map(([timestamp,,g])=>({timestamp,accel:[g*9.80665,0,0]}))}));
+  }
+  for (let n = 0; n < 40; n++) {
+    answer = await api('/state');
+    if (answer.measured === 2) break;
+    await new Promise(resolve => setTimeout(resolve, 25));
+  }
+  assert.deepEqual(answer.players.map(p=>[p.id,p.streak,p.attempts,p.pending]), [['blue',1,1,false],['red',1,1,false]]);
+  assert.ok(answer.height > 1.28);
 });

@@ -1,11 +1,12 @@
 'use strict';
-const defaults = { players: 2, mode: 'against', min: 1, goal: 100, tolerance: 1, bust: 'end-round', unit: 'feet', count: true, speak: false, milestone: 0, impactThreshold: 0, autoImpact: false };
+const defaults = { players: 2, mode: 'against', min: 1, goal: 100, tolerance: 1, bust: 'end-round', unit: 'feet', count: true, speak: false, milestone: 0, impactThreshold: 0, autoImpact: false, autoCatch: true };
 const factor = { feet: 0.3048, meters: 1 };
 const round = n => Math.round(n * 1e6) / 1e6;
 const cleanName = (name, fallback) => typeof name === 'string' ? (name.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 40) || fallback) : fallback;
 function createGame() {
   let players = [], serial = 0, phase = 'ready', mode = 'live', settings = { ...defaults }, message = '';
   let id = null;
+  const autoTracks = new Map();
   const fresh = (id = null) => ({ id, pending: false, estimate: null, peakG: null, landing: null, attempts: 0, measured: 0, measuredTotal: 0, lastHeight: null, qualified: 0, streak: 0, total: 0, out: false, last: null, seen: null, flight: null, sampleTime: -1 });
   function state() {
     const shown = players.slice(0, settings.players).map(({ seen, flight, landing, sampleTime, ...p }) => p);
@@ -38,7 +39,7 @@ function createGame() {
       min: read('min', options.unit === 'meters' ? 0.3048 : 1, 0, Infinity), goal: read('goal', 100, 0.01, 10000),
       bust: options.bust === 'player-out' ? 'player-out' : 'end-round', count: options.count !== false,
       impactThreshold: read('impactThreshold', 0, 0, 200), autoImpact: options.autoImpact === true,
-      speak: options.speak === true, milestone: Math.floor(read('milestone', 0, 0, 10000)),
+      autoCatch: options.autoCatch !== false, speak: options.speak === true, milestone: Math.floor(read('milestone', 0, 0, 10000)),
     };
     settings.teamName = cleanName(options.teamName, 'Together');
     settings.player1 = cleanName(options.player1, 'Player 1');
@@ -47,15 +48,77 @@ function createGame() {
     settings.tolerance = read('tolerance', Math.min(settings.goal / 100, settings.unit === 'feet' ? 1 : 0.3048), 0, settings.goal);
     mode = simulate ? 'practice' : 'live';
     players = Array.from({length: settings.players}, (_, i) => fresh(simulate ? 'practice-' + (i+1) : null));
+    autoTracks.clear();
     phase = 'playing';
     id = Date.now() + '-' + ++serial;
-    message = simulate ? 'Enter a height, then simulate a catch or drop.' : 'Toss each ball in player order. Confirm catches and drops on the scoreboard.';
+    message = simulate ? 'Enter a height, then simulate a catch or drop.' : settings.autoCatch
+      ? 'Toss each ball in player order. Heights are scored automatically; use Drop when needed.'
+      : 'Toss each ball in player order. Confirm catches and drops on the scoreboard.';
+    return true;
+  }
+  function autoSensor(event) {
+    // Toss packets may repeat during a single flight. Count completed raw flight windows instead.
+    if (event.eventType !== 'stream' || !Array.isArray(event.samples) || !Array.isArray(event.modes)) return false;
+    let p = players.find(p => p.id === event.ballId);
+    if (p?.out || (!p && players.every(player => player.id))) return false;
+    if (!autoTracks.has(event.ballId)) {
+      if (autoTracks.size >= 8) return false;
+      autoTracks.set(event.ballId, { ts: -1, flight: null, armed: false, lockUntil: -1, landing: null });
+    }
+    const t = autoTracks.get(event.ballId);
+    for (let i = 0; i < Math.min(event.samples.length, event.modes.length); i++) {
+      const sample = event.samples[i], motion = event.modes[i], ts = sample?.timestamp;
+      if (!Number.isFinite(ts) || ts < 0 || ts <= t.ts || typeof motion !== 'string') continue;
+      if (ts - t.ts > 0.12) { t.flight = null; t.armed = false; }
+      t.ts = ts;
+      if (t.landing) {
+        const { end, height } = t.landing;
+        const a = sample.accel;
+        if (ts <= end && Array.isArray(a) && a.length === 3 && a.every(Number.isFinite)) {
+          t.landing.peak = Math.max(t.landing.peak ?? 0, Math.hypot(...a) / 9.80665);
+        }
+        if (ts < end) continue;
+        const peak = t.landing.peak;
+        t.landing = null;
+        t.lockUntil = ts + 0.18; // Avoid treating the first bounce as a new throw.
+        if (!p || p.out || !p.pending || phase !== 'playing') break;
+        p.peakG = peak === null ? null : round(peak);
+        const drop = settings.autoImpact && settings.impactThreshold > 0 && peak !== null && peak >= settings.impactThreshold;
+        record(players.indexOf(p), drop ? 'drop' : 'catch', height);
+        if (phase !== 'playing' || p.out) break;
+        continue;
+      }
+      if (motion === 'FreeFalling') {
+        if (t.armed && ts >= t.lockUntil) t.flight ??= ts;
+        else t.armed = false;
+        continue;
+      }
+      t.armed = true;
+      if (t.flight === null) continue;
+      const seconds = ts - t.flight;
+      t.flight = null;
+      if (seconds < 0.12 || seconds > 2.5) continue;
+      if (!p) {
+        p = players.find(player => !player.id);
+        if (!p) break;
+        p.id = event.ballId;
+      }
+      const height = round(9.80665 * seconds ** 2 / 8 / factor[settings.unit]);
+      p.pending = true;
+      p.attempts++;
+      p.estimate = height;
+      p.peakG = null;
+      const a = sample.accel;
+      t.landing = { end: ts + 0.12, height, peak: Array.isArray(a) && a.length === 3 &&
+        a.every(Number.isFinite) ? Math.hypot(...a) / 9.80665 : null };
+    }
     return true;
   }
   function sensor(event) {
     if (phase !== 'playing' || mode !== 'live' || !event || !['toss','stream'].includes(event.eventType) ||
         typeof event.ballId !== 'string' || !event.ballId || event.ballId.length > 100 ||
         !Number.isFinite(event.time) || event.time < 0) return false;
+    if (settings.autoCatch) return autoSensor(event);
     let p = players.find(p => p.id === event.ballId);
     if (!p && event.eventType === 'toss') {
       p = players.find(p => !p.id);
@@ -101,6 +164,8 @@ function createGame() {
     return true;
   }
   function resetStream() {
+    autoTracks.clear();
+    if (settings.autoCatch) for (const p of players) p.pending = false;
     for (const p of players) { p.seen = null; p.flight = null; p.sampleTime = -1; p.estimate=null; p.landing=null; p.peakG=null; }
   }
   function record(index, outcome, height) {
@@ -108,7 +173,7 @@ function createGame() {
     if (phase !== 'playing' || !p || p.out || (mode === 'live' && outcome === 'catch' && !p.pending)) return false;
     if (outcome === 'catch' && (!Number.isFinite(height) || height <= 0)) return false;
     if (!['catch','drop'].includes(outcome)) return false;
-    if (mode === 'practice' || !p.pending) p.attempts++;
+    if (mode === 'practice' || (!settings.autoCatch && !p.pending)) p.attempts++;
     const measuredHeight = outcome === 'catch' ? height : p.pending ? p.estimate : null;
     p.lastHeight = measuredHeight;
     if (measuredHeight !== null) {
@@ -131,8 +196,9 @@ function createGame() {
     if (round(total + height) > settings.goal) { bust('Over the height goal'); return true; }
     p.total = round(p.total + height); p.qualified++;
     if (settings.count) p.streak++;
-    p.last = 'Clean catch';
-    message = 'Player ' + (index+1) + ': clean catch.';
+    const automatic = mode === 'live' && settings.autoCatch;
+    p.last = automatic ? 'Toss scored' : 'Clean catch';
+    message = 'Player ' + (index+1) + (automatic ? ': toss scored.' : ': clean catch.');
     if (round(total + height) >= round(settings.goal - settings.tolerance)) {
       phase = 'finished';
       message = (shared ? 'Team wins!' : settings.players === 1 ? 'You win!' : 'Player ' + (index+1) + ' wins!') + ' Within the winning range.';

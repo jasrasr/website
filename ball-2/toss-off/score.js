@@ -1,6 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const keys = ['players','mode','unit','min','goal','tolerance','bust','count','speak','milestone','impactThreshold','autoImpact','teamName','player1','player2','saveScores'];
+const keys = ['players','mode','unit','min','goal','tolerance','bust','count','speak','milestone','impactThreshold','autoImpact','autoCatch','teamName','player1','player2','saveScores'];
 const storage = 'ball2-toss-count-scores-v1';
 let scores = [];
 try { scores = JSON.parse(localStorage.getItem(storage)) || []; if (!Array.isArray(scores)) scores = []; } catch {}
@@ -78,6 +78,9 @@ function draw(s) {
     else if (input.dataset.estimate!==String(p.estimate)) {
       if (document.activeElement!==input) { input.value=String(p.estimate); input.dataset.estimate=String(p.estimate); }
     }
+    const automatic = s.mode === 'live' && s.settings.autoCatch;
+    card.querySelector('.catch').hidden = automatic;
+    input.closest('label').hidden = automatic;
     card.querySelector('.catch').disabled=!active || p.out || (s.mode==='live' && !p.pending);
     card.querySelector('.drop').disabled=!active || p.out;
     input.disabled=card.querySelector('.catch').disabled;

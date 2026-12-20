@@ -30,7 +30,7 @@ test('Against keeps separate totals and honors both bust policies; solo goal wor
   assert.equal(g.state().players[0].total,2);
 });
 test('live: generic impact does not score, estimate and raw peak are computed, manual confirmation works',()=>{
-  const g=createGame();g.start(false,{players:1});
+  const g=createGame();g.start(false,{autoCatch:false,players:1});
   assert.equal(g.record(0,'catch',3),false);
   g.sensor(toss('blue'));g.sensor({eventType:'hit',ballId:'blue',time:1.4});
   assert.equal(g.state().players[0].streak,0);
@@ -43,13 +43,13 @@ test('live: generic impact does not score, estimate and raw peak are computed, m
   assert.equal(g.state().players[0].streak,1);
 });
 test('opt-in calibrated hard impact can bust but soft landing and partial stream do not',()=>{
-  const g=createGame();g.start(false,{impactThreshold:8,autoImpact:true});
+  const g=createGame();g.start(false,{autoCatch:false,impactThreshold:8,autoImpact:true});
   g.sensor(toss('blue'));g.sensor(stream('blue',landing(4)));
   assert.equal(g.state().phase,'playing');assert.equal(g.state().players[0].peakG,4);
   g.record(0,'catch',3);
   g.sensor(toss('red'));g.sensor(stream('red',[[1,'FreeFalling',0],[2,'GeneralMotion',20]]));
   assert.equal(g.state().phase,'playing');
-  g.reset();g.start(false,{impactThreshold:8,autoImpact:true});
+  g.reset();g.start(false,{autoCatch:false,impactThreshold:8,autoImpact:true});
   g.sensor(toss('red'));g.sensor(stream('red',landing(9)));
   assert.equal(g.state().phase,'finished');assert.equal(g.state().players[0].out,true);
 });
@@ -98,7 +98,7 @@ test('one foot is the default minimum; zero removes it and tall throws use the n
 test('restart clears scores and preserves settings and assigned balls; end freezes scoring',()=>{
   const g=createGame();
   assert.equal(g.restart(),false);
-  g.start(false,{players:1,goal:75,min:0,tolerance:2});
+  g.start(false,{autoCatch:false,players:1,goal:75,min:0,tolerance:2});
   g.sensor(toss('blue'));g.record(0,'catch',3);const old=g.state().id;
   g.finish();assert.equal(g.state().phase,'finished');
   assert.equal(g.state().players[0].total,3);
@@ -111,7 +111,7 @@ test('restart clears scores and preserves settings and assigned balls; end freez
 });
 
 test('named team saves one combined row, survives restart, and can opt out',()=>{
-  const g=createGame(), play=options=>g.start(false,{mode:'together',teamName:'  Red Team  ',...options});
+  const g=createGame(), play=options=>g.start(false,{autoCatch:false,mode:'together',teamName:'  Red Team  ',...options});
   play({});g.sensor(toss('blue'));g.record(0,'catch',2);
   g.sensor(toss('red'));g.record(1,'catch',3);g.finish();
   assert.equal(g.state().scoreRows.length,1);
@@ -122,7 +122,7 @@ test('named team saves one combined row, survives restart, and can opt out',()=>
   assert.deepEqual(g.state().scoreRows,[]);
 });
 test('Against saves results under player names and practice never saves',()=>{
-  const g=createGame();g.start(false,{player1:' Blue player '});
+  const g=createGame();g.start(false,{autoCatch:false,player1:' Blue player '});
   g.sensor(toss('blue'));g.record(0,'catch',2);g.finish();
   assert.equal(g.state().scoreRows[0].name,'Blue player');assert.equal(g.state().scoreRows[0].group,'player');
   g.start(true,{mode:'together',teamName:'Practice'});g.record(0,'catch',2);g.finish();
@@ -139,9 +139,65 @@ test('throw statistics include measured short throws without increasing the scor
   g.record(1,'drop');assert.equal(g.state().throws,4);assert.equal(g.state().measured,3);
 });
 test('live attempts count once and unmeasured tosses do not enter the average',()=>{
-  const g=createGame();g.start(false,{players:1});
+  const g=createGame();g.start(false,{autoCatch:false,players:1});
   g.sensor(toss('blue',1));g.sensor(toss('blue',1));assert.equal(g.state().throws,1);
   g.record(0,'catch',2);g.sensor(toss('blue',2));g.sensor(toss('blue',1));
   assert.equal(g.state().throws,2);assert.equal(g.state().measured,1);
   assert.equal(g.state().measuredTotal,2);
+});
+
+const automaticFlight = (at=1, peak=4)=>[
+  [at,'GeneralMotion',1],[at+.08,'FreeFalling',0],[at+.16,'FreeFalling',0],
+  [at+.24,'FreeFalling',0],[at+.32,'FreeFalling',0],[at+.4,'FreeFalling',0],
+  [at+.48,'FreeFalling',0],[at+.56,'GeneralMotion',peak],[at+.64,'GeneralMotion',1],
+  [at+.72,'GeneralMotion',1],
+];
+test('hands-free counts one measured flight despite repeated toss packets, raw replay and a quick bounce',()=>{
+  const g=createGame();g.start(false,{players:1,min:0});
+  const rows=automaticFlight();
+  g.sensor(stream('blue',rows.slice(0,6)));
+  for(let i=0;i<173;i++) g.sensor(toss('blue',1+i*.002));
+  assert.equal(g.state().throws,0);
+  g.sensor(stream('blue',rows.slice(4)));
+  g.sensor(stream('blue',rows));
+  g.sensor(stream('blue',[[1.76,'FreeFalling',0],[1.84,'FreeFalling',0],[1.92,'GeneralMotion',2]]));
+  const p=g.state().players[0];
+  assert.equal(p.attempts,1);assert.equal(p.streak,1);assert.equal(p.measured,1);assert.equal(p.pending,false);
+  assert.ok(p.total>.9);assert.equal(p.lastHeight,p.total);
+  g.sensor(stream('blue',automaticFlight(2.2)));
+  assert.equal(g.state().players[0].streak,2);
+});
+test('hands-free ignores incomplete flights and keeps players and drop calls separate',()=>{
+  const g=createGame();g.start(false,{mode:'against', min:0});
+  g.sensor(stream('blue',automaticFlight().slice(0,5)));
+  g.sensor(stream('red',[[1,'GeneralMotion',1],[1.1,'FreeFalling',0],[2,'GeneralMotion',8]]));
+  assert.equal(g.state().throws,0);
+  g.sensor(stream('blue',automaticFlight().slice(5)));
+  g.sensor(stream('red',automaticFlight(3)));
+  assert.deepEqual(g.state().players.map(p=>[p.id,p.streak]),[['blue',1],['red',1]]);
+  assert.equal(g.record(1,'drop'),true);
+  assert.match(g.state().message,/Player 1 wins/);
+  assert.equal(g.state().throws,2);
+});
+test('hands-free calibrated impact busts before banking the flight; ordinary impact scores by default',()=>{
+  const g=createGame();g.start(false,{players:1,min:0,autoImpact:true,impactThreshold:8});
+  g.sensor(stream('blue',automaticFlight(1,12)));
+  assert.equal(g.state().players[0].out,true);
+  assert.equal(g.state().players[0].total,0);
+  assert.equal(g.state().players[0].attempts,1);
+  g.start(false,{players:1,min:0,impactThreshold:8});
+  g.sensor(stream('blue',automaticFlight(1,12)));
+  assert.equal(g.state().players[0].streak,1);
+  assert.equal(g.state().players[0].out,false);
+});
+test('hands-free uses the existing minimum, together win and overshoot rules',()=>{
+  const g=createGame();g.start(false,{players:1,min:2});
+  g.sensor(stream('blue',automaticFlight()));
+  assert.equal(g.state().measured,1);assert.equal(g.state().height,0);
+  g.reset();g.start(false,{mode:'together',goal:2,tolerance:.2,min:0});
+  g.sensor(stream('blue',automaticFlight()));g.sensor(stream('red',automaticFlight()));
+  assert.match(g.state().message,/Team wins/);
+  g.start(false,{players:1,goal:.8,tolerance:0,min:0});
+  g.sensor(stream('blue',automaticFlight()));
+  assert.match(g.state().message,/Over the height goal/);
 });

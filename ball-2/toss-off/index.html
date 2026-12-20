@@ -25,7 +25,8 @@
 <label>Hard-impact threshold (g; 0 disables)<input id="impactThreshold" type="number" min="0" max="200" step="any" value="0"></label>
 <label><input type="checkbox" id="autoImpact"> Auto-bust at threshold (experimental)</label>
 </div>
-<small>Confirm catches and drops manually by default. Calibrate the hard-impact threshold on your own surface before enabling auto-bust.</small>
+<label><input type="checkbox" id="autoCatch" checked> Score live throws automatically</label>
+  <small>Automatic scoring needs Raw IMU stream in Sensor Lab. Use Drop to call a miss, or calibrate the optional hard-impact auto-bust.</small>
 <p id="launchHint">Connecting to the local game…</p>
 <div class="buttons"><button id="play" type="submit" disabled>Play</button></div></form></section>
 <section id="scoreboard" aria-labelledby="scoreTitle" hidden>
