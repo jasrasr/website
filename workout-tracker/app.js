@@ -833,6 +833,13 @@ bindManualUnits();
 $('#manualDate').value=localDate();
 installExerciseVisibility($('#manualForm .field-grid'),$('#manualForm [name="exercise"]'));
 manualAdvanced=WorkoutAdvanced.attach($('#manualForm .field-grid'),{},$('#manualForm [name="exercise"]'));
+// Keep the mobile dashboard focused: one major section is visible at a time.
+const sectionNav=document.getElementById('sectionNav');
+if(sectionNav){
+ const activateSection=name=>{document.body.dataset.activeSection=name;sectionNav.querySelectorAll('button[data-section]').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.section===name)));window.scrollTo({top:0,behavior:'smooth'});};
+ sectionNav.addEventListener('click',event=>{const button=event.target.closest('button[data-section]');if(button)activateSection(button.dataset.section);});
+ activateSection('activity');
+}
 if(typeof WorkoutVisitUI!=='undefined')WorkoutVisitUI.init(input=>{const data=payload(input.transition==='reassign_entries'?'reassign_visit_entries':'visit_transition');data.set('visit',JSON.stringify(input));return api(data);},load);
 if(typeof WorkoutLiveSetsUI!=='undefined')WorkoutLiveSetsUI.init((input,kind='log_live_set',scope=null)=>{const data=payload(kind);data.set('set',JSON.stringify(input));if(scope)data.set('account_scope',scope);return api(data);},load);
 if(typeof WorkoutPlannerUI!=='undefined')WorkoutPlannerUI.init((input,scope)=>{const data=payload('planner_action');data.set('planner',JSON.stringify({...input,today:localDate()}));data.set('account_scope',scope);return api(data);},load);

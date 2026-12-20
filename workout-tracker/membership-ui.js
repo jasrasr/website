@@ -29,6 +29,13 @@ const WorkoutMembershipUI=(()=>{
   const remove=document.createElement('button');remove.type='button';remove.className='secondary-action';remove.textContent='Remove correction';
   remove.addEventListener('click',()=>box.remove());box.append(remove);el('membershipCorrections').append(box);
  }
+ function confirmCycle(cycle){
+  const existing=[...el('membershipCorrections').children].find(row=>row.querySelector('[data-key="month"]')?.value===cycle.month);
+  const box=existing||(()=>{addCorrection({month:cycle.month,date:cycle.date,cents:cycle.cents,confirmed:true});return el('membershipCorrections').lastElementChild;})();
+  box.dataset.confirmed='yes';
+  for(const [key,value] of [['month',cycle.month],['date',cycle.date],['cents',(cycle.cents/100).toFixed(2)]]){const field=box.querySelector('[data-key="'+key+'"]');if(field)field.value=value;}
+  el('membershipMessage').textContent='Billing entry added to pending confirmations. Save membership settings to confirm it.';
+ }
  function populate(){
   fieldValue('membershipStart',config?.start_date);
   fieldValue('membershipInitial',config?(config.initial_cents/100).toFixed(2):'');
@@ -55,6 +62,7 @@ const WorkoutMembershipUI=(()=>{
    for(const [label,value] of [['Debit date',cycle.date],['Status',cycle.confirmed?'Entered':'Assumed'],['Cost',money(cycle.cents)],['Visits',String(cycle.visits)],['Per visit',money(cycle.perVisit)],['Lifetime',money(cycle.lifetimePerVisit)]]){
     const cell=document.createElement('td');cell.textContent=value;cell.dataset.label=label;row.append(cell);
    }
+   if(!cycle.confirmed){const cell=document.createElement('td');cell.dataset.label='Action';const button=document.createElement('button');button.type='button';button.className='secondary-action';button.textContent='Confirm date';button.addEventListener('click',()=>confirmCycle(cycle));cell.append(button);row.append(cell);}
    table.append(row);
   }
   el('membershipCycle').textContent=data.current?'Current cycle: '+data.current.date+' until '+(data.current.end||'next debit')+' (exclusive).':'No active billing cycle.';

@@ -134,7 +134,7 @@ const WorkoutDashboardUI=(()=>{
   filter.addEventListener('change',()=>{if(dirty&&!window.confirm('Discard unsaved measurement fields?')){filter.value=String(range);return;}range=Number(filter.value);dirty=false;renderMeasurements();});
   ui.append(field('Trend range',filter));
   const rows=A.measurements(state,today,range);
-  chart(ui,rows,'displayWeight','Body weight',state.units==='metric'?'kg':'lb');chart(ui,rows,'bmi','Calculated adult BMI','kg/m²');
+  chart(ui,rows,'displayWeight','Body weight',state.units==='metric'?'kg':'lb');chart(ui,rows,'bmi','Calculated adult BMI (unitless)','');
   if(rows.some(r=>r.bmi!==null))ui.append(p('BMI uses the current recorded height and age at the measurement date; it is a screening calculation, not a diagnosis.'));
   const history=node('div');
   for(const r of rows.slice().reverse()){
