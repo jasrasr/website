@@ -191,3 +191,35 @@ Meta **Muse Glimmer 1.5**, announced December 18, 2026, is recorded as a distinc
 
 The new models and curated highlights automatically flow to the wide, stacked, and highlights versions through `scripts/new-release.cjs`. The release process must create a fresh immutable full SVG/data snapshot, both variant SVG/PNG archives, new stable SVG/PNG aliases, manifest metadata, and a dated changelog. Existing historical archive folders must remain byte-for-byte unchanged.
 
+
+
+## Individual year and provider images
+
+The **Year and Provider Images** page at `/ai-model-timeline/slices/` lets a visitor select either a calendar year or one of the ten model providers. Each selection shows a full-size source-linked SVG preview and four direct links: latest SVG, latest PNG, archived SVG and archived PNG. It includes **all recorded models and platform milestones** matching that selection, rather than an editorial highlights subset. Dates preserve their documented YYYY-MM or YYYY-MM-DD precision.
+
+The first publication generates four year-specific images (2023, 2024, 2025 and 2026) and ten provider-specific images, with stable URLs including:
+
+- `/ai-model-timeline/slices/year/2026/latest.svg`
+- `/ai-model-timeline/slices/year/2026/latest.png`
+- `/ai-model-timeline/slices/provider/openai/latest.svg`
+- `/ai-model-timeline/slices/provider/z-ai/latest.png`
+
+Each has immutable historical URLs such as `slices/year/2026/archive/v2.6.0/ai-model-timeline-year-2026-v2.6.0-2026-12-19.svg` and the matching PNG. Source-of-truth metadata and all slug mappings live in `data/slice-manifest.json`. Provider slugs are stable, lowercase ASCII (nonalphanumeric runs become hyphens). Logos, provider colors, click-through source links, star milestones, and chronological quarter groupings use the shared SVG renderer. Year exports use compact-style provider lanes; provider exports use narrower quarter panels with the years stacked vertically.
+
+Rebuilds happen as part of each `scripts/new-release.cjs` run, which executes `scripts/build-slices.cjs --write` after the other image modes. Each slice is compared independently with its last published image; **only affected slices** receive a new versioned archive and changed latest files. Previous archives remain untouched. Production and historical PNGs are generated at publish time with resvg; no writable web host or credentials are required at runtime.
+
+To verify the published set, from `ai-model-timeline` run:
+
+```sh
+node scripts/build-slices.cjs
+node scripts/test-slices.cjs
+```
+
+To initialize or publish changed slices, after `npm ci`:
+
+```sh
+node scripts/build-slices.cjs --write --version=2.6.0 --date=2026-12-19
+```
+
+Only commit the generated files and manifests after all validation passes. Always increase the version for image-content changes; never overwrite an existing version/date archive.
+
