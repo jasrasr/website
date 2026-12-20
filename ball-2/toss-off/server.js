@@ -7,6 +7,7 @@ const { streamSession } = require('./stream-session');
 const { WebSocketServer } = require('ws');
 const { sensorEndpoints } = require('./lan-address');
 const { createGame } = require('./game');
+const { version } = require('./package.json');
 const game = createGame();
 const port = Number(process.env.SCORE_PORT || 8787);
 const uiHost = '127.0.0.1:' + port;
@@ -52,14 +53,14 @@ const ui = http.createServer(async (req, res) => {
     else if (req.url === '/restart') game.restart();
     else if (req.url === '/record') {
       if (![0, 1].includes(data.player) || !game.record(data.player, data.outcome, data.height)) {
-        res.writeHead(422, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ...game.state(), liveAvailable: lan }));
+        res.writeHead(422, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ...game.state(), liveAvailable: lan, version }));
         return;
       }
     } else { res.writeHead(404).end(); return; }
   } else if (req.method !== 'GET' || req.url !== '/state') {
     res.writeHead(404).end(); return;
   }
-  res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ...game.state(), liveAvailable: lan }));
+  res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ...game.state(), liveAvailable: lan, version }));
 });
 let uiReady = false, receiverReady = !lan, browserRequested = false;
 function openBrowserWhenReady() {
@@ -72,6 +73,7 @@ function openBrowserWhenReady() {
     error => { if (error) console.warn('Open the scoreboard manually: ' + uiOrigin); });
 }
 ui.listen(port, '127.0.0.1', () => {
+  console.log('Toss Count v' + version);
   console.log('Scoreboard: ' + uiOrigin);
   uiReady = true;
   openBrowserWhenReady();

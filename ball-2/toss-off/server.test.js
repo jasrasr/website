@@ -40,7 +40,14 @@ test('real scoreboard and sensor receiver: practice, live confirmation, CSRF che
     assert.equal(r.status, 200);
     return r.json();
   };
-  assert.match(await (await fetch(origin)).text(), /Toss Count/);
+  const html = await (await fetch(origin)).text();
+  const { version } = require('./package.json'), lock = require('./package-lock.json');
+  assert.match(html, /Toss Count/);
+  assert.match(html, /id="buildRevision"/);
+  assert.match(output, new RegExp('Toss Count v' + version.replaceAll('.', '[.]')));
+  assert.equal(lock.version, version);
+  assert.equal(lock.packages[''].version, version);
+  assert.equal((await api('/state')).version, version);
   assert.equal((await fetch(origin + '/reset', { method: 'POST', headers: { Origin: 'http://other.test' } })).status, 403);
   await api('/practice', true);
   assert.equal((await api('/record', true, {player:1,outcome:'catch',height:2})).players[1].streak, 1);

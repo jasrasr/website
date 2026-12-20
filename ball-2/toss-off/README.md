@@ -2,6 +2,8 @@
 
 A local clean-catch streak and height game for one or two players. The Ball 2 phone app relays events; this project runs the scoreboard on your computer. It is not an app upload or a Hostinger deployment.
 
+Check the revision above the game title or in the startup terminal. See the [Toss Count changelog](CHANGELOG.md) for changes by revision.
+
 ## Windows quick start
 
 Run these in PowerShell from the folder where you want a separate clone. This won't change your existing website checkout.

@@ -38,6 +38,7 @@ function throwStats(attempts, measured, total, unit) {
     (measured < attempts ? ' (' + measured + ' measured)' : '');
 }
 function draw(s) {
+  set($('buildRevision'), s.version ? ' · v' + s.version : '');
   const active = s.phase === 'playing', inSetup = s.phase === 'ready';
   const setupChanged = $('setup').hidden === inSetup;
   $('setup').hidden = !inSetup;
