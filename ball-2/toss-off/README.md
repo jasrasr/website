@@ -21,14 +21,15 @@ git status --short --branch
 git pull --ff-only origin main
 ```
 
-Check that the status shows `main` before pulling. From `ball-2/toss-off`, run `.\Start-Ball2.ps1` again. To test the physical balls, stop practice with **Ctrl+C** and run `.\Start-Ball2.ps1 -Live` instead.
+Check that the status shows `main` before pulling. From `ball-2/toss-off`, run `.\Start-Ball2.ps1` and choose **Demo** or **Live**. Press Enter for Demo. To bypass the prompt, use `.\Start-Ball2.ps1 -Demo` or `.\Start-Ball2.ps1 -Live`. Stop the running game with **Ctrl+C** before switching modes.
 
 The launcher checks for Node.js 22 or newer and npm. If Node is missing or too old, it offers the normal Windows installer flow via WinGet (Node.js LTS), then installs the locked npm dependency once at the shared `ball-2/` level with `npm ci`. The launcher in this folder delegates to the shared one, so your existing PowerShell command stays the same. It does not download Ball 2's separate demo: the compatible receiver is already included here. If WinGet is unavailable, install [Node.js LTS](https://nodejs.org/), reopen PowerShell and retry. If PowerShell blocks the script, use the manual steps below rather than changing system execution policy.
 
 - `-SetupOnly`: install prerequisites and dependencies without starting the game.
 - `-NoInstall`: check prerequisites and use the dependencies already installed; do not run installers.
 - `-NoBrowser`: print the scoreboard address without opening a browser.
-- `-Live`: also start the phone receiver on the local network.
+- `-Demo`: start in Practice without a mode prompt or phone receiver.
+- `-Live`: start the phone receiver on the local network without a mode prompt.
 - `-Live -KeepTestKey`: reuse the same randomly generated test key for up to 8 hours across restarts. The PC's IP and port must stay the same. Use only on a trusted home network.
 
 The launcher opens the scoreboard in your default browser once the server is listening (default **http://127.0.0.1:8787**). If it doesn't open, use the address printed in PowerShell. Choose **Practice** on the Setup screen, then select **Play** and enter a toss height, then press **Clean catch** or **Drop**. Press Ctrl+C in the terminal to stop. You don't need the balls or phone for practice.

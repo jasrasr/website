@@ -1,5 +1,9 @@
 # Toss Count changelog
 
+## 0.3.1
+
+- The PowerShell launcher asks for Demo or Live when neither mode is specified. Use `-Demo` or `-Live` to skip the prompt. Demo uses the existing Practice mode without a phone receiver.
+
 ## 0.3.0
 
 - Moved the receiver, session management, and network discovery into the shared Ball 2 code.

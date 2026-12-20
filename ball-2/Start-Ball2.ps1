@@ -1,6 +1,7 @@
 [CmdletBinding()]
-param([ValidatePattern('^[a-z0-9][a-z0-9-]*$')][string]$Game = 'toss-off', [switch]$Live, [switch]$SetupOnly, [switch]$NoInstall, [switch]$NoBrowser, [switch]$KeepTestKey)
+param([ValidatePattern('^[a-z0-9][a-z0-9-]*$')][string]$Game = 'toss-off', [switch]$Live, [switch]$Demo, [switch]$SetupOnly, [switch]$NoInstall, [switch]$NoBrowser, [switch]$KeepTestKey)
 $ErrorActionPreference = 'Stop'
+if ($Demo -and $Live) { throw 'Choose either -Demo or -Live, not both.' }
 if ($KeepTestKey -and -not $Live) { throw '-KeepTestKey requires -Live.' }
 $games = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'games.json') -Raw | ConvertFrom-Json
 if ($null -eq $games.PSObject.Properties[$Game]) {
@@ -9,6 +10,19 @@ if ($null -eq $games.PSObject.Properties[$Game]) {
 $gameDir = Join-Path $PSScriptRoot $Game
 $entry = Join-Path $gameDir 'server.js'
 if (-not (Test-Path -LiteralPath $entry -PathType Leaf)) { throw "Game entry point not found: $entry" }
+# Resolve the mode before installing anything or starting a server.
+if (-not ($SetupOnly -or $Demo -or $Live)) {
+    do {
+        $selection = Read-Host 'Launch mode: [D] Demo (default), [L] Live, [Q] Quit'
+        if ($null -eq $selection) { return }
+        $selection = $selection.Trim().ToLowerInvariant()
+        if ($selection -in @('q', 'quit')) { return }
+        if ($selection -in @('', 'd', 'demo', 'l', 'live')) { break }
+        Write-Host 'Enter D for Demo, L for Live, or Q to quit.'
+    } while ($true)
+    $Live = $selection -in @('l', 'live')
+}
+
 function Test-NodeVersion {
     $node = Get-Command node.exe -ErrorAction SilentlyContinue
     if (-not $node) { return $false }

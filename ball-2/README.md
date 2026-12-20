@@ -11,7 +11,7 @@ cd .\ball-2
 .\Start-Ball2.ps1 -Game toss-off
 ```
 
-Add `-Live` for physical balls or `-Live -KeepTestKey` to keep the same Sensor Lab key during a short test session. The launcher opens the game in your browser. The existing command from inside `ball-2/toss-off/` also works:
+With neither mode flag, the launcher asks for **Demo** (simulated throws, no phone) or **Live** (physical balls). Press Enter for Demo. Use `-Demo` or `-Live` to skip that prompt, or `-Live -KeepTestKey` to reuse the Sensor Lab key during a short test session. The launcher opens the game in your browser. The existing command from inside `ball-2/toss-off/` also works:
 
 ```powershell
 .\Start-Ball2.ps1 -Live -KeepTestKey

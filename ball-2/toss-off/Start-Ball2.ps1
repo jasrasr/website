@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([switch]$Live, [switch]$SetupOnly, [switch]$NoInstall, [switch]$NoBrowser, [switch]$KeepTestKey)
+param([switch]$Live, [switch]$Demo, [switch]$SetupOnly, [switch]$NoInstall, [switch]$NoBrowser, [switch]$KeepTestKey)
 $ErrorActionPreference = 'Stop'
 
 # Keep existing Toss Count launch commands working after moving setup to ball-2/.
