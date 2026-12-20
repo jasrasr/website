@@ -1751,3 +1751,4 @@ eb8ca319f8886ac7e831a013c870fa74ef161726,2026-12-19T20:43:15-05:00,commit,Add Z.
 1a448db6915d5335c159501427b2d3a4ea413827,2026-12-19T20:57:11-05:00,commit,Add per-year and per-provider SVG/PNG timeline image exports (#254),71,482,10,28,.github | ai-model-timeline
 3c64d77e43190d1555ca35324f71c8171de4c844,2026-12-20T00:20:52-05:00,merge,Merge pull request #250 from jasrasr/fix/workout-section-wrapper,1,5,2,0,workout-tracker
 5a3d5a538ef7885d888454d9f873adeb1f9481c2,2026-12-20T00:21:59-05:00,merge,Merge pull request #255 from jasrasr/fix/ball-2-hands-free-scoring,16,673,76,0,ball-2
+f2f16df8cc72a97ec2eac4e30dae55fdf5ff3242,2026-12-20T00:27:06-05:00,merge,Merge pull request #256 from jasrasr/refactor/ball-2-shared-runtime,20,318,97,0,ball-2
