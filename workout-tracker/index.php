@@ -644,7 +644,7 @@ if (isset($_GET['api'])) {
 <script src="offline-context.js" defer></script>
 <script src="offline-connect.js" defer></script>
 <script src="ai-ui.js?v=1.1.0" defer></script>
-<script src="app.js?v=2.7.1" defer></script>
+<script src="app.js?v=2.6.0.1&ui=2.7.1" defer></script>
 </head>
 <body<?= $demoMode?' data-demo="true"':'' ?>><main>
 <header class="hero">
