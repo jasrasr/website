@@ -182,3 +182,12 @@ The normal `scripts/new-release.cjs` command now also calls `build-views.cjs --w
 
 Historical outputs are immutable; the existing full archive remains separate. When changing the editorial highlights list, run the view builder and commit the generated images, view manifest, and selection file in the same PR. The integrity workflow checks both SVGs, counts, versions, source links, width limits, and PNG matches.
 
+
+## Z.ai GLM and Meta Muse Glimmer backfill — pending v2.4.0 publication
+
+Z.ai (formerly Zhipu AI) is the tenth tracked provider, reflecting its substantial open-weight coding, reasoning, and agentic model lineage. The initial official-source historical backfill includes GLM-4.5, GLM-4.5-Air, GLM-4.6, GLM-4.7, GLM-5, GLM-5.1, GLM-5.2, GLM-5.3, GLM-5.3-Flash, and GLM-5.4. All records have dated first-party release announcements on `z.ai/blog`. This is a documented first batch, not a claim that every legacy GLM variant has been exhaustively covered.
+
+Meta **Muse Glimmer 1.5**, announced December 18, 2026, is recorded as a distinct, open-weight, 30B locally deployable multimodal coding/agentic *model* under Meta, not a platform milestone. Source: `https://research.meta.ai/blog/muse-glimmer-1-5`. The existing milestone count remains unchanged.
+
+The new models and curated highlights automatically flow to the wide, stacked, and highlights versions through `scripts/new-release.cjs`. The release process must create a fresh immutable full SVG/data snapshot, both variant SVG/PNG archives, new stable SVG/PNG aliases, manifest metadata, and a dated changelog. Existing historical archive folders must remain byte-for-byte unchanged.
+
