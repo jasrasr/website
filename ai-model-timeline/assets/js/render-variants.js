@@ -1,6 +1,8 @@
 'use strict';
 const COLORS={'OpenAI':'#13c78b','Anthropic':'#ff9852','Google DeepMind':'#4e9cff','xAI':'#bc63ff','Meta':'#42bcff','Mistral':'#ffba47','DeepSeek':'#6795ff','Microsoft AI / MAI':'#bd78f8','Moonshot AI / Kimi':'#42dfdb','Z.ai':'#e9be63'};
 const LABS=Object.keys(COLORS);
+const logo=typeof renderProviderLogo==='function'?renderProviderLogo:(typeof require==='function'?require('./provider-logos.js'):()=> '');
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const safeUrl=s=>typeof s==='string'&&/^https:\/\/[^\s"'<>]+$/.test(s)?s:null;
 const qtr=s=>Math.ceil(Number(s.slice(5,7))/3);
@@ -21,6 +23,7 @@ function star(x,y){
 }
 function render(items,opt={}){
  const isHighlights=opt.mode==='highlights',columns=isHighlights?2:4,quarterWidth=isHighlights?485:715;
+ const showProviderLogos=/^\d+\.\d+\.\d+$/.test(opt.version||'')&&(Number((opt.version||'0').split('.')[0])>2||(Number((opt.version||'0').split('.')[0])===2&&Number((opt.version||'0').split('.')[1])>=5));
  const boxWidth=quarterWidth/columns,left=215,W=left+4*quarterWidth+35,head=124;
  const years=[...new Set(items.map(e=>e.date.slice(0,4)))].sort();
  const blocks=years.map(year=>{
@@ -50,7 +53,7 @@ function render(items,opt={}){
   y+=51;
   for(const row of block.rows){
    const color=COLORS[row.name],h=row.height;
-   out.push('<text class="lab" x="23" y="'+(y+22)+'">'+esc(row.name)+'</text>');
+   out.push((showProviderLogos?logo(row.name,20,y+3,21):'')+'<text class="lab" x="'+(showProviderLogos?47:23)+'" y="'+(y+22)+'">'+esc(row.name)+'</text>');
    out.push('<line x1="'+left+'" x2="'+(W-28)+'" y1="'+(y+h-3)+'" y2="'+(y+h-3)+'" stroke="'+color+'" stroke-opacity=".27"/>');
    for(let q=1;q<=4;q++){
     row.qs[q-1].forEach((item,i)=>{
