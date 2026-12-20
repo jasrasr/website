@@ -2697,3 +2697,7 @@ f31f26425d5cfcbb0abc493e5b3ab361fd84ac76,2026-12-18T17:43:59-05:00,commit,Open t
 c770be9f8837c960d916e9de153e2853571ad585,2026-12-19T18:46:55-05:00,commit,feat(workout-tracker): improve mobile dashboard navigation and billing clarity,1,1,1,0,workout-tracker
 b7f66d9248ca85ef76d181299404d06ebc11b7c5,2026-12-19T18:46:56-05:00,commit,feat(workout-tracker): improve mobile dashboard navigation and billing clarity,1,8,0,0,workout-tracker
 f1f75369084baa32e8dbc13dd8542d92b66d1c16,2026-12-19T19:14:07-05:00,merge,Merge pull request #247 from jasrasr/feature/workout-tracker-mobile-navigation,5,42,16,0,workout-tracker
+7c435007c57918c2767c142c4e6a3c5a1ca314ce,2026-12-19T19:25:26-05:00,commit,fix(workout-tracker): bust mobile asset cache and style section navigation,1,2,2,0,workout-tracker
+f3636d18e955192956978c758462b897342b8d8f,2026-12-19T19:25:28-05:00,commit,fix(workout-tracker): bust mobile asset cache and style section navigation,1,2,1,0,workout-tracker
+f799f979c58b995b6979d795880c4f2b8b171d7c,2026-12-19T19:26:26-05:00,commit,fix(workout-tracker): preserve cache-bust regression marker,1,1,1,0,workout-tracker
+7410065eea33c026e7027e487e5b3e12ee9d81d6,2026-12-19T19:29:30-05:00,merge,Merge pull request #248 from jasrasr/fix/workout-tracker-cache-and-nav,2,4,3,0,workout-tracker
