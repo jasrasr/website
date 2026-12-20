@@ -2691,3 +2691,9 @@ f31f26425d5cfcbb0abc493e5b3ab361fd84ac76,2026-12-18T17:43:59-05:00,commit,Open t
 32ef1e196889ebff7cb054fb367606389b65ba7f,2026-12-19T18:15:20-05:00,merge,Merge pull request #245 from jasrasr/ai-model-timeline/skydive-windows,1,8,0,0,ai-model-timeline
 984cad50d66303e3400afcf0b4fada6f2d9478df,2026-12-19T18:15:36-05:00,merge,Merge branch 'main' into docs/workout-tracker-post-merge-status,28,1254,15,2,ai-model-timeline | ball-2 | fs
 1e4f21e8eac3babbed48dd15217e94a316299811,2026-12-19T18:15:45-05:00,merge,Merge pull request #246 from jasrasr/docs/workout-tracker-post-merge-status,4,9,9,0,workout-tracker
+85e1c641c425439cb93c3c0c98dbc5f8a6731684,2026-12-19T18:46:51-05:00,commit,feat(workout-tracker): improve mobile dashboard navigation and billing clarity,1,18,11,0,workout-tracker
+25f90af20370b0a68564e553e17c5b973127db67,2026-12-19T18:46:52-05:00,commit,feat(workout-tracker): improve mobile dashboard navigation and billing clarity,1,8,4,0,workout-tracker
+57e707462da04fd78e9665a7e887cca4b04df7c7,2026-12-19T18:46:54-05:00,commit,feat(workout-tracker): improve mobile dashboard navigation and billing clarity,1,7,0,0,workout-tracker
+c770be9f8837c960d916e9de153e2853571ad585,2026-12-19T18:46:55-05:00,commit,feat(workout-tracker): improve mobile dashboard navigation and billing clarity,1,1,1,0,workout-tracker
+b7f66d9248ca85ef76d181299404d06ebc11b7c5,2026-12-19T18:46:56-05:00,commit,feat(workout-tracker): improve mobile dashboard navigation and billing clarity,1,8,0,0,workout-tracker
+f1f75369084baa32e8dbc13dd8542d92b66d1c16,2026-12-19T19:14:07-05:00,merge,Merge pull request #247 from jasrasr/feature/workout-tracker-mobile-navigation,5,42,16,0,workout-tracker
