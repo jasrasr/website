@@ -2701,3 +2701,6 @@ f1f75369084baa32e8dbc13dd8542d92b66d1c16,2026-12-19T19:14:07-05:00,merge,Merge p
 f3636d18e955192956978c758462b897342b8d8f,2026-12-19T19:25:28-05:00,commit,fix(workout-tracker): bust mobile asset cache and style section navigation,1,2,1,0,workout-tracker
 f799f979c58b995b6979d795880c4f2b8b171d7c,2026-12-19T19:26:26-05:00,commit,fix(workout-tracker): preserve cache-bust regression marker,1,1,1,0,workout-tracker
 7410065eea33c026e7027e487e5b3e12ee9d81d6,2026-12-19T19:29:30-05:00,merge,Merge pull request #248 from jasrasr/fix/workout-tracker-cache-and-nav,2,4,3,0,workout-tracker
+b105621d51e88ec7688453ca4f37b4f219af4b2e,2026-12-19T19:31:37-05:00,commit,fix(workout-tracker): reveal selected section content reliably,1,1,1,0,workout-tracker
+8e539c0ddfaf28ec32589e5ff0a1eb748f0c80c1,2026-12-19T19:31:38-05:00,commit,fix(workout-tracker): reveal selected section content reliably,1,2,1,0,workout-tracker
+1b8800d42fd6650f4912cc99f9448e381d614ca8,2026-12-19T19:43:14-05:00,merge,Merge pull request #249 from jasrasr/fix/workout-tracker-section-visibility,2,3,2,0,workout-tracker
