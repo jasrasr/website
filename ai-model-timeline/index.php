@@ -9,7 +9,7 @@ $graphicCreated = (string) ($meta['graphic_created'] ?? 'unknown');
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Source-linked history of major AI model releases from nine AI labs, 2023 to 2026.">
+<meta name="description" content="Source-linked history of major AI model releases from ten AI labs, 2023 to 2026.">
 <title>Frontier AI Model Release Timeline</title>
 <link rel="stylesheet" href="assets/css/timeline.css?v=three-views-1">
 </head>
@@ -17,7 +17,7 @@ $graphicCreated = (string) ($meta['graphic_created'] ?? 'unknown');
 <header><h1>Frontier AI Model Release Timeline</h1><p>One dataset → a matching table and timeline.</p>
 <div class="meta">Project v<?=htmlspecialchars($version)?> · Graphic v<?=htmlspecialchars($graphicVersion)?> (<?=htmlspecialchars($graphicCreated)?>) · Updated <?=htmlspecialchars($created)?> · <span id="count">Loading…</span></div></header>
 <p class="meta">Permanent image URLs (both update with each new published graphic)<br><a href="latest.svg"><code>https://jasr.me/ai-model-timeline/latest.svg</code></a><br><a href="latest.png"><code>https://jasr.me/ai-model-timeline/latest.png</code></a></p>
-<section aria-label="Additional timeline views"><h2>Choose a timeline view</h2><p class="meta">Three perspectives, one dataset. The full reference remains available; stacked and highlights offer narrower images.</p><div class="actions"><a href="index.php" aria-current="page">Full Reference</a><a href="compact/">Complete Stacked Timeline</a><a href="highlights/">Major Highlights Timeline</a></div></section>
+<section aria-label="Additional timeline views"><h2>Choose a timeline view</h2><p class="meta">Full, stacked and highlights references, plus individual year and provider exports, all built from the same data.</p><div class="actions"><a href="index.php" aria-current="page">Full Reference</a><a href="compact/">Complete Stacked Timeline</a><a href="highlights/">Major Highlights Timeline</a><a href="slices/">By Year or Provider — SVG / PNG</a></div></section>
 <section class="actions" aria-label="Graphic downloads">
 <button id="svgBtn" type="button" disabled>Download current SVG</button><button id="pngBtn" type="button" disabled>Download current PNG</button>
 <a href="latest.svg" target="_blank" rel="noopener noreferrer" title="Permanent URL for newest published graphic">Latest SVG permalink</a>

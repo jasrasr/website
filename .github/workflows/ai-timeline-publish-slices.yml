@@ -1,0 +1,37 @@
+name: Publish AI Timeline Year and Provider Images (branch)
+on:
+  push:
+    branches:
+      - feature/ai-timeline-year-provider-exports
+    paths:
+      - 'ai-model-timeline/.publish-slices'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --prefix ai-model-timeline
+      - name: Publish year and provider image catalog
+        run: node ai-model-timeline/scripts/new-release.cjs --version 2.6.0 --date 2026-12-19 --reason "Introduce per-year and per-provider image exports" --changes "Add selection page plus stable and versioned SVG/PNG images for every calendar year and provider; generate from canonical model and milestone data."
+      - run: node ai-model-timeline/scripts/validate.cjs
+      - run: node ai-model-timeline/scripts/test-permalinks.cjs
+      - run: node ai-model-timeline/scripts/test-variants.cjs
+      - run: node ai-model-timeline/scripts/build-slices.cjs
+      - run: node ai-model-timeline/scripts/test-slices.cjs
+      - run: node ai-model-timeline/scripts/test-platform-filters.cjs
+      - name: Commit new images and manifests after validation
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai-model-timeline/
+          git diff --cached --quiet && { echo "No generated images"; exit 1; }
+          git commit -m "Publish v2.6.0 per-year and per-provider images"
+          git push origin HEAD:feature/ai-timeline-year-provider-exports

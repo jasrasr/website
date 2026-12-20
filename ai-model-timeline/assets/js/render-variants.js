@@ -22,7 +22,7 @@ function star(x,y){
  return Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,r=i%2?7:17;return (x+Math.cos(a)*r).toFixed(1)+','+(y+Math.sin(a)*r).toFixed(1)}).join(' ');
 }
 function render(items,opt={}){
- const isHighlights=opt.mode==='highlights',columns=isHighlights?2:4,quarterWidth=isHighlights?485:715;
+ const isHighlights=opt.mode==='highlights',isProvider=opt.mode==='provider',isYear=opt.mode==='year',columns=isHighlights||isProvider?2:4,quarterWidth=isHighlights||isProvider?485:715;
  const showProviderLogos=/^\d+\.\d+\.\d+$/.test(opt.version||'')&&(Number((opt.version||'0').split('.')[0])>2||(Number((opt.version||'0').split('.')[0])===2&&Number((opt.version||'0').split('.')[1])>=5));
  const boxWidth=quarterWidth/columns,left=215,W=left+4*quarterWidth+35,head=124;
  const years=[...new Set(items.map(e=>e.date.slice(0,4)))].sort();
@@ -39,7 +39,7 @@ function render(items,opt={}){
  const out=['<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="AI timeline '+(isHighlights?'highlights':'stacked by year')+'">',
  '<rect width="'+W+'" height="'+H+'" fill="#091321"/>',
  '<style>text{font-family:Arial,Helvetica,sans-serif;fill:#f2f7ff}.head{font-size:27px;font-weight:700}.sub{font-size:14px;fill:#b7c9dc}.year{font-size:23px;font-weight:700}.lab{font-size:15px;font-weight:700}.q{font-size:15px;font-weight:700}.name{font-size:12px;font-weight:700}.date{font-size:11px;fill:#c5d6eb}a:hover rect.pill,a:focus rect.pill{stroke-width:3;fill-opacity:.45}a:hover polygon.star,a:focus polygon.star{stroke:#fff;stroke-width:3}</style>',
- '<text class="head" x="22" y="40">'+(isHighlights?'AI Timeline — Major Highlights':'AI Timeline — Complete Year-Stacked Reference')+'</text>',
+ '<text class="head" x="22" y="40">'+(isProvider?'AI Timeline — '+esc(opt.label||'Provider'):(isYear?'AI Timeline — '+esc(opt.label||'Year'):(isHighlights?'AI Timeline — Major Highlights':'AI Timeline — Complete Year-Stacked Reference')))+'</text>',
  '<text class="sub" x="23" y="66">'+modelCount+' model releases · '+(items.length-modelCount)+' platform milestones · generated v'+esc(opt.version||'preview')+'</text>',
  '<rect x="24" y="83" width="13" height="13" rx="4" fill="#4e9cff"/><text class="sub" x="45" y="95">Model release</text>',
  '<polygon points="'+star(220,89)+'" fill="#efae32" stroke="#ffe4a4"/><text class="sub" x="243" y="95">Platform milestone</text>'];
