@@ -1,0 +1,36 @@
+name: Publish AI Timeline Provider Logos (branch)
+on:
+  push:
+    branches:
+      - feature/ai-timeline-provider-logos
+    paths:
+      - 'ai-model-timeline/.publish-provider-logos'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --prefix ai-model-timeline
+      - name: Release versioned full, compact and highlights graphics with logos
+        run: node ai-model-timeline/scripts/new-release.cjs --version 2.5.0 --date 2026-12-19 --force-graphic --reason "Include ten official provider marks alongside their names" --changes "Embed sourced SVG marks in left-hand provider labels of full, compact and highlights timelines; preserve previous archives."
+      - run: node ai-model-timeline/scripts/validate.cjs
+      - run: node ai-model-timeline/scripts/test-permalinks.cjs
+      - run: node ai-model-timeline/scripts/test-platform-filters.cjs
+      - run: node ai-model-timeline/scripts/test-variants.cjs
+      - run: node ai-model-timeline/scripts/build-views.cjs
+      - name: Commit generated images only after validation succeeds
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai-model-timeline/
+          git diff --cached --quiet && { echo "No generated changes"; exit 1; }
+          git commit -m "Publish 2.5.0 timeline graphics with provider logos"
+          git push origin HEAD:feature/ai-timeline-provider-logos

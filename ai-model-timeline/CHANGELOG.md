@@ -1,5 +1,13 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.5.0] — 2026-12-19 (graphic release)
+
+**Why:** Include ten official provider marks alongside their names
+
+**Changes:** Embed sourced SVG marks in left-hand provider labels of full, compact and highlights timelines; preserve previous archives.
+
+**Graphic:** New archive `archive/v2.5.0/ai-model-timeline-v2.5.0-2026-12-19.svg`
+
 ## [2.4.0] — 2026-12-19 (graphic release)
 
 **Why:** Backfill Z.ai GLM family and Meta Muse Glimmer 1.5

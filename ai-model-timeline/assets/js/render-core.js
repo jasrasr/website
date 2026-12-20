@@ -1,5 +1,8 @@
 const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created:'2026-11-23'}, collapsedYears=new Set(), _measureLabel, hiddenPlatforms=new Set(), linkModels=false){
   const palette={"OpenAI":"#12c889","Anthropic":"#ff9852","Google DeepMind":"#4e9cff","xAI":"#bc63ff","Meta":"#42bcff","Mistral":"#ffba47","DeepSeek":"#6795ff","Microsoft AI / MAI":"#bd78f8","Moonshot AI / Kimi":"#42dfdb","Z.ai":"#e9be63"};
+  // Legacy archived graphics remain identical; logos first publish with graphic v2.5.0.
+  const showProviderLogos=/^\d+\.\d+\.\d+$/.test(meta.version||'')&&(Number((meta.version||'0').split('.')[0])>2||(Number((meta.version||'0').split('.')[0])===2&&Number((meta.version||'0').split('.')[1])>=5));
+  const logo=typeof renderProviderLogo==='function'?renderProviderLogo:(typeof require==='function'?require('./provider-logos.js'):()=> '');
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
   const labs=Object.keys(palette).filter(platform=>!hiddenPlatforms.has(platform)&&(platform!=='Z.ai'||models.some(m=>m.platform==='Z.ai')));
   const lastYear=Math.max(2026,...models.map(m=>Number(m.release_date.slice(0,4))));
@@ -63,7 +66,7 @@ const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created
   for(const y of ys){const xs=starts[`${y}-Q1`], total=[1,2,3,4].reduce((a,q)=>a+widths[`${y}-Q${q}`],0);line.push(`<rect x="${xs}" y="86" width="${total}" height="34" fill="${yearColors[y]||'#245b76'}"/><text class="yr" x="${xs+total/2}" y="109" text-anchor="middle">${y}</text>`);}
   for(const q of qKeys){const xs=starts[q];line.push(`<line x1="${xs}" y1="120" x2="${xs}" y2="${H-45}" stroke="#294158" stroke-width="1"/><text x="${xs+widths[q]/2}" y="138" text-anchor="middle" class="qt">${q.slice(-2)}</text>`);}
   line.push(`<line x1="${W-34}" y1="120" x2="${W-34}" y2="${H-45}" stroke="#294158"/>`);
-  labs.forEach((lab,i)=>{const y=top+i*rowH, c=palette[lab];line.push(`<text x="14" y="${y+27}" class="lab">${esc(lab)}</text><line x1="205" y1="${y+58}" x2="${W-34}" y2="${y+58}" stroke="${c}" opacity=".6" stroke-width="2"/>`);
+  labs.forEach((lab,i)=>{const y=top+i*rowH, c=palette[lab];line.push(`${showProviderLogos?logo(lab,12,y+5,22):''}<text x="${showProviderLogos?40:14}" y="${y+27}" class="lab">${esc(lab)}</text><line x1="205" y1="${y+58}" x2="${W-34}" y2="${y+58}" stroke="${c}" opacity=".6" stroke-width="2"/>`);
     for(const q of qKeys){
       groups[lab][q].forEach(m=>{const slot=slots.get(m),x=starts[q]+slot.offset,pillW=slot.width,py=y+13; const dash=m.access==="restricted"||m.access==="mixed"?'stroke-dasharray="5 3"':'';
         const title=milestoneLabels.get(m)?.map((text,k,lines)=>`<text x="${x+milestoneInset}" y="${py+(lines.length===1?24:17+13*k)}" font-size="11" font-weight="700">${esc(text)}</text>`).join('');

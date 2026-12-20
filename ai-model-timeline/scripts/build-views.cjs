@@ -27,7 +27,7 @@ for(const [mode,events] of Object.entries(outputs)){
  const expectedOld=fs.existsSync(currentSource)?fs.readFileSync(currentSource,'utf8'):null;
  if(expectedOld===null)throw Error('Missing '+current.latest);
  const candidate=render(events,{mode,version:current.version});
- const different=candidate!==expectedOld;
+ const different=(write&&process.argv.includes('--force-variants'))||candidate!==expectedOld;
  if(different&&!write)throw Error(mode+' latest SVG stale: run node scripts/build-views.cjs --write');
  let active=current,svg=expectedOld;
  if(different){
