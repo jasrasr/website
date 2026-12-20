@@ -1,5 +1,11 @@
 # Toss Count changelog
 
+## 0.3.0
+
+- Moved the receiver, session management, and network discovery into the shared Ball 2 code.
+- Added a shared Windows launcher and one dependency install for all games. The existing Toss Count launch command still works.
+- No changes to Toss Count rules or scoring.
+
 ## 0.2.0
 
 - Live rounds automatically score measured throws for both balls. Repeated toss packets and raw samples no longer count as separate throws.

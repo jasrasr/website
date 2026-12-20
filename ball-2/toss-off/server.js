@@ -3,9 +3,7 @@ const http = require('node:http');
 const { execFile } = require('node:child_process');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
-const { streamSession } = require('./stream-session');
-const { WebSocketServer } = require('ws');
-const { sensorEndpoints } = require('./lan-address');
+const { createSensorReceiver, printSensorStartup } = require('../shared/sensor-receiver');
 const { createGame } = require('./game');
 const { version } = require('./package.json');
 const game = createGame();
@@ -14,7 +12,6 @@ const uiHost = '127.0.0.1:' + port;
 const uiOrigin = 'http://' + uiHost;
 const lan = process.env.BALL2_LAN === '1';
 const streamPort = Number(process.env.BALL2_PORT || 8080);
-const session = lan ? streamSession({ keepTestKey: process.env.BALL2_KEEP_TEST_KEY === '1' }) : null;
 const files = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/rules.html': ['rules.html', 'text/html; charset=utf-8'],
@@ -79,34 +76,20 @@ ui.listen(port, '127.0.0.1', () => {
   openBrowserWhenReady();
 });
 if (lan) {
-  const receiver = http.createServer((req, res) => res.writeHead(404).end());
-  const sockets = new WebSocketServer({ noServer: true, maxPayload: 65536, perMessageDeflate: false });
-  receiver.on('upgrade', (req, socket, head) => {
-    if (req.url !== session.path || (session.expiresAt !== null && Date.now() >= session.expiresAt) || sockets.clients.size) { socket.destroy(); return; }
-    sockets.handleUpgrade(req, socket, head, ws => sockets.emit('connection', ws));
+  const receiver = createSensorReceiver({
+    port: streamPort,
+    keepTestKey: process.env.BALL2_KEEP_TEST_KEY === '1',
+    onConnect: game.resetStream,
+    onEvent: game.sensor,
   });
-  sockets.on('connection', ws => {
-    game.resetStream();
-    ws.on('error', () => {});
-    ws.on('message', (data, binary) => {
-      if (binary) return;
-      try { game.sensor(JSON.parse(data.toString('utf8'))); }
-      catch (error) { if (!(error instanceof SyntaxError)) throw error; }
-    });
-  });
-  receiver.listen(streamPort, '0.0.0.0', async () => {
-    const endpoints = await sensorEndpoints(receiver.address().port, session.path);
-    if (endpoints.length) {
-      for (const [i, { label, url }] of endpoints.entries()) {
-        const connection = { 'Wi-Fi': 'Wireless (Wi-Fi)', Ethernet: 'Wired (Ethernet)', 'Physical LAN': 'Physical adapter', LAN: 'Network adapter' }[label];
-        console.log((i ? 'Alternate Sensor Lab address' : 'Sensor Lab address') + ' [' + connection + ']: ' + url);
-      }
-    } else {
-      console.warn('No usable IPv4 address found for a physical network adapter. Connect the computer to the same network as the phone, then restart Live mode.');
-    }
-    if (session.expiresAt !== null) console.log('Test URL stays the same until ' + new Date(session.expiresAt).toLocaleString() + ' if the IP and port are unchanged.');
-    if (session.testCacheFailed) console.warn('Could not save the test key. This launch uses a fresh session URL.');
+  receiver.listen().then(info => {
+    printSensorStartup(info);
     receiverReady = true;
     openBrowserWhenReady();
+  }).catch(async error => {
+    console.error('Could not start the Ball 2 receiver: ' + error.message);
+    await receiver.close();
+    ui.close();
+    process.exitCode = 1;
   });
 }

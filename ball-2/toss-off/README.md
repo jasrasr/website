@@ -23,7 +23,7 @@ git pull --ff-only origin main
 
 Check that the status shows `main` before pulling. From `ball-2/toss-off`, run `.\Start-Ball2.ps1` again. To test the physical balls, stop practice with **Ctrl+C** and run `.\Start-Ball2.ps1 -Live` instead.
 
-The launcher checks for Node.js 22 or newer and npm. If Node is missing or too old, it offers the normal Windows installer flow via WinGet (Node.js LTS), then installs the locked npm dependency with `npm ci`. It does not download Ball 2's separate demo: the compatible receiver is already included here. If WinGet is unavailable, install [Node.js LTS](https://nodejs.org/), reopen PowerShell and retry. If PowerShell blocks the script, use the manual steps below rather than changing system execution policy.
+The launcher checks for Node.js 22 or newer and npm. If Node is missing or too old, it offers the normal Windows installer flow via WinGet (Node.js LTS), then installs the locked npm dependency once at the shared `ball-2/` level with `npm ci`. The launcher in this folder delegates to the shared one, so your existing PowerShell command stays the same. It does not download Ball 2's separate demo: the compatible receiver is already included here. If WinGet is unavailable, install [Node.js LTS](https://nodejs.org/), reopen PowerShell and retry. If PowerShell blocks the script, use the manual steps below rather than changing system execution policy.
 
 - `-SetupOnly`: install prerequisites and dependencies without starting the game.
 - `-NoInstall`: check prerequisites and use the dependencies already installed; do not run installers.
@@ -35,7 +35,7 @@ The launcher opens the scoreboard in your default browser once the server is lis
 
 ### Manual setup (Windows, macOS or Linux)
 
-Install Node.js 22 or newer, then in the `ball-2/toss-off` directory run `npm ci`, then `npm start`. For live mode, run `$env:BALL2_LAN = '1'; npm start` in PowerShell, or `BALL2_LAN=1 npm start` in Bash.
+Install Node.js 22 or newer, then from `ball-2/` run `npm ci` and `npm start`. The default game is Toss Count. For live mode, run `$env:BALL2_LAN = '1'; npm start` in PowerShell, or `BALL2_LAN=1 npm start` in Bash.
 
 ## Play with your two Ball 2s
 
@@ -67,7 +67,7 @@ The public stream documents a toss and a generic impact, not a distinct catch/dr
 
 Automatic scoring assumes a measured toss was caught unless an optional manual Drop call or calibrated auto-bust detects a hard landing. It is not a confirmed catch signal. To calibrate, compare several ordinary catches and safe drops and set a threshold before enabling experimental auto-bust. If the raw stream cannot supply a full flight, no height is guessed. Switch to manual scoring if you need to enter heights or verify every catch yourself. Physical two-ball testing is still required.
 
-The scoreboard binds to loopback. Live mode opens the receiver on TCP 8080; allow access only on a trusted private network and never port-forward it. No raw sensor data is saved. Run `npm test` for scoring and synthetic HTTP/WebSocket tests.
+The scoreboard binds to loopback. Live mode opens the receiver on TCP 8080; allow access only on a trusted private network and never port-forward it. No raw sensor data is saved. Run `npm test` from `ball-2/` for all shared, scoring, and HTTP/WebSocket tests.
 
 ## Projector rules for a group
 
