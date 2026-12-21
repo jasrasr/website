@@ -644,14 +644,14 @@ if (isset($_GET['api'])) {
 <script src="offline-context.js" defer></script>
 <script src="offline-connect.js" defer></script>
 <script src="ai-ui.js?v=1.1.0" defer></script>
-<script src="app.js?v=2.6.0.1&ui=2.7.1" defer></script>
+<script src="app.js?v=2.7.0&ui=2.7.2" defer></script>
 </head>
 <body<?= $demoMode?' data-demo="true"':'' ?>><main>
 <header class="hero">
  <div><div class="eyebrow">Personal fitness · Your pace</div>
   <h1>Keep moving.</h1>
   <p class="subtitle">Every session counts. Progress happens one workout at a time.</p>
-  <p class="version">Workout Tracker v2.6.0 · Updated December 18, 2026</p>
+  <p class="version">Workout Tracker v2.7.0 · Updated December 21, 2026</p>
  </div>
  <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 25h9l6-11 9 22 7-14h11"/></svg></div>
  <nav class="account-nav" aria-label="Account navigation">
