@@ -2,10 +2,11 @@
 File Name     : README.md
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Repository overview, development conventions, project index, and deployment guidance.
-Revision      : 1.1.3
+Revision      : 1.1.4
 Created Date  : 2025-02-14
-Modified Date : 2026-12-16
+Modified Date : 2026-12-21
 Changelog     :
+  Rev 1.1.4 - Generate tag shortcuts and project lists for GitHub visitors.
   Rev 1.1.3 - Correct the Computer Heartbeat Dashboard README link.
   Rev 1.1.2 - List the NATO Phonetic Alphabet Converter.
   Rev 1.1.1 - Preserve new-tab links in generated project tables.
@@ -95,6 +96,24 @@ Browse the projects by purpose. The source links open folders in this repository
 The [repository-wide TODO list](ALL-TODOS.md) collects the TODO files kept in each project folder. The [deployment safety TODO](DEPLOYMENT-SAFETY-TODO.md) retains Hostinger follow-ups from the former `quiz-web-interactive` folder.
 
 [Games and interactive projects](#games-and-interactive-projects) · [Personal and group trackers](#personal-and-group-trackers) · [Tools and dashboards](#tools-and-dashboards) · [External services](#external-services)
+
+<!-- BEGIN GENERATED README tags -->
+**Browse by tag:** [Multiplayer](#multiplayer-projects) · [Youth Group](#youth-group-projects)
+
+#### Multiplayer projects
+
+- [Classic Quiz](quiz-classic/)
+- [Game Buzzer](game-buzzer/)
+- [Jeopardy Quiz](quiz-jeopardy/)
+- [Khootish Multiplayer Quiz](khootish/)
+- [Super Tic-Tac-Toe](super-tic-tac-toe/)
+
+#### Youth Group projects
+
+- [Classic Quiz](quiz-classic/)
+- [Jeopardy Quiz](quiz-jeopardy/)
+- [Live Game Scoreboard](scoreboard/)
+<!-- END GENERATED README tags -->
 
 ### Games and interactive projects
 
