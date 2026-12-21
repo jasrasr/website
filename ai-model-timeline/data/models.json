@@ -2497,6 +2497,30 @@
       "date_precision": "day",
       "source_scope": "model_announcement",
       "category": "multimodal"
+    },
+    {
+      "id": "m218",
+      "platform": "Mistral",
+      "model": "Mistral 5 Nano",
+      "release_date": "2026-12-17",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://mistral.ai/news/mistral-5/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "open_weight"
+    },
+    {
+      "id": "m219",
+      "platform": "Mistral",
+      "model": "Mistral 5 Flash",
+      "release_date": "2026-12-17",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://mistral.ai/news/mistral-5/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "open_weight"
     }
   ],
   "quality_note": "Initial canonical dataset: sourced model inventory, not independent primary-page verification of every exact historical date. Do not silently elevate month precision to day precision.",
