@@ -27,7 +27,10 @@ for(const [mode,arr,label] of [
  assert(new Set(quarters).size>1,mode+' must size quarter panels independently');
  console.log('PASS '+mode+' '+oldW+' => '+w+' pixels wide; '+pillWidths.length+' individually-sized capsules');
 }
-const archived=JSON.parse(read('data/view-manifest.json'));
-for(const [mode,meta] of Object.entries(archived.views)){
- assert.equal(render(mode==='compact'?all:require('../assets/js/render-variants.js').highlights(all,JSON.parse(read('data/highlights.json'))),{mode,version:'2.7.0'}),read(meta.archive),'Legacy archive must remain reproducible without logos/layout changes');
+// Check historical releases at their own version, not the new latest manifest.
+// This must still work after a new layout version has been published.
+const curated=require('../assets/js/render-variants.js').highlights(all,JSON.parse(read('data/highlights.json')));
+for(const [mode,items] of [['compact',all],['highlights',curated]]){
+ const file=''+mode+'/archive/v2.7.0/ai-model-timeline-'+mode+'-v2.7.0-2026-12-21.svg';
+ assert.equal(render(items,{mode,version:'2.7.0'}),read(file),'Historical '+mode+' SVG must remain reproducible');
 }
