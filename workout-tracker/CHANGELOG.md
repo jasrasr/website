@@ -2,12 +2,17 @@
 File Name: CHANGELOG.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: Cumulative release history for private Workout Tracker.
-Revision: 2.6.0
+Revision: 2.7.1
 Created Date: 2026-10-21
-Modified Date: 2026-12-18
+Modified Date: 2026-12-21
 Changelog: 2.6.0 - Optional provider AI authorization. 2.5.0 - Offline queue and shell; isolated synthetic demo. 2.4.0 - Dashboard layout, recap, body measurement and CSV preview. 2.3.0 - Add private rotation and adaptive coach. 2.2.0 - Persistent gym visit lifecycle. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Record all-exercise duration graph and accurate overall minutes totals. 1.9.0 - Document date-axis density and unclipped mobile plot markers. 1.8.0 - Document v1.8.1 AI request quotas and private configuration filename denial. 1.7.0 - Record v1.8.0 precise duration and dual-session/cumulative charts. 1.6.0 - Record v1.7.0 photo attachments, account links, and remembered login. 1.5.0 - Record v1.6.0 attendance dates, weekend-excluded percentages, and streaks. 1.4.1 - Document optional heart-rate BPM field and local parser in v1.5.1. 1.4.0 - Document v1.5.0 authenticated photos, workout details and ZIP backups. 1.3.0 - Document v1.4.0 calories, custom numeric metrics and per-set strength logging. 1.2.2 - Document workout-specific fields and iPhone-safe date/time layout in v1.3.2. 1.2.1 - Document v1.3.1 Edit button DOMException repair and regression. 1.2.0 - Document v1.3.0 non-destructive edits, tags, incline and regression coverage. 1.1.0 - Document v1.2.0 AI fallback, prepared screenshots and secrets convention. 1.0.0 - Initial release history including v1.0.0 and v1.1.0.
 -->
 # Workout Tracker changelog
+
+## v2.7.1 — 2026-12-21 (mobile section visibility patch)
+- Restore the selected History and Membership panels after the mobile section reorganization by clearing hidden state from the active panel and its ancestor containers.
+- Preserve the existing per-account API/data wiring; this is a presentation-layer patch and does not migrate, delete, or rewrite workout or membership data.
+- Validation: merged PR #262 behavior retained; release revision and documentation updated for the focused 2.7.1 patch.
 
 See the [implementation plan](IMPLEMENTATION-PLAN.md) for the canonical A–G milestone roadmap and acceptance gates. Merge status records repository integration, not confirmed production deployment. Earlier proposed headings are historical development checkpoints consolidated in their respective merged PRs.
 
