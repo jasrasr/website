@@ -2737,3 +2737,5 @@ fedf2bfe0daf938c617e04e7bca468c87c5472d7,2026-12-21T07:46:00-05:00,commit,Bump W
 9617fde7d30bae2296b77db77b8773af4ae49375,2026-12-21T07:46:01-05:00,commit,Bump Workout Tracker to 2.7.1 and document mobile visibility fix,1,7,2,0,workout-tracker
 ce723e5841eb3cfcf58627a369edd81639deadb5,2026-12-21T07:46:02-05:00,commit,Bump Workout Tracker to 2.7.1 and document mobile visibility fix,1,3,3,0,workout-tracker
 a9e20849c41b80f51b056e0740e98fc63416540c,2026-12-21T07:47:18-05:00,merge,Merge pull request #263 from jasrasr/fix/workout-tracker-2.7.1-history-membership,3,13,8,0,workout-tracker
+d3f6276918c0fb70292c0a78e51e2cabbb7b5e5e,2026-12-21T08:24:48-05:00,commit,Add tag browsing to the project catalogue,10,173,40,0,(root) | .github | game-buzzer | khootish | projects | quiz-classic | quiz-jeopardy | scoreboard | super-tic-tac-toe
+ef685f1e158324a7bd55a54693edafbd25886559,2026-12-21T15:38:36-05:00,merge,Merge pull request #265 from jasrasr/feature/project-catalogue-tags,10,173,40,0,(root) | .github | game-buzzer | khootish | projects | quiz-classic | quiz-jeopardy | scoreboard | super-tic-tac-toe
