@@ -2725,3 +2725,4 @@ da226ac6efa4cf84821916791e11a608d5b49433,2026-12-20T00:25:42-05:00,commit,Share 
 f2f16df8cc72a97ec2eac4e30dae55fdf5ff3242,2026-12-20T00:27:06-05:00,merge,Merge pull request #256 from jasrasr/refactor/ball-2-shared-runtime,20,318,97,0,ball-2
 df33184013a596d896efb3fc89168f362958c696,2026-12-20T18:59:53-05:00,commit,Add explicit Demo and Live options to Ball 2 launcher,7,26,7,0,ball-2
 3b4e961c296ad2a3a8d03b30a30df244f6e63fab,2026-12-20T23:51:05-05:00,merge,Merge pull request #257 from jasrasr/feature/ball-2-demo-launch,7,26,7,0,ball-2
+ffb9ba44c12d415bddcf93d0331181f0e9495b30,2026-12-21T06:02:14-05:00,commit,Add Mistral 5 Nano and Flash releases to AI Model Timeline (#258),29,2662,41,9,.github | ai-model-timeline
