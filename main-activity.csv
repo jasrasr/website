@@ -1754,3 +1754,4 @@ eb8ca319f8886ac7e831a013c870fa74ef161726,2026-12-19T20:43:15-05:00,commit,Add Z.
 f2f16df8cc72a97ec2eac4e30dae55fdf5ff3242,2026-12-20T00:27:06-05:00,merge,Merge pull request #256 from jasrasr/refactor/ball-2-shared-runtime,20,318,97,0,ball-2
 3b4e961c296ad2a3a8d03b30a30df244f6e63fab,2026-12-20T23:51:05-05:00,merge,Merge pull request #257 from jasrasr/feature/ball-2-demo-launch,7,26,7,0,ball-2
 ffb9ba44c12d415bddcf93d0331181f0e9495b30,2026-12-21T06:02:14-05:00,commit,Add Mistral 5 Nano and Flash releases to AI Model Timeline (#258),29,2662,41,9,.github | ai-model-timeline
+48e4048646876b22d2971d18b5b82833e7798432,2026-12-21T06:14:54-05:00,commit,Use content-sized capsules and independently packed quarters in all derived AI timeline images (#259),76,326,115,32,.github | ai-model-timeline
