@@ -1,5 +1,13 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.8.0] — 2026-12-21 (project-only; graphic unchanged)
+
+**Why:** Fix uniform capsule and quarter widths in derived timeline images
+
+**Changes:** Use measured per-entry capsule width and quarter-specific packing for compact, highlights, by-year and by-provider SVG/PNG, shrinking image widths without altering the full reference or prior archives.
+
+**Graphic:** Reused `archive/v2.7.0/ai-model-timeline-v2.7.0-2026-12-21.svg`; no new graphic generated
+
 ## [2.7.0] — 2026-12-21 (graphic release)
 
 **Why:** Add Mistral 5 Nano and Flash model launches
