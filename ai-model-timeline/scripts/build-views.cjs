@@ -26,7 +26,8 @@ for(const [mode,events] of Object.entries(outputs)){
  const current=manifest.views[mode],currentSource=file(current.latest);
  const expectedOld=fs.existsSync(currentSource)?fs.readFileSync(currentSource,'utf8'):null;
  if(expectedOld===null)throw Error('Missing '+current.latest);
- const candidate=render(events,{mode,version:current.version});
+ const previewVersion=/^(?:[3-9]|[1-9][0-9])\.|^2\.(?:[89]|[1-9][0-9])\./.test(version)&&!(/^(?:[3-9]|[1-9][0-9])\.|^2\.(?:[89]|[1-9][0-9])\./.test(current.version))?version:current.version;
+ const candidate=render(events,{mode,version:previewVersion});
  const different=(write&&process.argv.includes('--force-variants'))||candidate!==expectedOld;
  if(different&&!write)throw Error(mode+' latest SVG stale: run node scripts/build-views.cjs --write');
  let active=current,svg=expectedOld;
