@@ -1,0 +1,4 @@
+[submodule "jeremy"]
+	path = jeremy
+	url = https://github.com/jasrasr/jeremy.git
+	branch = main
