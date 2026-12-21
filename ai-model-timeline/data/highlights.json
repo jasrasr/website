@@ -46,7 +46,8 @@
     "m207",
     "m213",
     "m216",
-    "m217"
+    "m217",
+    "m219"
   ],
   "milestone_ids": [
     "genie-4",
@@ -117,6 +118,7 @@
     "m207": "Z.ai's documented major GLM release representing the frontier coding/reasoning lineage.",
     "m213": "Z.ai's documented major GLM release representing the frontier coding/reasoning lineage.",
     "m216": "Z.ai's documented major GLM release representing the frontier coding/reasoning lineage.",
-    "m217": "Meta's open-weight local 30B multimodal coding/agent model announced 2026-12-18."
+    "m217": "Meta's open-weight local 30B multimodal coding/agent model announced 2026-12-18.",
+    "m219": "Mistral 5 Flash: major open-weight agentic/coding launch of the Mistral 5 family (422B total, 24.1B active), announced 2026-12-17."
   }
 }
