@@ -1,0 +1,39 @@
+name: Publish Adaptive Timeline Layouts (branch)
+on:
+  push:
+    branches:
+      - fix/ai-timeline-variable-width-capsules
+    paths:
+      - 'ai-model-timeline/.publish-adaptive'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --prefix ai-model-timeline
+      - name: Publish independently sized quarter and capsule layouts
+        run: node ai-model-timeline/scripts/new-release.cjs --version 2.8.0 --date 2026-12-21 --reason "Fix uniform capsule and quarter widths in derived timeline images" --changes "Use measured per-entry capsule width and quarter-specific packing for compact, highlights, by-year and by-provider SVG/PNG, shrinking image widths without altering the full reference or prior archives."
+      - run: node ai-model-timeline/scripts/validate.cjs
+      - run: node ai-model-timeline/scripts/test-permalinks.cjs
+      - run: node ai-model-timeline/scripts/test-platform-filters.cjs
+      - run: node ai-model-timeline/scripts/test-variants.cjs
+      - run: node ai-model-timeline/scripts/test-slices.cjs
+      - run: node ai-model-timeline/scripts/build-views.cjs
+      - run: node ai-model-timeline/scripts/build-slices.cjs
+      - run: node ai-model-timeline/scripts/test-adaptive-layout.cjs
+      - name: Commit only if all tests pass
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai-model-timeline/
+          git diff --cached --quiet && { echo "No generated images"; exit 1; }
+          git commit -m "Publish v2.8.0 adaptive year and provider timeline images"
+          git push origin HEAD:fix/ai-timeline-variable-width-capsules

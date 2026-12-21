@@ -19,6 +19,7 @@ jobs:
       - run: node ai-model-timeline/scripts/validate.cjs
       - run: node ai-model-timeline/scripts/test-permalinks.cjs
       - run: node ai-model-timeline/scripts/test-variants.cjs
+      - run: node ai-model-timeline/scripts/test-adaptive-layout.cjs
       - run: node ai-model-timeline/scripts/build-views.cjs
       - run: node ai-model-timeline/scripts/build-slices.cjs
       - run: node ai-model-timeline/scripts/test-slices.cjs

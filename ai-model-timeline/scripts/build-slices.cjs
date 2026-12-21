@@ -22,7 +22,9 @@ const prior=new Map(manifest.slices.map(x=>[x.kind+'/'+x.slug,x]));
 const result=[];let changed=false;
 for(const scope of scopes){
  const {kind,value,items}=scope,key=kind+'/'+scope.slug,old=prior.get(key),mode=kind;
- const candidate=render(items,{mode,label:value,version:old?.version||version});
+ const oldVersion=old?.version||version;
+ const previewVersion=/^(?:[3-9]|[1-9][0-9])\.|^2\.(?:[89]|[1-9][0-9])\./.test(version)&&!(/^(?:[3-9]|[1-9][0-9])\.|^2\.(?:[89]|[1-9][0-9])\./.test(oldVersion))?version:oldVersion;
+ const candidate=render(items,{mode,label:value,version:previewVersion});
  const before=old&&fs.existsSync(path.join(root,old.latest))?fs.readFileSync(path.join(root,old.latest),'utf8'):null;
  const different=candidate!==before;
  if(different&&!write)throw Error('Stale image '+key+'; run build-slices.cjs --write');
