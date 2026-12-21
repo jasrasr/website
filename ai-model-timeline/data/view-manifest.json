@@ -1,31 +1,31 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-19",
-  "version": "2.5.0",
+  "generated": "2026-12-21",
+  "version": "2.7.0",
   "source_model_count": 217,
   "source_milestone_count": 13,
   "views": {
     "compact": {
-      "version": "2.5.0",
-      "date": "2026-12-19",
-      "models": 217,
+      "version": "2.7.0",
+      "date": "2026-12-21",
+      "models": 219,
       "milestones": 13,
       "width": 3110,
       "height": 3434,
-      "archive": "compact/archive/v2.5.0/ai-model-timeline-compact-v2.5.0-2026-12-19.svg",
-      "archive_png": "compact/archive/v2.5.0/ai-model-timeline-compact-v2.5.0-2026-12-19.png",
+      "archive": "compact/archive/v2.7.0/ai-model-timeline-compact-v2.7.0-2026-12-21.svg",
+      "archive_png": "compact/archive/v2.7.0/ai-model-timeline-compact-v2.7.0-2026-12-21.png",
       "latest": "compact/latest.svg",
       "latest_png": "compact/latest.png"
     },
     "highlights": {
-      "version": "2.5.0",
-      "date": "2026-12-19",
-      "models": 45,
+      "version": "2.7.0",
+      "date": "2026-12-21",
+      "models": 46,
       "milestones": 11,
       "width": 2190,
       "height": 2646,
-      "archive": "highlights/archive/v2.5.0/ai-model-timeline-highlights-v2.5.0-2026-12-19.svg",
-      "archive_png": "highlights/archive/v2.5.0/ai-model-timeline-highlights-v2.5.0-2026-12-19.png",
+      "archive": "highlights/archive/v2.7.0/ai-model-timeline-highlights-v2.7.0-2026-12-21.svg",
+      "archive_png": "highlights/archive/v2.7.0/ai-model-timeline-highlights-v2.7.0-2026-12-21.png",
       "latest": "highlights/latest.svg",
       "latest_png": "highlights/latest.png"
     }

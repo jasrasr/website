@@ -1,5 +1,13 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.7.0] — 2026-12-21 (graphic release)
+
+**Why:** Add Mistral 5 Nano and Flash model launches
+
+**Changes:** Add two distinct December 17 2026 Mistral 5 open-weight models with official source links; refresh full, compact, highlights, per-year and per-provider images.
+
+**Graphic:** New archive `archive/v2.7.0/ai-model-timeline-v2.7.0-2026-12-21.svg`
+
 ## [2.6.0] — 2026-12-19 (project-only; graphic unchanged)
 
 **Why:** Introduce per-year and per-provider image exports
