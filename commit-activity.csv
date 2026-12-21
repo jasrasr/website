@@ -2731,3 +2731,5 @@ aecd6c0eb0bc6ed294ba059780b8d6d6e3ddce6a,2026-12-21T06:18:38-05:00,commit,Move B
 83eed36ace45f3a5dcefd0d9005dbc5869d89f30,2026-12-21T06:21:01-05:00,merge,Merge pull request #260 from jasrasr/remove-ball-2,29,0,1757,2,ball-2
 bc531532244be44c359062657795dd90b47b302a,2026-12-21T06:55:38-05:00,commit,Bump workout tracker revision and bust cached section controller,1,2,2,0,workout-tracker
 3f2768fbc1bc5c1c9c6bd1f471186258e80b9ebc,2026-12-21T07:02:16-05:00,merge,Merge pull request #261 from jasrasr/fix/workout-revision-cache-bust,1,2,2,0,workout-tracker
+0bbb6f8e32d98debefe32b20f85421d195f9f8d4,2026-12-21T07:13:01-05:00,commit,Unhide active workout panel ancestors on mobile,1,1,1,0,workout-tracker
+5bcdf06691da047109f88975fbc0eb69fe5a254c,2026-12-21T07:23:03-05:00,merge,Merge pull request #262 from jasrasr/fix/workout-mobile-panel-ancestors,1,1,1,0,workout-tracker
