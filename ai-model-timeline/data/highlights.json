@@ -47,7 +47,9 @@
     "m213",
     "m216",
     "m217",
-    "m219"
+    "m219",
+    "m230",
+    "m231"
   ],
   "milestone_ids": [
     "genie-4",
@@ -119,6 +121,8 @@
     "m213": "Z.ai's documented major GLM release representing the frontier coding/reasoning lineage.",
     "m216": "Z.ai's documented major GLM release representing the frontier coding/reasoning lineage.",
     "m217": "Meta's open-weight local 30B multimodal coding/agent model announced 2026-12-18.",
-    "m219": "Mistral 5 Flash: major open-weight agentic/coding launch of the Mistral 5 family (422B total, 24.1B active), announced 2026-12-17."
+    "m219": "Mistral 5 Flash: major open-weight agentic/coding launch of the Mistral 5 family (422B total, 24.1B active), announced 2026-12-17.",
+    "m230": "Claude Opus 5.6: major new named family release documented by Anthropic on 2026-12-21.",
+    "m231": "Claude Sonnet 5.6: major new named family release documented by Anthropic on 2026-12-21."
   }
 }

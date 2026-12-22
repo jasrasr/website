@@ -17,7 +17,9 @@ const all=entries(data.models,milestones.milestones),curated=highlights(all,sele
 if(all.length!==data.models.length+milestones.milestones.length)throw Error('Combined event count mismatch');
 if(!manifest.views?.compact||!manifest.views?.highlights)throw Error('View manifest missing');
 const outputs={compact:all,highlights:curated};
-let changed=false;
+let changed=manifest.source_model_count!==data.models.length||manifest.source_milestone_count!==milestones.milestones.length;
+if(changed&&!write)throw Error('Source count metadata mismatch: run node scripts/build-views.cjs --write');
+if(write){manifest.source_model_count=data.models.length;manifest.source_milestone_count=milestones.milestones.length;}
 function png(svg){
  const {Resvg}=require('@resvg/resvg-js');
  return new Resvg(svg,{fitTo:{mode:'original'}}).render().asPng();

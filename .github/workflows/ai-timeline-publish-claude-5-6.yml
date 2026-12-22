@@ -1,0 +1,39 @@
+name: Publish Claude 5.6 Timeline Update (branch)
+on:
+  push:
+    branches:
+      - ai-model-timeline/claude-5-6
+    paths:
+      - 'ai-model-timeline/.publish-claude-5-6'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --prefix ai-model-timeline
+      - name: Release Claude 5.6 models and synchronize timeline images
+        run: node ai-model-timeline/scripts/new-release.cjs --version 2.9.0 --date 2026-12-21 --reason "Add Claude Opus 5.6 and Sonnet 5.6" --changes "Add two officially announced Claude models dated December 21, 2026; synchronize images with the 231-model canonical dataset and 14 platform milestones, including pending additions from PR 266; fix derived-view counts."
+      - run: node ai-model-timeline/scripts/validate.cjs
+      - run: node ai-model-timeline/scripts/test-permalinks.cjs
+      - run: node ai-model-timeline/scripts/test-platform-filters.cjs
+      - run: node ai-model-timeline/scripts/test-variants.cjs
+      - run: node ai-model-timeline/scripts/test-slices.cjs
+      - run: node ai-model-timeline/scripts/build-views.cjs
+      - run: node ai-model-timeline/scripts/build-slices.cjs
+      - name: Commit image archives and manifests after checks
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai-model-timeline/
+          git diff --cached --quiet && { echo "No generated changes"; exit 1; }
+          git commit -m "Publish AI timeline 2.9.0 for Claude Opus 5.6 and Sonnet 5.6"
+          git push origin HEAD:ai-model-timeline/claude-5-6
