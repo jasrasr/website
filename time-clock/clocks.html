@@ -1,0 +1,181 @@
+<!--
+    Filename   : clocks.html
+    Revision   : 1.0.0
+    Description: Clock portal: list kiosks, name them, see where they connect from and send screen messages
+    Author     : Jason Lamb (with help from Claude Code CLI)
+    Created    : 2026-12-22
+    Modified   : 2026-12-22
+    Changelog  :
+    1.0.0  initial release
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Clocks — Time Clock</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Open Sans', Calibri, 'Segoe UI', sans-serif; background: #fff; color: #000; padding: 32px 16px; }
+        main { max-width: 820px; margin: 0 auto; }
+        h1, h2 { font-family: 'Century Gothic', Futura, 'Segoe UI', sans-serif; font-weight: 400;
+            text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.1; }
+        h1 { font-size: 26px; color: #CB2C30; margin-bottom: 8px; }
+        h2 { font-size: 17px; }
+        a { color: #CB2C30; }
+        input, select, button { font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 4px; border: 1px solid #707372; background: #fff; max-width: 100%; }
+        button { cursor: pointer; font-weight: 700; }
+        button.primary { background: #CB2C30; border-color: #CB2C30; color: #fff; }
+        .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .row .grow { flex: 1; min-width: 180px; }
+        .card { border: 1px solid rgba(112,115,114,0.3); border-radius: 6px; padding: 16px; margin-top: 14px; }
+        .head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+        .state { font-size: 13px; font-weight: 700; color: #707372; }
+        .state.online { color: #000; }
+        .state.offline { color: #CB2C30; }
+        .info { font-size: 13px; color: #707372; margin-top: 6px; overflow-wrap: anywhere; }
+        #status { margin-top: 12px; min-height: 20px; font-size: 14px; color: #CB2C30; }
+        #portal { display: none; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Clocks</h1>
+    <p><a href="admin.html">Back to alerts admin</a></p>
+
+    <form id="login" class="row">
+        <input type="password" id="key" class="grow" placeholder="Clock portal admin key" autocomplete="current-password" required>
+        <button class="primary">Unlock</button>
+    </form>
+    <div id="status"></div>
+
+    <section id="portal">
+        <div class="card">
+            <h2>Message all clocks</h2>
+            <div class="row">
+                <input id="all-message" class="grow" maxlength="200" placeholder="Message to every clock">
+                <button id="all-send" class="primary">Send to all</button>
+                <button id="all-identify">Identify all</button>
+                <select id="duration" aria-label="How long messages stay on screen">
+                    <option value="60">Show 1 minute</option>
+                    <option value="300">Show 5 minutes</option>
+                    <option value="900">Show 15 minutes</option>
+                    <option value="3600">Show 1 hour</option>
+                </select>
+            </div>
+        </div>
+        <div id="list"></div>
+    </section>
+</main>
+
+<script>
+    const $ = id => document.getElementById(id);
+    let key = sessionStorage.getItem('tc_clock_key') || '';
+    let timer = null;
+
+    function el(tag, props = {}, ...children) {
+        const node = Object.assign(document.createElement(tag), props);
+        node.append(...children);
+        return node;
+    }
+
+    async function api(action, body) {
+        const res = await fetch(`clocks.php?action=${action}&_=${Date.now()}`, {
+            method: body ? 'POST' : 'GET',
+            headers: { 'X-Clock-Key': key, 'Content-Type': 'application/json' },
+            body: body ? JSON.stringify(body) : undefined
+        });
+        const data = await res.json();
+        if (!res.ok) throw Object.assign(new Error(data.error || res.status), { status: res.status });
+        return data;
+    }
+
+    async function run(action, body) {
+        try {
+            await api(action, body);
+            $('status').textContent = '';
+            await load(true);
+        } catch (err) {
+            $('status').textContent = err.message;
+        }
+    }
+
+    function ago(seconds) {
+        if (seconds < 90) return `${seconds} seconds ago`;
+        if (seconds < 5400) return `${Math.round(seconds / 60)} minutes ago`;
+        if (seconds < 172800) return `${Math.round(seconds / 3600)} hours ago`;
+        return `${Math.round(seconds / 86400)} days ago`;
+    }
+
+    function card(c) {
+        const name     = el('input', { className: 'grow', value: c.name, placeholder: 'Name (e.g. Front lobby)', maxLength: 60 });
+        const location = el('input', { className: 'grow', value: c.location, placeholder: 'Location (building, room, wall)', maxLength: 120 });
+        const message  = el('input', { className: 'grow', placeholder: 'Message to this clock', maxLength: 200 });
+        const send = identify => run('send', { id: c.id, identify, message: message.value, duration: $('duration').value });
+
+        const info = [
+            c.host && `Host: ${c.host}`,
+            c.localIp && `LAN IP: ${c.localIp}`,
+            `Public IP: ${c.publicIp}`,
+            c.screen && `Screen: ${c.screen}`,
+            `Last seen: ${new Date(c.lastSeen * 1000).toLocaleString()} (${ago(c.age)})`
+        ].filter(Boolean).join('  ·  ');
+
+        const node = el('div', { className: 'card' },
+            el('div', { className: 'head' },
+                el('h2', { textContent: `${c.name || 'Unnamed'} · ${c.id}` }),
+                el('span', { className: `state ${c.online ? 'online' : 'offline'}`, textContent: c.online ? '● Online' : '○ Offline' })),
+            el('div', { className: 'info', textContent: info }),
+            el('div', { className: 'info', textContent: c.agent }),
+            el('div', { className: 'row' }, name, location,
+                el('button', { textContent: 'Save', onclick: () => run('rename', { id: c.id, name: name.value, location: location.value }) })),
+            el('div', { className: 'row' }, message,
+                el('button', { className: 'primary', textContent: 'Send', onclick: () => send(false) }),
+                el('button', { textContent: 'Identify', onclick: () => send(true) }),
+                el('button', { textContent: 'Clear', onclick: () => run('clear', { id: c.id }) }),
+                el('button', { textContent: 'Remove', onclick: () => confirm(`Remove ${c.name || c.id}? A running clock will reappear unnamed.`) && run('remove', { id: c.id }) })));
+
+        if (c.message) {
+            node.append(el('div', {
+                className: 'info',
+                textContent: `Active ${c.message.identify ? 'identify' : 'message: ' + c.message.text} — ` +
+                    (c.message.shownAt ? 'confirmed on screen' : 'waiting for the clock to pick it up')
+            }));
+        }
+        return node;
+    }
+
+    // force = redraw even while someone is typing in the list
+    async function load(force) {
+        const data = await api('list');
+        if (!force && $('list').contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
+        if (!force && [...$('list').querySelectorAll('input')].some(i => i.value !== i.defaultValue)) return;
+        const clocks = data.clocks.sort((a, b) => (a.name || '~' + a.id).localeCompare(b.name || '~' + b.id));
+        $('list').replaceChildren(...(clocks.length
+            ? clocks.map(c => { const n = card(c); n.querySelectorAll('input').forEach(i => i.defaultValue = i.value); return n; })
+            : [el('p', { className: 'info', textContent: 'No clocks have reported in yet. Reload each clock once.' })]));
+    }
+
+    async function unlock() {
+        try {
+            await load(true);
+            sessionStorage.setItem('tc_clock_key', key);
+            $('login').style.display = 'none';
+            $('portal').style.display = 'block';
+            $('status').textContent = '';
+            clearInterval(timer);
+            timer = setInterval(() => load(false).catch(err => $('status').textContent = err.message), 10000);
+        } catch (err) {
+            if (err.status === 401) sessionStorage.removeItem('tc_clock_key');
+            $('status').textContent = err.message;
+        }
+    }
+
+    $('login').onsubmit = e => { e.preventDefault(); key = $('key').value; unlock(); };
+    $('all-send').onclick = () => run('send', { id: 'all', message: $('all-message').value, duration: $('duration').value });
+    $('all-identify').onclick = () => run('send', { id: 'all', identify: true, duration: $('duration').value });
+    if (key) unlock();
+</script>
+</body>
+</html>

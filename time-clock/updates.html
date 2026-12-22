@@ -1,15 +1,16 @@
 <!--
     Filename   : updates.html
-    Revision   : 1.3.0
+    Revision   : 1.4.0
     Description: Revision history for all time-clock files
     Author     : Jason Lamb (with help from Claude Code CLI)
     Created    : 2026-05-22
-    Modified   : 2026-05-23
+    Modified   : 2026-12-22
     Changelog  :
     1.0.0  initial release
     1.1.0  add planned features / future phases section
     1.2.0  update current versions and changelogs for weather advisory demo release
     1.3.0  update changelogs for NWS real-data integration (admin 2.6, set-alarm 1.4, PS 1.1)
+    1.4.0  add clock ID and portal revisions (index 1.8, admin 2.7, clocks 1.0)
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -163,7 +164,7 @@
     <div class="file-card">
         <div class="file-card-header">
             <span class="file-name">index.html</span>
-            <span class="current-rev">Current: v1.7.0</span>
+            <span class="current-rev">Current: v1.8.0</span>
         </div>
         <p class="file-desc">Main kiosk display — time, date, weather, alerts marquee, NWS overlay, fire alarm overlay, weather advisory demo overlay.</p>
         <table>
@@ -171,7 +172,8 @@
                 <tr><th>Rev</th><th>Notes</th></tr>
             </thead>
             <tbody>
-                <tr class="rev-latest"><td class="rev-num">1.7.0</td><td class="rev-note">Add countdown timer and expiry time to weather advisory demo overlay</td></tr>
+                <tr class="rev-latest"><td class="rev-num">1.8.0</td><td class="rev-note">Unique clock ID, portal heartbeat and on-screen messages (new Clocks portal: clocks.html, clocks.php, clocks.js 1.0.0)</td></tr>
+                <tr><td class="rev-num">1.7.0</td><td class="rev-note">Add countdown timer and expiry time to weather advisory demo overlay</td></tr>
                 <tr><td class="rev-num">1.6.0</td><td class="rev-note">Fix NWS overlay to use TV broadcast colors per event type; add weather advisory demo overlay</td></tr>
                 <tr><td class="rev-num">1.5.0</td><td class="rev-note">Add active shooter/lockdown overlay; polls active-shooter.json every 5 seconds</td></tr>
                 <tr><td class="rev-num">1.4.0</td><td class="rev-note">Add fire alarm overlay; polls fire-alarm.json every 5 seconds</td></tr>
@@ -188,7 +190,7 @@
     <div class="file-card">
         <div class="file-card-header">
             <span class="file-name">admin.html</span>
-            <span class="current-rev">Current: v2.6.0</span>
+            <span class="current-rev">Current: v2.7.0</span>
         </div>
         <p class="file-desc">Alerts admin panel — PIN-gated, reads/writes alerts.json via save-alerts.php; fire alarm controls; weather advisory demo.</p>
         <table>
@@ -196,7 +198,8 @@
                 <tr><th>Rev</th><th>Notes</th></tr>
             </thead>
             <tbody>
-                <tr class="rev-latest"><td class="rev-num">2.6.0</td><td class="rev-note">Add event/headline input fields to weather demo; send to set-alarm.php on activate</td></tr>
+                <tr class="rev-latest"><td class="rev-num">2.7.0</td><td class="rev-note">Link to the Clocks portal; View Clock no longer registers as a clock</td></tr>
+                <tr><td class="rev-num">2.6.0</td><td class="rev-note">Add event/headline input fields to weather demo; send to set-alarm.php on activate</td></tr>
                 <tr><td class="rev-num">2.5.0</td><td class="rev-note">Add weather advisory demo section with 5-minute countdown</td></tr>
                 <tr><td class="rev-num">2.4.0</td><td class="rev-note">Add active shooter/lockdown section; refactor alarm functions to support multiple types</td></tr>
                 <tr><td class="rev-num">2.3.0</td><td class="rev-note">Show site file versions and deploy date alongside alerts rev/last saved</td></tr>

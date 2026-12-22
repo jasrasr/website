@@ -37,8 +37,10 @@ chromium --kiosk \
   --disable-session-crashed-bubble \
   --password-store=basic \
   --ozone-platform=wayland \
-  https://jasr.me/time-clock
+  "https://jasr.me/time-clock/#host=$(hostname)&ip=$(hostname -I | awk '{print $1}')"
 ```
+
+The `#host=...&ip=...` part labels this clock in the portal (`clocks.html`). It is read when Chromium starts, so reboot after an IP change. Existing Pis need this line updated by hand.
 
 Make executable: `sudo chmod +x /usr/local/bin/kiosk.sh`
 
