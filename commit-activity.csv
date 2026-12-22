@@ -2729,7 +2729,6 @@ ffb9ba44c12d415bddcf93d0331181f0e9495b30,2026-12-21T06:02:14-05:00,commit,Add Mi
 48e4048646876b22d2971d18b5b82833e7798432,2026-12-21T06:14:54-05:00,commit,Use content-sized capsules and independently packed quarters in all derived AI timeline images (#259),76,326,115,32,.github | ai-model-timeline
 aecd6c0eb0bc6ed294ba059780b8d6d6e3ddce6a,2026-12-21T06:18:38-05:00,commit,Move Ball 2 Games to standalone repository,29,0,1757,2,ball-2
 83eed36ace45f3a5dcefd0d9005dbc5869d89f30,2026-12-21T06:21:01-05:00,merge,Merge pull request #260 from jasrasr/remove-ball-2,29,0,1757,2,ball-2
-0daf07750c238f8d6551cdfa5233e122f0d2c91f,2026-12-21T06:43:07-05:00,commit,Convert Jeremy project to Git submodule,7,5,1058,0,(root) | jeremy
 bc531532244be44c359062657795dd90b47b302a,2026-12-21T06:55:38-05:00,commit,Bump workout tracker revision and bust cached section controller,1,2,2,0,workout-tracker
 3f2768fbc1bc5c1c9c6bd1f471186258e80b9ebc,2026-12-21T07:02:16-05:00,merge,Merge pull request #261 from jasrasr/fix/workout-revision-cache-bust,1,2,2,0,workout-tracker
 0bbb6f8e32d98debefe32b20f85421d195f9f8d4,2026-12-21T07:13:01-05:00,commit,Unhide active workout panel ancestors on mobile,1,1,1,0,workout-tracker
@@ -2738,7 +2737,14 @@ fedf2bfe0daf938c617e04e7bca468c87c5472d7,2026-12-21T07:46:00-05:00,commit,Bump W
 9617fde7d30bae2296b77db77b8773af4ae49375,2026-12-21T07:46:01-05:00,commit,Bump Workout Tracker to 2.7.1 and document mobile visibility fix,1,7,2,0,workout-tracker
 ce723e5841eb3cfcf58627a369edd81639deadb5,2026-12-21T07:46:02-05:00,commit,Bump Workout Tracker to 2.7.1 and document mobile visibility fix,1,3,3,0,workout-tracker
 a9e20849c41b80f51b056e0740e98fc63416540c,2026-12-21T07:47:18-05:00,merge,Merge pull request #263 from jasrasr/fix/workout-tracker-2.7.1-history-membership,3,13,8,0,workout-tracker
+352d181f5f100a979c3c3b4d2be0565903487ba4,2026-12-21T07:53:18-05:00,commit,Preserve active Workout Tracker tab across refresh,1,4,2,0,workout-tracker
+e58f7a5598cb2970b81ac466fe62fae116fdc5d3,2026-12-21T07:53:19-05:00,commit,Bump Workout Tracker revision to 2.7.2,1,2,2,0,workout-tracker
+f6828246f9253fd2a559d802b673a8f19682e4c1,2026-12-21T07:53:22-05:00,commit,Document active tab persistence in 2.7.2,1,6,1,0,workout-tracker
+6b7dd7b1095386f3927df712de018386fd729a28,2026-12-21T07:53:23-05:00,commit,Document Workout Tracker 2.7.2 navigation persistence,1,2,2,0,workout-tracker
+0daf07750c238f8d6551cdfa5233e122f0d2c91f,2026-12-21T06:43:07-05:00,commit,Convert Jeremy project to Git submodule,7,5,1058,0,(root) | jeremy
 d3f6276918c0fb70292c0a78e51e2cabbb7b5e5e,2026-12-21T08:24:48-05:00,commit,Add tag browsing to the project catalogue,10,173,40,0,(root) | .github | game-buzzer | khootish | projects | quiz-classic | quiz-jeopardy | scoreboard | super-tic-tac-toe
 ef685f1e158324a7bd55a54693edafbd25886559,2026-12-21T15:38:36-05:00,merge,Merge pull request #265 from jasrasr/feature/project-catalogue-tags,10,173,40,0,(root) | .github | game-buzzer | khootish | projects | quiz-classic | quiz-jeopardy | scoreboard | super-tic-tac-toe
 fcc64124272ae70dc2afa3b8146f5252fa09ef5a,2026-12-21T19:53:39-05:00,merge,Merge branch 'main' into test/jeremy-submodule,14,189,51,0,(root) | .github | game-buzzer | khootish | projects | quiz-classic | quiz-jeopardy | scoreboard | super-tic-tac-toe | workout-tracker
 a61bd4bd67ed2e59332127ec22a883a233816aeb,2026-12-21T19:53:54-05:00,merge,Merge pull request #267 from jasrasr/test/jeremy-submodule,7,5,1058,0,(root) | jeremy
+61400afcfd4b19e74b538f3724f23c6de34f1d31,2026-12-21T20:23:46-05:00,merge,Merge branch 'main' into fix/workout-tracker-persist-active-section,17,178,1098,0,(root) | .github | game-buzzer | jeremy | khootish | projects | quiz-classic | quiz-jeopardy | scoreboard | super-tic-tac-toe
+1e314e5f2778a27a9a0ec057bf77c4682f05aa3b,2026-12-21T20:23:56-05:00,merge,Merge pull request #264 from jasrasr/fix/workout-tracker-persist-active-section,4,14,7,0,workout-tracker
