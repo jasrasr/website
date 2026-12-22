@@ -2737,6 +2737,8 @@ fedf2bfe0daf938c617e04e7bca468c87c5472d7,2026-12-21T07:46:00-05:00,commit,Bump W
 9617fde7d30bae2296b77db77b8773af4ae49375,2026-12-21T07:46:01-05:00,commit,Bump Workout Tracker to 2.7.1 and document mobile visibility fix,1,7,2,0,workout-tracker
 ce723e5841eb3cfcf58627a369edd81639deadb5,2026-12-21T07:46:02-05:00,commit,Bump Workout Tracker to 2.7.1 and document mobile visibility fix,1,3,3,0,workout-tracker
 a9e20849c41b80f51b056e0740e98fc63416540c,2026-12-21T07:47:18-05:00,merge,Merge pull request #263 from jasrasr/fix/workout-tracker-2.7.1-history-membership,3,13,8,0,workout-tracker
+f2dc92b946037707ab445e1f341b4474c5a8e5d6,2026-12-22T09:25:37-05:00,commit,fs 1.12.1: record and show what triggered each pull,7,31,5,0,fs
+227e9a2186feed462d424fd3186490117b0a4019,2026-12-22T09:25:37-05:00,commit,ai-model-timeline: clearer view navigation and download link labels,4,12,12,0,ai-model-timeline
 6f6f4196f5004c9aa233eb4d36c2907f311ea10c,2026-12-21T15:38:36-05:00,commit,Add verified December models and October historical omissions,1,120,0,0,ai-model-timeline
 70183612dee65b4ec60113997365a58018a852b8,2026-12-21T15:38:41-05:00,commit,Record Anthropic research safeguards milestone,1,8,0,0,ai-model-timeline
 352d181f5f100a979c3c3b4d2be0565903487ba4,2026-12-21T07:53:18-05:00,commit,Preserve active Workout Tracker tab across refresh,1,4,2,0,workout-tracker
@@ -2764,3 +2766,5 @@ fa4ae48517648993a0e6dbfc0b7e556703f8623e,2026-12-22T00:04:19-05:00,commit,Update
 c53aadb500392aef88cb4bc2a5dee47f749e233c,2026-12-22T06:43:11-05:00,commit,testing editing from website/Jeremy 2,1,1,1,0,(root)
 f084e9f7077131017ece5654233e33fe91001e95,2026-12-22T07:16:42-05:00,commit,Update subproject commit reference in jeremy module,1,1,1,0,(root)
 f8064937a699934f2d01c28d931389fdf31652b2,2026-12-22T07:18:34-05:00,commit,Update subproject commit reference to latest version,1,1,1,0,(root)
+ccec76f94fc2089dfeafba434337fc8f5bd20a27,2026-12-22T09:25:38-05:00,merge,Merge remote-tracking branch 'origin/main' into feature/fs-pull-trigger,65,3153,1165,15,(root) | .github | ai-model-timeline | game-buzzer | jeremy | khootish | projects | quiz-classic | quiz-jeopardy | scoreboard | super-tic-tac-toe | workout-tracker
+1cc4cf67289bf2bf613b7cc3d60e260c479729a4,2026-12-22T09:28:59-05:00,merge,Merge pull request #269 from jasrasr/feature/fs-pull-trigger,11,43,17,0,ai-model-timeline | fs
