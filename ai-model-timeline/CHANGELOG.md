@@ -1,5 +1,13 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.9.0] — 2026-12-21 (graphic release)
+
+**Why:** Add Claude Opus 5.6 and Sonnet 5.6
+
+**Changes:** Add two officially announced Claude models dated December 21, 2026; synchronize images with the 231-model canonical dataset and 14 platform milestones, including pending additions from PR 266; fix derived-view counts.
+
+**Graphic:** New archive `archive/v2.9.0/ai-model-timeline-v2.9.0-2026-12-21.svg`
+
 ## [2.8.0] — 2026-12-21 (project-only; graphic unchanged)
 
 **Why:** Fix uniform capsule and quarter widths in derived timeline images

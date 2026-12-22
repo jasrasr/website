@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated": "2026-12-21",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "slices": [
     {
       "kind": "year",
@@ -52,31 +52,31 @@
       "kind": "year",
       "value": "2026",
       "slug": "2026",
-      "version": "2.8.0",
+      "version": "2.9.0",
       "date": "2026-12-21",
-      "models": 97,
-      "milestones": 13,
+      "models": 109,
+      "milestones": 14,
       "width": 2376,
-      "height": 1458,
+      "height": 1674,
       "latest": "slices/year/2026/latest.svg",
       "latest_png": "slices/year/2026/latest.png",
-      "archive": "slices/year/2026/archive/v2.8.0/ai-model-timeline-year-2026-v2.8.0-2026-12-21.svg",
-      "archive_png": "slices/year/2026/archive/v2.8.0/ai-model-timeline-year-2026-v2.8.0-2026-12-21.png"
+      "archive": "slices/year/2026/archive/v2.9.0/ai-model-timeline-year-2026-v2.9.0-2026-12-21.svg",
+      "archive_png": "slices/year/2026/archive/v2.9.0/ai-model-timeline-year-2026-v2.9.0-2026-12-21.png"
     },
     {
       "kind": "provider",
       "value": "Anthropic",
       "slug": "anthropic",
-      "version": "2.8.0",
+      "version": "2.9.0",
       "date": "2026-12-21",
-      "models": 27,
-      "milestones": 2,
+      "models": 29,
+      "milestones": 3,
       "width": 2219,
-      "height": 902,
+      "height": 956,
       "latest": "slices/provider/anthropic/latest.svg",
       "latest_png": "slices/provider/anthropic/latest.png",
-      "archive": "slices/provider/anthropic/archive/v2.8.0/ai-model-timeline-provider-anthropic-v2.8.0-2026-12-21.svg",
-      "archive_png": "slices/provider/anthropic/archive/v2.8.0/ai-model-timeline-provider-anthropic-v2.8.0-2026-12-21.png"
+      "archive": "slices/provider/anthropic/archive/v2.9.0/ai-model-timeline-provider-anthropic-v2.9.0-2026-12-21.svg",
+      "archive_png": "slices/provider/anthropic/archive/v2.9.0/ai-model-timeline-provider-anthropic-v2.9.0-2026-12-21.png"
     },
     {
       "kind": "provider",
@@ -97,16 +97,16 @@
       "kind": "provider",
       "value": "Google DeepMind",
       "slug": "google-deepmind",
-      "version": "2.8.0",
+      "version": "2.9.0",
       "date": "2026-12-21",
-      "models": 30,
+      "models": 33,
       "milestones": 1,
       "width": 1599,
-      "height": 1010,
+      "height": 1064,
       "latest": "slices/provider/google-deepmind/latest.svg",
       "latest_png": "slices/provider/google-deepmind/latest.png",
-      "archive": "slices/provider/google-deepmind/archive/v2.8.0/ai-model-timeline-provider-google-deepmind-v2.8.0-2026-12-21.svg",
-      "archive_png": "slices/provider/google-deepmind/archive/v2.8.0/ai-model-timeline-provider-google-deepmind-v2.8.0-2026-12-21.png"
+      "archive": "slices/provider/google-deepmind/archive/v2.9.0/ai-model-timeline-provider-google-deepmind-v2.9.0-2026-12-21.svg",
+      "archive_png": "slices/provider/google-deepmind/archive/v2.9.0/ai-model-timeline-provider-google-deepmind-v2.9.0-2026-12-21.png"
     },
     {
       "kind": "provider",
@@ -127,16 +127,16 @@
       "kind": "provider",
       "value": "Microsoft AI / MAI",
       "slug": "microsoft-ai-mai",
-      "version": "2.8.0",
+      "version": "2.9.0",
       "date": "2026-12-21",
-      "models": 16,
+      "models": 17,
       "milestones": 0,
       "width": 1423,
       "height": 614,
       "latest": "slices/provider/microsoft-ai-mai/latest.svg",
       "latest_png": "slices/provider/microsoft-ai-mai/latest.png",
-      "archive": "slices/provider/microsoft-ai-mai/archive/v2.8.0/ai-model-timeline-provider-microsoft-ai-mai-v2.8.0-2026-12-21.svg",
-      "archive_png": "slices/provider/microsoft-ai-mai/archive/v2.8.0/ai-model-timeline-provider-microsoft-ai-mai-v2.8.0-2026-12-21.png"
+      "archive": "slices/provider/microsoft-ai-mai/archive/v2.9.0/ai-model-timeline-provider-microsoft-ai-mai-v2.9.0-2026-12-21.svg",
+      "archive_png": "slices/provider/microsoft-ai-mai/archive/v2.9.0/ai-model-timeline-provider-microsoft-ai-mai-v2.9.0-2026-12-21.png"
     },
     {
       "kind": "provider",
@@ -172,16 +172,16 @@
       "kind": "provider",
       "value": "OpenAI",
       "slug": "openai",
-      "version": "2.8.0",
+      "version": "2.9.0",
       "date": "2026-12-21",
-      "models": 43,
+      "models": 49,
       "milestones": 6,
       "width": 1949,
-      "height": 1059,
+      "height": 1167,
       "latest": "slices/provider/openai/latest.svg",
       "latest_png": "slices/provider/openai/latest.png",
-      "archive": "slices/provider/openai/archive/v2.8.0/ai-model-timeline-provider-openai-v2.8.0-2026-12-21.svg",
-      "archive_png": "slices/provider/openai/archive/v2.8.0/ai-model-timeline-provider-openai-v2.8.0-2026-12-21.png"
+      "archive": "slices/provider/openai/archive/v2.9.0/ai-model-timeline-provider-openai-v2.9.0-2026-12-21.svg",
+      "archive_png": "slices/provider/openai/archive/v2.9.0/ai-model-timeline-provider-openai-v2.9.0-2026-12-21.png"
     },
     {
       "kind": "provider",

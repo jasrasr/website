@@ -3,11 +3,12 @@
     "File Name": "ai-model-timeline/project.json",
     "Author": "Jason Lamb (with help from ChatGPT)",
     "Description": "Project index metadata.",
-    "Revision": "1.0.0",
+    "Revision": "2.9.0",
     "Created Date": "2026-11-25",
-    "Modified Date": "2026-11-25",
+    "Modified Date": "2026-12-21",
     "Changelog": [
-      "Rev 1.0.0 - Register the project in the repository index."
+      "Rev 1.0.0 - Register the project in the repository index.",
+      "Rev 2.9.0 - Add Claude Opus 5.6 and Sonnet 5.6; synchronize published graphics."
     ]
   },
   "name": "AI Model Release Timeline",
