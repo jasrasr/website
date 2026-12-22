@@ -2752,3 +2752,11 @@ a61bd4bd67ed2e59332127ec22a883a233816aeb,2026-12-21T19:53:54-05:00,merge,Merge p
 1e314e5f2778a27a9a0ec057bf77c4682f05aa3b,2026-12-21T20:23:56-05:00,merge,Merge pull request #264 from jasrasr/fix/workout-tracker-persist-active-section,4,14,7,0,workout-tracker
 fde82cad3c2ad26f54f90e167b85c5c94922f7cc,2026-12-21T20:24:08-05:00,merge,Merge branch 'main' into ai-model-timeline/dec21-verified-models,21,192,1105,0,(root) | .github | game-buzzer | jeremy | khootish | projects | quiz-classic | quiz-jeopardy | scoreboard | super-tic-tac-toe | workout-tracker
 0c4c5bf3adb970da2d0086088a8fb2072dd67c27,2026-12-21T20:25:04-05:00,merge,Merge pull request #266 from jasrasr/ai-model-timeline/dec21-verified-models,2,128,0,0,ai-model-timeline
+db47b854cec0abfd66c90379c5f687b83db31532,2026-12-21T21:24:04-05:00,commit,Add officially released Claude Opus 5.6 and Sonnet 5.6,1,24,0,0,ai-model-timeline
+68d222d791241d97fa3325d79e06543f35efa58f,2026-12-21T21:24:23-05:00,commit,Include new Claude releases in highlights,1,6,2,0,ai-model-timeline
+c5ffa2e954848991f5671b6dacb5cf942ed43e6e,2026-12-21T21:24:24-05:00,commit,Keep derived-view source counts synchronized,1,3,1,0,ai-model-timeline
+67712dbfc5d2488f01e4703c2b9fd96dc5aa39ef,2026-12-21T21:24:26-05:00,commit,Synchronize timeline project metadata for 2.9.0,1,4,3,0,ai-model-timeline
+7bc292ecf7975cf4dcd5822ae2140c646dbbb46b,2026-12-21T21:24:37-05:00,commit,Add branch-only timeline 2.9.0 publication workflow,1,39,0,0,.github
+bc20ea585901f93e0dc9780fc1108aeb8bb0eb11,2026-12-21T21:24:42-05:00,commit,Trigger branch-only rebuild for AI timeline 2.9.0,1,1,0,0,ai-model-timeline
+ba01c22b9238e3ce483c443a397f3bb0a4222a15,2026-12-22T02:25:01Z,commit,Publish AI timeline 2.9.0 for Claude Opus 5.6 and Sonnet 5.6,38,2756,54,15,ai-model-timeline
+90ba5753367eaec3bad84db376e5b426c596061a,2026-12-21T21:26:31-05:00,merge,Merge pull request #268 from jasrasr/ai-model-timeline/claude-5-6,43,2833,60,15,.github | ai-model-timeline
