@@ -1,10 +1,11 @@
 # File Name     : .github/scripts/project-index.py
 # Author        : Jason Lamb (with help from ChatGPT)
 # Description   : Generate README listings and navigation tiles from project metadata.
-# Revision      : 1.0.3
+# Revision      : 1.0.4
 # Created Date  : 2026-11-25
-# Modified Date : 2026-12-16
+# Modified Date : 2026-12-21
 # Changelog     :
+#  Rev 1.0.4 - Generate GitHub tag lists and web filter links from project metadata.
 #   Rev 1.0.3 - Use the actual case of project README filenames.
 #   Rev 1.0.2 - Preserve new-tab links for hosted project URLs.
 #   Rev 1.0.1 - Read index metadata nested in existing release manifests.
@@ -23,7 +24,7 @@ CATEGORIES = {
     "tools": "Tools and dashboards",
 }
 FIELDS = {"_header", "name", "category", "description", "order", "url",
-          "site_note", "link_title", "readme", "navigation"}
+          "site_note", "link_title", "readme", "navigation", "tags"}
 NAV_FIELDS = {"name", "category", "access", "href", "order"}
 
 
@@ -40,6 +41,10 @@ def validate_url(value, navigation=False):
     return parts.scheme == "https" and bool(parts.hostname) and not parts.username and not parts.password
 
 
+def tag_label(tag):
+    return tag.replace("-", " ").title()
+
+
 def read_project(path):
     item = json.loads(path.read_text(encoding="utf-8"))
     if isinstance(item, dict) and "project_index" in item:
@@ -53,6 +58,15 @@ def read_project(path):
             raise ValueError(f"{key} must be nonempty single-line text")
     if item.get("category") not in CATEGORIES:
         raise ValueError("category must be games, trackers, or tools")
+    tags = item.get("tags", [])
+    if not isinstance(tags, list) or any(
+        not isinstance(tag, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", tag) or len(tag) > 40
+        for tag in tags
+    ):
+        raise ValueError("tags must be a list of lowercase slugs (up to 40 characters each)")
+    if len(tags) != len(set(tags)):
+        raise ValueError("tags must not contain duplicates")
+    item["tags"] = sorted(tags)
     for key in ("readme", "link_title"):
         if key in item and type(item[key]) is not bool:
             raise ValueError(f"{key} must be true or false")
@@ -131,6 +145,30 @@ def readme_rows(projects, category):
         yield f'| {title}{source} | {site} | {markdown(item["description"])} |'
 
 
+def readme_tags(projects):
+    entries = [item for item in projects if item.get("readme", True) and item["tags"]]
+    tags = sorted({tag for item in entries for tag in item["tags"]})
+    if not tags:
+        return
+    yield "**Browse by tag:** " + " · ".join(
+        f"[{tag_label(tag)}](#{tag}-projects)" for tag in tags
+    )
+    for tag in tags:
+        yield ""
+        yield f"#### {tag_label(tag)} projects"
+        yield ""
+        for item in sorted(entries, key=lambda item: (item["name"].casefold(), item["folder"])):
+            if tag in item["tags"]:
+                name = markdown(item["name"]).replace("[", "&#91;").replace("]", "&#93;")
+                yield f'- [{name}]({item["folder"]}/)'
+
+
+def nav_tags(projects):
+    tags = sorted({tag for item in projects if item["navigation"] is not None for tag in item["tags"]})
+    for tag in tags:
+        yield f'            <a href="?tag={tag}" data-tag="{tag}">{tag_label(tag)}</a>'
+
+
 def nav_tiles(projects, category):
     entries = [(item, item["navigation"]) for item in projects if item["navigation"] is not None]
     entries = [(item, nav) for item, nav in entries if nav.get("category", item["category"]) == category]
@@ -139,7 +177,14 @@ def nav_tiles(projects, category):
     for item, nav in entries:
         name = escape(nav.get("name", item["name"]), quote=False)
         access = f'<small>{escape(nav["access"], quote=False)}</small>' if "access" in nav else ""
-        yield f'                <li><a class="tile" href="{escape(nav["href"])}"><strong>{name}</strong>{access}</a></li>'
+        tags = item["tags"]
+        chips = (
+            '<div class="tile-tags">' +
+            "".join(f'<a href="?tag={tag}">{tag_label(tag)}</a>' for tag in tags) +
+            '</div>'
+        ) if tags else ""
+        attributes = f' data-tags="{" ".join(tags)}"' if tags else ""
+        yield f'                <li{attributes}><a class="tile" href="{escape(nav["href"])}"><strong>{name}</strong>{access}</a>{chips}</li>'
 
 
 def main():
@@ -163,6 +208,8 @@ def main():
         rendered = original
         for category in CATEGORIES:
             rendered = replace_block(rendered, f"{kind} {category}", render(projects, category))
+        tag_render = readme_tags if kind == "README" else nav_tags
+        rendered = replace_block(rendered, f"{kind} tags", tag_render(projects))
         if rendered != original:
             changed.append(str(path.relative_to(ROOT)))
             if not args.check:
