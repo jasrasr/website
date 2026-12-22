@@ -2641,6 +2641,30 @@
       "date_precision": "day",
       "source_scope": "model_announcement",
       "category": "reasoning"
+    },
+    {
+      "id": "m230",
+      "platform": "Anthropic",
+      "model": "Claude Opus 5.6",
+      "release_date": "2026-12-21",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "general"
+    },
+    {
+      "id": "m231",
+      "platform": "Anthropic",
+      "model": "Claude Sonnet 5.6",
+      "release_date": "2026-12-21",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "general"
     }
   ],
   "quality_note": "Initial canonical dataset: sourced model inventory, not independent primary-page verification of every exact historical date. Do not silently elevate month precision to day precision.",
