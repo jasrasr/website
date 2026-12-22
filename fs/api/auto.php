@@ -55,6 +55,7 @@ try {
     }
 
     define('FRESHSERVICE_INTERNAL_COLLECT', true);
+    define('FRESHSERVICE_PULL_TRIGGER', 'page-load');
     require __DIR__ . '/collect.php';
 } catch (Throwable $exception) {
     flock($lockHandle, LOCK_UN);

@@ -220,6 +220,11 @@ if (!$internallyAuthorized && !hash_equals($expectedToken, $providedToken)) {
 }
 
 $pullStartedAt = new DateTimeImmutable('now', new DateTimeZone((string) ($config['timezone'] ?? 'America/New_York')));
+// What started this pull. auto.php (page load) and scheduled.php define it; any other caller is a
+// direct, token-authenticated request to this file and is labelled manual. No IP is recorded.
+$pullTrigger = defined('FRESHSERVICE_PULL_TRIGGER') && in_array(FRESHSERVICE_PULL_TRIGGER, ['page-load', 'scheduled'], true)
+    ? FRESHSERVICE_PULL_TRIGGER
+    : 'manual';
 
 try {
     require_once $root . '/lib/FreshserviceClient.php';
@@ -345,6 +350,7 @@ try {
         'source' => 'freshservice-api',
         'recordedAt' => $now->format(DateTimeInterface::ATOM),
         'note' => $isInitialRun ? 'Freshservice API baseline initialized.' : 'Automated Freshservice API snapshot.',
+        'trigger' => $pullTrigger,
         'activity' => $activity,
         'analytics' => $analytics,
         'eventActivity' => $eventRun['result'],
@@ -362,6 +368,7 @@ try {
         'attemptedAt' => $pullStartedAt->format(DateTimeInterface::ATOM),
         'completedAt' => (new DateTimeImmutable('now', $timezone))->format(DateTimeInterface::ATOM),
         'ok' => true,
+        'trigger' => $pullTrigger,
         'startingUnresolved' => $startingUnresolved,
         'endingUnresolved' => $endingUnresolved,
         'netChange' => $endingUnresolved - $startingUnresolved,
@@ -383,6 +390,7 @@ try {
         'attemptedAt' => $pullStartedAt->format(DateTimeInterface::ATOM),
         'completedAt' => (new DateTimeImmutable('now', $pullStartedAt->getTimezone()))->format(DateTimeInterface::ATOM),
         'ok' => false,
+        'trigger' => $pullTrigger,
         'error' => $exception->getMessage(),
     ]);
     respond(500, ['ok' => false, 'error' => $exception->getMessage()]);
