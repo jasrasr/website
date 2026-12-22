@@ -54,6 +54,7 @@ try {
         ]);
     }
 
+    define('FRESHSERVICE_PULL_TRIGGER', 'scheduled');
     require __DIR__ . '/collect.php';
 } catch (Throwable $exception) {
     scheduleRespond(500, ['ok' => false, 'error' => $exception->getMessage()]);

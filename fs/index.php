@@ -45,6 +45,16 @@ $previous = count($entries) > 1 ? $entries[count($entries) - 2] : null;
 $current = (int) ($latest['unresolved'] ?? 0);
 $change = $previous ? $current - (int) ($previous['unresolved'] ?? 0) : null;
 $analytics = $latest && isset($latest['analytics']) && is_array($latest['analytics']) ? $latest['analytics'] : [];
+function triggerLabel(mixed $trigger): string
+{
+    return match ($trigger) {
+        'manual' => 'Manual (token)',
+        'page-load' => 'Page load',
+        'scheduled' => 'Scheduled',
+        default => '—',
+    };
+}
+
 function e(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
@@ -302,12 +312,12 @@ function analyticsRows(array $analytics, string $key): array
     <?php $snapshotOlderCount = count(array_filter($entries, static fn($e): bool => isOlderThanDays($e['capturedAt'] ?? null))); ?>
     <section class="section"><h2>Snapshot history</h2>
     <?php if ($snapshotOlderCount): ?><button type="button" class="older-toggle" data-target="snapshot-table" data-count="<?= $snapshotOlderCount ?>" aria-expanded="false">Show <?= $snapshotOlderCount ?> older than 7 days</button><?php endif; ?>
-    <div class="table-wrap"><table id="snapshot-table" class="<?= $snapshotOlderCount ? 'has-older' : '' ?>"><thead><tr><th>Captured</th><th>Unresolved</th><th>Change</th><th>Entered</th><th>Exited</th><th>Source</th><th>Note</th></tr></thead><tbody>
+    <div class="table-wrap"><table id="snapshot-table" class="<?= $snapshotOlderCount ? 'has-older' : '' ?>"><thead><tr><th>Captured</th><th>Unresolved</th><th>Change</th><th>Entered</th><th>Exited</th><th>Source</th><th>Trigger</th><th>Note</th></tr></thead><tbody>
     <?php foreach (array_reverse($entries) as $index => $entry):
         $originalIndex = count($entries) - 1 - $index;
         $rowChange = $originalIndex > 0 ? (int) $entry['unresolved'] - (int) $entries[$originalIndex - 1]['unresolved'] : null;
         $rowActivity = isset($entry['activity']) && is_array($entry['activity']) ? $entry['activity'] : [];
-    ?><tr<?= isOlderThanDays($entry['capturedAt'] ?? null) ? ' class="older-row"' : '' ?>><td class="nowrap"><?= e(displayDate($entry['capturedAt'] ?? null)) ?></td><td class="number"><?= number_format((int) ($entry['unresolved'] ?? 0)) ?></td><td><?= $rowChange === null ? '—' : sprintf('%+d', $rowChange) ?></td><td><?= array_key_exists('enteredUnresolved', $rowActivity) ? number_format((int) $rowActivity['enteredUnresolved']) : '—' ?></td><td><?= array_key_exists('exitedUnresolved', $rowActivity) ? number_format((int) $rowActivity['exitedUnresolved']) : '—' ?></td><td><?= e((string) ($entry['source'] ?? 'unknown')) ?></td><td><?= e((string) ($entry['note'] ?? '')) ?></td></tr><?php endforeach; ?>
+    ?><tr<?= isOlderThanDays($entry['capturedAt'] ?? null) ? ' class="older-row"' : '' ?>><td class="nowrap"><?= e(displayDate($entry['capturedAt'] ?? null)) ?></td><td class="number"><?= number_format((int) ($entry['unresolved'] ?? 0)) ?></td><td><?= $rowChange === null ? '—' : sprintf('%+d', $rowChange) ?></td><td><?= array_key_exists('enteredUnresolved', $rowActivity) ? number_format((int) $rowActivity['enteredUnresolved']) : '—' ?></td><td><?= array_key_exists('exitedUnresolved', $rowActivity) ? number_format((int) $rowActivity['exitedUnresolved']) : '—' ?></td><td><?= e((string) ($entry['source'] ?? 'unknown')) ?></td><td class="nowrap"><?= e(triggerLabel($entry['trigger'] ?? null)) ?></td><td><?= e((string) ($entry['note'] ?? '')) ?></td></tr><?php endforeach; ?>
     </tbody></table></div></section>
 
     <section class="section"><h2>API pull log</h2>
@@ -316,12 +326,13 @@ function analyticsRows(array $analytics, string $key): array
         <?php else: ?>
             <?php $pullOlderCount = count(array_filter($pullLog, static fn($p): bool => isOlderThanDays($p['attemptedAt'] ?? null))); ?>
             <?php if ($pullOlderCount): ?><button type="button" class="older-toggle" data-target="pull-table" data-count="<?= $pullOlderCount ?>" aria-expanded="false">Show <?= $pullOlderCount ?> older than 7 days</button><?php endif; ?>
-            <div class="table-wrap"><table id="pull-table" class="<?= $pullOlderCount ? 'has-older' : '' ?>"><thead><tr><th>Attempted</th><th>Result</th><th>Starting</th><th>Ending</th><th>Net</th><th>Entered</th><th>Exited</th><th>Details</th></tr></thead><tbody>
+            <div class="table-wrap"><table id="pull-table" class="<?= $pullOlderCount ? 'has-older' : '' ?>"><thead><tr><th>Attempted</th><th>Trigger</th><th>Result</th><th>Starting</th><th>Ending</th><th>Net</th><th>Entered</th><th>Exited</th><th>Details</th></tr></thead><tbody>
             <?php foreach (array_reverse($pullLog) as $pull):
                 $pullActivity = isset($pull['activity']) && is_array($pull['activity']) ? $pull['activity'] : [];
                 $pullOk = (bool) ($pull['ok'] ?? false);
             ?><tr<?= isOlderThanDays($pull['attemptedAt'] ?? null) ? ' class="older-row"' : '' ?>>
                 <td class="nowrap"><?= e(displayDate($pull['attemptedAt'] ?? null)) ?></td>
+                <td class="nowrap"><?= e(triggerLabel($pull['trigger'] ?? null)) ?></td>
                 <td class="number <?= $pullOk ? 'good' : 'bad' ?>"><?= $pullOk ? 'Success' : 'Failed' ?></td>
                 <td><?= $pullOk ? number_format((int) ($pull['startingUnresolved'] ?? 0)) : '—' ?></td>
                 <td><?= $pullOk ? number_format((int) ($pull['endingUnresolved'] ?? 0)) : '—' ?></td>

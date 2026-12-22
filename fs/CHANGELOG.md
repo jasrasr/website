@@ -4,6 +4,9 @@ All notable changes to this project are documented here. Format is loosely based
 
 ## Unreleased
 
+## 2026-12-21
+- Rev 1.12.1: Each pull now records what started it (`trigger`: manual with token, page load, or scheduled) in the API pull log and snapshot history, shown as a Trigger column. Earlier entries show a dash. No IP address is stored; use the web host's access logs for that.
+
 ## 2026-12-18
 - Rev 1.12.0: Added event-date comparison series to the daily chart, shown beside (not replacing) the existing snapshot-based New and Resolved/Closed counts. They count tickets by their own created/resolved/closed timestamps on the Eastern day, via `lib/EventActivity.php`; each pull stores them as `eventActivity` in its snapshot, with resolved/closed timestamps cached in `api-state.json`. Collector failures here are recorded and never fail a pull. Optional `event_window_days` config (default 7). Existing `activity` counts are unchanged. Tests: `tests/event-activity-test.php`, `tests/event-chart-test.js`.
 

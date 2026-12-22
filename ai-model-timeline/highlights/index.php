@@ -20,10 +20,10 @@ nav{display:flex;gap:10px;flex-wrap:wrap}a{color:#9bceff}nav a,.links a{display:
 .links{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 25px}.meta{color:#b4c3d5}.frame{border:1px solid #30435a;border-radius:12px;background:#091321;overflow:auto;padding:8px}
 .frame object{display:block;width:100%;min-height:600px;height:80vh}footer{padding:24px 0;color:#a9b8c9}
 </style></head><body><main>
-<nav aria-label="Timeline views"><a href="../index.php">Full Reference</a><a href="../compact/">Complete Stacked</a><a href="../highlights/">Highlights</a></nav>
+<nav aria-label="Timeline views"><a href="../index.php">Full reference</a><a href="../compact/">Stacked timeline</a><a href="../highlights/" aria-current="page">Major highlights</a><a href="../slices/">Year &amp; provider exports</a></nav>
 <h1><?=htmlspecialchars($label, ENT_QUOTES, 'UTF-8')?></h1>
 <p class="meta">Graphic v<?=$version?> · <?=$models?> model releases · <?=$milestones?> platform milestones. Selecting an item in the interactive SVG opens its recorded source.</p>
-<div class="links"><a href="latest.svg">Latest SVG</a><a href="latest.png">Latest PNG</a><a href="<?=$archived?>">Historical v<?=$version?> SVG</a><?php if (!empty($view['archive_png'])): ?><a href="<?=$archivedPng?>">Historical v<?=$version?> PNG</a><?php endif; ?></div>
+<div class="links" aria-label="Downloads"><a href="latest.svg">Download latest SVG</a><a href="latest.png">Download latest PNG</a><a href="<?=$archived?>">Historical v<?=$version?> SVG</a><?php if (!empty($view['archive_png'])): ?><a href="<?=$archivedPng?>">Historical v<?=$version?> PNG</a><?php endif; ?></div>
 <div class="frame"><object data="latest.svg" type="image/svg+xml" aria-label="AI timeline SVG with clickable official source links"><p>SVG not available. <a href="latest.svg">Open the image directly.</a></p></object></div>
 <p class="meta">For full-size inspection, open the SVG in a new tab. This is a fixed-width layout; dense quarters wrap vertically rather than extending the overall image width.</p>
 <footer><a href="../README.md">Data selection and archive methodology</a> · <a href="../index.php">Full model release table</a></footer>

@@ -19,19 +19,19 @@ label{display:grid;gap:6px}select{font:inherit;padding:10px;border-radius:8px;ba
 .preview object{height:72vh;min-height:500px;width:100%;display:block}
 .muted{color:#b2c6db}footer{margin-top:24px}
 </style></head><body><main>
-<nav><a href="../">Full Reference</a><a href="../compact/">Complete Stacked</a><a href="../highlights/">Highlights</a></nav>
+<nav aria-label="Timeline views"><a href="../">Full reference</a><a href="../compact/">Stacked timeline</a><a href="../highlights/">Major highlights</a><a href="../slices/" aria-current="page">Year &amp; provider exports</a></nav>
 <h1>Year and Provider Images</h1>
 <p class="muted">Export complete releases and major platform milestones for one year or one provider. All SVG model labels and milestone stars retain their recorded source links. Each view has a stable latest URL and immutable versioned SVG/PNG archives.</p>
-<fieldset>
+<fieldset aria-label="Choose an image">
 <label for="sliceKind">Image type<select id="sliceKind"><option value="year">Single year</option><option value="provider">Single provider</option></select></label>
 <label for="sliceValue">Choose <span id="labelName">year</span><select id="sliceValue"></select></label>
 </fieldset>
 <p class="muted" id="sliceDetails" aria-live="polite">Loading image catalog…</p>
-<div class="links">
-<a id="latestSvg" href="#">Latest SVG</a>
-<a id="latestPng" href="#">Latest PNG</a>
-<a id="archiveSvg" href="#">Versioned SVG</a>
-<a id="archivePng" href="#">Versioned PNG</a>
+<div class="links" aria-label="Selected image downloads">
+<a id="latestSvg" href="#">Download latest SVG</a>
+<a id="latestPng" href="#">Download latest PNG</a>
+<a id="archiveSvg" href="#">Download versioned SVG</a>
+<a id="archivePng" href="#">Download versioned PNG</a>
 </div>
 <div class="preview"><object id="preview" type="image/svg+xml" aria-label="Selected source-linked timeline image">Select a year or provider to preview its image.</object></div>
 <footer class="muted">Published slice catalog v<?=$version?> · Source data: <a href="../data/models.json">models.json</a>, <a href="../data/milestones.json">milestones.json</a> · <a href="../README.md">Documentation</a></footer>
