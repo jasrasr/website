@@ -19,6 +19,10 @@ A full-screen kiosk display showing the current time, date, weather, and scrolli
 | `admin.html` | Alerts admin panel (PIN protected) |
 | `alerts.json` | Current alerts data (read by display, written by admin) |
 | `save-alerts.php` | Backend API — handles load and save of alerts.json |
+| `clocks.html` | Clock portal (admin key) to list, name and message kiosks |
+| `clocks.php` | Clock registry endpoint |
+| `clocks.js` | Clock ID, check-in and on-screen messages on each kiosk |
+| `clocks-config.example.php` | Template for the server-only admin key file |
 | `.htaccess` | Sets `index.html` as default page; blocks access to config files |
 | `logo.png` | Company logo shown in top-left |
 
