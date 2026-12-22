@@ -20,6 +20,8 @@ time-clock/fire-alarm.json
 time-clock/active-shooter.json
 time-clock/demo-alert.json
 time-clock/weather-demo.json
+time-clock/clocks-data.php
+time-clock/clocks-config.local.php
 
 # Superpowers brainstorm sessions — local only
 **/.superpowers/

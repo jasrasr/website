@@ -1,10 +1,13 @@
 {
-  "deployedAt": 1779572517,
+  "deployedAt": 1797965382,
   "files": {
-    "index.html": "1.7.0",
-    "admin.html": "2.6.0",
+    "index.html": "1.8.0",
+    "admin.html": "2.7.0",
     "save-alerts.php": "1.2.0",
     "set-alarm.php": "1.4.0",
-    "updates.html": "1.0.0"
+    "updates.html": "1.4.0",
+    "clocks.html": "1.0.0",
+    "clocks.php": "1.0.0",
+    "clocks.js": "1.0.0"
   }
 }

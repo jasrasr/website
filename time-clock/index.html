@@ -1,10 +1,10 @@
 <!--
     Filename   : index.html
-    Revision   : 1.7.1
+    Revision   : 1.8.0
     Description: Time clock and weather display page for jasr.me/time-clock
     Author     : Jason Lamb (with help from Claude Code CLI)
     Created    : 2026-04-20
-    Modified   : 2026-05-22
+    Modified   : 2026-12-22
     Changelog  :
     1.0.0  initial release
     1.1.0  use relative path for alerts.json URL
@@ -16,6 +16,7 @@
     1.6.0  fix NWS overlay to use correct TV broadcast colors per event type; add weather advisory demo overlay
     1.7.0  add countdown timer and expiry time to weather advisory demo overlay
     1.7.1  revert NWS fetch to live Girard OH coordinates; log weather fetch errors to console
+    1.8.0  add unique clock ID, portal heartbeat and on-screen messages (clocks.js)
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -862,6 +863,7 @@
         setInterval(fetchWeatherDemo, 5 * 1000);
     </script>
 
+<script defer src="clocks.js"></script>
 <script defer src="https://jasr.me/github/webstats/assets/js/tracker.js"></script>
 </body>
 </html>

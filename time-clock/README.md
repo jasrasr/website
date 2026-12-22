@@ -41,6 +41,24 @@ Visit `jasr.me/time-clock/admin.html`
 - Reorder with up/down arrows
 - Click **Save & Publish** — changes appear on the clock within 60 seconds
 
+## Clock portal (identify and message each clock)
+
+Each clock has a unique ID (for example `TC-7F3A9C`), shown small above the alerts bar. It is created on first load and kept in that browser's storage. Visit `jasr.me/time-clock/clocks.html` to:
+
+- See every clock, whether it is online (checked in within 45 seconds), when it was last seen, and its public IP
+- Give each clock a name and location
+- Send a message to one clock or all of them, or **Identify** to show its name and ID full screen
+
+Messages appear within about 10 seconds. Fire, lockdown and weather overlays stay on top of them.
+
+**Server setup (once):** copy `clocks-config.example.php` to `clocks-config.local.php` on the host and set a random `admin_key` of at least 16 characters. The portal stays locked until you do.
+
+**Host name and LAN IP:** a browser cannot read these, so have `kiosk.sh` pass them in the URL (see [`rpi/NOTES.md`](rpi/NOTES.md)). Add `&id=LOBBY-01` to pin an ID that survives a reimage.
+
+Any browser that opens the clock page registers. Use `index.html#preview` to look without registering. Unnamed entries are dropped after 7 days offline.
+
+The portal identifies and messages clocks; it does not provide remote control. Use SSH on the LAN IP, or a remote access tool approved by IT.
+
 ## Weather
 
 - Location: Brookfield Township, OH (44420)
