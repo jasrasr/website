@@ -3,10 +3,11 @@
 File Name     : projects/index.html
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Searchable directory of Jasr.me projects.
-Revision      : 1.1.1
+Revision      : 1.2.0
 Created Date  : 2026-11-25
-Modified Date : 2026-12-16
+Modified Date : 2026-12-21
 Changelog     :
+  Rev 1.2.0 - Add bookmarkable category and tag filters to the catalogue.
   Rev 1.1.1 - List the NATO Phonetic Alphabet Converter.
   Rev 1.1.0 - Generate project tiles from per-project metadata.
   Rev 1.0.0 - Add the Jasr.me project directory.
@@ -45,6 +46,20 @@ Changelog     :
         }
         nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-block: 1rem; }
         nav a { color: #174b99; padding-block: .3rem; font-weight: 650; }
+        nav a[aria-current="true"] { color: #172033; text-decoration-thickness: .18em; }
+        .tile-tags { display: flex; flex-wrap: wrap; gap: .25rem; padding-top: .4rem; }
+        .tile-tags a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2rem;
+            padding-inline: .55rem;
+            border-radius: 1rem;
+            background: #e5edfb;
+            color: #174b99;
+            font-size: .85rem;
+        }
+        .tiles > li { display: flex; flex-direction: column; min-width: 0; }
+        .tiles > li > .tile { flex: 1; height: auto; }
         section + section { margin-top: 1.75rem; }
         h2 { margin: 0 0 .65rem; font-size: 1.18rem; }
         .tiles {
@@ -93,34 +108,43 @@ Changelog     :
     <main class="wrap">
         <div id="search-controls" hidden>
             <label for="project-search">Find a project</label>
-            <input type="search" id="project-search" placeholder="Search by name or category">
+            <input type="search" id="project-search" placeholder="Search by name, category, or tag">
             <p id="search-status" role="status" hidden></p>
+            <a href="./" id="clear-project-filters" hidden>Clear filters</a>
         </div>
         <nav aria-label="Project categories">
-            <a href="#games">Games</a>
-            <a href="#trackers">Trackers</a>
-            <a href="#tools">Tools</a>
-            <a href="#elsewhere">Elsewhere</a>
+            <a href="?category=games#games" data-category="games">Games</a>
+            <a href="?category=trackers#trackers" data-category="trackers">Trackers</a>
+            <a href="?category=tools#tools" data-category="tools">Tools</a>
+            <a href="?category=elsewhere#elsewhere" data-category="elsewhere">Elsewhere</a>
+        </nav>
+
+        <nav id="tag-controls" aria-label="Project tags" hidden>
+            <strong>Browse by tag:</strong>
+<!-- BEGIN GENERATED NAV tags -->
+            <a href="?tag=multiplayer" data-tag="multiplayer">Multiplayer</a>
+            <a href="?tag=youth-group" data-tag="youth-group">Youth Group</a>
+<!-- END GENERATED NAV tags -->
         </nav>
 
         <section id="games" aria-labelledby="games-heading">
             <h2 id="games-heading">Games</h2>
             <ul class="tiles">
 <!-- BEGIN GENERATED NAV games -->
-                <li><a class="tile" href="../super-tic-tac-toe/"><strong>Super Tic-Tac-Toe</strong></a></li>
+                <li data-tags="multiplayer"><a class="tile" href="../super-tic-tac-toe/"><strong>Super Tic-Tac-Toe</strong></a><div class="tile-tags"><a href="?tag=multiplayer">Multiplayer</a></div></li>
                 <li><a class="tile" href="../oregon-trail/"><strong>Oregon Trail</strong></a></li>
                 <li><a class="tile" href="../matching-game/"><strong>Matching Game</strong></a></li>
                 <li><a class="tile" href="../feed-the-pet/"><strong>Feed the Pet</strong></a></li>
                 <li><a class="tile" href="../coin-flip/"><strong>Coin Flip</strong></a></li>
                 <li><a class="tile" href="../scratch-ticket/"><strong>Scratch Ticket</strong></a></li>
                 <li><a class="tile" href="../wheel/"><strong>Random Wheel</strong></a></li>
-                <li><a class="tile" href="../khootish/"><strong>Khootish Multiplayer Quiz</strong></a></li>
-                <li><a class="tile" href="../game-buzzer/"><strong>Game Buzzer</strong></a></li>
-                <li><a class="tile" href="../scoreboard/"><strong>Live Game Scoreboard</strong></a></li>
+                <li data-tags="multiplayer"><a class="tile" href="../khootish/"><strong>Khootish Multiplayer Quiz</strong></a><div class="tile-tags"><a href="?tag=multiplayer">Multiplayer</a></div></li>
+                <li data-tags="multiplayer"><a class="tile" href="../game-buzzer/"><strong>Game Buzzer</strong></a><div class="tile-tags"><a href="?tag=multiplayer">Multiplayer</a></div></li>
+                <li data-tags="youth-group"><a class="tile" href="../scoreboard/"><strong>Live Game Scoreboard</strong></a><div class="tile-tags"><a href="?tag=youth-group">Youth Group</a></div></li>
                 <li><a class="tile" href="../magic-word/"><strong>Magic Word Terminal</strong></a></li>
                 <li><a class="tile" href="../human-proof/"><strong>Robot or Human?</strong></a></li>
-                <li><a class="tile" href="../quiz-classic/"><strong>Classic Quiz</strong></a></li>
-                <li><a class="tile" href="../quiz-jeopardy/"><strong>Jeopardy Quiz</strong></a></li>
+                <li data-tags="multiplayer youth-group"><a class="tile" href="../quiz-classic/"><strong>Classic Quiz</strong></a><div class="tile-tags"><a href="?tag=multiplayer">Multiplayer</a><a href="?tag=youth-group">Youth Group</a></div></li>
+                <li data-tags="multiplayer youth-group"><a class="tile" href="../quiz-jeopardy/"><strong>Jeopardy Quiz</strong></a><div class="tile-tags"><a href="?tag=multiplayer">Multiplayer</a><a href="?tag=youth-group">Youth Group</a></div></li>
 <!-- END GENERATED NAV games -->
             </ul>
         </section>
@@ -178,14 +202,26 @@ Changelog     :
         </section>
     </main>
     <footer>
-        <div class="wrap">Revision 1.1.1 · Updated <time datetime="2026-12-16">December 16, 2026</time></div>
+        <div class="wrap">Revision 1.2.0 · Updated <time datetime="2026-12-21">December 21, 2026</time></div>
     </footer>
     <script>
         const search = document.querySelector('#project-search');
         const status = document.querySelector('#search-status');
+        const filters = new URLSearchParams(location.search);
+        const category = filters.get('category') || '';
+        const tag = filters.get('tag') || '';
+        const tagControls = document.querySelector('#tag-controls');
+        const clearFilters = document.querySelector('#clear-project-filters');
+
+        document.querySelectorAll('nav [data-category], nav [data-tag]').forEach(link => {
+            const current = (category && link.dataset.category === category)
+                || (tag && link.dataset.tag === tag);
+            if (current) link.setAttribute('aria-current', 'true');
+        });
+        if (tagControls.querySelector('a[data-tag]')) tagControls.hidden = false;
+
         const groups = [...document.querySelectorAll('main section')].map(section => ({
             section,
-            jumpLink: document.querySelector(`nav a[href="#${section.id}"]`),
             label: section.querySelector('h2').textContent.toLowerCase(),
             tiles: [...section.querySelectorAll('li')],
         }));
@@ -194,25 +230,29 @@ Changelog     :
             const words = search.value.toLowerCase().replaceAll('-', ' ').split(/\s+/).filter(Boolean);
             let total = 0;
 
-            for (const { section, jumpLink, label, tiles } of groups) {
+            for (const { section, label, tiles } of groups) {
                 let visible = 0;
 
                 for (const tile of tiles) {
                     const text = `${label} ${tile.textContent.toLowerCase().replaceAll('-', ' ')}`;
-                    const matches = words.every(word => text.includes(word));
+                    const tileTags = (tile.dataset.tags || '').split(' ');
+                    const matches = (!category || section.id === category)
+                        && (!tag || tileTags.includes(tag))
+                        && words.every(word => text.includes(word));
                     tile.hidden = !matches;
                     visible += Number(matches);
                 }
 
                 section.hidden = visible === 0;
-                jumpLink.hidden = section.hidden;
                 total += visible;
             }
 
             status.textContent = total === 0
                 ? 'No matching projects.'
                 : `${total} ${total === 1 ? 'result' : 'results'}`;
-            status.hidden = words.length === 0;
+            const hasFilters = Boolean(category || tag || words.length);
+            status.hidden = !hasFilters;
+            clearFilters.hidden = !hasFilters;
         }
 
         search.addEventListener('input', filterProjects);
