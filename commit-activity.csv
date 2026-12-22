@@ -2737,6 +2737,8 @@ fedf2bfe0daf938c617e04e7bca468c87c5472d7,2026-12-21T07:46:00-05:00,commit,Bump W
 9617fde7d30bae2296b77db77b8773af4ae49375,2026-12-21T07:46:01-05:00,commit,Bump Workout Tracker to 2.7.1 and document mobile visibility fix,1,7,2,0,workout-tracker
 ce723e5841eb3cfcf58627a369edd81639deadb5,2026-12-21T07:46:02-05:00,commit,Bump Workout Tracker to 2.7.1 and document mobile visibility fix,1,3,3,0,workout-tracker
 a9e20849c41b80f51b056e0740e98fc63416540c,2026-12-21T07:47:18-05:00,merge,Merge pull request #263 from jasrasr/fix/workout-tracker-2.7.1-history-membership,3,13,8,0,workout-tracker
+6f6f4196f5004c9aa233eb4d36c2907f311ea10c,2026-12-21T15:38:36-05:00,commit,Add verified December models and October historical omissions,1,120,0,0,ai-model-timeline
+70183612dee65b4ec60113997365a58018a852b8,2026-12-21T15:38:41-05:00,commit,Record Anthropic research safeguards milestone,1,8,0,0,ai-model-timeline
 352d181f5f100a979c3c3b4d2be0565903487ba4,2026-12-21T07:53:18-05:00,commit,Preserve active Workout Tracker tab across refresh,1,4,2,0,workout-tracker
 e58f7a5598cb2970b81ac466fe62fae116fdc5d3,2026-12-21T07:53:19-05:00,commit,Bump Workout Tracker revision to 2.7.2,1,2,2,0,workout-tracker
 f6828246f9253fd2a559d802b673a8f19682e4c1,2026-12-21T07:53:22-05:00,commit,Document active tab persistence in 2.7.2,1,6,1,0,workout-tracker
@@ -2748,3 +2750,5 @@ fcc64124272ae70dc2afa3b8146f5252fa09ef5a,2026-12-21T19:53:39-05:00,merge,Merge b
 a61bd4bd67ed2e59332127ec22a883a233816aeb,2026-12-21T19:53:54-05:00,merge,Merge pull request #267 from jasrasr/test/jeremy-submodule,7,5,1058,0,(root) | jeremy
 61400afcfd4b19e74b538f3724f23c6de34f1d31,2026-12-21T20:23:46-05:00,merge,Merge branch 'main' into fix/workout-tracker-persist-active-section,17,178,1098,0,(root) | .github | game-buzzer | jeremy | khootish | projects | quiz-classic | quiz-jeopardy | scoreboard | super-tic-tac-toe
 1e314e5f2778a27a9a0ec057bf77c4682f05aa3b,2026-12-21T20:23:56-05:00,merge,Merge pull request #264 from jasrasr/fix/workout-tracker-persist-active-section,4,14,7,0,workout-tracker
+fde82cad3c2ad26f54f90e167b85c5c94922f7cc,2026-12-21T20:24:08-05:00,merge,Merge branch 'main' into ai-model-timeline/dec21-verified-models,21,192,1105,0,(root) | .github | game-buzzer | jeremy | khootish | projects | quiz-classic | quiz-jeopardy | scoreboard | super-tic-tac-toe | workout-tracker
+0c4c5bf3adb970da2d0086088a8fb2072dd67c27,2026-12-21T20:25:04-05:00,merge,Merge pull request #266 from jasrasr/ai-model-timeline/dec21-verified-models,2,128,0,0,ai-model-timeline
