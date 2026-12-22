@@ -1,7 +1,19 @@
 {
   "project": "AI Model Timeline",
-  "latest": "2.7.0",
+  "latest": "2.9.0",
   "releases": [
+    {
+      "version": "2.9.0",
+      "created": "2026-12-21",
+      "reason": "Add Claude Opus 5.6 and Sonnet 5.6",
+      "changes": "Add two officially announced Claude models dated December 21, 2026; synchronize images with the 231-model canonical dataset and 14 platform milestones, including pending additions from PR 266; fix derived-view counts.",
+      "models": 231,
+      "graphic": "archive/v2.9.0/ai-model-timeline-v2.9.0-2026-12-21.svg",
+      "dataset": "archive/v2.9.0/models-v2.9.0-2026-12-21.json",
+      "graphic_sha256": "2ae78a6428e0a0195b5b816a94c53d50aa0330b49f0b4f663c14994205a53f81",
+      "png_export_filename": "ai-model-timeline-v2.9.0-2026-12-21.png",
+      "png_committed": false
+    },
     {
       "version": "2.7.0",
       "created": "2026-12-21",
@@ -155,6 +167,6 @@
       "graphic_git_blob_sha": "c7d69fd9f7833544ba0dec57f4037c2d57e5e4f3"
     }
   ],
-  "project_version": "2.8.0",
-  "latest_graphic_version": "2.7.0"
+  "project_version": "2.9.0",
+  "latest_graphic_version": "2.9.0"
 }
