@@ -3,15 +3,17 @@
     "File Name": "super-tic-tac-toe/project.json",
     "Author": "Jason Lamb (with help from ChatGPT)",
     "Description": "Project index metadata.",
-    "Revision": "1.0.0",
+    "Revision": "1.0.1",
     "Created Date": "2026-11-25",
-    "Modified Date": "2026-11-25",
+    "Modified Date": "2026-12-21",
     "Changelog": [
+      "Rev 1.0.1 - Add catalogue tags.",
       "Rev 1.0.0 - Register the project in the repository index."
     ]
   },
   "name": "Super Tic-Tac-Toe",
   "category": "games",
+  "tags": ["multiplayer"],
   "description": "Nine linked boards, classic modes, local two-player or computer play, undo and redo, and optional private score history.",
   "order": 20,
   "url": "https://jasr.me/super-tic-tac-toe/",
