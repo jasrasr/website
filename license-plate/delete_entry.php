@@ -1,7 +1,7 @@
 <?php
 /*
     License Plate Photo Logger
-    Revision: 1.2.12
+    Revision: 1.2.34
     Description: Soft-delete endpoint that removes a log entry, archives its photo when possible, and records a deletion audit trail.
 */
 require_once __DIR__ . '/config.php';
@@ -17,6 +17,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $payload = json_decode(file_get_contents('php://input') ?: '', true);
 if (!is_array($payload)) {
     $payload = $_POST;
+}
+
+$passwordError = deletePasswordError($payload['password'] ?? null, null, $retryAfter);
+if ($passwordError !== null) {
+    http_response_code(403);
+    echo json_encode(['error' => $passwordError, 'retry_after' => $retryAfter]);
+    exit;
 }
 
 $id = trim((string)($payload['id'] ?? ''));

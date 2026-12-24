@@ -2,6 +2,18 @@
 
 All notable changes to the License Plate Photo Logger are documented here.
 
+## [1.2.34] - 2026-12-24
+
+### Fixed
+- The project revision badge no longer overlaps the content below it on desktop widths.
+
+### Security
+- Every delete (log entry, bulk delete, permanent delete, purge) now requires the delete password. Set `DELETE_PASSWORD_HASH` in `secrets.php`; deleting is disabled until it is set.
+- Each wrong delete password locks that IP address out for double the previous time (1s, 2s, 4s...). A correct password resets it.
+- A wrong password shows a live countdown with commentary and disables the delete buttons until it ends.
+- Uploads are identified from file content instead of the browser-supplied type, and the stored extension matches the detected image type.
+- `uploads/` responses send `X-Content-Type-Options: nosniff`.
+
 ## [1.2.33] - 2026-09-25
 
 ### Fixed

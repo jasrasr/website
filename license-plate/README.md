@@ -36,6 +36,8 @@ OCR modes are still available:
 4. Add `OPENAI_API_KEY` for `SCAN_MODE = 'ai'`, or `OCRSPACE_API_KEY` for `SCAN_MODE = 'ocrspace'`.
 5. Open `index.php` and upload a batch of photos.
 
+Deleting requires `DELETE_PASSWORD_HASH` in `secrets.php`; see `secrets.example.php`.
+
 Runtime data, uploaded photos, API keys, and `.env` files are ignored by git.
 
 ## Project Revision

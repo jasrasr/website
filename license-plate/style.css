@@ -57,6 +57,15 @@ h3 { margin-bottom: 8px; }
     line-height: 1.5;
 }
 
+/* The badge is positioned out of the flow, so reserve its height to keep content from sliding under it. */
+@media (min-width: 761px) {
+    .project-badge + .nav {
+        min-height: 64px;
+        align-items: flex-start;
+        align-content: flex-start;
+    }
+}
+
 .page-header {
     display: grid;
     grid-template-columns: 1fr auto;

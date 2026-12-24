@@ -2,10 +2,17 @@
 
 ## Current Revision
 
-**Version:** 1.2.33  
-**Updated:** 2026-09-25  
+**Version:** 1.2.34  
+**Updated:** 2026-12-24  
 **Status:** Active development
 
+
+## Revision 1.2.34 — Delete Password and Upload Content Checks
+
+- `security.php` holds `deletePasswordError()` and `detectImageType()`.
+- The password is sent with each delete request; there is no login session.
+- Failed attempts are tracked per IP in `data/delete-attempts.json`. Delete that file to clear a lockout.
+- JPEG, PNG and WEBP are checked with `getimagesize()`; HEIC/HEIF by their `ftyp` brand. No `fileinfo` or GD extension is needed.
 
 ## Revision 1.2.33 — Resilient Mobile Batch Uploads
 
