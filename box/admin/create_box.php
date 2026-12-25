@@ -4,8 +4,8 @@
  File Name: create_box.php
  Author: Jason Lamb (with help from ChatGPT)
  Created Date: 2026-01-10
- Modified Date: 2026-11-20
- Revision: 1.3.0
+ Modified Date: 2026-12-24
+ Revision: 1.4.0
 
  Description:
    Creates one or more storage boxes owned by the logged-in user.
@@ -13,6 +13,7 @@
    Box ID is immutable; box name is editable later.
 
  Changelog:
+   Rev 1.4.0 - Set a location and label color for the new boxes.
    Rev 1.3.0 - Create multiple boxes from one name per line.
    Rev 1.2.1 - Match the Box lookup and dashboard styling.
    Rev 1.0 - Initial box creation
@@ -26,12 +27,16 @@ $user = box_require_user('member');
 
 require_once __DIR__ . '/../lib/data.php';
 require_once __DIR__ . '/../lib/qr.php';
+require_once __DIR__ . '/../lib/labels.php';
 
 date_default_timezone_set('America/New_York');
 
 $error = '';
 $entry = '';
 $limit = 50;
+$selectedLocation = '';
+$newLocation = '';
+$color = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     box_require_post();
@@ -42,15 +47,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         static fn(string $name): bool => $name !== ''
     ));
 
-    if ($names === []) {
+    $selectedLocation = is_string($_POST['location'] ?? null) ? $_POST['location'] : '';
+    $newLocation = box_location_name($_POST['new_location'] ?? '');
+    $color = is_string($_POST['color'] ?? null) ? $_POST['color'] : '';
+    $owner = box_new_owner($user);
+    $known = isset(box_locations(loadBoxData(), $owner)[$selectedLocation]);
+
+    if (!box_is_color($color)) {
+        http_response_code(422);
+        $error = 'Choose a color from the list.';
+    } elseif ($selectedLocation !== '' && !$known) {
+        http_response_code(422);
+        $error = 'Choose one of your locations.';
+    } elseif ($names === []) {
         $error = 'Enter at least one box name.';
     } elseif (count($names) > $limit) {
         $error = "Enter up to $limit box names at a time.";
     } else {
-        $owner = box_new_owner($user);
         $updated = date('c');
         $codes = [];
-        if (updateBoxData(static function (array $data) use ($names, $owner, $updated, &$codes): array {
+        if (updateBoxData(static function (array $data) use ($names, $owner, $updated, $selectedLocation, $newLocation, $color, &$codes): array {
+            $shared = [];
+            box_apply_location($data, $shared, $owner, $selectedLocation, $newLocation);
+            box_apply_color($shared, $color);
             foreach ($names as $name) {
                 $code = generateBoxCode($data['boxes']);
                 $data['boxes'][$code] = [
@@ -59,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'items' => [],
                     'count' => 0,
                     'updated' => $updated,
-                ];
+                ] + $shared;
                 $codes[] = $code;
             }
             return $data;
@@ -84,6 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Could not save the boxes. Your names are still in the form.';
     }
 }
+$locations = box_locations(loadBoxData(), box_new_owner($user));
 ?>
 <!doctype html>
 <html lang="en">
@@ -137,6 +157,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           aria-describedby="box-name-help<?=$error ? ' box-name-error' : ''?>"
         ><?=htmlspecialchars($entry, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')?></textarea>
         <div id="box-name-help" class="form-text">Enter one name per line, up to <?=$limit?> boxes. Blank lines are skipped.</div>
+<div class="mt-3">
+<div class="row g-2 mb-3">
+  <div class="col-sm-4">
+    <label for="box-location" class="form-label">Location</label>
+    <select id="box-location" name="location" class="form-select">
+      <option value="">No location</option>
+      <?php foreach ($locations as $id => $location): ?>
+        <option value="<?=box_h((string) $id)?>"<?=(string) $id === $selectedLocation ? ' selected' : ''?>><?=box_h($location['name'])?></option>
+      <?php endforeach; ?>
+    </select>
+  </div>
+  <div class="col-sm-4">
+    <label for="box-new-location" class="form-label">Or add a new one</label>
+    <input id="box-new-location" name="new_location" class="form-control" maxlength="<?=BOX_LOCATION_MAX?>" value="<?=box_h($newLocation)?>">
+  </div>
+  <div class="col-sm-4">
+    <label for="box-color" class="form-label">Label color</label>
+    <select id="box-color" name="color" class="form-select"><?=box_color_options($color, 'Use location color')?></select>
+  </div>
+</div>
+</div>
         <div class="d-grid d-sm-flex justify-content-sm-end mt-4">
           <button type="submit" class="btn btn-success px-4">Create Boxes</button>
         </div>
@@ -144,7 +185,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
   </div>
 
-  <p class="text-center text-body-secondary small mt-3 mb-0">Version 1.3.0 · Updated 2026-11-20</p>
+  <p class="text-center text-body-secondary small mt-3 mb-0">Version 1.4.0 · Updated 2026-12-24</p>
 </main>
 
 </body>

@@ -2,10 +2,11 @@
 File Name: README.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: QR Box Inventory setup, shared login, storage, and verification.
-Revision: 1.0.6
+Revision: 1.1.0
 Created Date: 2026-11-19
-Modified Date: 2026-12-14
-Changelog: 1.0.6 - Add visual examples, hosted application and verified blog links.
+Modified Date: 2026-12-24
+Changelog: 1.1.0 - Document label colors and locations.
+  1.0.6 - Add visual examples, hosted application and verified blog links.
   1.0.5 - Document how to rename a box.
   1.0.4 - Document individual item removal and undo.
   1.0.3 - Document batch box creation.
@@ -35,13 +36,28 @@ Organize physical storage boxes with reusable QR labels and a mobile-friendly co
 
 The dashboard displays your own boxes, codes, item counts and last-updated timestamps. Members can create, rename, edit, delete and regenerate QR codes for their own boxes. Viewers can access their own dashboard and print labels.
 
+Labels are squares with the box code, the QR code on white, the box name and its location.
+
 | PDF label option | Labels per page |
 | --- | ---: |
+| 2.5 x 2.5 in | 12 |
 | Small | 16 |
 | Medium | 6 |
 | Large | 4 |
 
 The illustrations are simplified examples based on the application source, not live screenshots. All inventory shown is fictional, and the illustrated QR symbols are not scannable.
+
+## Locations and label colors
+
+Members can open **Locations** on the dashboard to add, rename, recolor or delete their own locations. Deleting a location keeps its boxes. When creating or editing a box, pick a location or type a new one, and optionally give the box its own color. The dashboard groups boxes by location.
+
+Colors are red, orange, yellow, green, blue, purple, pink, brown and gray. The color of a printed label is the first of these that is set:
+
+1. The **Print labels in** choice on the dashboard (White prints without color).
+2. The box's own color.
+3. Its location's color.
+
+Otherwise the label is white. Location and color are not shown on the public box page. Color printing is needed, and solid fills use a fair amount of ink.
 
 ## Example: seasonal storage
 
@@ -87,6 +103,7 @@ On the dashboard, select **Edit Box** and change **Box name** to rename a box wh
 
 ## Changelog
 
+- 1.4.0 (2026-12-24) Added locations, nine label colors, square labels and a 2.5 in size. Dashboard, Create Box and Edit Box updated.
 - README 1.0.6 (2026-12-14) Added illustrative workflow and dashboard graphics, usage examples, and blog link. Documentation only.
 
 - Edit Box page 1.3.0 (2026-11-20) Added box renaming.
