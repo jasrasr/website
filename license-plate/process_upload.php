@@ -1,7 +1,7 @@
 <?php
 /*
     License Plate Photo Logger
-    Revision: 1.2.8
+    Revision: 1.2.34
     Description: Upload processor with metadata extraction, duplicate reuse, image clarity scoring, and preference field defaults.
 */
 require_once __DIR__ . '/config.php';
@@ -29,24 +29,17 @@ if ($_FILES['photo']['size'] > MAX_UPLOAD_BYTES) {
 $originalName = (string)$_FILES['photo']['name'];
 $extension = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
 $tmpName = (string)$_FILES['photo']['tmp_name'];
-$mimeType = (string)($_FILES['photo']['type'] ?? '');
-if (function_exists('finfo_open')) {
-    $finfo = finfo_open(FILEINFO_MIME_TYPE);
-    if ($finfo !== false) {
-        $detectedMime = finfo_file($finfo, $tmpName);
-        finfo_close($finfo);
-        if (is_string($detectedMime) && $detectedMime !== '') {
-            $mimeType = $detectedMime;
-        }
-    }
-}
 global $allowedExtensions, $allowedMimeTypes;
 
-if (!in_array($extension, $allowedExtensions, true) || !in_array($mimeType, $allowedMimeTypes, true)) {
+$imageType = is_uploaded_file($tmpName) ? detectImageType($tmpName) : null;
+if (!in_array($extension, $allowedExtensions, true) || $imageType === null || !in_array($imageType['mime'], $allowedMimeTypes, true)) {
     http_response_code(400);
     echo json_encode(['error' => 'Invalid file type. Use JPG, PNG, WEBP, HEIC, or HEIF.']);
     exit;
 }
+// The stored name and type come from the file content, not from what the client claimed.
+$mimeType = $imageType['mime'];
+$extension = $imageType['extension'];
 
 $hash = hash_file('sha256', $tmpName);
 if (!is_string($hash) || $hash === '') {

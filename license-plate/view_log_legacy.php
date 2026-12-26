@@ -315,6 +315,8 @@ $styleVersion = rawurlencode($projectRevision);
                 </div>
                 <textarea id="deleteEntryReason" rows="4" placeholder="Why is this item being deleted?" required></textarea>
                 <p class="small">The log entry will be removed from the active list. Its photo will be moved into `deleted/` when possible and the action will be written to the deleted audit log.</p>
+                <label for="deleteEntryPassword">Delete Password</label>
+                <input type="password" id="deleteEntryPassword" autocomplete="current-password" required>
                 <p id="deleteEntryStatus" class="small filter-status"></p>
             </div>
             <div class="entry-editor-actions">
@@ -336,6 +338,7 @@ $styleVersion = rawurlencode($projectRevision);
         </div>
     </div>
 </div>
+<script src="delete-countdown.js?v=<?= rawurlencode(readProjectRevision()) ?>"></script>
 <script>
 const processAllButton = document.getElementById('processAllPending');
 const retrySelectedButton = document.getElementById('retrySelectedPending');
@@ -378,6 +381,7 @@ const deleteEntryOverlay = document.getElementById('deleteEntryOverlay');
 const deleteEntryForm = document.getElementById('deleteEntryForm');
 const deleteEntryId = document.getElementById('deleteEntryId');
 const deleteEntryReason = document.getElementById('deleteEntryReason');
+const deleteEntryPassword = document.getElementById('deleteEntryPassword');
 const deleteEntrySummary = document.getElementById('deleteEntrySummary');
 const deleteEntryStatus = document.getElementById('deleteEntryStatus');
 const closeDeleteEntryButton = document.getElementById('closeDeleteEntry');
@@ -394,6 +398,7 @@ let activeUploadedDateFilter = <?= json_encode($uploadedDateFilter, JSON_UNESCAP
 let activeEditRow = null;
 let activeDeleteRow = null;
 let activeDeleteRows = [];
+let stopDeleteCountdown = null;
 
 function allRows() {
     return Array.from(entriesTableBody.querySelectorAll('tr'));
@@ -560,6 +565,7 @@ function closeDeleteEntry() {
     if (!deleteEntryOverlay || !deleteEntryForm) return;
     deleteEntryOverlay.hidden = true;
     deleteEntryForm.reset();
+    if (stopDeleteCountdown) stopDeleteCountdown();
     if (deleteEntryStatus) deleteEntryStatus.textContent = '';
     activeDeleteRow = null;
     activeDeleteRows = [];
@@ -990,6 +996,12 @@ async function submitDeleteEntry(event) {
         return;
     }
 
+    const password = deleteEntryPassword ? deleteEntryPassword.value : '';
+    if (password === '') {
+        if (deleteEntryStatus) deleteEntryStatus.textContent = 'Delete password is required.';
+        return;
+    }
+
     confirmDeleteEntryButton.disabled = true;
     const rowsToDelete = [...activeDeleteRows];
     if (deleteEntryStatus) deleteEntryStatus.textContent = rowsToDelete.length === 1 ? 'Deleting entry...' : `Deleting 1 of ${rowsToDelete.length}...`;
@@ -1011,7 +1023,8 @@ async function submitDeleteEntry(event) {
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({
                     id,
-                    reason
+                    reason,
+                    password
                 })
             });
             const data = await response.json();
@@ -1019,6 +1032,10 @@ async function submitDeleteEntry(event) {
                 if (deleteEntryStatus) deleteEntryStatus.textContent = data.error || `HTTP ${response.status}`;
                 confirmDeleteEntryButton.disabled = false;
                 confirmDeleteEntryButton.textContent = 'Delete Entry';
+                if (data.retry_after && deleteEntryStatus) {
+                    if (stopDeleteCountdown) stopDeleteCountdown();
+                    stopDeleteCountdown = startDeleteCountdown(deleteEntryStatus, data.retry_after, [confirmDeleteEntryButton]);
+                }
                 return;
             }
 

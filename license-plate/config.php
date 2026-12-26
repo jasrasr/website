@@ -1,7 +1,7 @@
 <?php
 /*
     License Plate Photo Logger
-    Revision: 1.2.28
+    Revision: 1.2.34
     Description: Shared configuration for batch license plate photo uploads, metadata/state extraction, changelog helpers, duplicate cleanup, live reprocessing, manual entry updates, deleted-item audit handling, deleted purge logging, and case-safe changelog path resolution.
 */
 
@@ -43,6 +43,8 @@ if (!defined('OPENAI_API_KEY')) {
 if (!defined('OCRSPACE_API_KEY')) {
     define('OCRSPACE_API_KEY', $env['OCRSPACE_API_KEY'] ?? '');
 }
+
+require_once __DIR__ . '/security.php';
 
 $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif'];
 $allowedMimeTypes = [

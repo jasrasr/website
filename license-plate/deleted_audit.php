@@ -1,7 +1,7 @@
 <?php
 /*
     License Plate Photo Logger
-    Revision: 1.2.27
+    Revision: 1.2.34
     Description: Deleted-item audit page with Eastern timestamp display, retention age, permanent delete actions, purge logging, purge controls, a project revision badge, cache-busted stylesheet loading, and overlay-based photo preview.
 */
 require_once __DIR__ . '/config.php';
@@ -11,9 +11,14 @@ $projectModifiedAt = readProjectModifiedAt();
 $styleVersion = rawurlencode($projectRevision);
 
 $flash = '';
+$retryAfter = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = (string)($_POST['action'] ?? '');
-    if ($action === 'permanent_selected') {
+    $passwordError = deletePasswordError($_POST['password'] ?? null, null, $retryAfter);
+    if ($passwordError !== null) {
+        http_response_code(403);
+        $flash = $passwordError;
+    } elseif ($action === 'permanent_selected') {
         $auditIds = array_values(array_filter(array_map('strval', $_POST['audit_ids'] ?? []), fn($id) => trim($id) !== ''));
         $result = permanentlyDeleteAuditItems($auditIds);
         $flash = 'Permanently deleted ' . $result['deleted'] . ' audit item' . ($result['deleted'] === 1 ? '' : 's') . '.';
@@ -56,6 +61,9 @@ $purgeLogEntries = readDeletedPurgeLogEntries();
     <?php if ($flash !== ''): ?>
     <section class="card">
         <p class="small audit-flash"><?= h($flash) ?></p>
+        <?php if ($retryAfter !== null): ?>
+        <p id="lockoutCountdown" class="small" data-seconds="<?= (int)$retryAfter ?>"></p>
+        <?php endif; ?>
     </section>
     <?php endif; ?>
 
@@ -64,6 +72,8 @@ $purgeLogEntries = readDeletedPurgeLogEntries();
         <p class="small">Deleted items are moved into `deleted/` when possible, kept in this audit trail with the reason entered at delete time, and can be permanently removed individually, in bulk, or through a full purge.</p>
         <form method="post" onsubmit="return confirmPurge(event);">
             <input type="hidden" name="action" value="purge_all">
+            <label for="purgePassword">Delete Password</label>
+            <input type="password" id="purgePassword" name="password" autocomplete="current-password" required>
             <button type="submit" class="danger">Purge Deleted Folder And Audit</button>
         </form>
     </section>
@@ -105,6 +115,8 @@ $purgeLogEntries = readDeletedPurgeLogEntries();
         <?php else: ?>
             <form method="post" id="deletedAuditForm" onsubmit="return confirmPermanentDelete(event);">
                 <input type="hidden" name="action" value="permanent_selected">
+                <label for="auditPassword">Delete Password</label>
+                <input type="password" id="auditPassword" name="password" autocomplete="current-password" required>
                 <div class="actions">
                     <button type="button" id="selectAllDeletedAudit" class="secondary">Select All</button>
                     <button type="submit" class="danger">Permanently Delete Selected</button>
@@ -183,7 +195,12 @@ $purgeLogEntries = readDeletedPurgeLogEntries();
         </div>
     </div>
 </div>
+<script src="delete-countdown.js?v=<?= h($styleVersion) ?>"></script>
 <script>
+const lockoutCountdown = document.getElementById('lockoutCountdown');
+if (lockoutCountdown) {
+    startDeleteCountdown(lockoutCountdown, Number(lockoutCountdown.dataset.seconds), Array.from(document.querySelectorAll('button.danger')));
+}
 const selectAllDeletedAuditButton = document.getElementById('selectAllDeletedAudit');
 const deletedAuditCheckboxes = Array.from(document.querySelectorAll('.deleted-audit-select'));
 const deletedAuditForm = document.getElementById('deletedAuditForm');
