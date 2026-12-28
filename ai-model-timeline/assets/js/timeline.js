@@ -3,6 +3,12 @@ const safe=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 const dl=(blob,name)=>{const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);};
 (async()=>{try{
 const [modelResponse,milestoneResponse]=await Promise.all([fetch('data/models.json',{cache:'no-store'}),fetch('data/milestones.json',{cache:'no-store'})]);if(!modelResponse.ok||!milestoneResponse.ok)throw new Error('Data unavailable');const d=await modelResponse.json();const milestoneData=await milestoneResponse.json();renderTimelineSummary(document.querySelector('#overallStatus'),summarizeTimeline(d.models,milestoneData.milestones||[]));const ms=[...d.models,...(milestoneData.milestones||[]).map(m=>({id:m.id,platform:m.platform,model:m.title,release_date:m.date,status:'milestone',access:'public',source_url:m.url,date_precision:'day',source_scope:'platform_milestone',description:m.description,isMilestone:true}))].sort((a,b)=>a.release_date.localeCompare(b.release_date)||a.platform.localeCompare(b.platform)||a.model.localeCompare(b.model));
+// A concise, visible summary of the dated account/plan evidence (also readable on touch screens).
+const observedAvailability=[...new Set(d.models.filter(m=>modelAvailabilityDescription(m)).map(m=>{
+ const a=m.availability_observation;return a.channel+(a.plan?' '+a.plan:'')+' ('+a.checked_on+')';
+}))].sort();
+const availabilitySummary=document.querySelector('#availabilitySummary');
+if(availabilitySummary&&observedAvailability.length)availabilitySummary.textContent='Recorded confirmations: '+observedAvailability.join('; ')+'.';
 const table=document.querySelector('#modelRows');
 const tableEl=table.closest('table');
 const collator=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});
@@ -22,7 +28,10 @@ const sortedRows=()=>filteredModels().sort((a,b)=>{
 const drawRows=()=>{
  const rows=sortedRows();
  table.innerHTML=rows.length?rows.map(m=>{
-  const source=validSourceUrl(m.source_url)?'<a class="model-source-link" target="_blank" rel="noopener noreferrer" href="'+safe(m.source_url)+'" title="Open '+safe(sourceDescription(m))+'">'+(m.isMilestone?'★ ':'')+safe(m.model)+' <span aria-hidden="true">↗</span></a>':(m.isMilestone?'★ ':'')+safe(m.model);
+  const availability=modelAvailabilityDescription(m);
+  const availabilityMark=availability?'<sup class="availability-mark" title="'+safe(availability)+'"><span aria-hidden="true">*</span><span class="availability-sr-only">'+safe(availability)+'</span></sup>':'';
+  const name=(m.isMilestone?'★ ':'')+safe(m.model)+availabilityMark;
+  const source=validSourceUrl(m.source_url)?'<a class="model-source-link" target="_blank" rel="noopener noreferrer" href="'+safe(m.source_url)+'" title="Open '+safe(sourceDescription(m))+'">'+name+' <span aria-hidden="true">↗</span></a>':name;
   const access=m.access==='restricted'||m.access==='mixed'?'<span class="access-label" title="Access: '+safe(m.access)+'">'+safe(m.access)+'</span>':'';
   return '<tr><td>'+safe(m.release_date)+'</td><td>'+safe(m.platform)+'</td><td>'+source+access+'</td></tr>';
  }).join(''):'<tr><td colspan="3" class="empty">No models match the selected years and platforms.</td></tr>';
@@ -52,7 +61,7 @@ const drawTimeline=()=>{
  const noGraphic=allCollapsed||allPlatformsHidden||visible.length===0;
  timeline.innerHTML=noGraphic
   ? '<p class="empty">'+(allPlatformsHidden?'All platforms are hidden. Select a platform to show its models.':'All years are collapsed. Select a year to expand it.')+'</p>'
-  : renderTimelineSvg(ms,graphicMeta,collapsedYears,undefined,hiddenPlatforms,true);
+  : renderTimelineSvg(ms,graphicMeta,collapsedYears,undefined,hiddenPlatforms,true,true);
  document.querySelector('#count').textContent=visible.length+' of '+ms.length+' named model milestones shown';
  for(const [,button] of currentDownloads)button.disabled=noGraphic||button.hasAttribute('aria-busy');
 };

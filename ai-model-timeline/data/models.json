@@ -191,7 +191,15 @@
       "source_url": "https://developers.openai.com/api/docs/changelog",
       "date_precision": "day",
       "source_scope": "provider_catalog",
-      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their account. This is account-specific evidence, not an original release date or confirmation of universal access."
+      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m018",
@@ -203,7 +211,15 @@
       "source_url": "https://developers.openai.com/api/docs/changelog",
       "date_precision": "day",
       "source_scope": "provider_catalog",
-      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their account. This is account-specific evidence, not an original release date or confirmation of universal access."
+      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m019",
@@ -215,7 +231,15 @@
       "source_url": "https://developers.openai.com/api/docs/changelog",
       "date_precision": "day",
       "source_scope": "provider_catalog",
-      "notes": "OpenAI documents the GPT-6 Chat model-picker label as GPT-6 Sol in https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt. The October 7 Intelligent UI rollout used GPT-6 Sol on eligible paid plans and GPT-6 Luna on Free and Go; this was not counted as a separate independently named model release. Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their account. This is account-specific evidence, not an original release date or confirmation of universal access."
+      "notes": "OpenAI documents the GPT-6 Chat model-picker label as GPT-6 Sol in https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt. The October 7 Intelligent UI rollout used GPT-6 Sol on eligible paid plans and GPT-6 Luna on Free and Go; this was not counted as a separate independently named model release. Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m020",
@@ -227,7 +251,15 @@
       "source_url": "https://developers.openai.com/api/docs/changelog",
       "date_precision": "day",
       "source_scope": "provider_catalog",
-      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their account. This is account-specific evidence, not an original release date or confirmation of universal access."
+      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m021",
@@ -239,7 +271,15 @@
       "source_url": "https://developers.openai.com/api/docs/changelog",
       "date_precision": "day",
       "source_scope": "provider_catalog",
-      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their account. This is account-specific evidence, not an original release date or confirmation of universal access."
+      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m022",
@@ -251,7 +291,15 @@
       "source_url": "https://developers.openai.com/api/docs/changelog",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their account. This is account-specific evidence, not an original release date or confirmation of universal access."
+      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m023",
@@ -274,7 +322,15 @@
       "source_url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their account. This is account-specific evidence, not an original release date or confirmation of universal access."
+      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m025",
@@ -286,7 +342,15 @@
       "source_url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "notes": "GPT-6.2 Sol Work is the picker label for the version previously available in Work (GPT-6.2 Sol in Codex); https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt and https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt distinguish its speed availability from default Sol. No separate independently named model launch verified. Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their account. This is account-specific evidence, not an original release date or confirmation of universal access."
+      "notes": "GPT-6.2 Sol Work is the picker label for the version previously available in Work (GPT-6.2 Sol in Codex); https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt and https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt distinguish its speed availability from default Sol. No separate independently named model launch verified. Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m026",
@@ -375,7 +439,15 @@
       "source_url": "https://www.anthropic.com/system-cards",
       "date_precision": "month",
       "source_scope": "provider_catalog",
-      "notes": "Availability observation (2026-12-28): Claude iOS model picker (More models menu) shown in a user-supplied screenshot; user reports this model remains available in their account. This is account-specific evidence, not an original release date or confirmation of universal access. Anthropic's dated release announcement confirms October 15, 2025: https://www.anthropic.com/news/claude-haiku-4-5. The existing month-level timeline label is retained for this availability-only update. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings."
+      "notes": "Availability observation (2026-12-28): Claude iOS model picker (More models menu) shown in a user-supplied screenshot; user reports this model remains available in their Enterprise account. This is account-specific evidence, not an original release date or confirmation of universal access. Anthropic's dated release announcement confirms October 15, 2025: https://www.anthropic.com/news/claude-haiku-4-5. The existing month-level timeline label is retained for this availability-only update. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Claude iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Enterprise"
+      }
     },
     {
       "id": "m034",
@@ -486,7 +558,15 @@
       "source_url": "https://www.anthropic.com/system-cards",
       "date_precision": "day",
       "source_scope": "provider_catalog",
-      "notes": "Availability observation (2026-12-28): Claude iOS model picker (More models menu) shown in a user-supplied screenshot; user reports this model remains available in their account. This is account-specific evidence, not an original release date or confirmation of universal access. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings."
+      "notes": "Availability observation (2026-12-28): Claude iOS model picker (More models menu) shown in a user-supplied screenshot; user reports this model remains available in their Enterprise account. This is account-specific evidence, not an original release date or confirmation of universal access. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Claude iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Enterprise"
+      }
     },
     {
       "id": "m044",
@@ -498,7 +578,15 @@
       "source_url": "https://www.anthropic.com/system-cards",
       "date_precision": "day",
       "source_scope": "provider_catalog",
-      "notes": "Availability observation (2026-12-28): Claude iOS model picker (More models menu) shown in a user-supplied screenshot; user reports this model remains available in their account. This is account-specific evidence, not an original release date or confirmation of universal access. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings."
+      "notes": "Availability observation (2026-12-28): Claude iOS model picker (More models menu) shown in a user-supplied screenshot; user reports this model remains available in their Enterprise account. This is account-specific evidence, not an original release date or confirmation of universal access. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Claude iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Enterprise"
+      }
     },
     {
       "id": "m045",
@@ -510,7 +598,15 @@
       "source_url": "https://www.anthropic.com/system-cards",
       "date_precision": "day",
       "source_scope": "provider_catalog",
-      "notes": "Availability observation (2026-12-28): Claude iOS model picker (primary model menu) shown in a user-supplied screenshot; user reports this model remains available in their account. This is account-specific evidence, not an original release date or confirmation of universal access. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings."
+      "notes": "Availability observation (2026-12-28): Claude iOS model picker (primary model menu) shown in a user-supplied screenshot; user reports this model remains available in their Enterprise account. This is account-specific evidence, not an original release date or confirmation of universal access. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Claude iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Enterprise"
+      }
     },
     {
       "id": "m046",
@@ -522,7 +618,15 @@
       "source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "notes": "Anthropic announced Fable 5.2 as its model for demanding technical work. Availability observation (2026-12-28): Claude iOS model picker (primary model menu) shown in a user-supplied screenshot; user reports this model remains available in their account. This is account-specific evidence, not an original release date or confirmation of universal access. Anthropic lists Fable 5.2 on eligible paid plans and developer platforms: https://www.anthropic.com/claude/fable. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings."
+      "notes": "Anthropic announced Fable 5.2 as its model for demanding technical work. Availability observation (2026-12-28): Claude iOS model picker (primary model menu) shown in a user-supplied screenshot; user reports this model remains available in their Enterprise account. This is account-specific evidence, not an original release date or confirmation of universal access. Anthropic lists Fable 5.2 on eligible paid plans and developer platforms: https://www.anthropic.com/claude/fable. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Claude iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Enterprise"
+      }
     },
     {
       "id": "m195",
@@ -2347,7 +2451,15 @@
       "date_precision": "day",
       "source_scope": "model_announcement",
       "category": "reasoning",
-      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their account. This is account-specific evidence, not an original release date or confirmation of universal access."
+      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m204",
@@ -2672,7 +2784,15 @@
       "date_precision": "day",
       "source_scope": "model_announcement",
       "category": "general",
-      "notes": "Availability observation (2026-12-28): Claude iOS model picker (primary model menu) shown in a user-supplied screenshot; user reports this model remains available in their account. This is account-specific evidence, not an original release date or confirmation of universal access. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings."
+      "notes": "Availability observation (2026-12-28): Claude iOS model picker (primary model menu) shown in a user-supplied screenshot; user reports this model remains available in their Enterprise account. This is account-specific evidence, not an original release date or confirmation of universal access. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Claude iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Enterprise"
+      }
     },
     {
       "id": "m231",
@@ -2685,7 +2805,15 @@
       "date_precision": "day",
       "source_scope": "model_announcement",
       "category": "general",
-      "notes": "Availability observation (2026-12-28): Claude iOS model picker (primary model menu) shown in a user-supplied screenshot; user reports this model remains available in their account. This is account-specific evidence, not an original release date or confirmation of universal access. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings."
+      "notes": "Availability observation (2026-12-28): Claude iOS model picker (primary model menu) shown in a user-supplied screenshot; user reports this model remains available in their Enterprise account. This is account-specific evidence, not an original release date or confirmation of universal access. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Claude iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Enterprise"
+      }
     },
     {
       "id": "m232",

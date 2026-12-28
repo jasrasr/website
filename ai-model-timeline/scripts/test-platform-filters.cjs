@@ -49,6 +49,30 @@ const [first,second,long]=boxes(sample);
 assert.deepEqual(boxes(sample.slice(0,2)),[first,second]);
 assert(long[1]>first[1]);
 assert.equal(second[0]-first[0]-first[1],6);
+// Continued availability is dated evidence, not release status or a milestone.
+const availability=render.modelAvailabilityDescription;
+const available=models.filter(m=>availability(m));
+assert.equal(available.length,16,'Only the confirmed model picker records are marked');
+assert.equal(available.filter(m=>m.availability_observation.channel==='ChatGPT iOS'&&m.availability_observation.plan==='Plus').length,9);
+assert.equal(available.filter(m=>m.availability_observation.channel==='Claude iOS'&&m.availability_observation.plan==='Enterprise').length,7);
+for(const m of available){
+ assert.equal(m.availability_observation.checked_on,'2026-12-28');
+ assert.match(availability(m),/account-specific observation/);
+}
+assert.equal(availability({...available[0],isMilestone:true}),'');
+assert.equal(availability({...available[0],availability_observation:{...available[0].availability_observation,status:'unavailable'}}),'');
+assert.equal(availability({...available[0],availability_observation:{...available[0].availability_observation,checked_on:''}}),'');
+const withAvailability=render(models,{version:release.version,created:release.created},new Set(),undefined,new Set(),true,true);
+assert.equal((withAvailability.match(/class="availability-mark"/g)||[]).length,available.length);
+assert(withAvailability.includes('ChatGPT iOS (Plus plan; account-specific observation).'));
+assert(withAvailability.includes('Claude iOS (Enterprise plan; account-specific observation).'));
+assert(withAvailability.includes('no * = not confirmed'));
+assert(!standard.includes('class="availability-mark"'),'Permanent archive bytes must not contain the live marker');
+const withoutClaude=render(models,{version:release.version,created:release.created},new Set(),undefined,new Set(['Anthropic']),true,true);
+assert.equal((withoutClaude.match(/class="availability-mark"/g)||[]).length,9);
+assert(js.includes('const availability=modelAvailabilityDescription(m)')&&js.includes('availabilityMark'),'Table marks only shared, confirmed observations');
+assert(page.includes('no asterisk means not confirmed')&&page.includes('id="availabilitySummary"'),'Visible explanation and plan summary must exist');
+console.log('PASS: 16 dated availability marks, account plans, filters and unmarked immutable graphics');
 console.log('PASS: independent widths, spacing, filters, compact table and archive downloader');
 
 // Keep overall-status coverage in the existing integrity workflow.

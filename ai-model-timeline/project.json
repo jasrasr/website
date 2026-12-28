@@ -9,7 +9,7 @@
     "Changelog": [
       "Rev 1.0.0 - Register the project in the repository index.",
       "Rev 2.9.0 - Add Claude Opus 5.6 and Sonnet 5.6; synchronize published graphics.",
-      "Rev 2.10.0 - Verify December 28 release candidates and historical dates; add 19 models and 4 milestones; synchronize published graphics. Add live overall-status dashboard and documented preview-stage metadata. Compact dashboard cards and document OpenAI picker labels. Document December 28 account-specific Claude and ChatGPT iOS availability observations."
+      "Rev 2.10.0 - Verify December 28 release candidates and historical dates; add 19 models and 4 milestones; synchronize published graphics. Add live overall-status dashboard and documented preview-stage metadata. Compact dashboard cards and document OpenAI picker labels. Document December 28 account-specific Claude and ChatGPT iOS availability observations. Mark last-confirmed model availability in the interactive timeline and table, including observed Plus and Enterprise plan tiers."
     ]
   },
   "name": "AI Model Release Timeline",
