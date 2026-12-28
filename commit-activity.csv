@@ -2775,3 +2775,11 @@ a1343c6f71ba413d308ccd5345628bcac215494c,2026-12-22T15:07:41-05:00,commit,Fix Pr
 8b191f139d6c42e8cd949f37de0b9682f471a826,2026-12-24T18:06:00-05:00,commit,Implement security measures for delete operations and upload checks,14,249,21,0,license-plate
 36ae545965db5126e74759ec7578fb55d7226a0f,2026-12-26T17:18:44-05:00,merge,Merge branch 'main' into fix/index-submodules-and-clock-docs,15,250,22,0,(root) | license-plate
 bfe817696e1fb7b003b2d6020b9d7a45bf62e752,2026-12-26T17:20:09-05:00,merge,Merge pull request #271 from jasrasr/fix/index-submodules-and-clock-docs,3,65,6,0,.github | time-clock
+9dc0445401d64a2d6307e32240dfaaffe7152557,2026-12-28T09:58:14-05:00,commit,Release AI Model Timeline v2.10.0: December 28 verified models and milestones,50,3350,95,19,ai-model-timeline
+882dd3efbee1a760e734c39e690b45d3e4cd964f,2026-12-28T10:14:42-05:00,commit,Add responsive overall status dashboard to AI Model Timeline,12,198,35,0,ai-model-timeline
+a95311f4234c66671b2ebe82a578524ba944a621,2026-12-28T10:25:26-05:00,commit,Compact timeline status cards and document model picker aliases,7,26,22,0,ai-model-timeline
+e80c124ed9df580cd2bd6e322ec5ce2a508ba049,2026-12-28T10:56:05-05:00,commit,Record December 28 Claude and ChatGPT iOS model availability,5,61,35,0,ai-model-timeline
+056415ec9e22afcbfed95cf18d5dee14c5bd6e3a,2026-12-28T11:00:41-05:00,commit,Mark confirmed availability with account plan and date on the live timeline,11,351,48,0,ai-model-timeline
+6d3e60f33efaef57f1ecefac854b51b00b32c8d7,2026-12-28T15:16:01-05:00,commit,Record Grok 4.7 free iOS Build mode availability,10,52,22,0,ai-model-timeline
+2eb3a14a5c583dd6277d0f053a2fa45f9fec433c,2026-12-28T15:18:07-05:00,commit,Record Gemini iOS Google One availability and locked model tiers,6,94,10,0,ai-model-timeline
+e18d47b02a45fdca4f5553f05a086ab57bb27fa6,2026-12-28T15:20:12-05:00,merge,Merge pull request #272 from jasrasr/ai-model-timeline/v2.10.0-dec28-model-release-check,58,4001,136,19,ai-model-timeline
