@@ -113,6 +113,38 @@
       "date": "2026-12-18",
       "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
       "description": "Announced expanded safeguards for frontier LLM research, beginning with the next Opus model; policy milestone rather than a distinct model."
+    },
+    {
+      "id": "dragon-copilot-transcribe-rollout",
+      "platform": "Microsoft AI / MAI",
+      "title": "Dragon Copilot Transcribe rollout",
+      "date": "2026-11-17",
+      "url": "https://microsoft.ai/news/microsoft-ignite-2026/",
+      "description": "Microsoft confirmed the medically tuned MAI Transcribe 2 deployment was already live in Dragon Copilot for clinician-patient conversations at Ignite. Its December 14 report (https://microsoft.ai/news/mai-transcribe-in-dragon-copilot/) describes a November rollout and upcoming dictation expansion. This is a clinical product integration; the public evidence does not establish a standalone model release or independently accessible endpoint. The date is the first verified public confirmation, not an invented rollout start date."
+    },
+    {
+      "id": "daybreak-cyber-critical-access-expansion",
+      "platform": "OpenAI",
+      "title": "Daybreak cyber-critical access expansion",
+      "date": "2026-12-21",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+      "description": "Expanded access to existing general-purpose models: GPT-6.3 Astra for Daybreak Red customers and GPT-6 Astra and GPT-6.1 Sol for a broader vetted Daybreak Blue group. Separate availability event, not additional model records; GPT-6.2 Cyber is recorded separately."
+    },
+    {
+      "id": "gemini-helium-fairwind-access",
+      "platform": "Google DeepMind",
+      "title": "Gemini Helium for Cyber access",
+      "date": "2026-12-23",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "description": "Google updated its December 18 Helium launch article to confirm December 23 access through the API for approved Fairwind Program accounts. The evidence describes a defensive-work configuration of Helium, not a separately established trained model."
+    },
+    {
+      "id": "openai-eim-1-research-disclosure",
+      "platform": "OpenAI",
+      "title": "EIM-1 research disclosure",
+      "date": "2026-12-23",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "description": "OpenAI publicly documented Experimental Internal Model 1, an internal-only research model not intended for external deployment. Research use was documented on December 17 and paused December 19; no original model release date or external model access was announced. The milestone is the public research disclosure, not a model launch."
     }
   ]
 }

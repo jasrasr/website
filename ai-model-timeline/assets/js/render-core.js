@@ -1,4 +1,12 @@
-const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created:'2026-11-23'}, collapsedYears=new Set(), _measureLabel, hiddenPlatforms=new Set(), linkModels=false){
+// A dated availability observation is separate from the original release and access tier.
+const modelAvailabilityDescription=m=>{
+  const a=m?.availability_observation;
+  if(m?.isMilestone||a?.status!=='available'||typeof a.checked_on!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(a.checked_on)||typeof a.channel!=='string'||!a.channel.trim()||!['account','provider'].includes(a.scope))return '';
+  const plan=typeof a.plan==='string'&&a.plan.trim()?a.plan+' plan; ':'';
+  const mode=typeof a.mode==='string'&&a.mode.trim()?a.mode+'; ':'';
+  return 'Last confirmed available: '+a.checked_on+' via '+a.channel+' ('+plan+mode+(a.scope==='account'?'account-specific observation':'provider-reported availability')+').';
+};
+const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created:'2026-11-23'}, collapsedYears=new Set(), _measureLabel, hiddenPlatforms=new Set(), linkModels=false,showAvailability=false){
   const palette={"OpenAI":"#12c889","Anthropic":"#ff9852","Google DeepMind":"#4e9cff","xAI":"#bc63ff","Meta":"#42bcff","Mistral":"#ffba47","DeepSeek":"#6795ff","Microsoft AI / MAI":"#bd78f8","Moonshot AI / Kimi":"#42dfdb","Z.ai":"#e9be63"};
   // Legacy archived graphics remain identical; logos first publish with graphic v2.5.0.
   const showProviderLogos=/^\d+\.\d+\.\d+$/.test(meta.version||'')&&(Number((meta.version||'0').split('.')[0])>2||(Number((meta.version||'0').split('.')[0])===2&&Number((meta.version||'0').split('.')[1])>=5));
@@ -27,7 +35,7 @@ const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created
   ];
   const measure=text=>Array.from(text).reduce((sum,ch)=>sum+(advances[ch.codePointAt(0)-32]??2048),0)*12.5/2048;
   function labelWidth(m){
-    if(!m?.isMilestone)return measure(m?.model??'');
+    if(!m?.isMilestone)return measure(m?.model??'')+(showAvailability&&modelAvailabilityDescription(m)?measure(' *'):0);
     const width=text=>measure(text)*11/12.5;
     let lines=[m.model], widest=width(m.model);
     if(widest+milestoneInset>78){
@@ -58,9 +66,10 @@ const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created
   }
   const starts={};let xx=208;for(const q of qKeys){starts[q]=xx;xx+=widths[q];}
   const W=xx+34,rowH=100,top=150,H=top+labs.length*rowH+86;
+  const viewH=H+(showAvailability?16:0);
   const star=(cx,cy,r)=>Array.from({length:10},(_,i)=>{const angle=-Math.PI/2+i*Math.PI/5, radius=i%2?r:r*.45;return `${cx+Math.cos(angle)*radius},${cy+Math.sin(angle)*radius}`;}).join(' ');
   const line=[];
-  line.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="AI model release timeline, 2023 through ${lastYear}"><rect width="${W}" height="${H}" fill="#091321"/><style>text{font-family:Arial,Helvetica,sans-serif;fill:#f5f8fd}.h{font-size:31px;font-weight:700}.sub{font-size:16px;fill:#a5b7cd}.lab{font-size:17px;font-weight:700}.yr{font-size:20px;font-weight:700}.qt{font-size:13px;fill:#eaf4ff}.model{font-size:12.5px;font-weight:700}.date{font-size:12px;fill:#c6d2df}.leg{font-size:12.5px;fill:#cbd9e8}</style>`);
+  line.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${viewH}" viewBox="0 0 ${W} ${viewH}" role="img" aria-label="AI model release timeline, 2023 through ${lastYear}"><rect width="${W}" height="${viewH}" fill="#091321"/><style>text{font-family:Arial,Helvetica,sans-serif;fill:#f5f8fd}.h{font-size:31px;font-weight:700}.sub{font-size:16px;fill:#a5b7cd}.lab{font-size:17px;font-weight:700}.yr{font-size:20px;font-weight:700}.qt{font-size:13px;fill:#eaf4ff}.model{font-size:12.5px;font-weight:700}.date{font-size:12px;fill:#c6d2df}.leg{font-size:12.5px;fill:#cbd9e8}</style>`);
   line.push(`<text x="24" y="43" class="h">Frontier AI Model Release Timeline</text><text x="25" y="69" class="sub">Single-source verified model inventory • 2023–${lastYear} • v${esc(meta.version)} • ${esc(meta.created)}</text>`);
   const yearColors={"2023":"#1364c7","2024":"#067d63","2025":"#b76b20","2026":"#5935ae"};
   for(const y of ys){const xs=starts[`${y}-Q1`], total=[1,2,3,4].reduce((a,q)=>a+widths[`${y}-Q${q}`],0);line.push(`<rect x="${xs}" y="86" width="${total}" height="34" fill="${yearColors[y]||'#245b76'}"/><text class="yr" x="${xs+total/2}" y="109" text-anchor="middle">${y}</text>`);}
@@ -70,14 +79,16 @@ const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created
     for(const q of qKeys){
       groups[lab][q].forEach(m=>{const slot=slots.get(m),x=starts[q]+slot.offset,pillW=slot.width,py=y+13; const dash=m.access==="restricted"||m.access==="mixed"?'stroke-dasharray="5 3"':'';
         const title=milestoneLabels.get(m)?.map((text,k,lines)=>`<text x="${x+milestoneInset}" y="${py+(lines.length===1?24:17+13*k)}" font-size="11" font-weight="700">${esc(text)}</text>`).join('');
-        const pill=m.isMilestone?`<polygon points="${star(x+11,py+20,8)}" fill="#efae32" stroke="#ffe4a4" stroke-width="1.4"/>${title}<text x="${x+pillW/2}" y="${py+76}" text-anchor="middle" class="date">${esc(m.release_date)}</text>`:`<rect x="${x}" y="${py}" rx="9" width="${pillW}" height="39" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="1.7" ${dash}/><text x="${x+pillW/2}" y="${py+24}" text-anchor="middle" class="model">${esc(m.model)}</text><text x="${x+pillW/2}" y="${py+76}" text-anchor="middle" class="date">${esc(m.release_date)}</text>`;
+        const availability=showAvailability?modelAvailabilityDescription(m):'';
+        const availableMark=availability?'<tspan class="availability-mark" font-size="10" baseline-shift="super" fill="#79cc96"> *</tspan>':'';
+        const pill=m.isMilestone?`<polygon points="${star(x+11,py+20,8)}" fill="#efae32" stroke="#ffe4a4" stroke-width="1.4"/>${title}<text x="${x+pillW/2}" y="${py+76}" text-anchor="middle" class="date">${esc(m.release_date)}</text>`:`<rect x="${x}" y="${py}" rx="9" width="${pillW}" height="39" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="1.7" ${dash}/><text x="${x+pillW/2}" y="${py+24}" text-anchor="middle" class="model">${esc(m.model)}${availableMark}</text><text x="${x+pillW/2}" y="${py+76}" text-anchor="middle" class="date">${esc(m.release_date)}</text>`;
         const url=String(m.source_url||'');
-        line.push(linkModels&&/^https:\/\//i.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Source for ${esc(m.model)}" class="model-link">${pill}</a>`:pill);
+        line.push(linkModels&&/^https:\/\//i.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Source for ${esc(m.model)}${availability?'; '+esc(availability):''}" class="model-link">${availability?'<title>'+esc(availability)+'</title>':''}${pill}</a>`:pill);
       });
     }
   });
-    line.push(`<text x="24" y="${H-35}" class="leg">Solid = documented public release    Dashed = restricted or mixed access<tspan x="24" dy="16">Month-only dates are intentionally not assigned an invented day.</tspan></text></svg>`);
+    line.push(`<text x="24" y="${H-35}" class="leg">Solid = documented public release    Dashed = restricted or mixed access<tspan x="24" dy="16">Month-only dates are intentionally not assigned an invented day.</tspan>${showAvailability?'<tspan x="24" dy="16">* = last confirmed available; no * = not confirmed. See model for date.</tspan>':''}</text></svg>`);
   return line.join("");
 };
-if(typeof module!=='undefined'&&module.exports){module.exports=renderTimelineSvg;}
+if(typeof module!=='undefined'&&module.exports){module.exports=renderTimelineSvg;module.exports.modelAvailabilityDescription=modelAvailabilityDescription;}
 else if(typeof window!=='undefined'){window.renderTimelineSvg=renderTimelineSvg;}

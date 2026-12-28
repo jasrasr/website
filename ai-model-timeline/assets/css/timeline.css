@@ -40,6 +40,9 @@ th[aria-sort="ascending"] .sort-header,th[aria-sort="descending"] .sort-header{c
 .table-wrap th,.table-wrap td{padding:9px 8px;vertical-align:top}
 .table-wrap th:first-child,.table-wrap td:first-child{white-space:nowrap}
 .table-wrap .model-source-link{overflow-wrap:anywhere}
+.availability-symbol{color:#79cc96}
+.table-wrap .availability-mark{color:#79cc96;font-size:.75em;font-weight:700;vertical-align:super;margin-left:2px;text-decoration:none}
+.availability-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .access-label{display:inline-block;margin:4px 0 0 6px;padding:2px 6px;border-radius:5px;border:1px solid #8a6d3b;color:#f3d8a4;font-size:.72rem;white-space:nowrap}
 @media(max-width:640px){
  main{padding:14px}
@@ -50,3 +53,27 @@ th[aria-sort="ascending"] .sort-header,th[aria-sort="descending"] .sort-header{c
  .history-picker label:first-child{flex:0 0 auto}
  .access-label{display:block;width:max-content;margin:4px 0 0}
 }
+
+/* Overall status: compact, filter-independent inventory cards. */
+#overallStatus{max-width:1100px;margin:0 0 18px}
+#overallStatus h2{margin:0 0 8px;font-size:1.25rem}
+.status-grid{display:grid;gap:8px;margin:0}
+.status-overview{grid-template-columns:repeat(4,minmax(0,1fr))}
+.status-breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.status-breakdown h3{font-size:.84rem;color:#b8c3cf;margin:0 0 5px;font-weight:600}
+.status-access,.status-release{grid-template-columns:repeat(3,minmax(0,1fr))}
+.status-card{min-width:0;background:#171c23;border:1px solid #353e49;border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.status-card[hidden]{display:none}
+.status-card dt{font-size:.8rem;line-height:1.3;color:#b7c0cb;overflow-wrap:anywhere}
+.status-card dd{margin:0;font-size:clamp(1.55rem,2.5vw,1.95rem);font-weight:700;line-height:1.12;color:#f4f6f8;font-variant-numeric:tabular-nums}
+.status-card .status-detail{font-size:.72rem;font-weight:500;line-height:1.25;color:#aab8c6}
+.status-breakdown .status-card{border-radius:8px;padding:6px 9px}
+.status-breakdown .status-card dd{font-size:clamp(1.25rem,2vw,1.6rem)}
+.status-public dd{color:#79cc96}
+.status-restricted dd{color:#efc078}
+.status-mixed dd{color:#d1bcfc}
+.status-preview dd{color:#8bbcf1}
+.status-note{margin:7px 0 0;color:#aab2bd;font-size:.75rem;line-height:1.4}
+@media(max-width:850px){.status-breakdown{grid-template-columns:1fr;gap:8px}}
+@media(max-width:640px){.status-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.status-grid{gap:6px}.status-card{border-radius:8px;padding:7px 9px}.status-breakdown .status-card{padding:6px 8px}.status-card dt{font-size:.78rem}}
+@media(max-width:340px){.status-access,.status-release{grid-template-columns:repeat(2,minmax(0,1fr))}}

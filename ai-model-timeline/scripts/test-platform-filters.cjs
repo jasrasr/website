@@ -49,4 +49,40 @@ const [first,second,long]=boxes(sample);
 assert.deepEqual(boxes(sample.slice(0,2)),[first,second]);
 assert(long[1]>first[1]);
 assert.equal(second[0]-first[0]-first[1],6);
+// Continued availability is dated evidence, not release status or a milestone.
+const availability=render.modelAvailabilityDescription;
+const available=models.filter(m=>availability(m));
+const observed=models.filter(m=>m.availability_observation);
+for(const m of observed){
+ const a=m.availability_observation;
+ assert.match(a.checked_on,/^\d{4}-\d{2}-\d{2}$/);
+ assert(['available','unavailable','unknown'].includes(a.status));
+ assert(['account','provider'].includes(a.scope));
+ assert(a.channel&&a.evidence,'Availability observations need channel and evidence');
+ assert.equal(Boolean(availability(m)),a.status==='available');
+}
+const specimen=(channel,plan,mode)=>({...models[0],availability_observation:{
+ status:'available',checked_on:'2026-12-28',channel,plan,mode,scope:'account',evidence:'test'
+}});
+const example=specimen('Grok iOS','Free','Build (Beta)');
+assert.equal(availability(example),'Last confirmed available: 2026-12-28 via Grok iOS (Free plan; Build (Beta); account-specific observation).');
+assert.match(availability(specimen('ChatGPT iOS','Plus')),/ChatGPT iOS \(Plus plan; account-specific observation\)/);
+assert.match(availability(specimen('Claude iOS','Enterprise')),/Claude iOS \(Enterprise plan; account-specific observation\)/);
+assert.equal(availability({...example,isMilestone:true}),'');
+assert.equal(availability({...example,availability_observation:{...example.availability_observation,status:'unavailable'}}),'');
+assert.equal(availability({...example,availability_observation:{...example.availability_observation,checked_on:''}}),'');
+const withAvailability=render(models,{version:release.version,created:release.created},new Set(),undefined,new Set(),true,true);
+assert.equal((withAvailability.match(/class="availability-mark"/g)||[]).length,available.length);
+for(const m of available)assert(withAvailability.includes(availability(m)),'Live SVG should carry the dated plan/mode tooltip');
+assert(withAvailability.includes('no * = not confirmed'));
+assert(!standard.includes('class="availability-mark"'),'Permanent archive bytes must not contain the live marker');
+const withoutClaude=render(models,{version:release.version,created:release.created},new Set(),undefined,new Set(['Anthropic']),true,true);
+assert.equal((withoutClaude.match(/class="availability-mark"/g)||[]).length,available.filter(m=>m.platform!=='Anthropic').length);
+assert(js.includes('const availability=modelAvailabilityDescription(m)')&&js.includes('availabilityMark'),'Table marks only shared, confirmed observations');
+assert(js.includes("a.mode?' — '"),'Visible confirmation summary must include mode where applicable');
+assert(page.includes('no asterisk means not confirmed')&&page.includes('id="availabilitySummary"'),'Visible explanation and plan summary must exist');
+console.log('PASS: '+available.length+' dated availability marks, account plans/modes, filters and unmarked immutable graphics');
 console.log('PASS: independent widths, spacing, filters, compact table and archive downloader');
+
+// Keep overall-status coverage in the existing integrity workflow.
+require("./test-overall-status.cjs");
