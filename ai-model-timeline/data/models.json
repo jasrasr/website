@@ -35,7 +35,8 @@
       "access": "public",
       "source_url": "https://developers.openai.com/api/docs/changelog",
       "date_precision": "month",
-      "source_scope": "provider_catalog"
+      "source_scope": "provider_catalog",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m004",
@@ -1017,7 +1018,8 @@
       "source_url": "https://mistral.ai/news/mistral-large-4/",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "notes": "Public preview October 6, 2026; general availability/open weights November 5, 2026. One model, not two separate launches."
+      "notes": "Public preview October 6, 2026; general availability/open weights November 5, 2026. One model, not two separate launches.",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m092",
@@ -1348,7 +1350,8 @@
       "access": "public",
       "source_url": "https://www.moonshot.ai/",
       "date_precision": "day",
-      "source_scope": "provider_catalog"
+      "source_scope": "provider_catalog",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m122",
@@ -1407,7 +1410,8 @@
       "source_url": "https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber/",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "notes": "Limited preview May 7, 2026; June 22 expanded access is not the original model release."
+      "notes": "Limited preview May 7, 2026; June 22 expanded access is not the original model release.",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m127",
@@ -1699,7 +1703,8 @@
       "source_url": "https://blog.google/products-and-platforms/products/gemini/gemini-2-5-flash-preview/",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "category": "small"
+      "category": "small",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m151",
@@ -2181,7 +2186,8 @@
       "source_url": "https://microsoft.ai/news/two-new-in-house-models/",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "category": "general"
+      "category": "general",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m191",
@@ -2690,7 +2696,8 @@
       "date_precision": "day",
       "source_scope": "model_announcement",
       "category": "audio",
-      "notes": "Offline low-latency transcription; independently named API model in public preview. Original release date also confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/."
+      "notes": "Offline low-latency transcription; independently named API model in public preview. Original release date also confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/.",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m234",
@@ -2703,7 +2710,8 @@
       "date_precision": "day",
       "source_scope": "model_announcement",
       "category": "audio",
-      "notes": "Streaming transcription; independently named API model in public preview. Original release date also confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/."
+      "notes": "Streaming transcription; independently named API model in public preview. Original release date also confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/.",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m235",
@@ -2716,7 +2724,8 @@
       "date_precision": "day",
       "source_scope": "model_announcement",
       "category": "audio",
-      "notes": "Higher-accuracy offline transcription; independently named API model in public preview. Original release date also confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/."
+      "notes": "Higher-accuracy offline transcription; independently named API model in public preview. Original release date also confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/.",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m236",
@@ -2729,7 +2738,8 @@
       "date_precision": "day",
       "source_scope": "model_announcement",
       "category": "audio",
-      "notes": "Text-to-speech; also called Voxtral TTS 3 in release notes; independently named API model in public preview. Original release date also confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/."
+      "notes": "Text-to-speech; also called Voxtral TTS 3 in release notes; independently named API model in public preview. Original release date also confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/.",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m237",
@@ -2872,7 +2882,8 @@
       "date_precision": "day",
       "source_scope": "model_announcement",
       "category": "audio",
-      "notes": "Offline transcription; independent model ID in Mistral API and AI Studio public preview. Exact date confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/."
+      "notes": "Offline transcription; independent model ID in Mistral API and AI Studio public preview. Exact date confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/.",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m248",
@@ -2885,7 +2896,8 @@
       "date_precision": "day",
       "source_scope": "model_announcement",
       "category": "audio",
-      "notes": "Realtime streaming transcription; independent model ID in Mistral API and AI Studio public preview. Exact date confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/."
+      "notes": "Realtime streaming transcription; independent model ID in Mistral API and AI Studio public preview. Exact date confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/.",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m249",
@@ -2898,7 +2910,8 @@
       "date_precision": "day",
       "source_scope": "model_announcement",
       "category": "audio",
-      "notes": "Flagship offline transcription; independent model ID in Mistral API and AI Studio public preview. Exact date confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/."
+      "notes": "Flagship offline transcription; independent model ID in Mistral API and AI Studio public preview. Exact date confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/.",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m250",
@@ -2911,7 +2924,8 @@
       "date_precision": "day",
       "source_scope": "model_announcement",
       "category": "audio",
-      "notes": "Text-to-speech; independent model ID in Mistral API and AI Studio public preview. Exact date confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/."
+      "notes": "Text-to-speech; independent model ID in Mistral API and AI Studio public preview. Exact date confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/.",
+      "initial_release_stage": "preview"
     }
   ],
   "quality_note": "Initial canonical dataset: sourced model inventory, not independent primary-page verification of every exact historical date. Do not silently elevate month precision to day precision.",

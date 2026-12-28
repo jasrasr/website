@@ -50,3 +50,6 @@ assert.deepEqual(boxes(sample.slice(0,2)),[first,second]);
 assert(long[1]>first[1]);
 assert.equal(second[0]-first[0]-first[1],6);
 console.log('PASS: independent widths, spacing, filters, compact table and archive downloader');
+
+// Keep overall-status coverage in the existing integrity workflow.
+require("./test-overall-status.cjs");

@@ -11,6 +11,7 @@ Earlier AI-generated infographic images introduced model-name, date, duplication
 - UI modes, default recommendations, organization settings, effort levels and pricing presets are not model releases.
 - Different access tiers of the same underlying model can be annotated on one record (for example Fable/Mythos).
 - A later general-availability or open-weight launch is an *access-status event*, not a duplicate model row.
+- Optional `initial_release_stage: "preview"` records a documented preview at initial release. It is historical, not a claim that the model is still in preview. Only explicit evidence should populate this field; missing fields are not assumed to be general availability. The overall status cards count all recorded models and milestones independently of timeline filters. Access counts partition the model inventory, while preview launches can overlap the access and release-status counts.
 - Provider catalog links are primary links but may not prove each exact model/date. They are labeled `provider_catalog`; direct release articles are labeled `model_announcement`.
 
 ## Release inventory
