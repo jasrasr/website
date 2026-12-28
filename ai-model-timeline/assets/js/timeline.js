@@ -5,7 +5,7 @@ const dl=(blob,name)=>{const a=document.createElement('a'),u=URL.createObjectURL
 const [modelResponse,milestoneResponse]=await Promise.all([fetch('data/models.json',{cache:'no-store'}),fetch('data/milestones.json',{cache:'no-store'})]);if(!modelResponse.ok||!milestoneResponse.ok)throw new Error('Data unavailable');const d=await modelResponse.json();const milestoneData=await milestoneResponse.json();renderTimelineSummary(document.querySelector('#overallStatus'),summarizeTimeline(d.models,milestoneData.milestones||[]));const ms=[...d.models,...(milestoneData.milestones||[]).map(m=>({id:m.id,platform:m.platform,model:m.title,release_date:m.date,status:'milestone',access:'public',source_url:m.url,date_precision:'day',source_scope:'platform_milestone',description:m.description,isMilestone:true}))].sort((a,b)=>a.release_date.localeCompare(b.release_date)||a.platform.localeCompare(b.platform)||a.model.localeCompare(b.model));
 // A concise, visible summary of the dated account/plan evidence (also readable on touch screens).
 const observedAvailability=[...new Set(d.models.filter(m=>modelAvailabilityDescription(m)).map(m=>{
- const a=m.availability_observation;return a.channel+(a.plan?' '+a.plan:'')+' ('+a.checked_on+')';
+ const a=m.availability_observation;return a.channel+(a.plan?' '+a.plan:'')+(a.mode?' — '+a.mode:'')+' ('+a.checked_on+')';
 }))].sort();
 const availabilitySummary=document.querySelector('#availabilitySummary');
 if(availabilitySummary&&observedAvailability.length)availabilitySummary.textContent='Recorded confirmations: '+observedAvailability.join('; ')+'.';

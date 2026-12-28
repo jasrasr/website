@@ -3,7 +3,8 @@ const modelAvailabilityDescription=m=>{
   const a=m?.availability_observation;
   if(m?.isMilestone||a?.status!=='available'||typeof a.checked_on!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(a.checked_on)||typeof a.channel!=='string'||!a.channel.trim()||!['account','provider'].includes(a.scope))return '';
   const plan=typeof a.plan==='string'&&a.plan.trim()?a.plan+' plan; ':'';
-  return 'Last confirmed available: '+a.checked_on+' via '+a.channel+' ('+plan+(a.scope==='account'?'account-specific observation':'provider-reported availability')+').';
+  const mode=typeof a.mode==='string'&&a.mode.trim()?a.mode+'; ':'';
+  return 'Last confirmed available: '+a.checked_on+' via '+a.channel+' ('+plan+mode+(a.scope==='account'?'account-specific observation':'provider-reported availability')+').';
 };
 const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created:'2026-11-23'}, collapsedYears=new Set(), _measureLabel, hiddenPlatforms=new Set(), linkModels=false,showAvailability=false){
   const palette={"OpenAI":"#12c889","Anthropic":"#ff9852","Google DeepMind":"#4e9cff","xAI":"#bc63ff","Meta":"#42bcff","Mistral":"#ffba47","DeepSeek":"#6795ff","Microsoft AI / MAI":"#bd78f8","Moonshot AI / Kimi":"#42dfdb","Z.ai":"#e9be63"};

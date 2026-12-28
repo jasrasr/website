@@ -891,7 +891,17 @@
       "access": "public",
       "source_url": "https://x.ai/news/grok-4-7",
       "date_precision": "day",
-      "source_scope": "model_announcement"
+      "source_scope": "model_announcement",
+      "notes": "Availability observation (2026-12-28): user-supplied Grok iOS model picker and reported free account (no paid subscription). Build (Beta) is shown as a selectable mode labeled Grok 4.7; Heavy and Expert are also labeled Grok 4.7 but appear disabled, as does Auto. Fast is selected but its underlying model is not identified in the screenshot; no claim of free 4.7 Fast, Expert, Heavy or Auto access, and a successful request was not tested. The provider's original announcement documents Grok 4.7 and free Grok Build access (https://x.ai/news/grok-4-7), and its Aug 19 announcement documents Build Mode on all plans and mobile (https://grok.com/news/grok-build-for-everyone). Provider chat release notes distinguish the Oct 3 Expert and paid Fast rollout (https://grok.com/product/grok/changelog). These are UI modes, not new distinct model releases.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Grok iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker, user-reported no subscription, and provider Build availability announcement; model execution not tested",
+        "plan": "Free",
+        "mode": "Build (Beta)"
+      }
     },
     {
       "id": "m070",
