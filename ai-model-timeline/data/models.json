@@ -792,7 +792,20 @@
       "access": "public",
       "source_url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
       "date_precision": "day",
-      "source_scope": "model_announcement"
+      "source_scope": "model_announcement",
+      "notes": "Availability observation (2026-12-28): user-supplied Gemini iOS model picker and reported Google One subscription; exact Google AI tier not verified. The Code & complex work / Carbon option has a lock icon on this account. Google documents availability in Gemini Chats and Tasks on AI Ultra; the lock does not imply retirement or a restricted public model release. Google One iOS model-availability guidance: https://support.google.com/googleone/answer/18648722?co=GENIE.Platform%3DiOS. Auto is a routing option, not a separate model.",
+      "availability_observation": {
+        "status": "unavailable",
+        "checked_on": "2026-12-28",
+        "channel": "Gemini iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker, reported Google One subscription, and first-party iOS model availability guidance; model execution not tested",
+        "plan": "Google One (AI tier unverified)",
+        "mode": "Code & complex work",
+        "documented_manual_chat_plans": [
+          "Google AI Ultra"
+        ]
+      }
     },
     {
       "id": "m061",
@@ -814,7 +827,21 @@
       "access": "public",
       "source_url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
       "date_precision": "day",
-      "source_scope": "model_announcement"
+      "source_scope": "model_announcement",
+      "notes": "Availability observation (2026-12-28): user-supplied Gemini iOS model picker and reported Google One subscription; exact Google AI tier not verified. The Deeper analysis / Neon option has a lock icon on this account. Google documents availability in Gemini Chats and Tasks on AI Pro and Ultra; the lock does not imply retirement or a restricted public model release. Google One iOS model-availability guidance: https://support.google.com/googleone/answer/18648722?co=GENIE.Platform%3DiOS. Auto is a routing option, not a separate model.",
+      "availability_observation": {
+        "status": "unavailable",
+        "checked_on": "2026-12-28",
+        "channel": "Gemini iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker, reported Google One subscription, and first-party iOS model availability guidance; model execution not tested",
+        "plan": "Google One (AI tier unverified)",
+        "mode": "Deeper analysis",
+        "documented_manual_chat_plans": [
+          "Google AI Pro",
+          "Google AI Ultra"
+        ]
+      }
     },
     {
       "id": "m063",
@@ -2745,7 +2772,22 @@
       "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "category": "reasoning"
+      "category": "reasoning",
+      "notes": "Availability observation (2026-12-28): user-supplied Gemini iOS model picker and reported Google One subscription; exact Google AI tier not verified. The Everyday help / Helium option appears selectable, while Auto is selected; the screenshot does not show a completed request. Google also documents Helium in Tasks without a Google AI plan and as a possible Auto routing target. The Dec 18 provider announcement confirms the original Gemini app rollout: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/. Google One iOS model-availability guidance: https://support.google.com/googleone/answer/18648722?co=GENIE.Platform%3DiOS. Auto is a routing option, not a separate model.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Gemini iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker, reported Google One subscription, and first-party iOS model availability guidance; model execution not tested",
+        "plan": "Google One (AI tier unverified)",
+        "mode": "Everyday help",
+        "documented_manual_chat_plans": [
+          "Google AI Plus",
+          "Google AI Pro",
+          "Google AI Ultra"
+        ]
+      }
     },
     {
       "id": "m227",
