@@ -49,7 +49,14 @@
     "m217",
     "m219",
     "m230",
-    "m231"
+    "m231",
+    "m232",
+    "m238",
+    "m240",
+    "m242",
+    "m244",
+    "m245",
+    "m246"
   ],
   "milestone_ids": [
     "genie-4",
@@ -62,7 +69,9 @@
     "dots-plus",
     "claude-duet-research-preview",
     "claude-duet-general-availability",
-    "openai-skydive-mac-launch"
+    "openai-skydive-mac-launch",
+    "daybreak-cyber-critical-access-expansion",
+    "openai-eim-1-research-disclosure"
   ],
   "rationales": {
     "m001": "Representative named model release: GPT-4 (OpenAI). Curated as a notable family/version milestone, not an objective ranking.",
@@ -123,6 +132,15 @@
     "m217": "Meta's open-weight local 30B multimodal coding/agent model announced 2026-12-18.",
     "m219": "Mistral 5 Flash: major open-weight agentic/coding launch of the Mistral 5 family (422B total, 24.1B active), announced 2026-12-17.",
     "m230": "Claude Opus 5.6: major new named family release documented by Anthropic on 2026-12-21.",
-    "m231": "Claude Sonnet 5.6: major new named family release documented by Anthropic on 2026-12-21."
+    "m231": "Claude Sonnet 5.6: major new named family release documented by Anthropic on 2026-12-21.",
+    "m232": "New generation of open multimodal embedding architecture. Editorial selection, not a comparative ranking.",
+    "m238": "Representative MedGemma 2 open clinical model; distinct 26B mixture-of-experts variant. Editorial selection, not a comparative ranking.",
+    "m240": "New generation of Google music generation and editing. Editorial selection, not a comparative ranking.",
+    "m242": "First Google full-duplex live audio/video dialogue model. Editorial selection, not a comparative ranking.",
+    "m244": "First separately documented Muse speech-to-speech developer model. Editorial selection, not a comparative ranking.",
+    "m245": "Distinct specialist release with vetted access. Editorial selection, not a comparative ranking.",
+    "m246": "First Flash model in the Kimi family. Editorial selection, not a comparative ranking.",
+    "daybreak-cyber-critical-access-expansion": "Major expansion of access to existing frontier models for vetted defensive work.",
+    "openai-eim-1-research-disclosure": "Public research safety disclosure about an internal-only model, not a model release."
   }
 }

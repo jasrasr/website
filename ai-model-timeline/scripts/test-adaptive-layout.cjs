@@ -27,10 +27,16 @@ for(const [mode,arr,label] of [
  assert(new Set(quarters).size>1,mode+' must size quarter panels independently');
  console.log('PASS '+mode+' '+oldW+' => '+w+' pixels wide; '+pillWidths.length+' individually-sized capsules');
 }
-// Check historical releases at their own version, not the new latest manifest.
-// This must still work after a new layout version has been published.
-const curated=require('../assets/js/render-variants.js').highlights(all,JSON.parse(read('data/highlights.json')));
-for(const [mode,items] of [['compact',all],['highlights',curated]]){
- const file=''+mode+'/archive/v2.7.0/ai-model-timeline-'+mode+'-v2.7.0-2026-12-21.svg';
- assert.equal(render(items,{mode,version:'2.7.0'}),read(file),'Historical '+mode+' SVG must remain reproducible');
+// Historical variant graphics are immutable. Their milestone/highlight inventories
+// were not snapshotted, so rendering the live inventory at an old version cannot
+// reproduce them after a data release. Pin the bytes from the published v2.7.0
+// archives instead; test-variants.cjs checks that current views reproduce exactly.
+const crypto=require('node:crypto');
+for(const [mode,hash] of [
+ ['compact','38f8ea0e89d3c83c4f04c3d33bcdc5de49a07e2acb0a5a1a7bf89e126de3d5ac'],
+ ['highlights','5b7ae74b5277f4e787a0536853e38cac1034465648d60a1f6538ef1925477417']
+]){
+ const file=mode+'/archive/v2.7.0/ai-model-timeline-'+mode+'-v2.7.0-2026-12-21.svg';
+ assert.equal(crypto.createHash('sha256').update(read(file)).digest('hex'),hash,'Historical '+mode+' SVG must remain unchanged');
 }
+console.log('PASS immutable v2.7.0 compact and highlights SVGs');

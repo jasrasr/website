@@ -1,7 +1,19 @@
 {
   "project": "AI Model Timeline",
-  "latest": "2.9.0",
+  "latest": "2.10.0",
   "releases": [
+    {
+      "version": "2.10.0",
+      "created": "2026-12-28",
+      "reason": "Verify December 28 model release check and historical backfill",
+      "changes": "Add 19 distinct first-party documented models: EmbeddingGemma 2 (Oct 6); four Voxtral 3 audio models (Oct 20); MAI Transcribe 2.5 and two MedGemma 2 variants (Dec 3); Lyria 4 (Dec 15); Gemini Live 1 and Live Duplex 1 (Dec 16); EmbeddingGemma for Biomedicine and Muse Realtime Voice (Dec 17); GPT-6.2 Cyber (restricted), Kimi K3.2 Flash, and four Voxtral 3.1 audio models (Dec 21). Add four separate milestones for Dragon Copilot Transcribe (Nov 17 first verified deployment announcement), Daybreak access expansion (Dec 21), Gemini Helium for Cyber access and EIM-1 internal research disclosure (Dec 23). Muse Glimmer 1.5 INT4 is a quantized checkpoint of an existing model, not a new release. Confirm access and preserve original dates; refresh affected full, compact, highlights, year/provider SVG and PNG exports and immutable archives without rewriting unaffected history. Fix the adaptive-layout regression test to verify immutable historical SVG checksums instead of comparing older archives with today's inventory.",
+      "models": 250,
+      "graphic": "archive/v2.10.0/ai-model-timeline-v2.10.0-2026-12-28.svg",
+      "dataset": "archive/v2.10.0/models-v2.10.0-2026-12-28.json",
+      "graphic_sha256": "5a7a8df658bb349c36be37ea69ed6551dd20ee9bb1ff1cb1d49d5369ed9394a7",
+      "png_export_filename": "ai-model-timeline-v2.10.0-2026-12-28.png",
+      "png_committed": false
+    },
     {
       "version": "2.9.0",
       "created": "2026-12-21",
@@ -167,6 +179,6 @@
       "graphic_git_blob_sha": "c7d69fd9f7833544ba0dec57f4037c2d57e5e4f3"
     }
   ],
-  "project_version": "2.9.0",
-  "latest_graphic_version": "2.9.0"
+  "project_version": "2.10.0",
+  "latest_graphic_version": "2.10.0"
 }
