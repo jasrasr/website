@@ -212,7 +212,8 @@
       "access": "public",
       "source_url": "https://developers.openai.com/api/docs/changelog",
       "date_precision": "day",
-      "source_scope": "provider_catalog"
+      "source_scope": "provider_catalog",
+      "notes": "OpenAI documents the GPT-6 Chat model-picker label as GPT-6 Sol in https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt. The October 7 Intelligent UI rollout used GPT-6 Sol on eligible paid plans and GPT-6 Luna on Free and Go; this was not counted as a separate independently named model release."
     },
     {
       "id": "m020",
@@ -278,7 +279,8 @@
       "access": "public",
       "source_url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
       "date_precision": "day",
-      "source_scope": "model_announcement"
+      "source_scope": "model_announcement",
+      "notes": "GPT-6.2 Sol Work is the picker label for the version previously available in Work (GPT-6.2 Sol in Codex); https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt and https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt distinguish its speed availability from default Sol. No separate independently named model launch verified."
     },
     {
       "id": "m026",
