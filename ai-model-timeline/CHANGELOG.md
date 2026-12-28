@@ -1,5 +1,13 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.10.1] — 2026-12-28 (graphic release)
+
+**Why:** Publish confirmed availability markers in all current timeline graphics
+
+**Changes:** Show brighter green asterisks for 18 last-confirmed available models in full, stacked, highlights and affected year/provider SVG and PNG exports; retain other slices and all prior archives. Preserve account-specific plan/mode evidence and 250 model / 18 milestone counts.
+
+**Graphic:** New archive `archive/v2.10.1/ai-model-timeline-v2.10.1-2026-12-28.svg`
+
 ## [2.10.0] — 2026-12-28 (graphic release)
 
 **Why:** Verify December 28 model release check and historical backfill

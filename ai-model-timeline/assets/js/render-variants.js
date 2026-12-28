@@ -3,11 +3,14 @@ const COLORS={'OpenAI':'#13c78b','Anthropic':'#ff9852','Google DeepMind':'#4e9cf
 const LABS=Object.keys(COLORS);
 const logo=typeof renderProviderLogo==='function'?renderProviderLogo:(typeof require==='function'?require('./provider-logos.js'):()=> '');
 
+const availabilityHelpers=typeof require==='function'?require('./render-core.js'):{modelAvailabilityDescription:typeof modelAvailabilityDescription==='function'?modelAvailabilityDescription:()=>'',availabilityGraphicEnabled:typeof availabilityGraphicEnabled==='function'?availabilityGraphicEnabled:()=>false};
+const observation=item=>item?.kind==='model'?availabilityHelpers.modelAvailabilityDescription(item):'';
+const availabilityEnabled=availabilityHelpers.availabilityGraphicEnabled;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const safeUrl=s=>typeof s==='string'&&/^https:\/\/[^\s"'<>]+$/.test(s)?s:null;
 const qtr=s=>Math.ceil(Number(s.slice(5,7))/3);
 const entries=(models,milestones)=>[
- ...models.map(m=>({id:m.id,platform:m.platform,name:m.model,date:m.release_date,url:m.source_url,kind:'model',access:m.access})),
+ ...models.map(m=>({id:m.id,platform:m.platform,name:m.model,date:m.release_date,url:m.source_url,kind:'model',access:m.access,availability_observation:m.availability_observation})),
  ...milestones.map(m=>({id:m.id,platform:m.platform,name:m.title,date:m.date,url:m.url,kind:'milestone'}))
 ].sort((a,b)=>a.date.localeCompare(b.date)||a.platform.localeCompare(b.platform)||a.name.localeCompare(b.name));
 function highlights(all,selected){
@@ -81,7 +84,7 @@ function adaptiveEnabled(version){
  const parts=String(version||'').split('.').map(Number);
  return parts.length===3&&parts.every(Number.isFinite)&&(parts[0]>2||(parts[0]===2&&parts[1]>=8));
 }
-function labelWidth(item){
+function labelWidth(item,showAvailability=false){
  // Predict Arial Bold glyph advances. Dates need their own minimum footprint.
  // Keep generous padding rather than visually truncating model identifiers.
  let units=0;
@@ -91,14 +94,15 @@ function labelWidth(item){
   else if(/[A-Z0-9]/.test(ch))units+=8.2;
   else units+=7.1;
  }
+ if(showAvailability&&observation(item))units+=12;
  const minimum=item.date.length===10?88:74;
  return Math.max(minimum,Math.ceil(units)+(item.kind==='milestone'?51:20));
 }
-function pack(items,width){
+function pack(items,width,measureLabel=labelWidth){
  const placements=[],max=width-12,gap=7,step=54;
  let x=0,line=0;
  for(const item of items){
-  const itemWidth=labelWidth(item);
+  const itemWidth=measureLabel(item);
   if(itemWidth>max)throw Error('Item label needs more width than its quarter: '+item.name);
   if(x>0&&x+gap+itemWidth>max){line++;x=0;}
   else if(x>0)x+=gap;
@@ -109,6 +113,8 @@ function pack(items,width){
 }
 function adaptiveRender(items,opt={}){
  const mode=opt.mode||'compact',isHighlights=mode==='highlights',isProvider=mode==='provider',isYear=mode==='year';
+ const showAvailability=(opt.showAvailability??availabilityEnabled(opt.version))&&items.some(i=>observation(i));
+ const measureLabel=item=>labelWidth(item,showAvailability);
  const years=[...new Set(items.map(i=>i.date.slice(0,4)))].sort();
  const rowsByYear=years.map(year=>{
   const labs=LABS.filter(l=>items.some(e=>e.date.startsWith(year)&&e.platform===l));
@@ -116,13 +122,13 @@ function adaptiveRender(items,opt={}){
   // Each year independently sizes its quarters. Blank/low-density periods
   // never inherit the dimensions of a crowded quarter or another year.
   const widths=[0,1,2,3].map(i=>{
-   const groups=labsData.map(r=>r.qs[i]),minimum=Math.max(106,...groups.flatMap(g=>g.map(labelWidth)).map(v=>v+12));
-   const densest=Math.max(0,...groups.map(g=>g.reduce((sum,e)=>sum+labelWidth(e)+7,0)));
+   const groups=labsData.map(r=>r.qs[i]),minimum=Math.max(106,...groups.flatMap(g=>g.map(measureLabel)).map(v=>v+12));
+   const densest=Math.max(0,...groups.map(g=>g.reduce((sum,e)=>sum+measureLabel(e)+7,0)));
    // Only dense quarters are allowed to approach the cap.
    return Math.max(minimum,Math.min(570,densest+12));
   });
   const rows=labsData.map(r=>{
-   const qs=r.qs.map((g,i)=>pack(g,widths[i]));
+   const qs=r.qs.map((g,i)=>pack(g,widths[i],measureLabel));
    return {name:r.name,qs,height:Math.max(...qs.map(q=>q.height))};
   });
   return {year,widths,rows,height:82+rows.reduce((total,r)=>total+r.height,0)+22};
@@ -138,6 +144,7 @@ function adaptiveRender(items,opt={}){
  '<text class="sub" x="23" y="66">'+modelCount+' model releases · '+marks+' platform milestones · generated v'+esc(opt.version||'preview')+'</text>',
  '<rect x="24" y="83" width="13" height="13" rx="4" fill="#4e9cff"/><text class="sub" x="45" y="95">Model release</text>',
  '<polygon points="'+star(220,89)+'" fill="#efae32" stroke="#ffe4a4"/><text class="sub" x="243" y="95">Platform milestone</text>'];
+ if(showAvailability)out.push('<text class="sub" x="24" y="113"><tspan fill="#79e4a1" font-weight="700">*</tspan> Last confirmed available (account/plan-specific) · no mark = unconfirmed</text>');
  const logosVisible=true;
  let y=header;
  for(const block of rowsByYear){
@@ -160,12 +167,14 @@ function adaptiveRender(items,opt={}){
     for(const placed of row.qs[q].placements){
      const item=placed.item,x=quarterX+6+placed.x,yy=y+placed.line*54+2,w=placed.width,milestone=item.kind==='milestone';
      const date=esc(item.date),name=esc(item.name);
+     const availability=showAvailability?observation(item):'';
+     const availableMark=availability?'<tspan class="availability-mark" font-size="13" font-weight="700" baseline-shift="super" fill="#79e4a1"> *</tspan>':'';
      const art=milestone
        ?'<polygon class="star" points="'+star(x+15,yy+16)+'" fill="#efae32" stroke="#ffe4a4" stroke-width="1.5"/><text class="name" x="'+(x+37)+'" y="'+(yy+19)+'">'+name+'</text>'
-       :'<rect class="pill" x="'+x+'" y="'+yy+'" width="'+w+'" height="30" rx="8" fill="'+c+'" fill-opacity=".2" stroke="'+c+'" stroke-width="1.5" '+(['restricted','mixed'].includes(item.access)?'stroke-dasharray="4 3"':'')+'/>'+'<text class="name" x="'+(x+w/2)+'" y="'+(yy+19)+'" text-anchor="middle">'+name+'</text>';
+       :'<rect class="pill" x="'+x+'" y="'+yy+'" width="'+w+'" height="30" rx="8" fill="'+c+'" fill-opacity=".2" stroke="'+c+'" stroke-width="1.5" '+(['restricted','mixed'].includes(item.access)?'stroke-dasharray="4 3"':'')+'/>'+'<text class="name" x="'+(x+w/2)+'" y="'+(yy+19)+'" text-anchor="middle">'+name+availableMark+'</text>';
      const body=art+'<text class="date" x="'+(x+w/2)+'" y="'+(yy+44)+'" text-anchor="middle">'+date+'</text>';
      const src=safeUrl(item.url);
-     out.push(src?'<a href="'+esc(src)+'" target="_blank" rel="noopener noreferrer" aria-label="Official source for '+name+'"><title>'+name+' · '+date+'</title>'+body+'</a>':'<g><title>'+name+' · '+date+'</title>'+body+'</g>');
+     out.push(src?'<a href="'+esc(src)+'" target="_blank" rel="noopener noreferrer" aria-label="Official source for '+name+(availability?'; '+esc(availability):'')+'"><title>'+name+' · '+date+(availability?' · '+esc(availability):'')+'</title>'+body+'</a>':'<g><title>'+name+' · '+date+(availability?' · '+esc(availability):'')+'</title>'+body+'</g>');
     }
     quarterX+=block.widths[q];
    }
@@ -180,5 +189,5 @@ function render(items,opt={}){
  return adaptiveEnabled(opt.version)?adaptiveRender(items,opt):legacyRender(items,opt);
 }
 
-if(typeof module!=='undefined'&&module.exports)module.exports={entries,highlights,render};
+if(typeof module!=='undefined'&&module.exports)module.exports={entries,highlights,render,availabilityEnabled};
 else if(typeof window!=='undefined')window.timelineVariants={entries,highlights,render};

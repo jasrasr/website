@@ -17,6 +17,11 @@ for(const [mode,items] of [['compact',all],['highlights',curated]]){
  const archived=read(v.archive),alias=read(v.latest),expected=render(items,{mode,version:v.version});
  assert.equal(archived,alias,'Stable alias and versioned SVG must match');
  assert.equal(alias,expected,mode+' SVG must be regenerated when model or milestone inventory changes');
+ const availability=require('../assets/js/render-core.js');
+ const availableCount=items.filter(x=>x.kind==='model'&&availability.modelAvailabilityDescription(x)).length;
+ assert.equal((alias.match(/class="availability-mark"/g)||[]).length,availableCount,'Positive availability evidence must be marked in every current graphic');
+ if(availableCount)assert(availability.availabilityGraphicEnabled(v.version),'Marked image must use a supported graphic version');
+ for(const entry of items.filter(x=>x.kind==='model'&&availability.modelAvailabilityDescription(x)))assert(alias.includes(availability.modelAvailabilityDescription(entry)),'Published image must contain dated plan/mode evidence');
  const match=alias.match(/width="(\d+)" height="(\d+)"/);
  assert(match,'SVG dimensions absent');
  assert.equal(+match[1],v.width);

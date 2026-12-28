@@ -15,6 +15,11 @@ for(const item of manifest.slices){
  const stable=read(item.latest),historical=read(item.archive);
  assert.equal(stable,historical,'SVG archive differs from stable permalink '+item.value);
  assert.equal(stable,expected,'SVG is stale '+item.value);
+ const availability=require('../assets/js/render-core.js');
+ const availableCount=selected.filter(x=>x.kind==='model'&&availability.modelAvailabilityDescription(x)).length;
+ assert.equal((stable.match(/class="availability-mark"/g)||[]).length,availableCount,'Positive availability evidence must be marked in every current graphic');
+ if(availableCount)assert(availability.availabilityGraphicEnabled(item.version),'Marked image must use a supported graphic version');
+ for(const entry of selected.filter(x=>x.kind==='model'&&availability.modelAvailabilityDescription(x)))assert(stable.includes(availability.modelAvailabilityDescription(entry)),'Published image must contain dated plan/mode evidence');
  const match=stable.match(/width="(\d+)" height="(\d+)"/);
  assert(match&&+match[1]===item.width&&+match[2]===item.height);
  assert.equal((stable.match(/<a href=/g)||[]).length,selected.filter(x=>x.url?.startsWith('https://')).length,'Missing clickable event source');

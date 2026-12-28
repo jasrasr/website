@@ -1,7 +1,19 @@
 {
   "project": "AI Model Timeline",
-  "latest": "2.10.0",
+  "latest": "2.10.1",
   "releases": [
+    {
+      "version": "2.10.1",
+      "created": "2026-12-28",
+      "reason": "Publish confirmed availability markers in all current timeline graphics",
+      "changes": "Show brighter green asterisks for 18 last-confirmed available models in full, stacked, highlights and affected year/provider SVG and PNG exports; retain other slices and all prior archives. Preserve account-specific plan/mode evidence and 250 model / 18 milestone counts.",
+      "models": 250,
+      "graphic": "archive/v2.10.1/ai-model-timeline-v2.10.1-2026-12-28.svg",
+      "dataset": "archive/v2.10.1/models-v2.10.1-2026-12-28.json",
+      "graphic_sha256": "0d9bcb67e810d6b195119fa8a365f501ff2c9ca2ada627af7a2da5870e955237",
+      "png_export_filename": "ai-model-timeline-v2.10.1-2026-12-28.png",
+      "png_committed": false
+    },
     {
       "version": "2.10.0",
       "created": "2026-12-28",
@@ -179,6 +191,6 @@
       "graphic_git_blob_sha": "c7d69fd9f7833544ba0dec57f4037c2d57e5e4f3"
     }
   ],
-  "project_version": "2.10.0",
-  "latest_graphic_version": "2.10.0"
+  "project_version": "2.10.1",
+  "latest_graphic_version": "2.10.1"
 }
