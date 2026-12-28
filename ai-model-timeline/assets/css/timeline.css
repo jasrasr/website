@@ -40,8 +40,8 @@ th[aria-sort="ascending"] .sort-header,th[aria-sort="descending"] .sort-header{c
 .table-wrap th,.table-wrap td{padding:9px 8px;vertical-align:top}
 .table-wrap th:first-child,.table-wrap td:first-child{white-space:nowrap}
 .table-wrap .model-source-link{overflow-wrap:anywhere}
-.availability-symbol{color:#79cc96}
-.table-wrap .availability-mark{color:#79cc96;font-size:.75em;font-weight:700;vertical-align:super;margin-left:2px;text-decoration:none}
+.availability-symbol{color:#79e4a1}
+.table-wrap .availability-mark{color:#79e4a1;font-size:.95em;font-weight:700;vertical-align:super;margin-left:2px;text-decoration:none}
 .availability-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .access-label{display:inline-block;margin:4px 0 0 6px;padding:2px 6px;border-radius:5px;border:1px solid #8a6d3b;color:#f3d8a4;font-size:.72rem;white-space:nowrap}
 @media(max-width:640px){

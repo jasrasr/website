@@ -75,13 +75,18 @@ const withAvailability=render(models,{version:release.version,created:release.cr
 assert.equal((withAvailability.match(/class="availability-mark"/g)||[]).length,available.length);
 for(const m of available)assert(withAvailability.includes(availability(m)),'Live SVG should carry the dated plan/mode tooltip');
 assert(withAvailability.includes('no * = not confirmed'));
-assert(!standard.includes('class="availability-mark"'),'Permanent archive bytes must not contain the live marker');
+assert.equal((standard.match(/class="availability-mark"/g)||[]).length,available.length,'Current published full SVG must include all positive availability observations');
+const previous=manifest.releases.find(r=>r.version==='2.10.0');
+const previousData=JSON.parse(fs.readFileSync(path.join(root,previous.dataset),'utf8'));
+const previousSvg=fs.readFileSync(path.join(root,previous.graphic),'utf8');
+assert.equal(render(previousData.models,{version:previous.version,created:previous.created}),previousSvg,'Pre-marker archive must remain reproducible');
+assert(!previousSvg.includes('class="availability-mark"'),'Pre-marker archive is immutable');
 const withoutClaude=render(models,{version:release.version,created:release.created},new Set(),undefined,new Set(['Anthropic']),true,true);
 assert.equal((withoutClaude.match(/class="availability-mark"/g)||[]).length,available.filter(m=>m.platform!=='Anthropic').length);
 assert(js.includes('const availability=modelAvailabilityDescription(m)')&&js.includes('availabilityMark'),'Table marks only shared, confirmed observations');
 assert(js.includes("a.mode?' — '"),'Visible confirmation summary must include mode where applicable');
 assert(page.includes('no asterisk means not confirmed')&&page.includes('id="availabilitySummary"'),'Visible explanation and plan summary must exist');
-console.log('PASS: '+available.length+' dated availability marks, account plans/modes, filters and unmarked immutable graphics');
+console.log('PASS: '+available.length+' dated availability marks, account plans/modes, filters, published marks and unchanged prior archives');
 console.log('PASS: independent widths, spacing, filters, compact table and archive downloader');
 
 // Keep overall-status coverage in the existing integrity workflow.

@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const write=process.argv.includes('--write');
 const {Resvg}=write?require('@resvg/resvg-js'):{Resvg:null};
-const {entries,render}=require('../assets/js/render-variants.js');
+const {entries,render,availabilityEnabled}=require('../assets/js/render-variants.js');
 const json=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const version=process.argv.find(x=>x.startsWith('--version='))?.slice(10)||json('data/models.json').project_version;
 const date=process.argv.find(x=>x.startsWith('--date='))?.slice(7)||json('data/models.json').updated;
@@ -24,7 +24,7 @@ for(const scope of scopes){
  const {kind,value,items}=scope,key=kind+'/'+scope.slug,old=prior.get(key),mode=kind;
  const oldVersion=old?.version||version;
  const previewVersion=/^(?:[3-9]|[1-9][0-9])\.|^2\.(?:[89]|[1-9][0-9])\./.test(version)&&!(/^(?:[3-9]|[1-9][0-9])\.|^2\.(?:[89]|[1-9][0-9])\./.test(oldVersion))?version:oldVersion;
- const candidate=render(items,{mode,label:value,version:previewVersion});
+ const candidate=render(items,{mode,label:value,version:previewVersion,showAvailability:availabilityEnabled(version)});
  const before=old&&fs.existsSync(path.join(root,old.latest))?fs.readFileSync(path.join(root,old.latest),'utf8'):null;
  const different=candidate!==before;
  if(different&&!write)throw Error('Stale image '+key+'; run build-slices.cjs --write');

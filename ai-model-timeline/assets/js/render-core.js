@@ -6,7 +6,12 @@ const modelAvailabilityDescription=m=>{
   const mode=typeof a.mode==='string'&&a.mode.trim()?a.mode+'; ':'';
   return 'Last confirmed available: '+a.checked_on+' via '+a.channel+' ('+plan+mode+(a.scope==='account'?'account-specific observation':'provider-reported availability')+').';
 };
-const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created:'2026-11-23'}, collapsedYears=new Set(), _measureLabel, hiddenPlatforms=new Set(), linkModels=false,showAvailability=false){
+// Published graphics before v2.10.1 deliberately omit availability marks.
+const availabilityGraphicEnabled=version=>{
+  const [major,minor,patch]=String(version||'').split('.').map(Number);
+  return /^\d+\.\d+\.\d+$/.test(version||'')&&(major>2||(major===2&&(minor>10||(minor===10&&patch>=1))));
+};
+const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created:'2026-11-23'}, collapsedYears=new Set(), _measureLabel, hiddenPlatforms=new Set(), linkModels=false,showAvailability=availabilityGraphicEnabled(meta.version)){
   const palette={"OpenAI":"#12c889","Anthropic":"#ff9852","Google DeepMind":"#4e9cff","xAI":"#bc63ff","Meta":"#42bcff","Mistral":"#ffba47","DeepSeek":"#6795ff","Microsoft AI / MAI":"#bd78f8","Moonshot AI / Kimi":"#42dfdb","Z.ai":"#e9be63"};
   // Legacy archived graphics remain identical; logos first publish with graphic v2.5.0.
   const showProviderLogos=/^\d+\.\d+\.\d+$/.test(meta.version||'')&&(Number((meta.version||'0').split('.')[0])>2||(Number((meta.version||'0').split('.')[0])===2&&Number((meta.version||'0').split('.')[1])>=5));
@@ -35,7 +40,7 @@ const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created
   ];
   const measure=text=>Array.from(text).reduce((sum,ch)=>sum+(advances[ch.codePointAt(0)-32]??2048),0)*12.5/2048;
   function labelWidth(m){
-    if(!m?.isMilestone)return measure(m?.model??'')+(showAvailability&&modelAvailabilityDescription(m)?measure(' *'):0);
+    if(!m?.isMilestone)return measure(m?.model??'')+(showAvailability&&modelAvailabilityDescription(m)?measure(' *')+4:0);
     const width=text=>measure(text)*11/12.5;
     let lines=[m.model], widest=width(m.model);
     if(widest+milestoneInset>78){
@@ -80,15 +85,15 @@ const renderTimelineSvg=function renderSvg(models, meta={version:'1.0.0',created
       groups[lab][q].forEach(m=>{const slot=slots.get(m),x=starts[q]+slot.offset,pillW=slot.width,py=y+13; const dash=m.access==="restricted"||m.access==="mixed"?'stroke-dasharray="5 3"':'';
         const title=milestoneLabels.get(m)?.map((text,k,lines)=>`<text x="${x+milestoneInset}" y="${py+(lines.length===1?24:17+13*k)}" font-size="11" font-weight="700">${esc(text)}</text>`).join('');
         const availability=showAvailability?modelAvailabilityDescription(m):'';
-        const availableMark=availability?'<tspan class="availability-mark" font-size="10" baseline-shift="super" fill="#79cc96"> *</tspan>':'';
+        const availableMark=availability?'<tspan class="availability-mark" font-size="13" font-weight="700" baseline-shift="super" fill="#79e4a1">'+(linkModels?'':'<title>'+esc(availability)+'</title>')+' *</tspan>':'';
         const pill=m.isMilestone?`<polygon points="${star(x+11,py+20,8)}" fill="#efae32" stroke="#ffe4a4" stroke-width="1.4"/>${title}<text x="${x+pillW/2}" y="${py+76}" text-anchor="middle" class="date">${esc(m.release_date)}</text>`:`<rect x="${x}" y="${py}" rx="9" width="${pillW}" height="39" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="1.7" ${dash}/><text x="${x+pillW/2}" y="${py+24}" text-anchor="middle" class="model">${esc(m.model)}${availableMark}</text><text x="${x+pillW/2}" y="${py+76}" text-anchor="middle" class="date">${esc(m.release_date)}</text>`;
         const url=String(m.source_url||'');
         line.push(linkModels&&/^https:\/\//i.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Source for ${esc(m.model)}${availability?'; '+esc(availability):''}" class="model-link">${availability?'<title>'+esc(availability)+'</title>':''}${pill}</a>`:pill);
       });
     }
   });
-    line.push(`<text x="24" y="${H-35}" class="leg">Solid = documented public release    Dashed = restricted or mixed access<tspan x="24" dy="16">Month-only dates are intentionally not assigned an invented day.</tspan>${showAvailability?'<tspan x="24" dy="16">* = last confirmed available; no * = not confirmed. See model for date.</tspan>':''}</text></svg>`);
+    line.push(`<text x="24" y="${H-35}" class="leg">Solid = documented public release    Dashed = restricted or mixed access<tspan x="24" dy="16">Month-only dates are intentionally not assigned an invented day.</tspan>${showAvailability?'<tspan x="24" dy="16">* = last confirmed available (account/plan-specific); no * = not confirmed.</tspan>':''}</text></svg>`);
   return line.join("");
 };
-if(typeof module!=='undefined'&&module.exports){module.exports=renderTimelineSvg;module.exports.modelAvailabilityDescription=modelAvailabilityDescription;}
+if(typeof module!=='undefined'&&module.exports){module.exports=renderTimelineSvg;module.exports.modelAvailabilityDescription=modelAvailabilityDescription;module.exports.availabilityGraphicEnabled=availabilityGraphicEnabled;}
 else if(typeof window!=='undefined'){window.renderTimelineSvg=renderTimelineSvg;}
