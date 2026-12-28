@@ -1,7 +1,20 @@
 {
   "project": "AI Model Timeline",
-  "latest": "2.10.1",
+  "latest": "2.10.2",
   "releases": [
+    {
+      "version": "2.10.2",
+      "created": "2026-12-28",
+      "reason": "Include milestones in permanent graphics and verify historical release dates",
+      "changes": "Publish the full-width SVG and PNG with 250 models and 18 named milestones, linked sources and 18 confirmed-availability asterisks; archive model and milestone snapshots together. Verify all 63 formerly month-precision records against first-party evidence, correct five month/year assignments and record ten additional documented initial preview/beta launches. Explicitly include Z.ai/GLM in the Monday automation; update README, historical audit and handoff. Retain model/milestone inventory, access classifications and all previous archives.",
+      "models": 250,
+      "graphic": "archive/v2.10.2/ai-model-timeline-v2.10.2-2026-12-28.svg",
+      "dataset": "archive/v2.10.2/models-v2.10.2-2026-12-28.json",
+      "graphic_sha256": "7fa53b20d8b9f776ab1aea1331740130a9db2163ddb328d59336502876936cea",
+      "png_export_filename": "ai-model-timeline-v2.10.2-2026-12-28.png",
+      "png_committed": false,
+      "milestones": 18
+    },
     {
       "version": "2.10.1",
       "created": "2026-12-28",
@@ -191,6 +204,6 @@
       "graphic_git_blob_sha": "c7d69fd9f7833544ba0dec57f4037c2d57e5e4f3"
     }
   ],
-  "project_version": "2.10.1",
-  "latest_graphic_version": "2.10.1"
+  "project_version": "2.10.2",
+  "latest_graphic_version": "2.10.2"
 }
