@@ -664,6 +664,27 @@ function dailyChartSamples(rawEntries) {
     return [...days.values()].sort((a, b) => a.day - b.day);
 }
 
+// Consecutive days with the same total and no activity share one chart column.
+function combineQuietDays(samples) {
+    const slots = [];
+    for (const sample of samples) {
+        const slot = slots.at(-1);
+        if (slot && sample.day - slot.endDay === calendarDayMs && sample.value === slot.value &&
+            ['newTickets','completed','eventNew','eventCompleted'].every(key =>
+                sample[key] === slot[key] && (sample[key] === null || sample[key] === 0))) {
+            slot.endDay = sample.day; slot.time = sample.time;
+        } else slots.push({...sample, endDay:sample.day});
+    }
+    return slots;
+}
+
+function slotDateLabel({day, endDay}) {
+    const format = time => new Date(time).toLocaleDateString('en-US', {timeZone:'UTC', month:'short', day:'numeric', year:'numeric'});
+    if (day === endDay) return format(day);
+    const sameYear = new Date(day).getUTCFullYear() === new Date(endDay).getUTCFullYear();
+    return `${sameYear ? format(day).replace(/, \d{4}$/, '') : format(day)} - ${format(endDay)}`;
+}
+
 const chartSeries = {unresolved:true, newTickets:true, completed:true, eventNew:true, eventCompleted:true};
 const dayPicker = document.getElementById('trend-day');
 document.querySelectorAll('[data-chart-series]').forEach(control => {
@@ -682,8 +703,9 @@ function drawChart() {
     const viewport = canvas.parentElement;
     const p = {l:18, r:18, t:30, b:52}, h = 280;
     const lastDay = samples.at(-1)?.day;
-    const dayCount = samples.length;
-    const dayIndexes = new Map(samples.map((sample, index) => [sample.day, index]));
+    const slots = combineQuietDays(samples);
+    const dayCount = slots.length;
+    const dayIndexes = new Map(slots.map((slot, index) => [slot.day, index]));
     // Only recorded days occupy axis slots; missing calendar dates are omitted.
     const w = Math.max(viewport.clientWidth, p.l + p.r + Math.max(1, dayCount - 1) * 52);
     const dpr = window.devicePixelRatio || 1;
@@ -738,18 +760,24 @@ function drawChart() {
     c.globalAlpha = 1; c.fillStyle = '#93a4ba';
     c.textAlign = 'center'; c.font = '11px system-ui';
     const dowAbbr = ['SU', 'M', 'T', 'W', 'TH', 'F', 'SA'];
-    for (const {day} of samples) {
-        const x = xFor(day), date = new Date(day);
+    for (const {day, endDay} of slots) {
+        const x = xFor(day), date = new Date(day), end = new Date(endDay);
+        let dates = `${date.getUTCMonth() + 1}/${date.getUTCDate()}`, weekdays = dowAbbr[date.getUTCDay()];
+        if (endDay !== day) {
+            dates += end.getUTCMonth() === date.getUTCMonth() ? `-${end.getUTCDate()}` :
+                `-${end.getUTCMonth() + 1}/${end.getUTCDate()}`;
+            weekdays += `-${dowAbbr[end.getUTCDay()]}`;
+        }
         c.beginPath(); c.moveTo(x, h - p.b); c.lineTo(x, h - p.b + 6); c.stroke();
-        c.fillText(`${date.getUTCMonth() + 1}/${date.getUTCDate()}`, x, h - 23);
-        c.fillText(dowAbbr[date.getUTCDay()], x, h - 8);
+        c.fillText(dates, x, h - 23);
+        c.fillText(weekdays, x, h - 8);
     }
 
     // Label collision checks keep close/identical series values readable.
     const pendingLabels = [];
     const addLabel = (value, x, y, color, alpha) => pendingLabels.push({value, x, y, color, alpha});
     // Translucent bars sit behind all three matching lines.
-    for (const sample of samples) {
+    for (const sample of slots) {
         if (chartSeries.unresolved) {
             const x = xFor(sample.day), y = unresolvedYFor(sample.value);
             c.save(); c.globalAlpha = .24; c.fillStyle = '#4d95ff';
@@ -777,19 +805,22 @@ function drawChart() {
         c.lineWidth = axis === 'unresolved' ? 4.5 : 2;
         c.globalAlpha = alpha;
         c.strokeStyle = color;
-        for (let i = 1; i < samples.length; i++) {
-            const previous = samples[i - 1], current = samples[i];
+        for (let i = 1; i < slots.length; i++) {
+            const previous = slots[i - 1], current = slots[i];
             if (previous[field] === null || current[field] === null) continue;
-            c.setLineDash(hollow ? [2, 4] : current.day - previous.day > calendarDayMs ? [5, 5] : []);
+            c.setLineDash(hollow ? [2, 4] : current.day - previous.endDay > calendarDayMs ? [5, 5] : []);
             c.beginPath(); c.moveTo(xFor(previous.day), yFor(previous[field]));
             c.lineTo(xFor(current.day), yFor(current[field])); c.stroke();
         }
         c.setLineDash([]);
-        for (const sample of samples) {
+        for (const sample of slots) {
             if (sample[field] === null) continue;
             const x = xFor(sample.day), y = yFor(sample[field]);
             c.fillStyle = color; c.beginPath(); c.arc(x, y, radius, 0, Math.PI * 2);
             if (hollow) { c.lineWidth = 1.5; c.strokeStyle = color; c.stroke(); } else c.fill();
+            // Don't print an event-date count that repeats the visible observed count.
+            const observed = {eventNew:'newTickets', eventCompleted:'completed'}[key];
+            if (observed && chartSeries[observed] && sample[observed] === sample[field]) continue;
             addLabel(sample[field], x, y, color, alpha);
         }
         c.globalAlpha = 1;
@@ -798,37 +829,39 @@ function drawChart() {
     for (const label of pendingLabels) {
         const text = String(label.value), width = c.measureText(text).width;
         const x = Math.max(p.l + width / 2, Math.min(w - p.r - width / 2, label.x));
-        const candidates = [label.y - 12, label.y - 28, label.y - 44, label.y + 18, label.y + 34, label.y + 50];
-        for (let y = 16; y <= h - p.b - 4; y += 16) candidates.push(y);
+        const candidates = [label.y - 12, label.y - 28, label.y - 44, label.y + 18, label.y + 34];
         const boundsAt = y => ({left:x-width/2-3,right:x+width/2+3,top:y-12,bottom:y+3});
         const clear = box => !canvas._dataLabels.some(other =>
             box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top);
-        const y = candidates.find(y => y >= 16 && y <= h-p.b-4 && clear(boundsAt(y))) ?? 16;
+        const y = candidates.find(y => y >= 16 && y <= h-p.b-4 && clear(boundsAt(y)));
+        // No free spot near the point: omit it; Daily details still has the value.
+        if (y === undefined) continue;
         canvas._dataLabels.push({...boundsAt(y),value:label.value,color:label.color});
         c.globalAlpha = label.alpha; c.fillStyle = label.color; c.fillText(text, x, y);
     }
     c.globalAlpha = 1;
-    canvas._trendHits = samples.map((sample, index) => ({
-        x:xFor(sample.day), y:unresolvedYFor(sample.value), sample, previous:samples[index - 1]
+    canvas._trendHits = slots.map((sample, index) => ({
+        x:xFor(sample.day), y:unresolvedYFor(sample.value), sample, previous:slots[index - 1]
     }));
     c.textAlign = 'start';
     const todayIsPartial = lastDay === chartDay(Date.now());
     note.textContent = 'Blue: latest daily unresolved total using the left scale. Orange: observed new tickets. Green: observed resolved/closed tickets. Dotted lines with hollow markers are the event-date comparison counts. Orange and green use the right activity scale. Every series has a line and translucent bars. Activity is summed across daily pulls. ' +
         (todayIsPartial ? 'Today is still in progress. ' : '') +
         'Only recorded days are shown, evenly spaced; dates without readings are omitted. ' +
+        'Consecutive days with an unchanged total and no activity share one column. ' +
         'Dashed lines indicate skipped dates. Tap a date column or choose Daily details. Swipe horizontally to see every recorded date.';
     if (!Object.values(chartSeries).some(Boolean)) note.textContent = 'Select a series above to display it. Daily details remain available.';
     canvas.setAttribute('aria-label', `Combined daily ticket chart, ${samples.length} recorded days. Unresolved uses the left vertical scale; New and Resolved or Closed use the right activity scale. All three use labeled lines and translucent bars. Unknown activity is omitted. Use Daily details for values.`);
     if (dayPicker) {
         const selected = dayPicker.value;
-        dayPicker.replaceChildren(...samples.map(sample => {
+        dayPicker.replaceChildren(...slots.map(sample => {
             const option = document.createElement('option');
             option.value = String(sample.day);
-            option.textContent = new Date(sample.day).toLocaleDateString('en-US', {timeZone:'UTC', month:'short', day:'numeric', year:'numeric'});
+            option.textContent = slotDateLabel(sample);
             return option;
         }));
         dayPicker.disabled = false;
-        dayPicker.value = samples.some(sample => String(sample.day) === selected) ? selected : String(lastDay);
+        dayPicker.value = slots.some(sample => String(sample.day) === selected) ? selected : String(slots.at(-1).day);
     }
     if (!canvas._initiallyScrolled) {
         viewport.scrollLeft = viewport.scrollWidth;
@@ -855,7 +888,7 @@ function showDailyDetails({sample, previous}) {
         hour:'numeric', minute:'2-digit'
     });
     const delta = previous ? sample.value - previous.value : null;
-    const gap = previous ? Math.round((sample.day - previous.day) / calendarDayMs) : 0;
+    const gap = previous ? Math.round((sample.day - previous.endDay) / calendarDayMs) : 0;
     const changeLabel = delta === null ? 'First recorded day; no prior comparison.' :
         `Net change: ${delta > 0 ? '+' : ''}${delta} vs ${gap === 1 ? 'previous day' : `previous recorded day (${gap} days earlier)`}.`;
     const newLabel = sample.newTickets ?? 'unknown';
@@ -864,9 +897,11 @@ function showDailyDetails({sample, previous}) {
     const eventNewLabel = sample.eventNew ?? 'not recorded';
     const eventCompletedLabel = sample.eventCompleted === null ? 'not recorded' :
         `${sample.eventCompleted} (${sample.eventResolved ?? 0} resolved, ${sample.eventClosed ?? 0} closed)`;
-    note.textContent = `${sample.value} unresolved — last reading ${observed}. New: ${newLabel}. Resolved/Closed: ${completedLabel}. By event date — New: ${eventNewLabel}; Resolved/Closed: ${eventCompletedLabel}. ${changeLabel}` +
+    const span = sample.endDay === sample.day ? '' :
+        `${slotDateLabel(sample)}: unchanged for ${Math.round((sample.endDay - sample.day) / calendarDayMs) + 1} days. `;
+    note.textContent = `${span}${sample.value} unresolved — last reading ${observed}. New: ${newLabel}. Resolved/Closed: ${completedLabel}. By event date — New: ${eventNewLabel}; Resolved/Closed: ${eventCompletedLabel}. ${changeLabel}` +
         ' Activity is observed, not a complete event history.' +
-        (sample.day === chartDay(Date.now()) ? ' Today is still in progress.' : '');
+        (sample.endDay === chartDay(Date.now()) ? ' Today is still in progress.' : '');
 }
 
 renderActivityCards(); drawChart(); window.addEventListener('resize',drawChart);
