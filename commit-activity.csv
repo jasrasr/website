@@ -2770,9 +2770,10 @@ ccec76f94fc2089dfeafba434337fc8f5bd20a27,2026-12-22T09:25:38-05:00,merge,Merge r
 1cc4cf67289bf2bf613b7cc3d60e260c479729a4,2026-12-22T09:28:59-05:00,merge,Merge pull request #269 from jasrasr/feature/fs-pull-trigger,11,43,17,0,ai-model-timeline | fs
 41bba7e816dbc3283358c5a02d7f002a8d9d84bd,2026-12-22T14:55:53-05:00,commit,time-clock: unique clock IDs and a portal to identify and message each clock,11,515,16,0,(root) | time-clock
 498dd56daabcc771db682e06723ff5a8df06b277,2026-12-22T15:02:36-05:00,merge,Merge pull request #270 from jasrasr/feature/time-clock-portal,11,515,16,0,(root) | time-clock
-a1343c6f71ba413d308ccd5345628bcac215494c,2026-12-22T15:07:41-05:00,commit,Fix Project Index submodule checkout and finish time-clock docs,3,65,6,0,.github | time-clock
 346c3400c080a011b361d3d1b13ebc037f17a2a4,2026-12-22T19:13:51-05:00,commit,Update subproject commit to 386b66b,1,1,1,0,(root)
 8b191f139d6c42e8cd949f37de0b9682f471a826,2026-12-24T18:06:00-05:00,commit,Implement security measures for delete operations and upload checks,14,249,21,0,license-plate
+5735b3c8416c58b873c0f9013ac337c5f187e025,2026-12-24T23:02:31-05:00,commit,box: add label colors and locations,9,748,186,0,box
+a1343c6f71ba413d308ccd5345628bcac215494c,2026-12-22T15:07:41-05:00,commit,Fix Project Index submodule checkout and finish time-clock docs,3,65,6,0,.github | time-clock
 36ae545965db5126e74759ec7578fb55d7226a0f,2026-12-26T17:18:44-05:00,merge,Merge branch 'main' into fix/index-submodules-and-clock-docs,15,250,22,0,(root) | license-plate
 bfe817696e1fb7b003b2d6020b9d7a45bf62e752,2026-12-26T17:20:09-05:00,merge,Merge pull request #271 from jasrasr/fix/index-submodules-and-clock-docs,3,65,6,0,.github | time-clock
 9dc0445401d64a2d6307e32240dfaaffe7152557,2026-12-28T09:58:14-05:00,commit,Release AI Model Timeline v2.10.0: December 28 verified models and milestones,50,3350,95,19,ai-model-timeline
@@ -2787,3 +2788,5 @@ e18d47b02a45fdca4f5553f05a086ab57bb27fa6,2026-12-28T15:20:12-05:00,merge,Merge p
 1c769f914f128eaedd4e7780e83f7b9f5d4f66d9,2026-12-28T17:04:09-05:00,merge,Merge pull request #273 from jasrasr/docs/ai-model-timeline-live-link,1,9,7,0,ai-model-timeline
 9b29cc3819d3d41b8ec962bd83bb14f7c34641f4,2026-12-28T17:12:14-05:00,commit,AI Model Timeline v2.10.1: publish availability markers in all current graphics,54,3264,73,17,ai-model-timeline
 2f9412856affee58b0fca2effda98fe104e96cbe,2026-12-28T17:13:19-05:00,merge,Merge pull request #274 from jasrasr/ai-model-timeline/v2.10.1-availability-graphics,54,3264,73,17,ai-model-timeline
+d24e2d9e8f427ad73f720b34107dfa17063dc187,2026-12-29T23:54:14-05:00,merge,Merge branch 'main' into feature/box-label-colors,91,7296,179,30,.github | ai-model-timeline | time-clock
+7d3ceb6d05b6f55ada41c8b57150e884c62b66a8,2026-12-30T00:05:13-05:00,merge,Merge pull request #276 from jasrasr/feature/box-label-colors,9,748,186,0,box
