@@ -3,19 +3,20 @@
     "File Name": "ai-model-timeline/project.json",
     "Author": "Jason Lamb (with help from ChatGPT)",
     "Description": "Project index metadata.",
-    "Revision": "2.10.1",
+    "Revision": "2.10.2",
     "Created Date": "2026-11-25",
     "Modified Date": "2026-12-28",
     "Changelog": [
       "Rev 1.0.0 - Register the project in the repository index.",
       "Rev 2.9.0 - Add Claude Opus 5.6 and Sonnet 5.6; synchronize published graphics.",
       "Rev 2.10.0 - Verify December 28 release candidates and historical dates; add 19 models and 4 milestones; synchronize published graphics. Add live overall-status dashboard and documented preview-stage metadata. Compact dashboard cards and document OpenAI picker labels. Document December 28 account-specific Claude and ChatGPT iOS availability observations. Mark last-confirmed model availability in the interactive timeline and table, including observed Plus, Enterprise and Grok Free (Build Beta), and Google One (AI tier unverified) observations, including locked Gemini models.",
-      "Rev 2.10.1 - Publish clearer confirmed-availability asterisks in current full, stacked, highlights, year and provider graphics; preserve prior immutable archives."
+      "Rev 2.10.1 - Publish clearer confirmed-availability asterisks in current full, stacked, highlights, year and provider graphics; preserve prior immutable archives.",
+      "Rev 2.10.2 - Include all named milestones in permanent full-width graphics; verify 63 historical dates, document preview evidence, synchronize archive snapshots and maintainer documentation."
     ]
   },
   "name": "AI Model Release Timeline",
   "category": "tools",
-  "description": "Source-linked, versioned model release table and deterministic SVG/PNG timeline.",
+  "description": "Source-linked, versioned model and platform milestone release table and deterministic SVG/PNG timeline.",
   "url": "https://jasr.me/ai-model-timeline/",
   "navigation": {
     "order": 70,

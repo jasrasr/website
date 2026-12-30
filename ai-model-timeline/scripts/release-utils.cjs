@@ -29,5 +29,22 @@ function validateModels(models){
   ids.add(m.id);pairs.add(key);
  }
 }
-const graphicSVG=(models,version,date)=>renderer(models,{version,created:date});
-module.exports={fs,path,root,readJSON,sha256,gitBlobSha,compareVersion,validVersion,baseline,validateModels,graphicSVG};
+function validateMilestones(models,milestones){
+ if(!Array.isArray(milestones))throw Error('Missing milestone inventory');
+ const ids=new Set(models.map(m=>m.id)),platforms=new Set(models.map(m=>m.platform));
+ for(const m of milestones){
+  if(!m.id||!m.title||!platforms.has(m.platform)||!m.url?.startsWith('https://')||!/^\d{4}-\d{2}-\d{2}$/.test(m.date)||new Date(m.date+'T00:00:00Z').toISOString().slice(0,10)!==m.date)throw Error('Invalid milestone: '+JSON.stringify(m));
+  if(ids.has(m.id))throw Error('Duplicate entry ID: '+m.id);
+  ids.add(m.id);
+ }
+}
+const completeGraphicEnabled=renderer.completeGraphicEnabled;
+const graphicSVG=(models,version,date,milestones)=>{
+ const complete=completeGraphicEnabled(version);
+ if(complete){
+  validateMilestones(models,milestones);
+  return renderer(renderer.timelineEntries(models,milestones),{version,created:date},new Set(),undefined,new Set(),true);
+ }
+ return renderer(models,{version,created:date});
+};
+module.exports={fs,path,root,readJSON,sha256,gitBlobSha,compareVersion,validVersion,baseline,validateModels,validateMilestones,completeGraphicEnabled,graphicSVG};
