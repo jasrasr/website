@@ -2,7 +2,7 @@
 const safe=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dl=(blob,name)=>{const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);};
 (async()=>{try{
-const [modelResponse,milestoneResponse]=await Promise.all([fetch('data/models.json',{cache:'no-store'}),fetch('data/milestones.json',{cache:'no-store'})]);if(!modelResponse.ok||!milestoneResponse.ok)throw new Error('Data unavailable');const d=await modelResponse.json();const milestoneData=await milestoneResponse.json();renderTimelineSummary(document.querySelector('#overallStatus'),summarizeTimeline(d.models,milestoneData.milestones||[]));const ms=[...d.models,...(milestoneData.milestones||[]).map(m=>({id:m.id,platform:m.platform,model:m.title,release_date:m.date,status:'milestone',access:'public',source_url:m.url,date_precision:'day',source_scope:'platform_milestone',description:m.description,isMilestone:true}))].sort((a,b)=>a.release_date.localeCompare(b.release_date)||a.platform.localeCompare(b.platform)||a.model.localeCompare(b.model));
+const [modelResponse,milestoneResponse]=await Promise.all([fetch('data/models.json',{cache:'no-store'}),fetch('data/milestones.json',{cache:'no-store'})]);if(!modelResponse.ok||!milestoneResponse.ok)throw new Error('Data unavailable');const d=await modelResponse.json();const milestoneData=await milestoneResponse.json();renderTimelineSummary(document.querySelector('#overallStatus'),summarizeTimeline(d.models,milestoneData.milestones||[]));const ms=timelineEntries(d.models,milestoneData.milestones||[]);
 // A concise, visible summary of the dated account/plan evidence (also readable on touch screens).
 const observedAvailability=[...new Set(d.models.filter(m=>modelAvailabilityDescription(m)).map(m=>{
  const a=m.availability_observation;return a.channel+(a.plan?' '+a.plan:'')+(a.mode?' — '+a.mode:'')+' ('+a.checked_on+')';
@@ -62,7 +62,7 @@ const drawTimeline=()=>{
  timeline.innerHTML=noGraphic
   ? '<p class="empty">'+(allPlatformsHidden?'All platforms are hidden. Select a platform to show its models.':'All years are collapsed. Select a year to expand it.')+'</p>'
   : renderTimelineSvg(ms,graphicMeta,collapsedYears,undefined,hiddenPlatforms,true,true);
- document.querySelector('#count').textContent=visible.length+' of '+ms.length+' named model milestones shown';
+ document.querySelector('#count').textContent=visible.length+' of '+ms.length+' releases and milestones shown';
  for(const [,button] of currentDownloads)button.disabled=noGraphic||button.hasAttribute('aria-busy');
 };
 const platforms=[...new Set(ms.map(m=>m.platform))].sort((a,b)=>collator.compare(a,b));
@@ -119,7 +119,7 @@ fetch('archive/manifest.json',{cache:'no-store'}).then(response=>{
  for(const release of releases){
   const option=document.createElement('option');
   option.value=release.version;
-  option.textContent='v'+release.version+' · '+release.created+' · '+release.models+' models';
+  option.textContent='v'+release.version+' · '+release.created+' · '+release.models+' models'+(Number.isInteger(release.milestones)?' · '+release.milestones+' milestones':' · model-only archive');
   select.append(option);
  }
  const chosen=()=>releases.find(r=>r.version===select.value);

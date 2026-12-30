@@ -11,7 +11,7 @@
  * Also refreshes latest.svg and latest.png, the stable public URL, only when a graphic changes.
  */
 'use strict';
-const {fs,path,root,readJSON,sha256,gitBlobSha,compareVersion,validVersion,baseline,validateModels,graphicSVG}=require('./release-utils.cjs');
+const {fs,path,root,readJSON,sha256,gitBlobSha,compareVersion,validVersion,baseline,validateModels,validateMilestones,completeGraphicEnabled,graphicSVG}=require('./release-utils.cjs');
 const args=process.argv.slice(2);
 const flag=name=>{const i=args.indexOf('--'+name);return i<0?null:args[i+1];};
 const version=flag('version'),reason=flag('reason'),changes=flag('changes');
@@ -24,14 +24,17 @@ const dataPath=path.join(root,'data/models.json'),manifestPath=path.join(root,'a
 const data=readJSON(dataPath),manifest=readJSON(manifestPath);
 if(!validVersion(data.project_version)||compareVersion(version,data.project_version)<=0)throw Error('Project version must increase from '+data.project_version);
 validateModels(data.models);
+const milestones=readJSON(path.join(root,'data/milestones.json')).milestones;
+validateMilestones(data.models,milestones);
 const {release,archive,snapshot}=baseline(manifest,data);
 const existing=fs.readFileSync(archive,'utf8');
 const oldData=readJSON(snapshot);
 if(release.graphic_git_blob_sha&&gitBlobSha(existing)!==release.graphic_git_blob_sha)throw Error('Archived graphic Git blob checksum mismatch');
 if(release.graphic_sha256&&sha256(existing)!==release.graphic_sha256)throw Error('Archived graphic SHA-256 mismatch');
-const candidate=graphicSVG(data.models,release.version,release.created);
+const candidate=graphicSVG(data.models,release.version,release.created,milestones);
 const forceGraphic=args.includes('--force-graphic');
-const visualChanged=forceGraphic||sha256(candidate)!==sha256(existing);
+const fullFormatChanged=completeGraphicEnabled(version)&&!completeGraphicEnabled(release.version);
+const visualChanged=forceGraphic||fullFormatChanged||sha256(candidate)!==sha256(existing);
 if(visualChanged&&manifest.releases.some(r=>r.version===version))throw Error('Graphic version already exists');
 const target=path.join(root,'archive','v'+version);
 if(visualChanged&&fs.existsSync(target))throw Error('Refusing to overwrite existing graphic directory '+target);
@@ -43,12 +46,13 @@ let newGraphic=null;
 if(visualChanged){
  data.graphic_version=version;data.graphic_created=date;
  const svgName='ai-model-timeline-v'+version+'-'+date+'.svg',jsonName='models-v'+version+'-'+date+'.json';
- const svg=graphicSVG(data.models,version,date);
+ const svg=graphicSVG(data.models,version,date,milestones);
  newGraphic={version,created:date,reason,changes,models:data.models.length,
   graphic:'archive/v'+version+'/'+svgName,
   dataset:'archive/v'+version+'/'+jsonName,
   graphic_sha256:sha256(svg),
   png_export_filename:'ai-model-timeline-v'+version+'-'+date+'.png',png_committed:false};
+ if(completeGraphicEnabled(version))newGraphic.milestones=milestones.length;
  manifest.latest=version;
  manifest.latest_graphic_version=version;
  manifest.releases.unshift(newGraphic);
@@ -64,11 +68,12 @@ const log=fs.readFileSync(logPath,'utf8').replace(/^(# [^\n]+\n\n)/,'$1'+header+
 // Render and validate everything before writing files.
 const dataText=JSON.stringify(data,null,2)+'\n',manifestText=JSON.stringify(manifest,null,2)+'\n';
 if(visualChanged){
- const svg=graphicSVG(data.models,version,date);
+ const svg=graphicSVG(data.models,version,date,milestones);
  require('./publish-images.cjs')(svg);
  fs.mkdirSync(target,{recursive:false});
  fs.writeFileSync(path.join(root,newGraphic.graphic),svg,'utf8');
- fs.writeFileSync(path.join(root,newGraphic.dataset),dataText,'utf8');
+ const snapshotText=completeGraphicEnabled(version)?JSON.stringify({...data,milestones},null,2)+'\n':dataText;
+ fs.writeFileSync(path.join(root,newGraphic.dataset),snapshotText,'utf8');
 
 }
 fs.writeFileSync(dataPath,dataText,'utf8');

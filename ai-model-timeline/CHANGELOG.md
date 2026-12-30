@@ -1,5 +1,13 @@
 # AI Model Timeline — Graphic and project changelog
 
+## [2.10.2] — 2026-12-28 (graphic release)
+
+**Why:** Include milestones in permanent graphics and verify historical release dates
+
+**Changes:** Publish the full-width SVG and PNG with 250 models and 18 named milestones, linked sources and 18 confirmed-availability asterisks; archive model and milestone snapshots together. Verify all 63 formerly month-precision records against first-party evidence, correct five month/year assignments and record ten additional documented initial preview/beta launches. Explicitly include Z.ai/GLM in the Monday automation; update README, historical audit and handoff. Retain model/milestone inventory, access classifications and all previous archives.
+
+**Graphic:** New archive `archive/v2.10.2/ai-model-timeline-v2.10.2-2026-12-28.svg`
+
 ## [2.10.1] — 2026-12-28 (graphic release)
 
 **Why:** Publish confirmed availability markers in all current timeline graphics
