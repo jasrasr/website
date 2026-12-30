@@ -1,4 +1,4 @@
-# Webstats 1.1.0
+# Webstats 1.1.1
 
 Your own multi-site page-view and click dashboard. Source lives in `jasrasr/website/webstats`; the intended dashboard URL is **https://jasr.me/github/webstats/**. Deploying this folder does not automatically instrument other pages.
 
@@ -8,7 +8,7 @@ Your own multi-site page-view and click dashboard. Source lives in `jasrasr/webs
 - Automatic page views and delegated link/button clicks, including dynamically added elements.
 - Optional named actions, page/element exclusions, and owner opt-out.
 - Protected, mobile-friendly dashboard: site/date filters, daily views/clicks, top pages, clicked destinations, referrers, site totals, and recent activity.
-- Eastern calendar-day reports with DST-aware date boundaries and zero-filled missing days.
+- Eastern calendar-day reports with DST-aware date boundaries and zero-filled missing days, displayed newest to oldest.
 - Daily JSON files: no database server or third-party analytics account.
 - Approximate **tab sessions per day**, not unique people. Session storage is local to a site/browser tab; identity resets by reporting day. No cross-domain identity stitching. Storage-blocked visits count as per-page sessions.
 - A private `identify.php` page can mark the current Webstats browser with the administrator password. Matching collector requests receive a one-year, HttpOnly cookie and are shown as **KNOWN DEVICE**; this identifies the browser profile, not a physical computer, and only works when the browser sends the Webstats cookie.
