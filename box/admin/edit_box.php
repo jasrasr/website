@@ -4,10 +4,11 @@
  File Name: edit_box.php
  Author: Jason Lamb (with help from ChatGPT)
  Created Date: 2026-01-18
- Modified Date: 2026-11-20
- Revision: 1.3.0
+ Modified Date: 2026-12-24
+ Revision: 1.4.0
 
  Changelog:
+   Rev 1.4.0 - Set the box location and label color.
    Rev 1.3.0 - Edit the box name while keeping the existing code and QR label.
    Rev 1.2.0 - Remove individual items from the draft and undo the latest removal.
    Rev 1.0 - Initial version, edit box contents
@@ -21,6 +22,7 @@ $user = box_require_user('member');
 date_default_timezone_set('America/New_York');
 
 require_once __DIR__ . '/../lib/data.php';
+require_once __DIR__ . '/../lib/labels.php';
 
 $code = $_GET['c'] ?? '';
 $box  = getBox($code);
@@ -34,6 +36,11 @@ if (!$box || !box_owned_by($box, $user)) {
 $name = $box['name'];
 $rawItems = implode("\n", $box['items']);
 $error = '';
+$owner = box_new_owner($user);
+$locations = box_locations(loadBoxData(), $owner);
+$selectedLocation = (string) ($box['location'] ?? '');
+$newLocation = '';
+$color = (string) ($box['color'] ?? '');
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     box_require_post();
     $submittedName = $_POST['box_name'] ?? null;
@@ -41,12 +48,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = $submittedName === null ? $name : (is_string($submittedName) ? trim($submittedName) : '');
     $rawItems = is_string($submittedItems) ? $submittedItems : $rawItems;
 
+    $submittedLocation = $_POST['location'] ?? null;
+    $submittedColor = $_POST['color'] ?? null;
+    $selectedLocation = is_string($submittedLocation) ? $submittedLocation : $selectedLocation;
+    $newLocation = box_location_name($_POST['new_location'] ?? '');
+    $color = is_string($submittedColor) ? $submittedColor : $color;
+
     if ($name === '') {
         http_response_code(422);
         $error = 'Enter a box name.';
+    } elseif ($submittedColor !== null && !box_is_color($submittedColor)) {
+        http_response_code(422);
+        $error = 'Choose a color from the list.';
+    } elseif ($newLocation === '' && $submittedLocation !== null && $submittedLocation !== ''
+        && !(is_string($submittedLocation) && isset($locations[$submittedLocation]))) {
+        http_response_code(422);
+        $error = 'Choose one of your locations.';
     } else {
         $found = false;
-        $saved = updateBoxData(static function (array $data) use ($code, $user, $submittedName, $name, $submittedItems, $rawItems, &$found): array {
+        $saved = updateBoxData(static function (array $data) use ($code, $user, $submittedName, $name, $submittedItems, $rawItems, $owner, $submittedLocation, $newLocation, $submittedColor, &$found): array {
             $current = $data['boxes'][$code] ?? null;
             if (!$current || !box_owned_by($current, $user)) {
                 return $data;
@@ -61,6 +81,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     static fn(string $item): bool => $item !== ''
                 ));
                 $current['count'] = count($current['items']);
+            }
+            box_apply_location($data, $current, $owner, $submittedLocation, $newLocation);
+            if (is_string($submittedColor)) {
+                box_apply_color($current, $submittedColor);
             }
             $current['updated'] = date('c');
             $data['boxes'][$code] = $current;
@@ -103,6 +127,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <input id="box-name" name="box_name" class="form-control" value="<?=htmlspecialchars($name, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')?>" required
       <?php if ($name === ''): ?>aria-invalid="true" aria-describedby="box-edit-error"<?php endif; ?>>
   </div>
+
+<div class="row g-2 mb-3">
+  <div class="col-sm-4">
+    <label for="box-location" class="form-label">Location</label>
+    <select id="box-location" name="location" class="form-select">
+      <option value="">No location</option>
+      <?php foreach ($locations as $id => $location): ?>
+        <option value="<?=box_h((string) $id)?>"<?=(string) $id === $selectedLocation ? ' selected' : ''?>><?=box_h($location['name'])?></option>
+      <?php endforeach; ?>
+    </select>
+  </div>
+  <div class="col-sm-4">
+    <label for="box-new-location" class="form-label">Or add a new one</label>
+    <input id="box-new-location" name="new_location" class="form-control" maxlength="<?=BOX_LOCATION_MAX?>" value="<?=box_h($newLocation)?>">
+  </div>
+  <div class="col-sm-4">
+    <label for="box-color" class="form-label">Label color</label>
+    <select id="box-color" name="color" class="form-select"><?=box_color_options($color, 'Use location color')?></select>
+  </div>
+</div>
 
   <div class="mb-3">
     <label for="itemsTextarea" class="form-label">Items (one per line)</label>
@@ -197,7 +241,7 @@ textarea.addEventListener('keydown', (event) => {
 renderDraftItems();
 </script>
 
-<p class="text-body-secondary small mt-3">Version 1.3.0 · Updated 2026-11-20</p>
+<p class="text-body-secondary small mt-3">Version 1.4.0 · Updated 2026-12-24</p>
 
 </body>
 </html>

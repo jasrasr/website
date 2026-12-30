@@ -4,8 +4,8 @@
  File Name: admin/index.php
  Author: Jason Lamb (with help from ChatGPT)
  Created Date: 2026-01-18
- Modified Date: 2026-11-20
- Revision: 1.3.2
+ Modified Date: 2026-12-24
+ Revision: 1.4.0
 
  Description:
    Admin dashboard for managing storage boxes.
@@ -14,6 +14,7 @@
    and available actions (edit, generate QR).
 
  Changelog:
+   Rev 1.4.0 - Group boxes by location, show label colors, choose print color and size.
    Rev 1.3.2 - Label the box editor for names and contents.
    Rev 1.3.1 - Show batch creation results.
    Rev 1.0 - Initial admin dashboard listing boxes
@@ -33,6 +34,7 @@ date_default_timezone_set('America/New_York');
 
 require_once __DIR__ . '/../lib/data.php';
 require_once __DIR__ . '/../lib/util.php';
+require_once __DIR__ . '/../lib/labels.php';
 
 
 $data = loadBoxData();
@@ -73,72 +75,87 @@ $missing = filter_input(INPUT_GET, 'missing_qr', FILTER_VALIDATE_INT, ['options'
 
 <?php if ($canEdit): ?><a href="create_box.php" class="btn btn-success mb-3">+ Create Boxes</a><?php endif; ?>
 
-<div class="mb-3">
-  <a href="print_qr_pdf.php?size=small" class="btn btn-outline-primary me-2">
-    Print Small Labels (16 / page)
-  </a>
+<?php if ($canEdit): ?><a href="locations.php" class="btn btn-outline-success mb-3">Locations</a><?php endif; ?>
 
-  <a href="print_qr_pdf.php?size=medium" class="btn btn-outline-primary me-2">
-    Print Medium Labels (6 / page)
-  </a>
+<form method="get" action="print_qr_pdf.php" class="d-flex flex-wrap align-items-center gap-2 mb-3">
+  <label for="print-color" class="fw-semibold">Print labels in</label>
+  <select id="print-color" name="color" class="form-select w-auto">
+    <?=box_color_options('', 'Saved colors')?>
+    <option value="white">White</option>
+  </select>
+  <button name="size" value="standard" class="btn btn-primary">2.5&Prime; (12 / page)</button>
+  <button name="size" value="small" class="btn btn-outline-primary">Small (16 / page)</button>
+  <button name="size" value="medium" class="btn btn-outline-primary">Medium (6 / page)</button>
+  <button name="size" value="large" class="btn btn-outline-primary">Large (4 / page)</button>
+</form>
 
-  <a href="print_qr_pdf.php?size=large" class="btn btn-outline-primary">
-    Print Large Labels (4 / page)
-  </a>
-  <?php if ($canEdit): ?>
-  <form method="post" action="generate_missing_qr.php" class="d-inline">
-    <input type="hidden" name="csrf" value="<?=$csrf?>">
-    <button class="btn btn-outline-secondary mb-3">Generate Missing QR Codes</button>
-  </form>
-  <?php endif; ?>
+<?php if ($canEdit): ?>
+<form method="post" action="generate_missing_qr.php">
+  <input type="hidden" name="csrf" value="<?=$csrf?>">
+  <button class="btn btn-outline-secondary mb-3">Generate Missing QR Codes</button>
+</form>
+<?php endif; ?>
 
-</div>
-
-
-
-<table class="table table-bordered table-striped">
-<thead>
-<tr>
-  <th>Box Name</th>
-  <th>Code</th>
-  <th>Items</th>
-  <th>Last Updated</th>
-  <th>Actions</th>
-</tr>
-</thead>
-<tbody>
-
-<?php foreach ($boxes as $code => $box): ?>
-  <?php if (!box_owned_by($box, $user)) continue; ?>
+<?php
+$locations = box_locations($data, box_new_owner($user));
+$groups = array_fill_keys(array_keys($locations), []) + ['' => []];
+foreach ($boxes as $code => $box) {
+    if (!box_owned_by($box, $user)) continue;
+    $id = $box['location'] ?? '';
+    $groups[isset($locations[$id]) ? $id : ''][$code] = $box;
+}
+?>
+<?php foreach ($groups as $id => $group): ?>
+  <?php if (!$group) continue; ?>
+  <?php [$r, $g, $b] = box_color_rgb($locations[$id]['color'] ?? 'gray'); ?>
+  <h3 class="h5 ps-2 py-1" style="border-left: .6rem solid rgb(<?="$r,$g,$b"?>)">
+    <?=box_h($locations[$id]['name'] ?? 'No location')?>
+  </h3>
+  <div class="table-responsive">
+  <table class="table table-bordered table-striped">
+  <thead>
   <tr>
-    <td><?=htmlspecialchars($box['name'])?></td>
-    <td><?=htmlspecialchars($code)?></td>
-    <td><?=intval($box['count'])?></td>
-    <td><?=htmlspecialchars(formatTimestampLocal($box['updated']))?></td>
-    
-    <td>
-  <?php if ($canEdit): ?>
-  <a href="edit_box.php?c=<?=urlencode($code)?>" class="btn btn-sm btn-primary mb-1">
-    Edit Box
-  </a>
-  <form method="post" action="generate_qr.php" class="d-inline">
-    <input type="hidden" name="csrf" value="<?=$csrf?>">
-    <input type="hidden" name="code" value="<?=htmlspecialchars($code, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')?>">
-    <button class="btn btn-sm btn-outline-secondary">Generate QR</button>
-  </form>
-  <form method="post" action="delete_box.php" class="d-inline" onsubmit="return confirm('Delete this box permanently?');">
-    <input type="hidden" name="csrf" value="<?=$csrf?>">
-    <input type="hidden" name="code" value="<?=htmlspecialchars($code, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')?>">
-    <button class="btn btn-sm btn-danger">Delete</button>
-  </form>
-  <?php endif; ?>
-</td>
-
+    <th>Label</th>
+    <th>Box Name</th>
+    <th>Code</th>
+    <th>Items</th>
+    <th>Last Updated</th>
+    <th>Actions</th>
   </tr>
-<?php endforeach; ?>
+  </thead>
+  <tbody>
 
-</tbody>
-</table>
+  <?php foreach ($group as $code => $box): ?>
+    <tr>
+      <td><?=box_swatch(box_effective_color($box, $locations))?></td>
+      <td><?=htmlspecialchars($box['name'])?></td>
+      <td><?=htmlspecialchars($code)?></td>
+      <td><?=intval($box['count'])?></td>
+      <td><?=htmlspecialchars(formatTimestampLocal($box['updated']))?></td>
+      <td>
+      <?php if ($canEdit): ?>
+        <a href="edit_box.php?c=<?=urlencode($code)?>" class="btn btn-sm btn-primary mb-1">
+          Edit Box
+        </a>
+        <form method="post" action="generate_qr.php" class="d-inline">
+          <input type="hidden" name="csrf" value="<?=$csrf?>">
+          <input type="hidden" name="code" value="<?=box_h((string) $code)?>">
+          <button class="btn btn-sm btn-outline-secondary">Generate QR</button>
+        </form>
+        <form method="post" action="delete_box.php" class="d-inline" onsubmit="return confirm('Delete this box permanently?');">
+          <input type="hidden" name="csrf" value="<?=$csrf?>">
+          <input type="hidden" name="code" value="<?=box_h((string) $code)?>">
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      <?php endif; ?>
+      </td>
+    </tr>
+  <?php endforeach; ?>
+
+  </tbody>
+  </table>
+  </div>
+<?php endforeach; ?>
 
 </body>
 </html>
