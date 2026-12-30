@@ -239,7 +239,7 @@
     <div class="file-card">
         <div class="file-card-header">
             <span class="file-name">updates.html</span>
-            <span class="current-rev">Current: v1.3.0</span>
+            <span class="current-rev">Current: v1.4.0</span>
         </div>
         <p class="file-desc">This page — revision history for all time-clock files.</p>
         <table>
@@ -247,7 +247,8 @@
                 <tr><th>Rev</th><th>Notes</th></tr>
             </thead>
             <tbody>
-                <tr class="rev-latest"><td class="rev-num">1.3.0</td><td class="rev-note">Update changelogs for NWS real-data integration (admin 2.6, set-alarm 1.4, PS 1.1)</td></tr>
+                <tr class="rev-latest"><td class="rev-num">1.4.0</td><td class="rev-note">Add clock ID and portal revisions (index 1.8, admin 2.7, clocks 1.0)</td></tr>
+                <tr><td class="rev-num">1.3.0</td><td class="rev-note">Update changelogs for NWS real-data integration (admin 2.6, set-alarm 1.4, PS 1.1)</td></tr>
                 <tr><td class="rev-num">1.2.0</td><td class="rev-note">Update current versions and changelogs for weather advisory demo release</td></tr>
                 <tr><td class="rev-num">1.1.0</td><td class="rev-note">Add planned features / future phases section</td></tr>
                 <tr><td class="rev-num">1.0.0</td><td class="rev-note">Initial release</td></tr>
@@ -276,6 +277,57 @@
         </table>
     </div>
 
+    <!-- clocks.html -->
+    <div class="file-card">
+        <div class="file-card-header">
+            <span class="file-name">clocks.html</span>
+            <span class="current-rev">Current: v1.0.0</span>
+        </div>
+        <p class="file-desc">Clock portal: list, name and message kiosks.</p>
+        <table>
+            <thead>
+                <tr><th>Rev</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+                <tr class="rev-latest"><td class="rev-num">1.0.0</td><td class="rev-note">Initial release</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- clocks.php -->
+    <div class="file-card">
+        <div class="file-card-header">
+            <span class="file-name">clocks.php</span>
+            <span class="current-rev">Current: v1.0.0</span>
+        </div>
+        <p class="file-desc">Clock registry endpoint: check-ins (no key) and portal actions (admin key).</p>
+        <table>
+            <thead>
+                <tr><th>Rev</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+                <tr class="rev-latest"><td class="rev-num">1.0.0</td><td class="rev-note">Initial release</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- clocks.js -->
+    <div class="file-card">
+        <div class="file-card-header">
+            <span class="file-name">clocks.js</span>
+            <span class="current-rev">Current: v1.0.0</span>
+        </div>
+        <p class="file-desc">Kiosk side: unique clock ID, check-in every 10 seconds, on-screen messages.</p>
+        <table>
+            <thead>
+                <tr><th>Rev</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+                <tr class="rev-latest"><td class="rev-num">1.0.0</td><td class="rev-note">Initial release</td></tr>
+            </tbody>
+        </table>
+    </div>
+
 
     <!-- ── Planned Features ── -->
     <div style="margin-top:36px;margin-bottom:8px;">
@@ -286,9 +338,9 @@
     <div class="file-card" style="border-color:#2a9d4e;background:#f0faf4;">
         <div class="file-card-header">
             <span class="file-name" style="color:#2a9d4e;">Phase 2 — Device Inventory &amp; Tracking</span>
-            <span class="current-rev" style="background:#e0f5e9;color:#2a9d4e;">Planned</span>
+            <span class="current-rev" style="background:#e0f5e9;color:#2a9d4e;">Partly done</span>
         </div>
-        <p class="file-desc">Online status dashboard showing all active kiosk displays — color-coded by last check-in time, grouped by building and zone.</p>
+        <p class="file-desc">Check-ins, names, locations, online/offline and last seen are in <a href="clocks.html">clocks.html</a>. Still planned: stale/never-seen status colors and grouping by building and zone. The table below is the original plan.</p>
         <table>
             <thead>
                 <tr><th>Feature</th><th>Description</th></tr>

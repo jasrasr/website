@@ -1,10 +1,11 @@
 # File Name     : .github/workflows/project-index.yml
 # Author        : Jason Lamb (with help from ChatGPT)
 # Description   : Validate generated project listings and open a sync PR when needed.
-# Revision      : 1.0.1
+# Revision      : 1.0.2
 # Created Date  : 2026-11-25
-# Modified Date : 2026-11-25
+# Modified Date : 2026-12-22
 # Changelog     :
+#   Rev 1.0.2 - Check out submodules so their project.json files are indexed.
 #   Rev 1.0.1 - Republish repairs when the previous sync branch is already merged.
 #   Rev 1.0.0 - Check project index changes and reconcile stale generated listings.
 name: Project Index
@@ -27,6 +28,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          submodules: true
           persist-credentials: false
       - name: Check for unregistered app entry points
         env:
@@ -57,6 +59,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+          submodules: true
       - name: Regenerate and update the sync pull request
         env:
           GH_TOKEN: ${{ github.token }}

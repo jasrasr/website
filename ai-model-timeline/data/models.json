@@ -1,6 +1,6 @@
 {
-  "project_version": "2.9.0",
-  "updated": "2026-12-21",
+  "project_version": "2.10.1",
+  "updated": "2026-12-28",
   "status": "initial-canonical-dataset",
   "source_policy": "The source_url is a primary provider announcement for directly sourced records, otherwise a provider catalog. Month precision retained when exact day not confirmed. Catalog-linked entries merit further model-specific checking.",
   "models": [
@@ -35,7 +35,8 @@
       "access": "public",
       "source_url": "https://developers.openai.com/api/docs/changelog",
       "date_precision": "month",
-      "source_scope": "provider_catalog"
+      "source_scope": "provider_catalog",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m004",
@@ -189,7 +190,16 @@
       "access": "public",
       "source_url": "https://developers.openai.com/api/docs/changelog",
       "date_precision": "day",
-      "source_scope": "provider_catalog"
+      "source_scope": "provider_catalog",
+      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m018",
@@ -200,7 +210,16 @@
       "access": "public",
       "source_url": "https://developers.openai.com/api/docs/changelog",
       "date_precision": "day",
-      "source_scope": "provider_catalog"
+      "source_scope": "provider_catalog",
+      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m019",
@@ -211,7 +230,16 @@
       "access": "public",
       "source_url": "https://developers.openai.com/api/docs/changelog",
       "date_precision": "day",
-      "source_scope": "provider_catalog"
+      "source_scope": "provider_catalog",
+      "notes": "OpenAI documents the GPT-6 Chat model-picker label as GPT-6 Sol in https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt. The October 7 Intelligent UI rollout used GPT-6 Sol on eligible paid plans and GPT-6 Luna on Free and Go; this was not counted as a separate independently named model release. Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m020",
@@ -222,7 +250,16 @@
       "access": "public",
       "source_url": "https://developers.openai.com/api/docs/changelog",
       "date_precision": "day",
-      "source_scope": "provider_catalog"
+      "source_scope": "provider_catalog",
+      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m021",
@@ -233,7 +270,16 @@
       "access": "public",
       "source_url": "https://developers.openai.com/api/docs/changelog",
       "date_precision": "day",
-      "source_scope": "provider_catalog"
+      "source_scope": "provider_catalog",
+      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m022",
@@ -244,7 +290,16 @@
       "access": "public",
       "source_url": "https://developers.openai.com/api/docs/changelog",
       "date_precision": "day",
-      "source_scope": "model_announcement"
+      "source_scope": "model_announcement",
+      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m023",
@@ -266,7 +321,16 @@
       "access": "public",
       "source_url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
       "date_precision": "day",
-      "source_scope": "model_announcement"
+      "source_scope": "model_announcement",
+      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m025",
@@ -277,7 +341,16 @@
       "access": "public",
       "source_url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
       "date_precision": "day",
-      "source_scope": "model_announcement"
+      "source_scope": "model_announcement",
+      "notes": "GPT-6.2 Sol Work is the picker label for the version previously available in Work (GPT-6.2 Sol in Codex); https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt and https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt distinguish its speed availability from default Sol. No separate independently named model launch verified. Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m026",
@@ -365,7 +438,16 @@
       "access": "public",
       "source_url": "https://www.anthropic.com/system-cards",
       "date_precision": "month",
-      "source_scope": "provider_catalog"
+      "source_scope": "provider_catalog",
+      "notes": "Availability observation (2026-12-28): Claude iOS model picker (More models menu) shown in a user-supplied screenshot; user reports this model remains available in their Enterprise account. This is account-specific evidence, not an original release date or confirmation of universal access. Anthropic's dated release announcement confirms October 15, 2025: https://www.anthropic.com/news/claude-haiku-4-5. The existing month-level timeline label is retained for this availability-only update. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Claude iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Enterprise"
+      }
     },
     {
       "id": "m034",
@@ -475,7 +557,16 @@
       "access": "public",
       "source_url": "https://www.anthropic.com/system-cards",
       "date_precision": "day",
-      "source_scope": "provider_catalog"
+      "source_scope": "provider_catalog",
+      "notes": "Availability observation (2026-12-28): Claude iOS model picker (More models menu) shown in a user-supplied screenshot; user reports this model remains available in their Enterprise account. This is account-specific evidence, not an original release date or confirmation of universal access. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Claude iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Enterprise"
+      }
     },
     {
       "id": "m044",
@@ -486,7 +577,16 @@
       "access": "public",
       "source_url": "https://www.anthropic.com/system-cards",
       "date_precision": "day",
-      "source_scope": "provider_catalog"
+      "source_scope": "provider_catalog",
+      "notes": "Availability observation (2026-12-28): Claude iOS model picker (More models menu) shown in a user-supplied screenshot; user reports this model remains available in their Enterprise account. This is account-specific evidence, not an original release date or confirmation of universal access. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Claude iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Enterprise"
+      }
     },
     {
       "id": "m045",
@@ -497,7 +597,16 @@
       "access": "public",
       "source_url": "https://www.anthropic.com/system-cards",
       "date_precision": "day",
-      "source_scope": "provider_catalog"
+      "source_scope": "provider_catalog",
+      "notes": "Availability observation (2026-12-28): Claude iOS model picker (primary model menu) shown in a user-supplied screenshot; user reports this model remains available in their Enterprise account. This is account-specific evidence, not an original release date or confirmation of universal access. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Claude iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Enterprise"
+      }
     },
     {
       "id": "m046",
@@ -509,7 +618,15 @@
       "source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "notes": "Anthropic announced Fable 5.2 as its model for demanding technical work."
+      "notes": "Anthropic announced Fable 5.2 as its model for demanding technical work. Availability observation (2026-12-28): Claude iOS model picker (primary model menu) shown in a user-supplied screenshot; user reports this model remains available in their Enterprise account. This is account-specific evidence, not an original release date or confirmation of universal access. Anthropic lists Fable 5.2 on eligible paid plans and developer platforms: https://www.anthropic.com/claude/fable. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Claude iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Enterprise"
+      }
     },
     {
       "id": "m195",
@@ -675,7 +792,20 @@
       "access": "public",
       "source_url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
       "date_precision": "day",
-      "source_scope": "model_announcement"
+      "source_scope": "model_announcement",
+      "notes": "Availability observation (2026-12-28): user-supplied Gemini iOS model picker and reported Google One subscription; exact Google AI tier not verified. The Code & complex work / Carbon option has a lock icon on this account. Google documents availability in Gemini Chats and Tasks on AI Ultra; the lock does not imply retirement or a restricted public model release. Google One iOS model-availability guidance: https://support.google.com/googleone/answer/18648722?co=GENIE.Platform%3DiOS. Auto is a routing option, not a separate model.",
+      "availability_observation": {
+        "status": "unavailable",
+        "checked_on": "2026-12-28",
+        "channel": "Gemini iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker, reported Google One subscription, and first-party iOS model availability guidance; model execution not tested",
+        "plan": "Google One (AI tier unverified)",
+        "mode": "Code & complex work",
+        "documented_manual_chat_plans": [
+          "Google AI Ultra"
+        ]
+      }
     },
     {
       "id": "m061",
@@ -697,7 +827,21 @@
       "access": "public",
       "source_url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
       "date_precision": "day",
-      "source_scope": "model_announcement"
+      "source_scope": "model_announcement",
+      "notes": "Availability observation (2026-12-28): user-supplied Gemini iOS model picker and reported Google One subscription; exact Google AI tier not verified. The Deeper analysis / Neon option has a lock icon on this account. Google documents availability in Gemini Chats and Tasks on AI Pro and Ultra; the lock does not imply retirement or a restricted public model release. Google One iOS model-availability guidance: https://support.google.com/googleone/answer/18648722?co=GENIE.Platform%3DiOS. Auto is a routing option, not a separate model.",
+      "availability_observation": {
+        "status": "unavailable",
+        "checked_on": "2026-12-28",
+        "channel": "Gemini iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker, reported Google One subscription, and first-party iOS model availability guidance; model execution not tested",
+        "plan": "Google One (AI tier unverified)",
+        "mode": "Deeper analysis",
+        "documented_manual_chat_plans": [
+          "Google AI Pro",
+          "Google AI Ultra"
+        ]
+      }
     },
     {
       "id": "m063",
@@ -774,7 +918,17 @@
       "access": "public",
       "source_url": "https://x.ai/news/grok-4-7",
       "date_precision": "day",
-      "source_scope": "model_announcement"
+      "source_scope": "model_announcement",
+      "notes": "Availability observation (2026-12-28): user-supplied Grok iOS model picker and reported free account (no paid subscription). Build (Beta) is shown as a selectable mode labeled Grok 4.7; Heavy and Expert are also labeled Grok 4.7 but appear disabled, as does Auto. Fast is selected but its underlying model is not identified in the screenshot; no claim of free 4.7 Fast, Expert, Heavy or Auto access, and a successful request was not tested. The provider's original announcement documents Grok 4.7 and free Grok Build access (https://x.ai/news/grok-4-7), and its Aug 19 announcement documents Build Mode on all plans and mobile (https://grok.com/news/grok-build-for-everyone). Provider chat release notes distinguish the Oct 3 Expert and paid Fast rollout (https://grok.com/product/grok/changelog). These are UI modes, not new distinct model releases.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Grok iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker, user-reported no subscription, and provider Build availability announcement; model execution not tested",
+        "plan": "Free",
+        "mode": "Build (Beta)"
+      }
     },
     {
       "id": "m070",
@@ -1017,7 +1171,8 @@
       "source_url": "https://mistral.ai/news/mistral-large-4/",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "notes": "Public preview October 6, 2026; general availability/open weights November 5, 2026. One model, not two separate launches."
+      "notes": "Public preview October 6, 2026; general availability/open weights November 5, 2026. One model, not two separate launches.",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m092",
@@ -1348,7 +1503,8 @@
       "access": "public",
       "source_url": "https://www.moonshot.ai/",
       "date_precision": "day",
-      "source_scope": "provider_catalog"
+      "source_scope": "provider_catalog",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m122",
@@ -1407,7 +1563,8 @@
       "source_url": "https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber/",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "notes": "Limited preview May 7, 2026; June 22 expanded access is not the original model release."
+      "notes": "Limited preview May 7, 2026; June 22 expanded access is not the original model release.",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m127",
@@ -1699,7 +1856,8 @@
       "source_url": "https://blog.google/products-and-platforms/products/gemini/gemini-2-5-flash-preview/",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "category": "small"
+      "category": "small",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m151",
@@ -2181,7 +2339,8 @@
       "source_url": "https://microsoft.ai/news/two-new-in-house-models/",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "category": "general"
+      "category": "general",
+      "initial_release_stage": "preview"
     },
     {
       "id": "m191",
@@ -2328,7 +2487,16 @@
       "source_url": "https://help.openai.com/en/articles/9624314-model-release-notes",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "category": "reasoning"
+      "category": "reasoning",
+      "notes": "Availability observation (2026-12-28): ChatGPT iOS model picker shown in a user-supplied screenshot; user reports this model remains available in their Plus account. This is account-specific evidence, not an original release date or confirmation of universal access.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "ChatGPT iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Plus"
+      }
     },
     {
       "id": "m204",
@@ -2604,7 +2772,22 @@
       "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "category": "reasoning"
+      "category": "reasoning",
+      "notes": "Availability observation (2026-12-28): user-supplied Gemini iOS model picker and reported Google One subscription; exact Google AI tier not verified. The Everyday help / Helium option appears selectable, while Auto is selected; the screenshot does not show a completed request. Google also documents Helium in Tasks without a Google AI plan and as a possible Auto routing target. The Dec 18 provider announcement confirms the original Gemini app rollout: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/. Google One iOS model-availability guidance: https://support.google.com/googleone/answer/18648722?co=GENIE.Platform%3DiOS. Auto is a routing option, not a separate model.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Gemini iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker, reported Google One subscription, and first-party iOS model availability guidance; model execution not tested",
+        "plan": "Google One (AI tier unverified)",
+        "mode": "Everyday help",
+        "documented_manual_chat_plans": [
+          "Google AI Plus",
+          "Google AI Pro",
+          "Google AI Ultra"
+        ]
+      }
     },
     {
       "id": "m227",
@@ -2652,7 +2835,16 @@
       "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "category": "general"
+      "category": "general",
+      "notes": "Availability observation (2026-12-28): Claude iOS model picker (primary model menu) shown in a user-supplied screenshot; user reports this model remains available in their Enterprise account. This is account-specific evidence, not an original release date or confirmation of universal access. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Claude iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Enterprise"
+      }
     },
     {
       "id": "m231",
@@ -2664,11 +2856,275 @@
       "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "date_precision": "day",
       "source_scope": "model_announcement",
-      "category": "general"
+      "category": "general",
+      "notes": "Availability observation (2026-12-28): Claude iOS model picker (primary model menu) shown in a user-supplied screenshot; user reports this model remains available in their Enterprise account. This is account-specific evidence, not an original release date or confirmation of universal access. Provider mobile picker guidance: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings.",
+      "availability_observation": {
+        "status": "available",
+        "checked_on": "2026-12-28",
+        "channel": "Claude iOS",
+        "scope": "account",
+        "evidence": "user-supplied model picker and subscription screenshots",
+        "plan": "Enterprise"
+      }
+    },
+    {
+      "id": "m232",
+      "platform": "Google DeepMind",
+      "model": "EmbeddingGemma 2",
+      "release_date": "2026-10-06",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "embedding",
+      "notes": "740M open-weight multimodal embedding model, Apache 2.0; downloadable weights at launch."
+    },
+    {
+      "id": "m233",
+      "platform": "Mistral",
+      "model": "Voxtral Mini Transcribe 3",
+      "release_date": "2026-10-20",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://docs.mistral.ai/resources/release-notes/2026-10-20-voxtral-3-audio-family-release",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio",
+      "notes": "Offline low-latency transcription; independently named API model in public preview. Original release date also confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/.",
+      "initial_release_stage": "preview"
+    },
+    {
+      "id": "m234",
+      "platform": "Mistral",
+      "model": "Voxtral Mini Transcribe Realtime 3",
+      "release_date": "2026-10-20",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://docs.mistral.ai/resources/release-notes/2026-10-20-voxtral-3-audio-family-release",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio",
+      "notes": "Streaming transcription; independently named API model in public preview. Original release date also confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/.",
+      "initial_release_stage": "preview"
+    },
+    {
+      "id": "m235",
+      "platform": "Mistral",
+      "model": "Voxtral Small Transcribe 3",
+      "release_date": "2026-10-20",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://docs.mistral.ai/resources/release-notes/2026-10-20-voxtral-3-audio-family-release",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio",
+      "notes": "Higher-accuracy offline transcription; independently named API model in public preview. Original release date also confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/.",
+      "initial_release_stage": "preview"
+    },
+    {
+      "id": "m236",
+      "platform": "Mistral",
+      "model": "Voxtral Mini TTS 3",
+      "release_date": "2026-10-20",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://docs.mistral.ai/resources/release-notes/2026-10-20-voxtral-3-audio-family-release",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio",
+      "notes": "Text-to-speech; also called Voxtral TTS 3 in release notes; independently named API model in public preview. Original release date also confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/.",
+      "initial_release_stage": "preview"
+    },
+    {
+      "id": "m237",
+      "platform": "Microsoft AI / MAI",
+      "model": "MAI Transcribe 2.5",
+      "release_date": "2026-12-03",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio",
+      "notes": "Commercial access through Microsoft Foundry, Microsoft Labs, OpenRouter and Vercel."
+    },
+    {
+      "id": "m238",
+      "platform": "Google DeepMind",
+      "model": "MedGemma 2 26B A4B",
+      "release_date": "2026-12-03",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "open_weight",
+      "notes": "Open 26B mixture-of-experts clinical multimodal model (4B active parameters); separate variant documented at https://developers.google.com/health-ai-developer-foundations/medgemma/model-card."
+    },
+    {
+      "id": "m239",
+      "platform": "Google DeepMind",
+      "model": "MedGemma 2 E4B",
+      "release_date": "2026-12-03",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "open_weight",
+      "notes": "Separate compact 4B effective-parameter multimodal variant for local or edge deployment. Quantized E4B exports are not additional model records."
+    },
+    {
+      "id": "m240",
+      "platform": "Google DeepMind",
+      "model": "Lyria 4",
+      "release_date": "2026-12-15",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio",
+      "notes": "Public product rollout in Google Flow Music; new music generation and editing model."
+    },
+    {
+      "id": "m241",
+      "platform": "Google DeepMind",
+      "model": "Gemini Live 1",
+      "release_date": "2026-12-16",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio",
+      "notes": "Production dialogue model; available in Google AI Studio and the Live Interactions API, and Gemini Live in the mobile app."
+    },
+    {
+      "id": "m242",
+      "platform": "Google DeepMind",
+      "model": "Gemini Live Duplex 1",
+      "release_date": "2026-12-16",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio",
+      "notes": "Distinct full-duplex audio/video model with public Google AI Studio and Live Interactions API access; not merely the Gemini Live app name."
+    },
+    {
+      "id": "m243",
+      "platform": "Google DeepMind",
+      "model": "EmbeddingGemma for Biomedicine",
+      "release_date": "2026-12-17",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "embedding",
+      "notes": "Separate 740M unified open-weight biomedical embedding checkpoint derived from EmbeddingGemma 2."
+    },
+    {
+      "id": "m244",
+      "platform": "Meta",
+      "model": "Muse Realtime Voice",
+      "release_date": "2026-12-17",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://research.meta.ai/blog/muse-realtime-voice",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio",
+      "notes": "First documented developer release via Meta Model API (muse-realtime-voice-1.0); previously powered Muse voice capabilities."
+    },
+    {
+      "id": "m245",
+      "platform": "OpenAI",
+      "model": "GPT-6.2 Cyber",
+      "release_date": "2026-12-21",
+      "status": "released",
+      "access": "restricted",
+      "source_url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "reasoning",
+      "notes": "Cyber-specialized post-training of GPT-6.2 Astra, available to selected vetted Daybreak Red customers; corroborated by https://deploymentsafety.openai.com/gpt-6-2-cyber."
+    },
+    {
+      "id": "m246",
+      "platform": "Moonshot AI / Kimi",
+      "model": "Kimi K3.2 Flash",
+      "release_date": "2026-12-21",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "multimodal",
+      "notes": "Dated Kimi Code changelog confirms the original release; Kimi web, app and Work rollout announced at https://www.kimi.com/en/blog/kimi-k3-2-flash. Paid membership is public access; external API access and open weights were planned, not claimed available at launch."
+    },
+    {
+      "id": "m247",
+      "platform": "Mistral",
+      "model": "Voxtral Mini Transcribe 3.1",
+      "release_date": "2026-12-21",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio",
+      "notes": "Offline transcription; independent model ID in Mistral API and AI Studio public preview. Exact date confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/.",
+      "initial_release_stage": "preview"
+    },
+    {
+      "id": "m248",
+      "platform": "Mistral",
+      "model": "Voxtral Mini Transcribe Realtime 3.1",
+      "release_date": "2026-12-21",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio",
+      "notes": "Realtime streaming transcription; independent model ID in Mistral API and AI Studio public preview. Exact date confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/.",
+      "initial_release_stage": "preview"
+    },
+    {
+      "id": "m249",
+      "platform": "Mistral",
+      "model": "Voxtral Small Transcribe 3.1",
+      "release_date": "2026-12-21",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio",
+      "notes": "Flagship offline transcription; independent model ID in Mistral API and AI Studio public preview. Exact date confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/.",
+      "initial_release_stage": "preview"
+    },
+    {
+      "id": "m250",
+      "platform": "Mistral",
+      "model": "Voxtral Mini TTS 3.1",
+      "release_date": "2026-12-21",
+      "status": "released",
+      "access": "public",
+      "source_url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+      "date_precision": "day",
+      "source_scope": "model_announcement",
+      "category": "audio",
+      "notes": "Text-to-speech; independent model ID in Mistral API and AI Studio public preview. Exact date confirmed in https://legal.mistral.ai/ai-governance/models/voxtral-3/.",
+      "initial_release_stage": "preview"
     }
   ],
   "quality_note": "Initial canonical dataset: sourced model inventory, not independent primary-page verification of every exact historical date. Do not silently elevate month precision to day precision.",
-  "graphic_version": "2.9.0",
-  "graphic_created": "2026-12-21",
-  "models_updated": "2026-12-21"
+  "graphic_version": "2.10.1",
+  "graphic_created": "2026-12-28",
+  "models_updated": "2026-12-28"
 }

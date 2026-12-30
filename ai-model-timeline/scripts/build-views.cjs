@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..');
-const {entries,highlights,render}=require('../assets/js/render-variants.js');
+const {entries,highlights,render,availabilityEnabled}=require('../assets/js/render-variants.js');
 const file=p=>path.join(root,p);
 const json=p=>JSON.parse(fs.readFileSync(file(p),'utf8'));
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
@@ -29,7 +29,7 @@ for(const [mode,events] of Object.entries(outputs)){
  const expectedOld=fs.existsSync(currentSource)?fs.readFileSync(currentSource,'utf8'):null;
  if(expectedOld===null)throw Error('Missing '+current.latest);
  const previewVersion=/^(?:[3-9]|[1-9][0-9])\.|^2\.(?:[89]|[1-9][0-9])\./.test(version)&&!(/^(?:[3-9]|[1-9][0-9])\.|^2\.(?:[89]|[1-9][0-9])\./.test(current.version))?version:current.version;
- const candidate=render(events,{mode,version:previewVersion});
+ const candidate=render(events,{mode,version:previewVersion,showAvailability:availabilityEnabled(version)});
  const different=(write&&process.argv.includes('--force-variants'))||candidate!==expectedOld;
  if(different&&!write)throw Error(mode+' latest SVG stale: run node scripts/build-views.cjs --write');
  let active=current,svg=expectedOld;

@@ -25,4 +25,6 @@ assert.notEqual(sha256(graphicSVG(dated,release.version,release.created)),hash,'
 const future=structuredClone(data.models);
 future.push({...future[0],id:'test-2027',model:'Future test model',release_date:'2027-03-01'});
 assert.match(graphicSVG(future,'1.1.0','2027-03-02'),/2027-Q1|2027/,'Future years must be rendered');
+const availabilityChanged=data.models.map(m=>({...m,availability_observation:undefined}));
+if(data.models.some(m=>m.availability_observation?.status==='available'))assert.notEqual(sha256(graphicSVG(availabilityChanged,release.version,release.created)),hash,'A changed confirmed-availability marker must change the current graphic');
 console.log('PASS: unchanged, metadata-only, model change, date change, future year and archive checksum');
