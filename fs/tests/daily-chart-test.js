@@ -26,7 +26,7 @@ const canvas = {
     getBoundingClientRect: () => ({left:0, top:0}),
     addEventListener: (name, callback) => { listeners[name] = callback; }
 };
-const controls = ['unresolved','newTickets','completed'].map(key => ({
+const controls = ['unresolved','newTickets','completed','eventNew','eventCompleted'].map(key => ({
     dataset:{chartSeries:key}, checked:true,
     addEventListener(name, callback) { this.change=callback; }
 }));
@@ -86,8 +86,7 @@ assert.ok(source.indexOf('Daily ticket totals and activity') < source.indexOf('<
 const [a,b,c] = canvas._trendHits;
 assert.ok(Math.abs((c.x-b.x)/(b.x-a.x)-1)<0.00001, 'Only recorded days occupy equally spaced axis slots');
 assert.ok(lines.some(line=>line.length===2), 'Missing days use dashed connectors');
-assert.equal(labels.filter(label=>label[0]==='Sep').length,3, 'Only recorded days get ticks');
-assert.deepEqual(labels.filter(label=>label[2]===272).map(label=>label[0]), ['1','2','4'], 'Missing Sep 3 is omitted; unchanged Sep 4 remains');
+assert.deepEqual(labels.filter(label=>label[2]===257).map(label=>label[0]), ['9/1','9/2','9/4'], 'Only recorded days get ticks; missing Sep 3 is omitted');
 const xAxisText = textStyles.filter(label=>label.args[2]===257 || label.args[2]===272);
 assert.ok(xAxisText.length>0 && xAxisText.every(label=>label.color==='#93a4ba' && label.alpha===1),
     'X-axis dates use readable, full-opacity muted text');
@@ -283,3 +282,39 @@ assert.match(sandbox.note.textContent,/New: 5. Resolved\/Closed: 5/);
 sandbox.entries=[];sandbox.drawChart();
 assert.equal(canvas._dataLabels.length,0);
 console.log('Overlay tests passed: dual axes, three lines and bar series, one label per value, zero/unknown handling, collision spacing and daily details.');
+
+// Consecutive days with no change and no activity share one column.
+const quiet = (day,value,newTickets=0) => api(`2026-09-${day}T16:00:00Z`,value,activity(newTickets,0,0));
+sandbox.entries = [quiet('01',40,1), quiet('02',39), quiet('03',39), quiet('04',39), quiet('05',39,2),
+    quiet('07',39), quiet('08',38)];
+labels.length=0; segments.length=0; picker.value=''; sandbox.drawChart();
+assert.deepEqual(labels.filter(label=>label[2]===257).map(label=>label[0]),
+    ['9/1','9/2-4','9/5','9/7','9/8'], 'Unchanged days merge; activity, value changes and missing dates do not');
+assert.deepEqual(labels.filter(label=>label[2]===272).map(label=>label[0]), ['T','W-F','SA','M','T']);
+assert.equal(canvas._trendHits.length,5);
+assert.match(trendAnalysis.innerHTML,/7 of 7 days recorded|6 of 7 days recorded/, 'Trend cards still count every day');
+assert.equal(picker.options[1].textContent,'Sep 2 - Sep 4, 2026');
+listeners.click({clientX:canvas._trendHits[1].x,clientY:220});
+assert.match(sandbox.note.textContent,/Sep 2 - Sep 4, 2026: unchanged for 3 days/);
+assert.match(sandbox.note.textContent,/Net change: -1 vs previous day/);
+listeners.click({clientX:canvas._trendHits[2].x,clientY:220});
+assert.match(sandbox.note.textContent,/Net change: 0 vs previous day/, 'Gap is measured from the end of a merged column');
+assert.equal(segments.filter(segment=>segment.color==='#4d95ff').length,4);
+
+// Crowded points drop a label instead of stranding it far from its point.
+const events = (day,created,completed) => ({ok:true,days:{[day]:{new:created,completed,resolved:completed,closed:0}}});
+sandbox.entries=[
+    api('2026-09-01T16:00:00Z',100,activity(100,0,0)),
+    {...api('2026-09-02T16:00:00Z',1,activity(1,2,0)), eventActivity:events('2026-09-02',3,4)}
+];
+labels.length=0; markers.length=0; sandbox.drawChart();
+for (const label of canvas._dataLabels) {
+    const x=(label.left+label.right)/2, y=label.bottom-3;
+    assert.ok(markers.some(marker=>marker.color===label.color && Math.abs(marker.args[0]-x)<12 &&
+        Math.abs(marker.args[1]-y)<=44), `Label ${label.value} at y=${y} is not next to its point`);
+}
+// An event-date count equal to the observed count is not printed twice.
+sandbox.entries=[{...api('2026-09-02T16:00:00Z',9,activity(5,2,0)), eventActivity:events('2026-09-02',5,3)}];
+sandbox.drawChart();
+assert.deepEqual(Array.from(canvas._dataLabels,label=>label.value).sort(),[2,3,5,9]);
+console.log('Combined-column and label placement tests passed.');

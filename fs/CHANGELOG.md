@@ -4,6 +4,9 @@ All notable changes to this project are documented here. Format is loosely based
 
 ## Unreleased
 
+## 2026-12-30
+- Rev 1.13.0: Daily chart combines consecutive days with an unchanged unresolved total and no activity into one date-range column (trend cards still count each day). Number labels stay next to their points: event-date counts that repeat the observed count are not printed, and a label with no free nearby spot is omitted instead of moving to the top of the chart. Repaired two stale assertions in `tests/daily-chart-test.js`.
+
 ## 2026-12-21
 - Rev 1.12.1: Each pull now records what started it (`trigger`: manual with token, page load, or scheduled) in the API pull log and snapshot history, shown as a Trigger column. Earlier entries show a dash. No IP address is stored; use the web host's access logs for that.
 
