@@ -2796,3 +2796,8 @@ e50156461e1ca5bb99bc2fba772a4de3b41be51f,2026-12-28T17:28:46-05:00,commit,AI Mod
 892fa1bda9ef2678a7e4665380421ca50166616b,2026-12-30T00:11:07-05:00,merge,Merge pull request #275 from jasrasr/ai-model-timeline/v2.10.2-milestones-date-audit,84,3968,400,31,(root) | ai-model-timeline
 19604e04fa3391067a5f9e29aeb635b809cb8729,2026-12-30T11:35:53-05:00,merge,Merge branch 'main' into fs/chart-combine-unchanged-days,84,3968,400,31,(root) | ai-model-timeline
 da0f7068257c541a9c766b25cb16b990ec162d12,2026-12-30T11:50:07-05:00,merge,Merge pull request #277 from jasrasr/fs/chart-combine-unchanged-days,5,101,28,0,fs
+deda3806a9dab9fcb36d272e41bcfba3ef464742,2026-12-30T15:02:54-05:00,commit,Show Webstats daily traffic newest first,1,2,2,0,webstats
+2516c62ab78bd48989a2350fe20d3e2b17b7c12d,2026-12-30T15:02:56-05:00,commit,Document Webstats 1.1.1 daily traffic order,1,2,2,0,webstats
+697cd2adc37c3389508dc00627feff912602c433,2026-12-30T15:02:57-05:00,commit,Record Webstats 1.1.1 patch,1,4,0,0,webstats
+8dffa47c76c0a6d43b98c0143574fb2e280f6296,2026-12-30T15:02:59-05:00,commit,Test descending daily traffic and unchanged filters,1,10,0,0,webstats
+a8ec5a967698b2c1dcc46fb540629d6534045bbf,2026-12-30T15:16:21-05:00,merge,Merge pull request #278 from jasrasr/webstats/daily-traffic-newest-first,4,18,4,0,webstats
