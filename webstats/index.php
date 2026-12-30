@@ -141,7 +141,7 @@ function activity_label(array $event): string {
 <div class="metrics"><section class="panel"><p class="eyebrow">PAGE VIEWS</p><strong><?= number_format($counts['pageview']) ?></strong><p class="muted">Pages loaded</p></section><section class="panel"><p class="eyebrow">CLICKS</p><strong><?= number_format($counts['click']) ?></strong><p class="muted">Links, buttons &amp; named events</p></section><section class="panel"><p class="eyebrow">TAB SESSIONS / DAY</p><strong><?= number_format(count($sessions)) ?></strong><p class="muted">Approximate; not unique people</p></section><section class="panel"><p class="eyebrow">KNOWN “ME” EVENTS</p><strong><?= number_format($knownDeviceEvents) ?></strong><p class="muted">Events from enrolled browser</p></section></div>
 <?php if (!array_sum($counts)): ?><section class="panel empty"><h2>Ready for your first visitor.</h2><p>Add the tracker to a page, visit it, then refresh this dashboard. No sample traffic is included in these totals.</p></section><?php endif; ?>
 <section class="panel"><div class="section-heading"><h2>Daily traffic</h2><span class="muted">Page views / clicks</span></div><div class="daily">
-<?php foreach ($daily as $day => $values): ?><div class="day"><time><?= e($day) ?></time><meter min="0" max="<?= $peak ?>" value="<?= $values['pageview'] ?>" aria-label="<?= e($day) ?> page views"><?= $values['pageview'] ?></meter><span><?= number_format($values['pageview']) ?> / <?= number_format($values['click']) ?></span></div><?php endforeach; ?></div></section>
+<?php foreach (array_reverse($daily, true) as $day => $values): ?><div class="day"><time><?= e($day) ?></time><meter min="0" max="<?= $peak ?>" value="<?= $values['pageview'] ?>" aria-label="<?= e($day) ?> page views"><?= $values['pageview'] ?></meter><span><?= number_format($values['pageview']) ?> / <?= number_format($values['click']) ?></span></div><?php endforeach; ?></div></section>
 <div class="grid"><?php ranking('Top pages', $pages, 'Views'); ranking('Clicked destinations & actions', $clicks, 'Clicks'); ranking('Referrers', $referrers, 'Views'); ranking('Traffic by site', $bySite, 'Events'); ?></div>
 <section class="panel" id="recent-activity"><h2>Recent activity</h2>
 <?php if ($viewerAddress !== false): ?>
@@ -182,4 +182,4 @@ function activity_label(array $event): string {
 <?php endforeach; ?>
 <?php if (!$recent): ?><tr><td colspan="4">No activity in the last 48 hours for these filters.</td></tr><?php endif; ?></tbody></table></div>
 <?php if ($hasMoreActivity): ?><p><a href="?<?= e(http_build_query(array_replace($activityQuery, ['activity_limit' => $recentLimit + 30]))) ?>#recent-activity">Show more</a></p><?php endif; ?></section>
-<?php endif; ?><footer>Webstats 1.1.0 · Self-hosted · No form values or URL query strings collected</footer></main></body></html>
+<?php endif; ?><footer>Webstats 1.1.1 · Self-hosted · No form values or URL query strings collected</footer></main></body></html>

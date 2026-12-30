@@ -106,12 +106,22 @@ test('collector, dashboard authentication, filtering, escaping and storage prote
   const cookie = await signIn('owner','correct-horse-staple');
   assert.equal((await post(base,cookie,{action:'logout',csrf:'invalid'})).status,403);
   const report=await fetch(base,{headers:{Cookie:cookie}});const html=await report.text();assert.equal(report.status,200);assert.match(html,/Top pages/);assert.match(html,/source.test\/index.php/);assert.doesNotMatch(html,/secret=remove/);
+  const dailyRows = markup => [...markup.matchAll(/<div class="day"><time>(\d{4}-\d{2}-\d{2})<\/time><meter[^>]*>\d+<\/meter><span>([\d,]+) \/ ([\d,]+)<\/span><\/div>/g)].map(match => match.slice(1));
+  const daily = dailyRows(html);
+  assert.equal(daily.length, 7);
+  assert.equal(daily[0][0], html.match(/name="end" value="([^"]+)"/)[1]);
+  assert.equal(daily[6][0], html.match(/name="start" value="([^"]+)"/)[1]);
+  for (let i = 1; i < daily.length; i++) {
+    assert.equal(Date.parse(daily[i - 1][0]) - Date.parse(daily[i][0]), 86400000);
+  }
+  assert.ok(daily.some(([, views, clicks]) => views === '0' && clicks === '0'));
   assert.match(html,/<th scope="col" aria-sort="descending"><a [^>]+>Time /);
   assert.match(html,/<td>\s*<a href="https:\/\/source\.test\/index\.php" target="_blank" rel="noopener noreferrer">https:\/\/source\.test\/index\.php<\/a>\s*<\/td><td>\s*pageview\s*<\/td><td>127\.0\.0\.1 - <strong class="activity-me">ME<\/strong><\/td>/);
   assert.match(html,/<td>\s*click: other-ip<\/td><td>192\.0\.2\.5<\/td>/);
   assert.match(html,/<td>\s*<a href="https:\/\/source\.test\/legacy" [^>]+>https:\/\/source\.test\/legacy<\/a>\s*<\/td><td>\s*pageview\s*<\/td><td>—<\/td>/);
   for (const direction of ['asc', 'desc']) {
     const sorted = await (await fetch(`${base}?sort=ip&direction=${direction}&site=source.test`, {headers:{Cookie:cookie}})).text();
+    assert.deepEqual(dailyRows(sorted), daily);
     const mine = sorted.indexOf('127.0.0.1 - <strong');
     const other = sorted.indexOf('<td>192.0.2.5</td>');
     assert.ok(mine >= 0 && other >= 0);
