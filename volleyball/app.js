@@ -2,10 +2,10 @@
 File Name: volleyball/app.js
 Author: Jason Lamb (with help from ChatGPT)
 Description: Read-only dashboard interactions
-Revision: 1.0.0
+Revision: 1.0.1
 Created Date: 2026-12-31
 Modified Date: 2026-12-31
-Changelog: Rev 1.0.0 - Initial public website mirror.
+Changelog: Rev 1.0.1 - Remove featured team and explain Elo.; Rev 1.0.0 - Initial public website mirror.
 */
 import {validate,standings,rank,forecast,probability,nightDistribution,bestOfFive,bounds,snapshot} from './engine.js';
 const KEY='volleyball-season-2027-v1';
@@ -24,7 +24,7 @@ if(!publicMode){
   else throw Error('Could not load local editor draft');
  }catch{loadWarning='Saved data was invalid or unavailable; using repository data. Verify or export before replacing your draft.'}
 }
-let division='B #1', selected=32, view='standings', editing=null;
+let division=season.divisions[0].id, selected=season.teams.find(t=>t.division===division)?.id, view='standings', editing=null;
 const el=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=x=>x===null||x===undefined?'—':(100*x).toFixed(x===0||x===1?0:1).replace(/\.0$/,'')+'%';
@@ -34,21 +34,21 @@ const options=(values,selected)=>values.map(([v,l])=>'<option value="'+esc(v)+'"
 async function save(next){if(publicMode)throw Error('Public dashboard is read-only');validate(next);if(localDraft){const res=await fetch(draftURL,{method:'PUT',headers:draftHeaders,body:JSON.stringify(next)});if(!res.ok)throw Error('Could not save local draft');}else localStorage.setItem(KEY,JSON.stringify(next));season=next;render()}
 function report(err,id='data-message'){const target=el(id);if(target)target.textContent=err.message;else alert(err.message)}
 function download(name,data){const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
-function metric(title,value,feature=false){return '<div class="metric '+(feature?'feature':'')+'"><small>'+esc(title)+'</small><strong>'+esc(value)+'</strong></div>'}
+function metric(title,value){return '<div class="metric"><small>'+esc(title)+'</small><strong>'+esc(value)+'</strong></div>'}
 function forecastPanel(f,rows){let chosen=rows.find(r=>r.id===selected)??rows[0];let result=f.teams.find(t=>t.id===chosen?.id);return '<section class="panel"><h2>'+esc(chosen?.name)+' (#'+chosen?.id+') — Season forecast</h2>'+(!result?'<div class="info">'+esc(f.reason)+'</div>':'<span class="status">'+(f.mode==='baseline'?'Preseason baseline':'10,000 simulations')+'</span><p>'+ (f.mode==='baseline'?'Equal starting probabilities; no matches played and schedule pending.':'Projected regular-season placement. Ties are randomized until official rules are confirmed.')+'</p><div class="subrow"><strong>Final position</strong><strong>Probability</strong></div>'+result.placements.map((p,i)=>'<div class="forecast-row"><strong>'+(i+1)+'</strong><div class="track"><div class="bar" style="width:'+p*100+'%"></div></div><span>'+pct(p)+'</span></div>').join('')+'<p><strong>Playoff qualification: '+pct(result.playoff)+'</strong> · Expected finish: '+result.expected.toFixed(1)+'</p>')+'</section>'}
-function table(rows,f){return '<div class="table-scroll"><table><thead><tr><th>Rank</th><th>Team</th><th class="num">GP</th><th class="num">W</th><th class="num">L</th><th class="num">Win %</th><th class="num">Elo</th><th class="num">Playoff</th></tr></thead><tbody>'+rows.map(r=>'<tr tabindex="0" data-team="'+r.id+'" aria-label="Forecast for '+esc(r.name)+'" class="'+(r.id===season.featuredTeam?'featured ':'')+(r.id===selected?'selected':'')+'"><td>'+(r.rank??'—')+'</td><td>#'+r.id+' '+esc(r.name)+'</td><td class="num">'+r.gp+'</td><td class="num">'+r.w+'</td><td class="num">'+r.l+'</td><td class="num">'+pct(r.pct)+'</td><td class="num">'+Math.round(r.elo)+'</td><td class="num">'+pct(f.teams.find(t=>t.id===r.id)?.playoff)+'</td></tr>').join('')+'</tbody></table></div>'}
+function table(rows,f){return '<div class="table-scroll"><table><thead><tr><th>Rank</th><th>Team</th><th class="num">GP</th><th class="num">W</th><th class="num">L</th><th class="num">Win %</th><th class="num"><abbr title="Predictive team strength rating (starts at 1,500)">Elo</abbr></th><th class="num">Playoff</th></tr></thead><tbody>'+rows.map(r=>'<tr tabindex="0" data-team="'+r.id+'" aria-label="Forecast for '+esc(r.name)+'" class="'+(r.id===selected?'selected':'')+'"><td>'+(r.rank??'—')+'</td><td>#'+r.id+' '+esc(r.name)+'</td><td class="num">'+r.gp+'</td><td class="num">'+r.w+'</td><td class="num">'+r.l+'</td><td class="num">'+pct(r.pct)+'</td><td class="num">'+Math.round(r.elo)+'</td><td class="num">'+pct(f.teams.find(t=>t.id===r.id)?.playoff)+'</td></tr>').join('')+'</tbody></table></div>'}
 function render(){
  const all=standings(season),rows=rank(all.filter(t=>t.division===division)),d=season.divisions.find(x=>x.id===division),f=forecast(season,division);
  if(!rows.some(r=>r.id===selected))selected=rows[0]?.id;
  el('division').innerHTML=options(season.divisions.map(d=>[d.id,'Division '+d.id]),division);
  el('page-title').textContent=({standings:'Division '+division,forecasts:'Forecasts — '+division,schedule:'Schedule & results',data:'Season data'})[view];
  document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-current',b.dataset.view===view?'page':'false')});
- el('metrics').innerHTML=metric('Featured team',label(season.featuredTeam),true)+metric('Teams',rows.length)+metric('Playoff spots',d.playoffSpots)+metric('Season starts','Jan 7')+metric('Games played',rows.reduce((a,r)=>a+r.gp,0)/2);
+ el('metrics').innerHTML=metric('Teams',rows.length)+metric('Playoff spots',d.playoffSpots)+metric('Season starts','Jan 7')+metric('Games played',rows.reduce((a,r)=>a+r.gp,0)/2);
  let html='';
- if(view==='standings')html='<div class="split"><section class="panel"><h2>Standings — Division '+esc(division)+'</h2>'+table(rows,f)+'<p class="mini">Ranks use individual game win percentage. Equal percentages share rank until the official tiebreaker is known. Select a team to see its forecast.</p></section>'+forecastPanel(f,rows)+'</div><section class="panel bottom"><div class="date"><small>Season starts</small><strong>January 7</strong></div><div><small>Schedule</small><strong>'+(season.rules.scheduleComplete?'Confirmed':'Pending')+'</strong><p>'+(season.rules.scheduleComplete?'Remaining fixtures are used for forecasting.':'Complete regular-season schedule and tiebreakers are awaiting confirmation.')+'</p></div></section>';
+ if(view==='standings')html='<div class="split"><section class="panel"><h2>Standings — Division '+esc(division)+'</h2>'+table(rows,f)+'<p class="mini">Ranks use individual game win percentage. Equal percentages share rank until the official tiebreaker is known. Select a team to see its forecast.</p><p class="mini"><strong>Elo:</strong> A predictive team strength rating. All teams start at 1,500; results versus stronger or weaker opponents adjust the rating. Elo is used for forecasts, not official standings.</p></section>'+forecastPanel(f,rows)+'</div><section class="panel bottom"><div class="date"><small>Season starts</small><strong>January 7</strong></div><div><small>Schedule</small><strong>'+(season.rules.scheduleComplete?'Confirmed':'Pending')+'</strong><p>'+(season.rules.scheduleComplete?'Remaining fixtures are used for forecasting.':'Complete regular-season schedule and tiebreakers are awaiting confirmation.')+'</p></div></section>';
  if(view==='forecasts'){
   let r=rows.find(t=>t.id===selected),b=bounds(season,r);
-  html='<div class="split">'+forecastPanel(f,rows)+'<section class="panel"><h2>All teams — playoff forecast</h2>'+table(rows,f)+'<h2>Possible winning percentage</h2><p>'+(b?'Minimum '+pct(b.min)+' · Maximum '+pct(b.max)+' · '+b.remaining+' remaining games':'Awaiting complete schedule.')+'</p><h2>Best-of-five probability</h2><label>Individual game chance <input type="range" min="0" max="100" value="50" id="series-slider"></label><p id="series-output"></p><p>Independent-game series model; exact championship chances await playoff bracket rules.</p></section></div>';
+  html='<div class="split">'+forecastPanel(f,rows)+'<section class="panel"><h2>All teams — playoff forecast</h2>'+table(rows,f)+'<p class="mini"><strong>Elo:</strong> Predictive team strength, starting at 1,500. Not used to rank official standings.</p><h2>Possible winning percentage</h2><p>'+(b?'Minimum '+pct(b.min)+' · Maximum '+pct(b.max)+' · '+b.remaining+' remaining games':'Awaiting complete schedule.')+'</p><h2>Best-of-five probability</h2><label>Individual game chance <input type="range" min="0" max="100" value="50" id="series-slider"></label><p id="series-output"></p><p>Independent-game series model; exact championship chances await playoff bracket rules.</p></section></div>';
  }
  if(view==='schedule'){
   const matches=season.matches.filter(m=>team(m.home)?.division===division);

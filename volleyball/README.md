@@ -2,10 +2,10 @@
 File Name: volleyball/README.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: Public Volleyball dashboard deployment and mirror maintenance.
-Revision: 1.0.0
+Revision: 1.0.1
 Created Date: 2026-12-31
 Modified Date: 2026-12-31
-Changelog: Rev 1.0.0 - Mirror the public dashboard v0.1.2.
+Changelog: Rev 1.0.1 - Remove featured-team styling and explain Elo. Rev 1.0.0 - Mirror the public dashboard v0.1.2.
 -->
 # Volleyball League Dashboard
 
@@ -30,5 +30,7 @@ team forecast, open schedule/results, and confirm there are no editing controls.
 The schedule and championship bracket remain pending.
 
 ## Changelog
+
+- 0.1.3 · 2026-12-31 — Equal presentation for all teams; added Elo explanation.
 
 - 0.1.2 · 2026-12-31 — Initial public-only mirror.
