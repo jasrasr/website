@@ -1780,3 +1780,4 @@ e18d47b02a45fdca4f5553f05a086ab57bb27fa6,2026-12-28T15:20:12-05:00,merge,Merge p
 892fa1bda9ef2678a7e4665380421ca50166616b,2026-12-30T00:11:07-05:00,merge,Merge pull request #275 from jasrasr/ai-model-timeline/v2.10.2-milestones-date-audit,84,3968,400,31,(root) | ai-model-timeline
 da0f7068257c541a9c766b25cb16b990ec162d12,2026-12-30T11:50:07-05:00,merge,Merge pull request #277 from jasrasr/fs/chart-combine-unchanged-days,5,101,28,0,fs
 a8ec5a967698b2c1dcc46fb540629d6534045bbf,2026-12-30T15:16:21-05:00,merge,Merge pull request #278 from jasrasr/webstats/daily-traffic-newest-first,4,18,4,0,webstats
+d5867abf124bb90dee7d8578c25794cacffffb95,2026-12-31T13:03:04-05:00,merge,Merge pull request #279 from jasrasr/feat/workout-rowing-meters,9,73,39,0,workout-tracker

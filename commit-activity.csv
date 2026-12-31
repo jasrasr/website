@@ -2801,3 +2801,13 @@ deda3806a9dab9fcb36d272e41bcfba3ef464742,2026-12-30T15:02:54-05:00,commit,Show W
 697cd2adc37c3389508dc00627feff912602c433,2026-12-30T15:02:57-05:00,commit,Record Webstats 1.1.1 patch,1,4,0,0,webstats
 8dffa47c76c0a6d43b98c0143574fb2e280f6296,2026-12-30T15:02:59-05:00,commit,Test descending daily traffic and unchanged filters,1,10,0,0,webstats
 a8ec5a967698b2c1dcc46fb540629d6534045bbf,2026-12-30T15:16:21-05:00,merge,Merge pull request #278 from jasrasr/webstats/daily-traffic-newest-first,4,18,4,0,webstats
+194835aa95139cb506c633750d10cb22f8851fc7,2026-12-31T10:28:38-05:00,commit,Add rowing meters and meters per minute (2.8.0),1,3,3,0,workout-tracker
+ec00822e591094b7f46e38fa52228b3d349aa320,2026-12-31T10:28:41-05:00,commit,Add rowing meters and meters per minute (2.8.0),1,14,11,0,workout-tracker
+aacc2c8a7e80f9cb592eead105d4571c0e92c3a1,2026-12-31T10:28:43-05:00,commit,Add rowing meters and meters per minute (2.8.0),1,12,5,0,workout-tracker
+50432bf5ae4413714add892a52af2265b6bd7d58,2026-12-31T10:28:45-05:00,commit,Add rowing meters and meters per minute (2.8.0),1,11,10,0,workout-tracker
+ecfa7ae11768465b6cc36d69166283fa0ed5d9f1,2026-12-31T10:28:47-05:00,commit,Add rowing meters and meters per minute (2.8.0),1,6,6,0,workout-tracker
+3afc7dd91c9c46154fafcec2ed6a5e8ea944cd05,2026-12-31T10:28:49-05:00,commit,Add rowing meters and meters per minute (2.8.0),1,7,2,0,workout-tracker
+cebfce99bc1a02fc4817f12ebb0bacabdaf229fd,2026-12-31T10:28:51-05:00,commit,Add rowing meters and meters per minute (2.8.0),1,4,2,0,workout-tracker
+ecee0846309df7dc41dab90d7fbdcc55b1832e4f,2026-12-31T10:29:25-05:00,commit,Cover rowing unit conversion and parsing regressions,1,8,0,0,workout-tracker
+c6ffdf56f6e86e3b255a384dc8d022cc35806a49,2026-12-31T10:29:27-05:00,commit,Cover rowing unit conversion and parsing regressions,1,8,0,0,workout-tracker
+d5867abf124bb90dee7d8578c25794cacffffb95,2026-12-31T13:03:04-05:00,merge,Merge pull request #279 from jasrasr/feat/workout-rowing-meters,9,73,39,0,workout-tracker
