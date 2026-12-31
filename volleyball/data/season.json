@@ -1,0 +1,412 @@
+{
+  "_header": {
+    "File Name": "volleyball/data/season.json",
+    "Author": "Jason Lamb (with help from ChatGPT)",
+    "Description": "Public season data",
+    "Revision": "1.0.0",
+    "Created Date": "2026-12-31",
+    "Modified Date": "2026-12-31",
+    "Changelog": [
+      "Rev 1.0.0 - Initial public website mirror."
+    ]
+  },
+  "schemaVersion": 1,
+  "season": 2027,
+  "featuredTeam": 32,
+  "rules": {
+    "startDate": "2027-01-07",
+    "endMonth": "2027-04",
+    "regularGames": 4,
+    "ranking": "winPercentage",
+    "tiebreaker": null,
+    "playoffFraction": 0.5,
+    "playoffWeeks": 2,
+    "playoffBestOf": 5,
+    "playoffBracket": null,
+    "scheduleComplete": false
+  },
+  "divisions": [
+    {
+      "id": "uBB",
+      "playoffSpots": 4
+    },
+    {
+      "id": "BB #1",
+      "playoffSpots": 5
+    },
+    {
+      "id": "BB #2",
+      "playoffSpots": 4
+    },
+    {
+      "id": "B #1",
+      "playoffSpots": 5
+    },
+    {
+      "id": "B #2",
+      "playoffSpots": 4
+    },
+    {
+      "id": "C+",
+      "playoffSpots": 3
+    },
+    {
+      "id": "C",
+      "playoffSpots": 2
+    }
+  ],
+  "teams": [
+    {
+      "id": 1,
+      "name": "Team 1",
+      "division": "uBB",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 2,
+      "name": "Court Jesters",
+      "division": "uBB",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 3,
+      "name": "The God Squad",
+      "division": "uBB",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 4,
+      "name": "Team 4",
+      "division": "uBB",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 5,
+      "name": "At Your Service",
+      "division": "uBB",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 6,
+      "name": "Kill Shot",
+      "division": "uBB",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 7,
+      "name": "Pancake Party",
+      "division": "uBB",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 8,
+      "name": "Team 8",
+      "division": "uBB",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 9,
+      "name": "Team 9",
+      "division": "BB #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 10,
+      "name": "Empire Spikes Back",
+      "division": "BB #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 11,
+      "name": "Sonic Boom",
+      "division": "BB #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 12,
+      "name": "Defying Gravity",
+      "division": "BB #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 13,
+      "name": "Team 13",
+      "division": "BB #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 14,
+      "name": "Lights Out",
+      "division": "BB #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 15,
+      "name": "Mission: Unblockable",
+      "division": "BB #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 16,
+      "name": "EZ Pass",
+      "division": "BB #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 17,
+      "name": "Setting Ducks",
+      "division": "BB #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 18,
+      "name": "Block Party",
+      "division": "BB #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 19,
+      "name": "United For Christ (UFC)",
+      "division": "BB #2",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 20,
+      "name": "Dig da Lord",
+      "division": "BB #2",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 21,
+      "name": "Team 21",
+      "division": "BB #2",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 22,
+      "name": "Hidden Volley Ranch",
+      "division": "BB #2",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 23,
+      "name": "Serves You Right",
+      "division": "BB #2",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 24,
+      "name": "Wright Stuff",
+      "division": "BB #2",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 25,
+      "name": "Hallelujah Hustle",
+      "division": "BB #2",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 26,
+      "name": "Heavenly Hustlers",
+      "division": "BB #2",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 27,
+      "name": "White Hawks",
+      "division": "B #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 28,
+      "name": "Net Ninjas",
+      "division": "B #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 29,
+      "name": "How to Kill a Blocking Nerd",
+      "division": "B #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 30,
+      "name": "Team 30",
+      "division": "B #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 31,
+      "name": "Set It Up",
+      "division": "B #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 32,
+      "name": "Acing I.T.",
+      "division": "B #1",
+      "nameNeedsVerification": false
+    },
+    {
+      "id": 33,
+      "name": "Revenge of the Spikes",
+      "division": "B #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 34,
+      "name": "Hit Me",
+      "division": "B #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 35,
+      "name": "How I set your mother",
+      "division": "B #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 36,
+      "name": "The Great Unknown",
+      "division": "B #1",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 37,
+      "name": "Team 37",
+      "division": "B #2",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 38,
+      "name": "Ukraine Block Party",
+      "division": "B #2",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 39,
+      "name": "Peaky Blockers",
+      "division": "B #2",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 40,
+      "name": "Oui Oui Oui",
+      "division": "B #2",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 41,
+      "name": "Block Ness Monsters",
+      "division": "B #2",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 42,
+      "name": "Setting Stones",
+      "division": "B #2",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 43,
+      "name": "Team 43",
+      "division": "B #2",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 44,
+      "name": "Team 44",
+      "division": "B #2",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 45,
+      "name": "Strike Force",
+      "division": "C+",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 46,
+      "name": "Rise Up",
+      "division": "C+",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 47,
+      "name": "Savvy Servers",
+      "division": "C+",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 48,
+      "name": "Block Lobsters",
+      "division": "C+",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 49,
+      "name": "Onward Christian Setters",
+      "division": "C+",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 50,
+      "name": "Slippery When Set",
+      "division": "C+",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 51,
+      "name": "Free Birds",
+      "division": "C",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 52,
+      "name": "Cross Fire",
+      "division": "C",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 53,
+      "name": "Net Dominance",
+      "division": "C",
+      "nameNeedsVerification": true
+    },
+    {
+      "id": 54,
+      "name": "Net Positive",
+      "division": "C",
+      "nameNeedsVerification": true
+    }
+  ],
+  "venues": [
+    {
+      "name": "Grace Church",
+      "address": "7393 Pearl Rd., Middleburg Heights, OH"
+    },
+    {
+      "name": "Cross of Hope Church",
+      "address": "8971 W. Ridgewood Dr., Parma Heights, OH"
+    },
+    {
+      "name": "Christ Church",
+      "address": "23080 Royalton Rd., Columbia Station, OH"
+    },
+    {
+      "name": "Parma Park Church of God",
+      "address": "12000 Huffman Rd., Parma Heights, OH"
+    },
+    {
+      "name": "Royal Redeemer Lutheran Church",
+      "address": "11680 Royalton Rd., North Royalton, OH"
+    },
+    {
+      "name": "North Olmsted Evangelical Friends Church",
+      "address": "5665 Great Northern Blvd., North Olmsted, OH"
+    }
+  ],
+  "matches": [],
+  "snapshots": []
+}
