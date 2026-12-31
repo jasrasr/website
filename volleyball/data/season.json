@@ -3,16 +3,16 @@
     "File Name": "volleyball/data/season.json",
     "Author": "Jason Lamb (with help from ChatGPT)",
     "Description": "Public season data",
-    "Revision": "1.0.0",
+    "Revision": "1.0.1",
     "Created Date": "2026-12-31",
     "Modified Date": "2026-12-31",
     "Changelog": [
+      "Rev 1.0.1 - Remove featured-team field.",
       "Rev 1.0.0 - Initial public website mirror."
     ]
   },
   "schemaVersion": 1,
   "season": 2027,
-  "featuredTeam": 32,
   "rules": {
     "startDate": "2027-01-07",
     "endMonth": "2027-04",
