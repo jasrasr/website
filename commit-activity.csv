@@ -2811,3 +2811,5 @@ cebfce99bc1a02fc4817f12ebb0bacabdaf229fd,2026-12-31T10:28:51-05:00,commit,Add ro
 ecee0846309df7dc41dab90d7fbdcc55b1832e4f,2026-12-31T10:29:25-05:00,commit,Cover rowing unit conversion and parsing regressions,1,8,0,0,workout-tracker
 c6ffdf56f6e86e3b255a384dc8d022cc35806a49,2026-12-31T10:29:27-05:00,commit,Cover rowing unit conversion and parsing regressions,1,8,0,0,workout-tracker
 d5867abf124bb90dee7d8578c25794cacffffb95,2026-12-31T13:03:04-05:00,merge,Merge pull request #279 from jasrasr/feat/workout-rowing-meters,9,73,39,0,workout-tracker
+174359450aab0e892498c6e5f24f1f5100b60d55,2026-12-31T13:38:40-05:00,commit,Add public Volleyball dashboard and project index entry,9,675,4,0,(root) | projects | volleyball
+d457bbbe90233cfe0dd2eb423adff9d29873521c,2026-12-31T14:08:56-05:00,merge,Merge pull request #280 from jasrasr/feat/volleyball-public-dashboard,9,675,4,0,(root) | projects | volleyball
