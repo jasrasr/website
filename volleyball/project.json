@@ -3,13 +3,17 @@
     "File Name": "volleyball/project.json",
     "Author": "Jason Lamb (with help from ChatGPT)",
     "Description": "Project index metadata for the read-only Volleyball dashboard.",
-    "Revision": "1.0.0",
+    "Revision": "1.0.1",
     "Created Date": "2026-12-31",
     "Modified Date": "2026-12-31",
-    "Changelog": ["Rev 1.0.0 - Register public volleyball dashboard."]
+    "Changelog": [
+      "Rev 1.0.1 - Point the catalog directly to the standalone deployment.",
+      "Rev 1.0.0 - Register public volleyball dashboard."
+    ]
   },
   "name": "Volleyball League Dashboard",
   "category": "trackers",
   "description": "Public volleyball league standings, schedules, results and playoff forecasts.",
-  "navigation": true
+  "navigation": true,
+  "url": "https://jasr.me/volleyball/"
 }

@@ -1,20 +1,20 @@
 <!--
 File Name: volleyball/README.md
 Author: Jason Lamb (with help from ChatGPT)
-Description: Public Volleyball dashboard deployment and mirror maintenance.
-Revision: 1.0.2
+Description: Standalone Volleyball dashboard link and column reference.
+Revision: 1.0.3
 Created Date: 2026-12-31
 Modified Date: 2026-12-31
-Changelog: Rev 1.0.2 - Add dashboard column guide. Rev 1.0.1 - Remove featured-team styling and explain Elo. Rev 1.0.0 - Mirror the public dashboard v0.1.2.
+Changelog: Rev 1.0.3 - Retire the duplicate public mirror and point to the standalone site. Rev 1.0.2 - Add dashboard column guide. Rev 1.0.1 - Remove featured-team styling and explain Elo. Rev 1.0.0 - Mirror the public dashboard v0.1.2.
 -->
 # Volleyball League Dashboard
 
-Deployment target: [jasr.me/github/volleyball/](https://jasr.me/github/volleyball/).
+Public dashboard: [jasr.me/volleyball/](https://jasr.me/volleyball/).
 
-Source of truth: [jasrasr/Volleyball](https://github.com/jasrasr/Volleyball).
-This folder contains the generated, read-only public dashboard from
-`deploy/volleyball/`. Its JavaScript and JSON use relative paths, so it may
-also be copied manually to [jasr.me/volleyball/](https://jasr.me/volleyball/).
+Source and upload-ready files: [jasrasr/Volleyball](https://github.com/jasrasr/Volleyball).
+This folder contains only project-directory metadata, this reference, and a
+redirect for the former /github/volleyball/ URL. The application and public
+season data are maintained exclusively in the standalone repository.
 
 ## Dashboard column guide
 
@@ -45,18 +45,13 @@ A dash means a value is unavailable. Forecasts are estimates, not official stand
 
 ## Updating
 
-Make changes and review results in the source repository first. Run its
-public build and tests, then use its `scripts/sync-website.mjs` to copy
-the five public files into a clean website checkout. Review and merge a
-website pull request to publish using the existing Hostinger sync.
-Do not upload the local editor, draft storage, private contacts or raw rosters.
-There is no new webhook, database or server-side authentication in this mirror.
-
-After deployment, check the version in the footer, switch divisions, select a
-team forecast, open schedule/results, and confirm there are no editing controls.
-The schedule and championship bracket remain pending.
+Build and test the public bundle in the standalone Volleyball repository,
+then manually upload its `deploy/volleyball/` contents to the standalone
+Hostinger directory. Do not mirror application assets in this repository.
 
 ## Changelog
+
+- 2026-12-31 — Retired duplicate mirror; the catalogue and legacy URL point to the standalone site.
 
 - 0.1.4 · 2026-12-31 — Add compact column subtitles and a reference guide.
 
