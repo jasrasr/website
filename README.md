@@ -2,10 +2,11 @@
 File Name     : README.md
 Author        : Jason Lamb (with help from ChatGPT)
 Description   : Repository overview, development conventions, project index, and deployment guidance.
-Revision      : 1.1.4
+Revision      : 1.1.5
 Created Date  : 2025-02-14
-Modified Date : 2026-12-21
+Modified Date : 2026-12-31
 Changelog     :
+  Rev 1.1.5 - Add Volleyball League Dashboard to the project index.
   Rev 1.1.4 - Generate tag shortcuts and project lists for GitHub visitors.
   Rev 1.1.3 - Correct the Computer Heartbeat Dashboard README link.
   Rev 1.1.2 - List the NATO Phonetic Alphabet Converter.
@@ -162,6 +163,7 @@ The [repository-wide TODO list](ALL-TODOS.md) collects the TODO files kept in ea
 | **Life Group Attendance**<br>[`life-group-attendance/`](life-group-attendance/) / [README](life-group-attendance/README.md) | <a href="https://jasr.me/github/life-group-attendance/" target="_blank" rel="noopener noreferrer">jasr.me/github/life-group-attendance</a> | Authenticated multi-group attendance, student profiles, leader approvals, and history. |
 | **Warranty Tracker**<br>[`warranty-tracker/`](warranty-tracker/) / [README](warranty-tracker/README.md) | <a href="https://jasr.me/github/warranty-tracker/" target="_blank" rel="noopener noreferrer">jasr.me/github/warranty-tracker</a> | Private/shared household warranty records, expiration tracking, and account setup; uses the sibling framework. |
 | **Refill Tracker**<br>[`refill-tracker/`](refill-tracker/) / [README](refill-tracker/README.md) | <a href="https://jasr.me/github/refill-tracker/" target="_blank" rel="noopener noreferrer">jasr.me/github/refill-tracker</a> | Household consumable inventory, storage locations, and restock planning. |
+| **Volleyball League Dashboard**<br>[`volleyball/`](volleyball/) / [README](volleyball/README.md) | <a href="https://jasr.me/github/volleyball/" target="_blank" rel="noopener noreferrer">jasr.me/github/volleyball</a> | Public volleyball league standings, schedules, results and playoff forecasts. |
 <!-- END GENERATED README trackers -->
 
 ### Tools and dashboards
