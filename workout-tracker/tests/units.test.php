@@ -28,3 +28,11 @@ unitCheck($changed[0]['edit_history'][0]['previous']['source_units']===$record['
 unitReject(fn()=>workout_advanced_fields(['distance_miles'=>1,'source_units'=>['distance_miles'=>['value'=>99,'unit'=>'km']]]));
 unitReject(fn()=>workout_advanced_fields(['sets_detail'=>[['reps'=>5,'weight_lb'=>null,'source_weight'=>['value'=>10,'unit'=>'kg']]]]));
 echo "Workout metric PHP tests passed.\n";
+
+$row=workout_parse_text('Row machine 1500 meters in 10 minutes at 150 m/min','2026-12-31')[0];
+unitCheck($row['exercise']==='rowing','Row alias');
+unitCheck(abs($row['distance_miles']-1500/1609.344)<1e-12,'Row distance');
+unitCheck(abs($row['speed_mph']-150/(1609.344/60))<1e-12,'Row speed');
+unitCheck($row['duration_minutes']==10,'Row duration');
+unitCheck(workout_units_fields($row)['source_units']['speed_mph']===['value'=>150.0,'unit'=>'m/min'],'Original row speed');
+unitCheck(workout_parse_text('Rowing at 150 meters per minute','2026-12-31')[0]['distance_miles']===null,'Rate is not distance');

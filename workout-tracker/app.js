@@ -1,9 +1,9 @@
 /* File Name: app.js
 Author: Jason Lamb (with help from ChatGPT)
 Description: Workout quick entry, editable review, and per-exercise trends.
-Revision: 2.6.0
+Revision: 2.8.0
 Created Date: 2026-10-21
-Modified Date: 2026-12-18
+Modified Date: 2026-12-31
 Changelog: 2.6.0 - Explicit authorized AI settings, parser consent and cross-account transient draft clearing. 2.4.0 - Load private dashboard and measurement settings. 2.3.0 - Integrate private planner and local coach. 2.2.4 - Visit-grouped history and foreground refresh; account-scoped set replay. 2.2.2 - Initialize immediate live set logging. 2.2.0 - Server-backed visit timer and attachment. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Render independent all-exercises time chart with each workout and cumulative duration. 1.9.0 - Use real mobile canvas sizing, readable X-axis workout dates and inset data markers. 1.8.0 - Keep MM:SS precise and overlay cumulative totals on each-workout charts. 1.7.0 - Multi-photo galleries and upload-after-save controls while keeping earlier uploads. 1.6.0 - Read-only workout attendance, weekday percentages and calendar/weekday streaks. 1.5.1 - Display and edit heart rate BPM with cardio-focused fields and separate trends. 1.5.0 - Add authenticated workout details/photo viewer and private backup download UI. 1.4.0 - Editable set-by-set weight/reps, custom measurements, calories and exercise-specific progress. 1.3.2 - Optimize mobile exercise fields, retain hidden measurements, and keep optional metrics near the measurements. 1.3.1 - Fix Edit button crash caused by adding an empty CSS class during form creation. 1.3.0 - Add safe entry editing, tags, incline and history filtering. 1.2.0 - Add opt-in AI retry and private config status. 1.1.0 - Local parsing without API key and multi-exercise saving. */
 'use strict';
 const $=selector=>document.querySelector(selector);
@@ -43,9 +43,9 @@ function fieldInput(name,label,value,type='number',source=null){
 function describe(entry){
  const perSet=WorkoutAdvanced.stats(entry);
  const parts=[
-  entry.distance_miles!=null?(typeof WorkoutUnits!=='undefined'?WorkoutUnits.format('distance_miles',entry.distance_miles):entry.distance_miles+' mi'):'',
+  entry.distance_miles!=null?(typeof WorkoutUnits!=='undefined'?WorkoutUnits.format('distance_miles',entry.distance_miles,entry.exercise):entry.distance_miles+' mi'):'',
   WorkoutTrends.formatDuration(entry)||'',
-  entry.speed_mph!=null?(typeof WorkoutUnits!=='undefined'?WorkoutUnits.format('speed_mph',entry.speed_mph):entry.speed_mph+' mph'):'',
+  entry.speed_mph!=null?(typeof WorkoutUnits!=='undefined'?WorkoutUnits.format('speed_mph',entry.speed_mph,entry.exercise):entry.speed_mph+' mph'):'',
   entry.incline_percent!=null?entry.incline_percent+'% incline':'',
   entry.calories_kcal!=null?entry.calories_kcal+' kcal':'',
   entry.heart_rate_bpm!=null?entry.heart_rate_bpm+' bpm':'',
@@ -73,7 +73,7 @@ function describe(entry){
 function visibleFieldsForExercise(exercise){
  const name=String(exercise||'').toLowerCase().trim().replace(/\s+/g,' ');
  if(/tread\s?mill/.test(name)) return ['distance_miles','duration_minutes','duration_seconds','speed_mph','incline_percent','calories_kcal','heart_rate_bpm'];
- if(/^(walking|walk|hiking|running|run|cycling|bike|biking|stationary bike|rowing|swimming|elliptical|stairs)$/.test(name))
+ if(/^(walking|walk|hiking|running|run|cycling|bike|biking|stationary bike|rowing|row|rowed|rower|row machine|rowing machine|swimming|elliptical|stairs)$/.test(name))
   return ['distance_miles','duration_minutes','duration_seconds','speed_mph','calories_kcal','heart_rate_bpm'];
  if(/^(bench press|deadlift|weight training|weight lifting)$/.test(name))
   return ['weight_lb','reps','sets'];
@@ -103,6 +103,7 @@ function installExerciseVisibility(grid,exerciseInput){
  const allKeys=new Set(measures.map(([key])=>key));
  function update(){
   const visible=new Set(visibleFieldsForExercise(exerciseInput?.value));
+  if(typeof WorkoutUnits!=='undefined'&&WorkoutUnits.setExercise)for(const input of grid.querySelectorAll?.('[data-workout-unit]')||[])WorkoutUnits.setExercise(input,exerciseInput?.value||'');
   let others=0,savedHidden=0;
   for(const label of Array.from(grid.children)){
    if(String(label.tagName).toLowerCase()!=='label')continue;
@@ -152,7 +153,7 @@ function refreshChartMetrics(){
  const select=$('#metric'),previous=select.value;
  select.replaceChildren(...base.map(([key,label])=>{
   const option=document.createElement('option');option.value=key;
-  option.textContent=typeof WorkoutUnits!=='undefined'?WorkoutUnits.label(key,label):label;return option;
+  option.textContent=typeof WorkoutUnits!=='undefined'?WorkoutUnits.label(key,label,exercise):label;return option;
  }));
  if(base.some(([key])=>key===previous))select.value=previous;
 }
@@ -281,7 +282,7 @@ function openWorkoutDetails(id){
  if(formattedDuration)fact('Duration',formattedDuration);
  Object.entries(labels).forEach(([key,[label,unit]])=>{
   if(entry[key]!==null && entry[key]!==undefined && entry[key]!=='')
-   fact(label,typeof WorkoutUnits!=='undefined'&&WorkoutUnits.supported(key)?WorkoutUnits.format(key,entry[key]):entry[key]+unit);
+   fact(label,typeof WorkoutUnits!=='undefined'&&WorkoutUnits.supported(key)?WorkoutUnits.format(key,entry[key],entry.exercise):entry[key]+unit);
  });
  const stats=WorkoutAdvanced.stats(entry);
  if(stats){
@@ -608,8 +609,8 @@ function drawWorkoutChart(allDurations){
  const data=allDurations?WorkoutTrends.allDurationSeries(entries):
   WorkoutTrends.chartSeries(entries,exercise,metric,tag,WorkoutAdvanced.metricValue);
  const convert=typeof WorkoutUnits!=='undefined'&&WorkoutUnits.supported(metric);
- const points=convert?data.points.map(p=>({...p,individual:WorkoutUnits.value(metric,p.individual),running:WorkoutUnits.value(metric,p.running)})):data.points;
- const total=convert?WorkoutUnits.value(metric,data.total):data.total;
+ const points=convert?data.points.map(p=>({...p,individual:WorkoutUnits.value(metric,p.individual,exercise),running:WorkoutUnits.value(metric,p.running,exercise)})):data.points;
+ const total=convert?WorkoutUnits.value(metric,data.total,exercise):data.total;
  const select=$(allDurations?'#allDurationMode':'#trendMode');
  const scope=$(allDurations?'#allDurationScope':'#trendScope');
  const modeLabel=$(allDurations?'#allDurationModeLabel':'#trendModeLabel');
@@ -689,7 +690,7 @@ function drawWorkoutChart(allDurations){
  const first=points[0].individual,last=points.at(-1).individual;
  const change=last-first;
  const pretty=value=>Number(value.toFixed(2)).toLocaleString(undefined,{maximumFractionDigits:2});
- const unit=convert?' '+WorkoutUnits.unit(metric):metric==='duration_minutes'?' min':metric==='distance_miles'?' mi':
+ const unit=convert?' '+WorkoutUnits.unit(metric,exercise):metric==='duration_minutes'?' min':metric==='distance_miles'?' mi':
   metric==='calories_kcal'?' kcal':metric==='total_volume_lb'?' lb':'';
  const summary=$(allDurations?'#allDurationSummary':'#trend');
  summary.textContent=allDurations?

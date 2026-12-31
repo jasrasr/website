@@ -2,9 +2,9 @@
 /* File Name: parse.php
 Author: Jason Lamb (with help from ChatGPT)
 Description: API-key-free natural-language extraction for workout tracking.
-Revision: 1.6.0
+Revision: 1.7.0
 Created Date: 2026-10-21
-Modified Date: 2026-12-18
+Modified Date: 2026-12-31
 Changelog: 1.6.0 - Exact explicit metric conversion and original values. 1.5.0 - Parse precise mm:ss treadmill duration instead of interpreting seconds as minutes. 1.4.0 - Extract explicit BPM/heart-rate/HR values without mistaking pulse for treadmill speed. 1.3.0 - Recognize explicit calories and ordered varying weight-rep pairs. 1.2.0 - Extract optional tracking tags and treadmill incline percentage. 1.1.0 - Extract workout activities, dates, and metrics without external services. */
 declare(strict_types=1);
 
@@ -16,7 +16,7 @@ function workout_parse_text(string $note, string $today): array
     $reference = DateTimeImmutable::createFromFormat('!Y-m-d', $today);
     if (!$reference || $reference->format('Y-m-d') !== $today) throw new InvalidArgumentException('Invalid local date.');
     $date = workout_parse_date($note, $reference);
-    $pattern = '~\b(?:stationary\s+bik(?:e|ing)|bench\s+press(?:es)?|jumping\s+jacks?|push[\s-]?ups?|sit[\s-]?ups?|weight\s*(?:lifting|training)|tread\s?mill|elliptical|walk(?:ed|ing|s)?|hik(?:e|ed|ing)|runn?ing|ran|runs?|jogg?(?:ed|ing)?|cycl(?:e|ed|ing)|bik(?:e|ed|ing)|row(?:ed|ing)?|sw(?:im|am|imming)|squat(?:s|ted|ting)?|lunge(?:s|d)?|crunch(?:es)?|plank(?:s)?|deadlift(?:s|ed|ing)?|stair(?:s|master)?|yoga)\b~i';
+    $pattern = '~\b(?:stationary\s+bik(?:e|ing)|bench\s+press(?:es)?|jumping\s+jacks?|push[\s-]?ups?|sit[\s-]?ups?|weight\s*(?:lifting|training)|tread\s?mill|elliptical|walk(?:ed|ing|s)?|hik(?:e|ed|ing)|runn?ing|ran|runs?|jogg?(?:ed|ing)?|cycl(?:e|ed|ing)|bik(?:e|ed|ing)|row(?:ed|ing)?(?:[ -]machine)?|rower|sw(?:im|am|imming)|squat(?:s|ted|ting)?|lunge(?:s|d)?|crunch(?:es)?|plank(?:s)?|deadlift(?:s|ed|ing)?|stair(?:s|master)?|yoga)\b~i';
     preg_match_all($pattern, $note, $matches, PREG_OFFSET_CAPTURE);
     $found = $matches[0];
     // "Walked on the treadmill" describes one activity, not separate walking and treadmill records.
@@ -109,6 +109,10 @@ function workout_parse_segment(string $segment, string $exercise, string $date):
         $out['distance_miles']=(float)$m[1]/($metric?1.609344:1);
         if ($metric) $out['source_units']['distance_miles']=['value'=>(float)$m[1],'unit'=>'km'];
     }
+    if ($exercise==='rowing' && preg_match('~\b(\d+(?:\.\d+)?)\s*(?:m|met(?:er|re)s?)\b(?!\s*(?:/|per\b))~i', $segment, $m)) {
+        $out['distance_miles']=(float)$m[1]/1609.344;
+        $out['source_units']['distance_miles']=['value'=>(float)$m[1],'unit'=>'m'];
+    }
     // Parse "33:18 min:sec" as 33 minutes + 18 seconds. Never let the
     // "18 min" substring become the whole duration. Without a stated unit,
     // only accept colon time with a duration cue or as a standalone cardio
@@ -152,11 +156,14 @@ function workout_parse_segment(string $segment, string $exercise, string $date):
             $out['duration_minutes']=round($totalSeconds/60, 3);
         }
     }
-    if (preg_match('~\b(\d+(?:\.\d+)?)\s*(mph|km/h|kph)\b~i', $segment, $m)) {
+    if ($exercise==='rowing' && preg_match('~\b(\d+(?:\.\d+)?)\s*(?:m|met(?:er|re)s?)\s*(?:/|per\s+)\s*min(?:ute)?s?\b~i', $segment, $m)) {
+        $out['speed_mph']=(float)$m[1]/(1609.344/60);
+        $out['source_units']['speed_mph']=['value'=>(float)$m[1],'unit'=>'m/min'];
+    } elseif (preg_match('~\b(\d+(?:\.\d+)?)\s*(mph|km/h|kph)\b~i', $segment, $m)) {
         $metric=strtolower($m[2])!=='mph';
         $out['speed_mph']=(float)$m[1]/($metric?1.609344:1);
         if ($metric) $out['source_units']['speed_mph']=['value'=>(float)$m[1],'unit'=>'km/h'];
-    } elseif ($cardio && preg_match('~\b(?:at|speed(?:\s+of)?|set(?:\s+to)?)\s*(\d+(?:\.\d+)?)\b(?!\s*(?:mi|mile|km|h|hour|min|sec|lb|kg|bpm|beats?\s+per\s+min|calor))~i', $segment, $m)) {
+    } elseif ($cardio && preg_match('~\b(?:at|speed(?:\s+of)?|set(?:\s+to)?)\s*(\d+(?:\.\d+)?)\b(?!\s*(?:m\b|met(?:er|re)|mi|mile|km|h|hour|min|sec|lb|kg|bpm|beats?\s+per\s+min|calor))~i', $segment, $m)) {
         $out['speed_mph']=(float)$m[1];
     }
     if ($strength) {

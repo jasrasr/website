@@ -30,3 +30,11 @@ speed.validity.badInput=true;speed.value='';U.setMode('metric',root);speed.valid
 distance.value='';assert.equal(U.collect(root,'input',{}).distance_miles,null);
 assert.equal(U.read(distance).source,null);
 console.log('Workout unit conversion, original measurement and invalid input tests passed.');
+
+const rd=control('distance_miles'),rs=control('speed_mph');
+U.bind(rd,'distance_miles',caption,1500/1609.344,{value:1500,unit:'m'});
+U.bind(rs,'speed_mph',null,null);U.setExercise(rd,'row machine');U.setExercise(rs,'rowing');
+assert.equal(rd.value,'1500');assert.equal(caption.textContent,'Distance (m)');rs.value='150';
+assert.deepEqual(U.read(rs),{value:150/(1609.344/60),source:{value:150,unit:'m/min'}});
+assert.equal(U.format('speed_mph',150/(1609.344/60),'rowing'),'150 m/min');
+U.setMode('us',{querySelectorAll:()=>[rd,rs]});assert.equal(rd.value,'1500');assert.equal(rs.value,'150');
