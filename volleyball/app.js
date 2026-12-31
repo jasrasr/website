@@ -2,10 +2,10 @@
 File Name: volleyball/app.js
 Author: Jason Lamb (with help from ChatGPT)
 Description: Read-only dashboard interactions
-Revision: 1.0.1
+Revision: 1.0.2
 Created Date: 2026-12-31
 Modified Date: 2026-12-31
-Changelog: Rev 1.0.1 - Remove featured team and explain Elo.; Rev 1.0.0 - Initial public website mirror.
+Changelog: Rev 1.0.2 - Add visible column subtitles and accessible descriptions.; Rev 1.0.1 - Remove featured team and explain Elo.; Rev 1.0.0 - Initial public website mirror.
 */
 import {validate,standings,rank,forecast,probability,nightDistribution,bestOfFive,bounds,snapshot} from './engine.js';
 const KEY='volleyball-season-2027-v1';
@@ -36,7 +36,25 @@ function report(err,id='data-message'){const target=el(id);if(target)target.text
 function download(name,data){const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
 function metric(title,value){return '<div class="metric"><small>'+esc(title)+'</small><strong>'+esc(value)+'</strong></div>'}
 function forecastPanel(f,rows){let chosen=rows.find(r=>r.id===selected)??rows[0];let result=f.teams.find(t=>t.id===chosen?.id);return '<section class="panel"><h2>'+esc(chosen?.name)+' (#'+chosen?.id+') — Season forecast</h2>'+(!result?'<div class="info">'+esc(f.reason)+'</div>':'<span class="status">'+(f.mode==='baseline'?'Preseason baseline':'10,000 simulations')+'</span><p>'+ (f.mode==='baseline'?'Equal starting probabilities; no matches played and schedule pending.':'Projected regular-season placement. Ties are randomized until official rules are confirmed.')+'</p><div class="subrow"><strong>Final position</strong><strong>Probability</strong></div>'+result.placements.map((p,i)=>'<div class="forecast-row"><strong>'+(i+1)+'</strong><div class="track"><div class="bar" style="width:'+p*100+'%"></div></div><span>'+pct(p)+'</span></div>').join('')+'<p><strong>Playoff qualification: '+pct(result.playoff)+'</strong> · Expected finish: '+result.expected.toFixed(1)+'</p>')+'</section>'}
-function table(rows,f){return '<div class="table-scroll"><table><thead><tr><th>Rank</th><th>Team</th><th class="num">GP</th><th class="num">W</th><th class="num">L</th><th class="num">Win %</th><th class="num"><abbr title="Predictive team strength rating (starts at 1,500)">Elo</abbr></th><th class="num">Playoff</th></tr></thead><tbody>'+rows.map(r=>'<tr tabindex="0" data-team="'+r.id+'" aria-label="Forecast for '+esc(r.name)+'" class="'+(r.id===selected?'selected':'')+'"><td>'+(r.rank??'—')+'</td><td>#'+r.id+' '+esc(r.name)+'</td><td class="num">'+r.gp+'</td><td class="num">'+r.w+'</td><td class="num">'+r.l+'</td><td class="num">'+pct(r.pct)+'</td><td class="num">'+Math.round(r.elo)+'</td><td class="num">'+pct(f.teams.find(t=>t.id===r.id)?.playoff)+'</td></tr>').join('')+'</tbody></table></div>'}
+function columnHead(label,subtitle,description,numeric=false){return '<th scope="col"'+(numeric?' class="num"':'')+' title="'+esc(description)+'">'+esc(label)+'<span class="col-subtitle">'+esc(subtitle)+'</span></th>'}
+const standingsHead=[
+ ['Rank','Division position','Official position by regular-season game winning percentage; ties share rank pending tiebreaker.'],
+ ['Team','Number & name','League team number and name.'],
+ ['GP','Games played','Completed regular-season individual games (wins + losses).',true],
+ ['W','Games won','Regular-season individual games won.',true],
+ ['L','Games lost','Regular-season individual games lost.',true],
+ ['Win %','Win rate','Regular-season wins divided by games played; unavailable before any games.',true],
+ ['Elo','Strength rating','Predictive team strength, starting at 1,500; not used for official standings.',true],
+ ['Playoff','Qualify chance','Estimated probability of finishing in the qualifying half of the division.',true]
+].map(c=>columnHead(...c)).join('');
+const fixtureHead=[
+ ['Date','Game night','Scheduled date and start time.'],
+ ['Teams','Opponents','The two teams playing each other.'],
+ ['Phase','Season stage','Regular season, semifinal or final.'],
+ ['Status','Fixture state','Scheduled, completed, postponed or cancelled.'],
+ ['Results','Game scores','Individual game scores, in home–away order; unavailable until completed.']
+].map(c=>columnHead(...c)).join('');
+function table(rows,f){return '<div class="table-scroll"><table><thead><tr>'+standingsHead+'</tr></thead><tbody>'+rows.map(r=>'<tr tabindex="0" data-team="'+r.id+'" aria-label="Forecast for '+esc(r.name)+'" class="'+(r.id===selected?'selected':'')+'"><td>'+(r.rank??'—')+'</td><td>#'+r.id+' '+esc(r.name)+'</td><td class="num">'+r.gp+'</td><td class="num">'+r.w+'</td><td class="num">'+r.l+'</td><td class="num">'+pct(r.pct)+'</td><td class="num">'+Math.round(r.elo)+'</td><td class="num">'+pct(f.teams.find(t=>t.id===r.id)?.playoff)+'</td></tr>').join('')+'</tbody></table></div>'}
 function render(){
  const all=standings(season),rows=rank(all.filter(t=>t.division===division)),d=season.divisions.find(x=>x.id===division),f=forecast(season,division);
  if(!rows.some(r=>r.id===selected))selected=rows[0]?.id;
@@ -52,7 +70,7 @@ function render(){
  }
  if(view==='schedule'){
   const matches=season.matches.filter(m=>team(m.home)?.division===division);
-  html='<section class="panel"><h2>Division '+esc(division)+' fixtures</h2>'+(matches.length?'<div class="table-scroll"><table id="fixture-list"><thead><tr><th>Date</th><th>Teams</th><th>Phase</th><th>Status</th><th>Results</th>'+(publicMode?'':'<th>Action</th>')+'</tr></thead><tbody>'+matches.map(m=>'<tr><td>'+esc(m.date)+' '+esc(m.time??'')+'</td><td>'+esc(label(m.home))+' vs '+esc(label(m.away))+'</td><td>'+esc(m.phase)+'</td><td>'+esc(m.status)+'</td><td>'+esc(m.games.map(g=>g.join('–')).join(', ')||'—')+'</td>'+(publicMode?'':'<td><button data-edit="'+esc(m.id)+'">Edit</button></td>')+'</tr>').join('')+'</tbody></table></div>':'<p>No fixtures posted.'+(publicMode?' Check back once the schedule is available.':' Add confirmed fixtures below or import season JSON from Data.')+'</p>')+'</section>'+(publicMode?'':fixtureForm(rows));
+  html='<section class="panel"><h2>Division '+esc(division)+' fixtures</h2>'+(matches.length?'<div class="table-scroll"><table id="fixture-list"><thead><tr>'+fixtureHead+''+(publicMode?'':'<th>Action</th>')+'</tr></thead><tbody>'+matches.map(m=>'<tr><td>'+esc(m.date)+' '+esc(m.time??'')+'</td><td>'+esc(label(m.home))+' vs '+esc(label(m.away))+'</td><td>'+esc(m.phase)+'</td><td>'+esc(m.status)+'</td><td>'+esc(m.games.map(g=>g.join('–')).join(', ')||'—')+'</td>'+(publicMode?'':'<td><button data-edit="'+esc(m.id)+'">Edit</button></td>')+'</tr>').join('')+'</tbody></table></div>':'<p>No fixtures posted.'+(publicMode?' Check back once the schedule is available.':' Add confirmed fixtures below or import season JSON from Data.')+'</p>')+'</section>'+(publicMode?'':fixtureForm(rows));
  }
  if(view==='data'){
   html='<section class="panel"><h2>League data</h2><p>54 teams · 7 divisions · 6 venues · 27 provisional playoff spots. Source roster contains private contacts; no contact information is included in this project. Team labels transcribed from the screenshot need confirmation.</p><p class="info">Changes are stored locally (in your local draft when using the launcher, or this browser otherwise). Export JSON and commit it to data/season.json to publish verified updates. Nothing is written to a server by this page.</p><label><input id="complete" type="checkbox" '+(season.rules.scheduleComplete?'checked':'')+'> Complete regular-season schedule verified</label><div class="actions"><button class="primary" id="export">Export season JSON</button><button id="snap">Save dated snapshot</button><button id="import">Import JSON</button><input id="file" type="file" accept=".json,application/json" hidden><button id="reset" class="danger">Reset local changes</button></div><p id="data-message" class="message">'+esc(loadWarning)+'</p><h3>Saved snapshots ('+season.snapshots.length+')</h3><div class="table-scroll"><table><thead><tr><th>Date</th><th>Action</th></tr></thead><tbody>'+season.snapshots.map((s,i)=>'<tr><td>'+esc(s.date)+'</td><td><button data-snapshot="'+i+'">Download</button></td></tr>').join('')+'</tbody></table></div></section><section class="panel"><h2>Team labels</h2><p>Select a team and enter its verified published name.</p><form id="rename" class="data-row"><select name="team">'+options(rows.map(r=>[r.id,label(r.id)]),selected)+'</select><input name="name" required maxlength="100" placeholder="Confirmed team name"><button class="primary">Save name</button></form></section><section class="panel"><h2>Venues</h2>'+season.venues.map(v=>'<p><strong>'+esc(v.name)+'</strong> — '+esc(v.address)+'</p>').join('')+'</section><section class="panel"><h2>Rules</h2><p>Thursday evenings · Four games against one opponent · Standings by game win percentage · Top half advances · Best-of-five single elimination · last two weeks reserved for playoffs.</p><p>Official tiebreakers and bracket seeding still pending. Simulated ties are randomized, not official. Bye weeks need no fixture; canceled fixtures are excluded; postponed fixtures remain pending.</p></section>';
