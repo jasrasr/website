@@ -2,12 +2,14 @@
 File Name: README.md
 Author: Jason Lamb (with help from ChatGPT)
 Description: Setup, key-free quick entry, optional AI and screenshot import guidance for Workout Tracker.
-Revision: 2.7.2
+Revision: 2.8.0
 Created Date: 2026-10-21
-Modified Date: 2026-12-21
+Modified Date: 2026-12-31
 Changelog: 2.7.2 - Preserve the selected mobile navigation tab across refresh. 2.7.1 - Restore mobile History and Membership panel visibility after section reorganization. 2.6.0 - Explicit account/provider AI settings. 2.5.0 - Ordered offline set queue foundation. 2.4.0 - Dashboard personalization and measurement/CSV preview. 2.3.0 - Workout planner and adaptive local coach. 2.2.0 - Persistent gym visits and backup sidecars. 2.1.0 - Private membership cost and visit foundation. 2.0.0 - Add a clear link to the live Jasr.me Workout Tracker project and document an independent all-workouts minutes and cumulative time graph. 1.9.0 - Document mobile X-axis date ticks and separated Y-axis data markers. 1.8.1 - Document paid AI quotas and private configuration backup protection. 1.8.0 - First-class MM:SS duration and per-workout versus accumulated exercise trends. 1.7.0 - Multiple photo uploads on saved workouts, central logout/navigation and opt-in seven-day login. 1.6.0 - Read-only workout-day attendance and weekday streak dashboard. 1.5.1 - Optional heart rate in BPM, including local parsing, charts and safe edits. 1.5.0 - Authenticated photo/detail view and per-user ZIP backup, preserving live data. 1.4.0 - Flexible exercise measurements, calories and variable weighted sets; safe legacy records. 1.3.2 - Responsive date/time layout and exercise-specific form measurements without losing hidden legacy fields. 1.3.1 - Fix Edit button form opening and add browser-compatible regression test. 1.3.0 - Safely edit saved workouts, add tracking tags and treadmill incline without migrating user data. 1.2.0 - Optional AI retry, exact-name config template and prepared screenshot import. 1.1.0 - Added local language parsing, batch entry, mobile-first review and tests. 1.0.0 - Initial release.
 -->
 # Workout Tracker
+
+**Rowing (v2.8.0):** Online manual entry, quick review, editing and exercise-specific trends use meters and meters/minute for rowing, regardless of the general unit preference. Example: `Rowing 1500 meters in 10 minutes at 150 m/min`. Existing records retain their canonical miles/mph values; original entered units are preserved. Offline rowing entry is not changed in this release.
 
 **Live project:** [Open Workout Tracker on Jasr.me](https://jasr.me/github/workout-tracker/)
 
