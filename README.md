@@ -164,7 +164,6 @@ The [repository-wide TODO list](ALL-TODOS.md) collects the TODO files kept in ea
 | **Life Group Attendance**<br>[`life-group-attendance/`](life-group-attendance/) / [README](life-group-attendance/README.md) | <a href="https://jasr.me/github/life-group-attendance/" target="_blank" rel="noopener noreferrer">jasr.me/github/life-group-attendance</a> | Authenticated multi-group attendance, student profiles, leader approvals, and history. |
 | **Warranty Tracker**<br>[`warranty-tracker/`](warranty-tracker/) / [README](warranty-tracker/README.md) | <a href="https://jasr.me/github/warranty-tracker/" target="_blank" rel="noopener noreferrer">jasr.me/github/warranty-tracker</a> | Private/shared household warranty records, expiration tracking, and account setup; uses the sibling framework. |
 | **Refill Tracker**<br>[`refill-tracker/`](refill-tracker/) / [README](refill-tracker/README.md) | <a href="https://jasr.me/github/refill-tracker/" target="_blank" rel="noopener noreferrer">jasr.me/github/refill-tracker</a> | Household consumable inventory, storage locations, and restock planning. |
-| **Volleyball League Dashboard**<br>[`volleyball/`](volleyball/) / [README](volleyball/README.md) | [jasr.me/volleyball](https://jasr.me/volleyball/) | Public volleyball league standings, schedules, results and playoff forecasts. |
 <!-- END GENERATED README trackers -->
 
 ### Tools and dashboards
