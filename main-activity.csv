@@ -1784,3 +1784,4 @@ d5867abf124bb90dee7d8578c25794cacffffb95,2026-12-31T13:03:04-05:00,merge,Merge p
 d457bbbe90233cfe0dd2eb423adff9d29873521c,2026-12-31T14:08:56-05:00,merge,Merge pull request #280 from jasrasr/feat/volleyball-public-dashboard,9,675,4,0,(root) | projects | volleyball
 001d36915ea829aa0db28ba9df8780ca845a4ea2,2026-12-31T16:23:47-05:00,merge,Merge pull request #281 from jasrasr/fix/volleyball-neutral-dashboard,5,72,19,0,volleyball
 7b3efb6b5524109848714d5437c92de04eb7d864,2026-12-31T16:27:11-05:00,merge,Merge pull request #282 from jasrasr/chore/retire-volleyball-mirror,9,42,658,0,(root) | projects | volleyball
+29d80e537b9d3222f58fed034d6965fbc8e2a6ac,2026-12-31T20:16:32-05:00,commit,remove obsolete README.md and index.html for volleyball project,3,0,102,0,volleyball
