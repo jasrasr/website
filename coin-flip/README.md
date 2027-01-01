@@ -3,7 +3,7 @@ Author: Jason Lamb (with help from ChatGPT)
 Description: Coin Flip setup, validation, data handling, and rollback.
 Revision: 1.1.1
 Created Date: 2026-10-27
-Modified Date: 2026-11-22
+Modified Date: 2027-01-01
 Changelog: 1.1.1 - Add fresh desktop and mobile screenshots. 1.1.0 - Document automatic flips, server history, and visitor metadata. 1.0.4 - Hide inactive face after landing to avoid mobile label bleed-through. 1.0.3 - Document face and cross artwork. 1.0.2 - Document clickable coin. 1.0.1 - Document viewport fitting. 1.0.0 - Document standalone coin flip.
 -->
 # Coin Flip
@@ -20,4 +20,4 @@ Every page load automatically flips and records the result. Click or tap the coi
 
 Both flip controls stay disabled during a toss. Reduced-motion preferences replace the spin with a quick result and suppress confetti. Results are announced to assistive technology. If the history service is unavailable, the coin still flips and the page reports that the result could not be saved.
 
-Manual validation: check desktop and mobile layout; load the page and confirm a flip is animated and added to shared history; flip repeatedly; verify the visible coin, result, counts, percentages, and ordering; test Space and focused-button Enter; enable reduced motion; confirm rapid clicking cannot start overlapping tosses; confirm `/data/history.jsonl` cannot be fetched directly. Rollback: revert the coin-flip implementation commits; no migration is needed.
+Manual validation: check desktop and mobile layout; load the page and confirm a flip is animated and added to shared history; flip repeatedly; verify the visible coin, result, counts, percentages, and ordering; test Space and focused-button Enter; enable reduced motion; confirm rapid clicking cannot start overlapping tosses; confirm `/data/history.jsonl` cannot be fetched directly. Rollback: revert the coin-flip pull request or commits; no migration is needed.
